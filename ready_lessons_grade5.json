@@ -1,0 +1,4171 @@
+{
+  "id": "lesson_5_unit_01",
+  "lessonTitle": "الوحدة 1 — At School | في المدرسة",
+  "note": "في هذه الوحدة نتحدّث عن المدرسة والمراحل الدراسية، ونتدرّب على استخدام have to / has to للتعبير عن الواجبات. استمع للنص ثم حلّ الأنشطة والاختبار.",
+  "text": "In Britain, children go to nursery school when they are three. They go to primary school when they are five, and to secondary school when they are eleven. In Syria, children go to nursery school at the age of three, then to basic school at six, and secondary school at fifteen. Students have to take special exams to go to university. At school, we have to listen to the teacher and follow the rules. We don't have to run in the corridor; we have to walk.",
+  "translation": "في بريطانيا، يذهب الأطفال إلى روضة الأطفال عندما يبلغون الثالثة. يذهبون إلى المدرسة الابتدائية عندما يبلغون الخامسة، وإلى المدرسة الثانوية عندما يبلغون الحادية عشرة. في سوريا، يذهب الأطفال إلى روضة الأطفال في سن الثالثة، ثم إلى المدرسة الأساسية في السادسة، وإلى الثانوية في الخامسة عشرة. على الطلاب أن يتقدّموا لامتحانات خاصة للالتحاق بالجامعة. في المدرسة، علينا أن نستمع إلى المعلم ونتبع القواعد. لا يجب أن نركض في الممر؛ علينا أن نمشي.",
+  "youtubeUrl": "",
+  "youtubeVideos": [],
+  "grammarTitle": "قاعدة الوحدة 1 — have to / has to",
+  "grammarImage": "",
+  "grammarNote": "نستخدم have to / has to للتعبير عن واجب أو شيء ضروري.\nI / you / we / they + have to\nHe / she / it + has to\n\nالنفي: don't have to / doesn't have to (لا يوجد واجب).\nالسؤال: Do / Does + الفاعل + have to ...?\n\nأمثلة:\nI have to listen to the teacher.\nHe has to wear a school uniform.\nWe don't have to bring a sandwich.\nDo we have to arrive on time?",
+  "grammarRequiredSeconds": 15,
+  "quizTitle": "اختبار الوحدة 1 — At School",
+  "quizAudioEnabled": true,
+  "quizTranslationEnabled": true,
+  "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhere do children in Britain go at the age of five? / إلى أين يذهب الأطفال في بريطانيا في سن الخامسة؟,Nursery school / روضة أطفال,Primary school / مدرسة ابتدائية,Secondary school / مدرسة ثانوية,University / جامعة,2\nWhen do children in Syria start basic school? / متى يبدأ الأطفال في سوريا المدرسة الأساسية؟,At three / في الثالثة,At five / في الخامسة,At six / في السادسة,At fifteen / في الخامسة عشرة,3\nWhat do students have to do in the corridor? / ماذا يجب على الطلاب أن يفعلوا في الممر؟,Run / يركضوا,Walk / يمشوا,Sleep / يناموا,Shout / يصرخوا,2\nWhat do students have to take to go to university? / ماذا يجب على الطلاب أن يتقدّموا له للالتحاق بالجامعة؟,Special exams / امتحانات خاصة,A bus / حافلة,A book / كتاب,A uniform / زي مدرسي,1\nWhich sentence is correct? / أي جملة صحيحة؟,He have to listen. / هو يجب أن يستمع.,He has to listen. / هو يجب أن يستمع.,He has listen. / هو يستمع.,He do listen. / هو يستمع.,2",
+  "extraDict": "school=مدرسة\nclassroom=صف / غرفة صفية\nscience lab=مختبر علوم\ncomputer lab=مختبر حاسوب\nplayground=ساحة اللعب\nbathroom=حمام\nlibrary=مكتبة\ncorridor=ممر\nuniform=زي مدرسي\nrules=قواعد\nnursery school=روضة أطفال\nprimary school=مدرسة ابتدائية\nsecondary school=مدرسة ثانوية\nuniversity=جامعة\nhave to=يجب أن",
+  "scrambledWordCount": 6,
+  "voiceConfig": {
+    "provider": "streamelements",
+    "preset": "Matthew",
+    "lang": "en-GB",
+    "gender": "male",
+    "rvApiKey": "",
+    "customPassageAudioUrl": ""
+  },
+  "speeds": {
+    "ultraSlow": 0.48,
+    "slow": 0.72,
+    "normal": 0.95,
+    "defaultPreset": "ultraSlow"
+  },
+  "words": [
+    {
+      "en": "school",
+      "ar": "مدرسة",
+      "approved": true
+    },
+    {
+      "en": "classroom",
+      "ar": "صف / غرفة صفية",
+      "approved": true
+    },
+    {
+      "en": "science lab",
+      "ar": "مختبر علوم",
+      "approved": true
+    },
+    {
+      "en": "computer lab",
+      "ar": "مختبر حاسوب",
+      "approved": true
+    },
+    {
+      "en": "playground",
+      "ar": "ساحة اللعب",
+      "approved": true
+    },
+    {
+      "en": "bathroom",
+      "ar": "حمام",
+      "approved": true
+    },
+    {
+      "en": "library",
+      "ar": "مكتبة",
+      "approved": true
+    },
+    {
+      "en": "corridor",
+      "ar": "ممر",
+      "approved": true
+    },
+    {
+      "en": "uniform",
+      "ar": "زي مدرسي",
+      "approved": true
+    },
+    {
+      "en": "rules",
+      "ar": "قواعد",
+      "approved": true
+    },
+    {
+      "en": "nursery school",
+      "ar": "روضة أطفال",
+      "approved": true
+    },
+    {
+      "en": "primary school",
+      "ar": "مدرسة ابتدائية",
+      "approved": true
+    },
+    {
+      "en": "secondary school",
+      "ar": "مدرسة ثانوية",
+      "approved": true
+    },
+    {
+      "en": "university",
+      "ar": "جامعة",
+      "approved": true
+    },
+    {
+      "en": "have to",
+      "ar": "يجب أن",
+      "approved": true
+    }
+  ],
+  "lessons": [
+    {
+      "id": "lesson_5_unit_01",
+      "lessonTitle": "الوحدة 1 — At School | في المدرسة",
+      "note": "في هذه الوحدة نتحدّث عن المدرسة والمراحل الدراسية، ونتدرّب على استخدام have to / has to للتعبير عن الواجبات. استمع للنص ثم حلّ الأنشطة والاختبار.",
+      "text": "In Britain, children go to nursery school when they are three. They go to primary school when they are five, and to secondary school when they are eleven. In Syria, children go to nursery school at the age of three, then to basic school at six, and secondary school at fifteen. Students have to take special exams to go to university. At school, we have to listen to the teacher and follow the rules. We don't have to run in the corridor; we have to walk.",
+      "translation": "في بريطانيا، يذهب الأطفال إلى روضة الأطفال عندما يبلغون الثالثة. يذهبون إلى المدرسة الابتدائية عندما يبلغون الخامسة، وإلى المدرسة الثانوية عندما يبلغون الحادية عشرة. في سوريا، يذهب الأطفال إلى روضة الأطفال في سن الثالثة، ثم إلى المدرسة الأساسية في السادسة، وإلى الثانوية في الخامسة عشرة. على الطلاب أن يتقدّموا لامتحانات خاصة للالتحاق بالجامعة. في المدرسة، علينا أن نستمع إلى المعلم ونتبع القواعد. لا يجب أن نركض في الممر؛ علينا أن نمشي.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 1 — have to / has to",
+      "grammarImage": "",
+      "grammarNote": "نستخدم have to / has to للتعبير عن واجب أو شيء ضروري.\nI / you / we / they + have to\nHe / she / it + has to\n\nالنفي: don't have to / doesn't have to (لا يوجد واجب).\nالسؤال: Do / Does + الفاعل + have to ...?\n\nأمثلة:\nI have to listen to the teacher.\nHe has to wear a school uniform.\nWe don't have to bring a sandwich.\nDo we have to arrive on time?",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 1 — At School",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhere do children in Britain go at the age of five? / إلى أين يذهب الأطفال في بريطانيا في سن الخامسة؟,Nursery school / روضة أطفال,Primary school / مدرسة ابتدائية,Secondary school / مدرسة ثانوية,University / جامعة,2\nWhen do children in Syria start basic school? / متى يبدأ الأطفال في سوريا المدرسة الأساسية؟,At three / في الثالثة,At five / في الخامسة,At six / في السادسة,At fifteen / في الخامسة عشرة,3\nWhat do students have to do in the corridor? / ماذا يجب على الطلاب أن يفعلوا في الممر؟,Run / يركضوا,Walk / يمشوا,Sleep / يناموا,Shout / يصرخوا,2\nWhat do students have to take to go to university? / ماذا يجب على الطلاب أن يتقدّموا له للالتحاق بالجامعة؟,Special exams / امتحانات خاصة,A bus / حافلة,A book / كتاب,A uniform / زي مدرسي,1\nWhich sentence is correct? / أي جملة صحيحة؟,He have to listen. / هو يجب أن يستمع.,He has to listen. / هو يجب أن يستمع.,He has listen. / هو يستمع.,He do listen. / هو يستمع.,2",
+      "extraDict": "school=مدرسة\nclassroom=صف / غرفة صفية\nscience lab=مختبر علوم\ncomputer lab=مختبر حاسوب\nplayground=ساحة اللعب\nbathroom=حمام\nlibrary=مكتبة\ncorridor=ممر\nuniform=زي مدرسي\nrules=قواعد\nnursery school=روضة أطفال\nprimary school=مدرسة ابتدائية\nsecondary school=مدرسة ثانوية\nuniversity=جامعة\nhave to=يجب أن",
+      "scrambledWordCount": 6,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "school",
+          "ar": "مدرسة",
+          "approved": true
+        },
+        {
+          "en": "classroom",
+          "ar": "صف / غرفة صفية",
+          "approved": true
+        },
+        {
+          "en": "science lab",
+          "ar": "مختبر علوم",
+          "approved": true
+        },
+        {
+          "en": "computer lab",
+          "ar": "مختبر حاسوب",
+          "approved": true
+        },
+        {
+          "en": "playground",
+          "ar": "ساحة اللعب",
+          "approved": true
+        },
+        {
+          "en": "bathroom",
+          "ar": "حمام",
+          "approved": true
+        },
+        {
+          "en": "library",
+          "ar": "مكتبة",
+          "approved": true
+        },
+        {
+          "en": "corridor",
+          "ar": "ممر",
+          "approved": true
+        },
+        {
+          "en": "uniform",
+          "ar": "زي مدرسي",
+          "approved": true
+        },
+        {
+          "en": "rules",
+          "ar": "قواعد",
+          "approved": true
+        },
+        {
+          "en": "nursery school",
+          "ar": "روضة أطفال",
+          "approved": true
+        },
+        {
+          "en": "primary school",
+          "ar": "مدرسة ابتدائية",
+          "approved": true
+        },
+        {
+          "en": "secondary school",
+          "ar": "مدرسة ثانوية",
+          "approved": true
+        },
+        {
+          "en": "university",
+          "ar": "جامعة",
+          "approved": true
+        },
+        {
+          "en": "have to",
+          "ar": "يجب أن",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_unit_02",
+      "lessonTitle": "الوحدة 2 — Family | العائلة",
+      "note": "نتعلّم في هذه الوحدة أسماء أفراد العائلة، ونتدرّب على التحدّث عن العائلة واستخدام possessive 's. استمع للنص ثم حلّ الأنشطة.",
+      "text": "Hello! My name is John. I am ten years old and I am from Canada. My family is quite big and we are very happy. My mother's name is Liza and my father's name is Peter. My mother has got black hair and she is very kind. My father is tall and he is a very funny person. I have got a baby sister, Laura. She is only one year old. My aunt Olivia is my father's sister. My uncle Richard is my mother's brother. My grandparents are Kevin and Carla. We have got a cat called Lucy and a dog called Puppy.",
+      "translation": "مرحباً! اسمي جون. عمري عشر سنوات وأنا من كندا. عائلتي كبيرة نسبياً ونحن سعداء جداً. اسم والدتي ليزا واسم والدي بيتر. والدتي لديها شعر أسود وهي طيبة جداً. والدي طويل وهو شخص مضحك جداً. لدي أخت صغيرة اسمها لورا. عمرها سنة واحدة فقط. خالتي أوليفيا هي أخت والدي. عمي ريتشارد هو أخ والدتي. جدّاي هما كيفن وكارلا. لدينا قطة اسمها لوسي وكلب اسمه بَبي.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 2 — Possessive 's",
+      "grammarImage": "",
+      "grammarNote": "نستخدم 's لإظهار الملكية مع الأشخاص والحيوانات.\nJohn's mother = والدة جون\nmy father's sister = أخت والدي\n\nمع الجمع المنتظم نضيف ' فقط:\nthe students' books = كتب الطلاب\n\nأمثلة:\nCarla is Kevin's wife.\nLaura is John's sister.\nThose are the children's toys.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 2 — Family",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nHow old is John? / كم عمر جون؟,Eight / ثمانية,Nine / تسعة,Ten / عشرة,Eleven / أحد عشر,3\nWhere is John from? / من أين جون؟,Canada / كندا,Syria / سوريا,Britain / بريطانيا,Australia / أستراليا,1\nWho is Laura? / من هي لورا؟,John's mother / والدة جون,John's baby sister / أخت جون الصغيرة,John's aunt / خالة جون,John's teacher / معلمة جون,2\nWho is Olivia? / من هي أوليفيا؟,John's aunt / خالة جون,John's sister / أخت جون,John's mother / والدة جون,John's cousin / ابنة عم جون,1\nWhat is the name of John's cat? / ما اسم قطة جون؟,Puppy / بَبي,Lucy / لوسي,Liza / ليزا,Carla / كارلا,2",
+      "extraDict": "family=عائلة\nfather=أب\nmother=أم\nsister=أخت\nbrother=أخ\naunt=خالة / عمة\nuncle=خال / عم\ngrandparents=جدّان\ncousin=ابن / ابنة العم أو الخال\nwife=زوجة\nhusband=زوج\nson=ابن\ndaughter=ابنة\nparents=والدان",
+      "scrambledWordCount": 6,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "family",
+          "ar": "عائلة",
+          "approved": true
+        },
+        {
+          "en": "father",
+          "ar": "أب",
+          "approved": true
+        },
+        {
+          "en": "mother",
+          "ar": "أم",
+          "approved": true
+        },
+        {
+          "en": "sister",
+          "ar": "أخت",
+          "approved": true
+        },
+        {
+          "en": "brother",
+          "ar": "أخ",
+          "approved": true
+        },
+        {
+          "en": "aunt",
+          "ar": "خالة / عمة",
+          "approved": true
+        },
+        {
+          "en": "uncle",
+          "ar": "خال / عم",
+          "approved": true
+        },
+        {
+          "en": "grandparents",
+          "ar": "جدّان",
+          "approved": true
+        },
+        {
+          "en": "cousin",
+          "ar": "ابن / ابنة العم أو الخال",
+          "approved": true
+        },
+        {
+          "en": "wife",
+          "ar": "زوجة",
+          "approved": true
+        },
+        {
+          "en": "husband",
+          "ar": "زوج",
+          "approved": true
+        },
+        {
+          "en": "son",
+          "ar": "ابن",
+          "approved": true
+        },
+        {
+          "en": "daughter",
+          "ar": "ابنة",
+          "approved": true
+        },
+        {
+          "en": "parents",
+          "ar": "والدان",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_unit_03",
+      "lessonTitle": "الوحدة 3 — Daily Routines | الروتين اليومي",
+      "note": "نتحدّث في هذه الوحدة عن الروتين اليومي وأوقات النشاط، ونتدرّب على المضارع البسيط وظروف التكرار. استمع للنص ثم حلّ الأنشطة.",
+      "text": "Hi, I am Eve. My mum always wakes me up at six o'clock. I have a shower, get dressed, pack my bag and leave for school at eight o'clock. In the afternoon, I usually do my homework and I sometimes play computer games. In the evening, my mum cooks dinner and I usually set the table. Then I sometimes chat with my friends online before I go to bed. I never go to bed late. I always sleep at nine o'clock.",
+      "translation": "مرحباً، أنا إيف. أمي توقظني دائماً في السادسة. أستحم وأرتدي ملابسي وأحزم حقيبتي وأخرج إلى المدرسة في الثامنة. بعد الظهر، عادةً أفعل واجباتي وأحياناً ألعب ألعاب الحاسوب. في المساء، تطبخ أمي العشاء وعادةً أرتّب المائدة. ثم أحياناً أدردش مع أصدقائي عبر الإنترنت قبل أن أنام. لا أنام متأخرة أبداً. أنام دائماً في التاسعة.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 3 — Present Simple and Adverbs of Frequency",
+      "grammarImage": "",
+      "grammarNote": "نستخدم المضارع البسيط للعادات والروتين.\nI / you / we / they + الفعل الأساسي\nHe / she / it + s/es\n\nظروف التكرار: always, usually, often, sometimes, never.\nتأتي قبل الفعل الأساسي وبعد فعل be.\n\nأمثلة:\nI usually wake up at six o'clock.\nShe always goes to bed early.\nWe don't go to school by bus.\nDoes he play basketball?",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 3 — Daily Routines",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat time does Eve's mum wake her up? / في أي ساعة توقظ أم إيف إيف؟,At five o'clock / في الخامسة,At six o'clock / في السادسة,At seven o'clock / في السابعة,At eight o'clock / في الثامنة,2\nWhat does Eve usually do in the afternoon? / ماذا تفعل إيف عادةً بعد الظهر؟,She plays tennis / تلعب التنس,She does her homework / تفعل واجباتها,She cooks dinner / تطبخ العشاء,She goes to bed / تذهب للنوم,2\nWhat does Eve sometimes do before bed? / ماذا تفعل إيف أحياناً قبل النوم؟,She chats with friends online / تدردش مع أصدقائها عبر الإنترنت,She watches TV / تشاهد التلفاز,She reads a book / تقرأ كتاباً,She goes shopping / تتسوّق,1\nWhat time does Eve sleep? / في أي ساعة تنام إيف؟,At seven / في السابعة,At eight / في الثامنة,At nine / في التاسعة,At ten / في العاشرة,3\nWhich sentence is correct? / أي جملة صحيحة؟,She always sleep at nine. / هي دائماً تنام في التاسعة.,She always sleeps at nine. / هي دائماً تنام في التاسعة.,She sleep always at nine. / هي تنام دائماً في التاسعة.,She sleeps always at nine. / هي تنام دائماً في التاسعة.,2",
+      "extraDict": "daily routine=الروتين اليومي\nwake up=يستيقظ\nhave a shower=يستحم\nget dressed=يرتدي ملابسه\npack my bag=يحزم حقيبته\nleave=يغادر\nhomework=واجب منزلي\nset the table=يرتّب المائدة\nchat online=يدردش عبر الإنترنت\ngo to bed=يذهب للنوم\nalways=دائماً\nusually=عادةً\nsometimes=أحياناً\nnever=أبداً\nearly=مبكراً\nlate=متأخراً",
+      "scrambledWordCount": 6,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "daily routine",
+          "ar": "الروتين اليومي",
+          "approved": true
+        },
+        {
+          "en": "wake up",
+          "ar": "يستيقظ",
+          "approved": true
+        },
+        {
+          "en": "have a shower",
+          "ar": "يستحم",
+          "approved": true
+        },
+        {
+          "en": "get dressed",
+          "ar": "يرتدي ملابسه",
+          "approved": true
+        },
+        {
+          "en": "pack my bag",
+          "ar": "يحزم حقيبته",
+          "approved": true
+        },
+        {
+          "en": "leave",
+          "ar": "يغادر",
+          "approved": true
+        },
+        {
+          "en": "homework",
+          "ar": "واجب منزلي",
+          "approved": true
+        },
+        {
+          "en": "set the table",
+          "ar": "يرتّب المائدة",
+          "approved": true
+        },
+        {
+          "en": "chat online",
+          "ar": "يدردش عبر الإنترنت",
+          "approved": true
+        },
+        {
+          "en": "go to bed",
+          "ar": "يذهب للنوم",
+          "approved": true
+        },
+        {
+          "en": "always",
+          "ar": "دائماً",
+          "approved": true
+        },
+        {
+          "en": "usually",
+          "ar": "عادةً",
+          "approved": true
+        },
+        {
+          "en": "sometimes",
+          "ar": "أحياناً",
+          "approved": true
+        },
+        {
+          "en": "never",
+          "ar": "أبداً",
+          "approved": true
+        },
+        {
+          "en": "early",
+          "ar": "مبكراً",
+          "approved": true
+        },
+        {
+          "en": "late",
+          "ar": "متأخراً",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_unit_04",
+      "lessonTitle": "الوحدة 4 — The Five Senses | الحواس الخمس",
+      "note": "نتعلّم في هذه الوحدة الحواس الخمس وأعضاء الحس، ونتدرّب على أفعال الحواس مع الصفات. استمع للنص ثم حلّ الأنشطة.",
+      "text": "We use our five senses every day: sight, touch, smell, taste and hearing. They help us understand and enjoy the world around us. We see with our eyes, hear with our ears, smell with our nose, taste with our tongue and touch with our skin. When we look at the sky, we see stars. We can hear loud or low sounds. We can touch things that are soft or hard. Different foods taste sweet, sour, bitter or bland. We smell flowers and perfume. Our senses are very important.",
+      "translation": "نستخدم حواسنا الخمس كل يوم: البصر واللمس والشم والتذوق والسمع. تساعدنا على فهم العالم من حولنا والاستمتاع به. نرى بأعيننا، ونسمع بآذاننا، ونشم بأنوفنا، ونتذوّق بألسنتنا، ونلمس بجلدنا. عندما ننظر إلى السماء، نرى النجوم. يمكننا سماع أصوات عالية أو منخفضة. يمكننا لمس أشياء ناعمة أو صلبة. للأطعمة المختلفة مذاقات حلوة أو حامضة أو مرّة أو باهتة. نشمّ الأزهار والعطور. حواسنا مهمة جداً.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 4 — Sense Verbs + Adjectives",
+      "grammarImage": "",
+      "grammarNote": "نستخدم أفعال الحواس: look, sound, smell, taste, feel + صفة.\nThe flowers smell nice.\nThe music sounds loud.\nThe jacket feels soft.\nThe soup tastes delicious.\n\nمع he / she / it نضيف s للفعل:\nThe rose smells nice.\n\nالسؤال:\nHow does it smell / taste / feel / sound / look?",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 4 — The Five Senses",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nHow many senses do we have? / كم حاسة لدينا؟,Three / ثلاث,Four / أربع,Five / خمس,Six / ست,3\nWhich sense uses the nose? / أي حاسة تستخدم الأنف؟,Sight / البصر,Smell / الشم,Hearing / السمع,Touch / اللمس,2\nWhich sense uses the tongue? / أي حاسة تستخدم اللسان؟,Taste / التذوّق,Sight / البصر,Smell / الشم,Touch / اللمس,1\nWhat can we do with our skin? / ماذا يمكننا أن نفعل بجلدنا؟,See / نرى,Hear / نسمع,Touch / نلمس,Taste / نتذوّق,3\nWhich sentence is correct? / أي جملة صحيحة؟,Flowers smell nice. / الأزهار رائحتها جميلة.,Flowers smells nice. / الأزهار رائحتها جميلة.,Flowers smell nicely. / الأزهار تشمّ جيداً.,Flowers is smell nice. / الأزهار رائحتها جميلة.,1",
+      "extraDict": "senses=حواس\nsight=البصر\ntouch=اللمس\nsmell=الشم\ntaste=التذوّق\nhearing=السمع\neyes=عيون\nears=آذان\nnose=أنف\ntongue=لسان\nskin=جلد\nsoft=ناعم\nhard=صلب\nsweet=حلو\nsour=حامض\nbitter=مرّ\nloud=عالٍ\nquiet=هادئ",
+      "scrambledWordCount": 6,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "senses",
+          "ar": "حواس",
+          "approved": true
+        },
+        {
+          "en": "sight",
+          "ar": "البصر",
+          "approved": true
+        },
+        {
+          "en": "touch",
+          "ar": "اللمس",
+          "approved": true
+        },
+        {
+          "en": "smell",
+          "ar": "الشم",
+          "approved": true
+        },
+        {
+          "en": "taste",
+          "ar": "التذوّق",
+          "approved": true
+        },
+        {
+          "en": "hearing",
+          "ar": "السمع",
+          "approved": true
+        },
+        {
+          "en": "eyes",
+          "ar": "عيون",
+          "approved": true
+        },
+        {
+          "en": "ears",
+          "ar": "آذان",
+          "approved": true
+        },
+        {
+          "en": "nose",
+          "ar": "أنف",
+          "approved": true
+        },
+        {
+          "en": "tongue",
+          "ar": "لسان",
+          "approved": true
+        },
+        {
+          "en": "skin",
+          "ar": "جلد",
+          "approved": true
+        },
+        {
+          "en": "soft",
+          "ar": "ناعم",
+          "approved": true
+        },
+        {
+          "en": "hard",
+          "ar": "صلب",
+          "approved": true
+        },
+        {
+          "en": "sweet",
+          "ar": "حلو",
+          "approved": true
+        },
+        {
+          "en": "sour",
+          "ar": "حامض",
+          "approved": true
+        },
+        {
+          "en": "bitter",
+          "ar": "مرّ",
+          "approved": true
+        },
+        {
+          "en": "loud",
+          "ar": "عالٍ",
+          "approved": true
+        },
+        {
+          "en": "quiet",
+          "ar": "هادئ",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_unit_05",
+      "lessonTitle": "الوحدة 5 — Clothes | الملابس",
+      "note": "نتعلّم في هذه الوحدة أسماء الملابس وألوانها وأنماطها، ونتدرّب على المضارع المستمر وشراء الملابس. استمع للنص ثم حلّ الأنشطة.",
+      "text": "It is morning and the children are getting dressed. Laura is wearing a pink floral dress, socks and shoes. John is wearing a blue T-shirt and trousers. Matt is wearing a red sweater, grey trousers and red shoes. Susan is wearing a blouse and a skirt. Robert is wearing a coat, a scarf and gloves. At the clothes shop, a customer is looking for a striped red sweater. The salesman asks her size and colour. She tries it on and it fits perfectly. It costs 3000 SP.",
+      "translation": "إنه الصباح والأطفال يرتدون ملابسهم. لورا ترتدي فستاناً وردياً مزهراً وجوارب وحذاء. جون يرتدي قميصاً أزرق وبنطالاً. مات يرتدي كنزة حمراء وبنطالاً رمادياً وحذاء أحمر. سوزان ترتدي بلوزة وتنورة. روبرت يرتدي معطفاً ووشاحاً وقفازات. في متجر الملابس، تبحث زبونة عن كنزة حمراء مخططة. يسألها البائع عن مقاسها ولونها. تجرّبها فتناسبها تماماً. سعرها 3000 ليرة سورية.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 5 — Present Continuous",
+      "grammarImage": "",
+      "grammarNote": "نستخدم المضارع المستمر للحديث عن فعل يحدث الآن.\nالتكوين: am / is / are + الفعل + ing\n\nأمثلة:\nShe is wearing a pink dress.\nThey are buying shoes.\nHe isn't wearing a scarf.\nAre you buying new jeans?\n\nقواعد الإضافة:\nwear → wearing / put → putting / have → having / swim → swimming",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 5 — Clothes",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat is Laura wearing? / ماذا ترتدي لورا؟,A blue T-shirt / قميص أزرق,A pink floral dress / فستان وردي مزهر,A red sweater / كنزة حمراء,A coat / معطف,2\nWhat is the customer looking for? / ماذا تبحث عنه الزبونة؟,A dress / فستان,A sweater / كنزة,Shoes / حذاء,A scarf / وشاح,2\nWhat size is the customer? / ما مقاس الزبونة؟,Thirty-six / 36,Thirty-seven / 37,Thirty-eight / 38,Thirty-nine / 39,3\nWhat colour sweater does she want? / ما لون الكنزة التي تريدها؟,Striped red / حمراء مخططة,Plain blue / زرقاء سادة,Floral pink / وردية مزهرة,Grey / رمادية,1\nHow much is the sweater? / كم سعر الكنزة؟,2000 SP / 2000 ليرة,3000 SP / 3000 ليرة,4000 SP / 4000 ليرة,5000 SP / 5000 ليرة,2",
+      "extraDict": "clothes=ملابس\ndress=فستان\nt-shirt=قميص قصير\ntrousers=بنطال\nsweater=كنزة\nblouse=بلوزة\nskirt=تنورة\ncoat=معطف\nscarf=وشاح\ngloves=قفازات\nsocks=جوارب\nshoes=حذاء\ntrainers=حذاء رياضي\nfloral=مزهر\nstriped=مخطط\nplain=سادة",
+      "scrambledWordCount": 6,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "clothes",
+          "ar": "ملابس",
+          "approved": true
+        },
+        {
+          "en": "dress",
+          "ar": "فستان",
+          "approved": true
+        },
+        {
+          "en": "T-shirt",
+          "ar": "قميص قصير",
+          "approved": true
+        },
+        {
+          "en": "trousers",
+          "ar": "بنطال",
+          "approved": true
+        },
+        {
+          "en": "sweater",
+          "ar": "كنزة",
+          "approved": true
+        },
+        {
+          "en": "blouse",
+          "ar": "بلوزة",
+          "approved": true
+        },
+        {
+          "en": "skirt",
+          "ar": "تنورة",
+          "approved": true
+        },
+        {
+          "en": "coat",
+          "ar": "معطف",
+          "approved": true
+        },
+        {
+          "en": "scarf",
+          "ar": "وشاح",
+          "approved": true
+        },
+        {
+          "en": "gloves",
+          "ar": "قفازات",
+          "approved": true
+        },
+        {
+          "en": "socks",
+          "ar": "جوارب",
+          "approved": true
+        },
+        {
+          "en": "shoes",
+          "ar": "حذاء",
+          "approved": true
+        },
+        {
+          "en": "trainers",
+          "ar": "حذاء رياضي",
+          "approved": true
+        },
+        {
+          "en": "floral",
+          "ar": "مزهر",
+          "approved": true
+        },
+        {
+          "en": "striped",
+          "ar": "مخطط",
+          "approved": true
+        },
+        {
+          "en": "plain",
+          "ar": "سادة",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_unit_06",
+      "lessonTitle": "الوحدة 6 — Healthy Lifestyle | نمط الحياة الصحي",
+      "note": "نتعلّم في هذه الوحدة مجموعات الطعام والعادات الصحية، ونتدرّب على should / shouldn't لتقديم النصيحة. استمع للنص ثم حلّ الأنشطة.",
+      "text": "Healthy eating can be easy and fun. There are four main food groups: dairy, meat and fish, grains, and fruit and vegetables. Dairy makes your teeth and bones strong. Meat and fish give you energy. Grains are good for your heart. Fruit and vegetables are full of vitamins. You should drink lots of water, exercise every day, and get enough sleep. You shouldn't eat many sweets or spend a long time playing computer games. Why don't you walk for an hour every day?",
+      "translation": "يمكن أن يكون الأكل الصحي سهلاً وممتعاً. هناك أربع مجموعات غذائية رئيسية: الحليب ومشتقاته، واللحوم والأسماك، والحبوب، والفواكه والخضروات. الحليب ومشتقاته يجعلان أسنانك وعظامك قوية. اللحوم والأسماك تمنحك الطاقة. الحبوب مفيدة لقلبك. الفواكه والخضروات مليئة بالفيتامينات. يجب أن تشرب الكثير من الماء وتمارس الرياضة كل يوم وتحصل على نوم كافٍ. لا يجب أن تأكل الكثير من الحلوى أو تقضي وقتاً طويلاً في ألعاب الحاسوب. لمَ لا تمشي لمدة ساعة كل يوم؟",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 6 — should / shouldn't / Why don't you ...?",
+      "grammarImage": "",
+      "grammarNote": "نستخدم should لتقديم نصيحة.\nYou should drink lots of water.\nYou shouldn't eat many sweets.\n\nللسؤال والاقتراح:\nWhy don't you walk for an hour every day?\n\nأمثلة:\nYou should get enough sleep.\nYou shouldn't spend a long time playing computer games.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 6 — Healthy Lifestyle",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nHow many main food groups are there? / كم مجموعة غذائية رئيسية هناك؟,Two / مجموعتان,Three / ثلاث,Four / أربع,Five / خمس,3\nWhat makes your teeth and bones strong? / ما الذي يجعل أسنانك وعظامك قوية؟,Dairy / الحليب ومشتقاته,Sweets / الحلوى,Coffee / القهوة,Chips / رقائق البطاطس,1\nWhat gives you energy? / ما الذي يمنحك الطاقة؟,Water / الماء,Meat and fish / اللحوم والأسماك,Sugar / السكر,Salt / الملح,2\nWhat should you do every day? / ماذا يجب أن تفعل كل يوم؟,Exercise / تمارس الرياضة,Eat many sweets / تأكل الكثير من الحلوى,Sleep late / تنام متأخراً,Watch TV all day / تشاهد التلفاز طوال اليوم,1\nWhich sentence is correct? / أي جملة صحيحة؟,You should eat many sweets. / يجب أن تأكل الكثير من الحلوى.,You shouldn't eat many sweets. / لا يجب أن تأكل الكثير من الحلوى.,You should to eat many sweets. / يجب أن تأكل الكثير من الحلوى.,You shouldn't to eat many sweets. / لا يجب أن تأكل الكثير من الحلوى.,2",
+      "extraDict": "healthy=صحي\nlifestyle=نمط حياة\nfood groups=مجموعات غذائية\ndairy=حليب ومشتقاته\nmeat=لحم\nfish=سمك\ngrains=حبوب\nfruit=فواكه\nvegetables=خضروات\nvitamins=فيتامينات\nenergy=طاقة\nexercise=يمارس الرياضة\nsleep=ينام\nsweets=حلوى\nadvice=نصيحة",
+      "scrambledWordCount": 6,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "healthy",
+          "ar": "صحي",
+          "approved": true
+        },
+        {
+          "en": "lifestyle",
+          "ar": "نمط حياة",
+          "approved": true
+        },
+        {
+          "en": "food groups",
+          "ar": "مجموعات غذائية",
+          "approved": true
+        },
+        {
+          "en": "dairy",
+          "ar": "حليب ومشتقاته",
+          "approved": true
+        },
+        {
+          "en": "meat",
+          "ar": "لحم",
+          "approved": true
+        },
+        {
+          "en": "fish",
+          "ar": "سمك",
+          "approved": true
+        },
+        {
+          "en": "grains",
+          "ar": "حبوب",
+          "approved": true
+        },
+        {
+          "en": "fruit",
+          "ar": "فواكه",
+          "approved": true
+        },
+        {
+          "en": "vegetables",
+          "ar": "خضروات",
+          "approved": true
+        },
+        {
+          "en": "vitamins",
+          "ar": "فيتامينات",
+          "approved": true
+        },
+        {
+          "en": "energy",
+          "ar": "طاقة",
+          "approved": true
+        },
+        {
+          "en": "exercise",
+          "ar": "يمارس الرياضة",
+          "approved": true
+        },
+        {
+          "en": "sleep",
+          "ar": "ينام",
+          "approved": true
+        },
+        {
+          "en": "sweets",
+          "ar": "حلوى",
+          "approved": true
+        },
+        {
+          "en": "advice",
+          "ar": "نصيحة",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_unit_07",
+      "lessonTitle": "الوحدة 7 — Hobbies | الهوايات",
+      "note": "نتحدّث في هذه الوحدة عن الهوايات وأوقات الفراغ، ونتدرّب على can / can't للتعبير عن القدرة. استمع للنص ثم حلّ الأنشطة.",
+      "text": "My name is Tala. I am ten years old and I am in grade five. I can do different things, but my favourite hobby is reading. I can read in my free time. I started reading books when I was six. I can read different kinds of stories, like adventure stories, but I can't read difficult books. I go to the library every week to borrow some books. Reading is very interesting. When I have a lot of homework, I can't read books. I also like painting and playing chess.",
+      "translation": "اسمي تالا. عمري عشر سنوات وأنا في الصف الخامس. أستطيع القيام بأشياء مختلفة، لكن هوايتي المفضلة هي القراءة. أستطيع القراءة في وقت فراغي. بدأت قراءة الكتب عندما كان عمري ست سنوات. أستطيع قراءة أنواع مختلفة من القصص، مثل قصص المغامرات، لكنني لا أستطيع قراءة الكتب الصعبة. أذهب إلى المكتبة كل أسبوع لاستعارة بعض الكتب. القراءة ممتعة جداً. عندما يكون لدي الكثير من الواجبات، لا أستطيع قراءة الكتب. أحب أيضاً الرسم ولعب الشطرنج.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 7 — can / can't",
+      "grammarImage": "",
+      "grammarNote": "نستخدم can للتعبير عن القدرة، و can't لعدم القدرة.\nI / you / he / she / we / they + can + الفعل الأساسي\n\nأمثلة:\nI can read in my free time.\nShe can't read difficult books.\nCan you ride a bike?\nYes, I can. / No, I can't.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 7 — Hobbies",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nHow old is Tala? / كم عمر تالا؟,Nine / تسع,Ten / عشر,Eleven / إحدى عشرة,Twelve / اثنتا عشرة,2\nWhat is Tala's favourite hobby? / ما هواية تالا المفضلة؟,Painting / الرسم,Reading / القراءة,Swimming / السباحة,Cooking / الطبخ,2\nWhen did she start reading? / متى بدأت القراءة؟,When she was four / عندما كان عمرها أربع سنوات,When she was six / عندما كان عمرها ست سنوات,When she was ten / عندما كان عمرها عشر سنوات,Last year / العام الماضي,2\nHow often does she go to the library? / كم مرة تذهب إلى المكتبة؟,Every day / كل يوم,Every month / كل شهر,Every week / كل أسبوع,Every year / كل سنة,3\nWhich sentence is correct? / أي جملة صحيحة؟,She can reads adventure stories. / هي تستطيع قراءة قصص المغامرات.,She can read adventure stories. / هي تستطيع قراءة قصص المغامرات.,She can reading adventure stories. / هي تستطيع قراءة قصص المغامرات.,She cans read adventure stories. / هي تستطيع قراءة قصص المغامرات.,2",
+      "extraDict": "hobby=هواية\nfree time=وقت الفراغ\nreading=القراءة\npainting=الرسم\ndrawing=الرسم بالقلم\ndancing=الرقص\ncooking=الطبخ\nplaying chess=لعب الشطرنج\nplaying football=لعب كرة القدم\ntaking photographs=التقاط الصور\nadventure stories=قصص مغامرات\nlibrary=مكتبة\nborrow=يستعير\ninteresting=ممتع / مثير للاهتمام",
+      "scrambledWordCount": 6,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "hobby",
+          "ar": "هواية",
+          "approved": true
+        },
+        {
+          "en": "free time",
+          "ar": "وقت الفراغ",
+          "approved": true
+        },
+        {
+          "en": "reading",
+          "ar": "القراءة",
+          "approved": true
+        },
+        {
+          "en": "painting",
+          "ar": "الرسم",
+          "approved": true
+        },
+        {
+          "en": "drawing",
+          "ar": "الرسم بالقلم",
+          "approved": true
+        },
+        {
+          "en": "dancing",
+          "ar": "الرقص",
+          "approved": true
+        },
+        {
+          "en": "cooking",
+          "ar": "الطبخ",
+          "approved": true
+        },
+        {
+          "en": "playing chess",
+          "ar": "لعب الشطرنج",
+          "approved": true
+        },
+        {
+          "en": "playing football",
+          "ar": "لعب كرة القدم",
+          "approved": true
+        },
+        {
+          "en": "taking photographs",
+          "ar": "التقاط الصور",
+          "approved": true
+        },
+        {
+          "en": "adventure stories",
+          "ar": "قصص مغامرات",
+          "approved": true
+        },
+        {
+          "en": "library",
+          "ar": "مكتبة",
+          "approved": true
+        },
+        {
+          "en": "borrow",
+          "ar": "يستعير",
+          "approved": true
+        },
+        {
+          "en": "interesting",
+          "ar": "ممتع / مثير للاهتمام",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_unit_08",
+      "lessonTitle": "الوحدة 8 — Inventions | الاختراعات",
+      "note": "نتعلّم في هذه الوحدة عن الاختراعات والمخترعين، ونتدرّب على الماضي البسيط. استمع للنص ثم حلّ الأنشطة.",
+      "text": "In the past, the first umbrellas were used to provide shade from the sun, not the rain. No one knows who invented them. The Chinese probably made this invention over 4,000 years ago. People also saw umbrellas in the art of ancient Egypt and Greece. At that time, they were for kings and rich people. In Europe, men didn't use umbrellas at first; only women carried them. People used tree leaves or animal skins to make umbrellas. Now they use cloth. In the eighteenth century, people started to use umbrellas on rainy days.",
+      "translation": "في الماضي، كانت المظلات الأولى تُستخدم لتوفير الظل من الشمس، وليس من المطر. لا أحد يعرف من اخترعها. من المحتمل أن الصينيين صنعوا هذا الاختراع قبل أكثر من 4000 سنة. رأى الناس المظلات أيضاً في فن مصر واليونان القديمين. في ذلك الوقت، كانت للملوك والأثرياء. في أوروبا، لم يستخدم الرجال المظلات في البداية؛ كانت النساء فقط يحملنها. استخدم الناس أوراق الأشجار أو جلود الحيوانات لصنع المظلات. الآن يستخدمون القماش. في القرن الثامن عشر، بدأ الناس استخدام المظلات في الأيام الممطرة.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 8 — Past Simple",
+      "grammarImage": "",
+      "grammarNote": "نستخدم الماضي البسيط للأحداث التي انتهت في الماضي.\nالأفعال المنتظمة: invent → invented / use → used / start → started\nالأفعال الشاذة: make → made / see → saw / know → knew\n\nالنفي: didn't + الفعل الأساسي.\nالسؤال: Did + الفاعل + الفعل الأساسي؟\n\nأمثلة:\nThe Chinese made umbrellas long ago.\nMen didn't use umbrellas at first.\nWhen did people start using umbrellas?",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 8 — Inventions",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat were the first umbrellas used for? / فيم استُخدمت المظلات الأولى؟,For rain / للمطر,For shade from the sun / للظل من الشمس,For snow / للثلج,For wind / للرياح,2\nWho probably made the first umbrellas? / من المحتمل أن يكون قد صنع المظلات الأولى؟,The Chinese / الصينيون,The British / البريطانيون,The Canadians / الكنديون,The Australians / الأستراليون,1\nWho used umbrellas in ancient Egypt and Greece? / من استخدم المظلات في مصر واليونان القديمتين؟,Children / الأطفال,Kings and rich people / الملوك والأثرياء,Farmers / المزارعون,Students / الطلاب,2\nWhen did people start using umbrellas in the rain? / متى بدأ الناس استخدام المظلات في المطر؟,In the 8th century / في القرن الثامن,In the 18th century / في القرن الثامن عشر,In the 20th century / في القرن العشرين,Last year / العام الماضي,2\nWhat do people use to make umbrellas now? / ماذا يستخدم الناس لصنع المظلات الآن؟,Tree leaves / أوراق الأشجار,Animal skins / جلود الحيوانات,Cloth / قماش,Paper / ورق,3",
+      "extraDict": "invention=اختراع\ninventor=مخترع\ninvent=يخترع\numbrella=مظلة\nshade=ظل\nrain=مطر\nancient=قديم\nking=ملك\nrich=غني\ntree leaves=أوراق الأشجار\nanimal skins=جلود الحيوانات\ncloth=قماش\ncentury=قرن\ndiscovery=اكتشاف",
+      "scrambledWordCount": 6,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "invention",
+          "ar": "اختراع",
+          "approved": true
+        },
+        {
+          "en": "inventor",
+          "ar": "مخترع",
+          "approved": true
+        },
+        {
+          "en": "invent",
+          "ar": "يخترع",
+          "approved": true
+        },
+        {
+          "en": "umbrella",
+          "ar": "مظلة",
+          "approved": true
+        },
+        {
+          "en": "shade",
+          "ar": "ظل",
+          "approved": true
+        },
+        {
+          "en": "rain",
+          "ar": "مطر",
+          "approved": true
+        },
+        {
+          "en": "ancient",
+          "ar": "قديم",
+          "approved": true
+        },
+        {
+          "en": "king",
+          "ar": "ملك",
+          "approved": true
+        },
+        {
+          "en": "rich",
+          "ar": "غني",
+          "approved": true
+        },
+        {
+          "en": "tree leaves",
+          "ar": "أوراق الأشجار",
+          "approved": true
+        },
+        {
+          "en": "animal skins",
+          "ar": "جلود الحيوانات",
+          "approved": true
+        },
+        {
+          "en": "cloth",
+          "ar": "قماش",
+          "approved": true
+        },
+        {
+          "en": "century",
+          "ar": "قرن",
+          "approved": true
+        },
+        {
+          "en": "discovery",
+          "ar": "اكتشاف",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_unit_09",
+      "lessonTitle": "الوحدة 9 — Music | الموسيقى",
+      "note": "نتعلّم في هذه الوحدة الآلات الموسيقية والحفلات، ونتدرّب على be going to للتحدث عن الخطط المستقبلية. استمع للنص ثم حلّ الأنشطة.",
+      "text": "My friends and I are in a band called MJ. We are going to play music next week in a concert at the Smile Theatre. We are excited. Lily is going to sing. She has a nice voice and she is good at singing. Amer wrote the song and Maha composed the music. I am going to play the guitar. Dana is going to play the piano and Naya is going to play the drums. They are talented. I am sure we will have fun. The audience will cheer and clap for us.",
+      "translation": "أنا وأصدقائي في فرقة تُسمى MJ. سنعزف الموسيقى الأسبوع القادم في حفل في مسرح سمايل. نحن متحمسون. ليلي ستغني. لديها صوت جميل وهي جيدة في الغناء. عامر كتب الأغنية ومها ألّفت الموسيقى. أنا سأعزف على الغيتار. دانا ستعزف على البيانو ونايا ستعزف على الطبول. إنهم موهوبون. أنا متأكد أننا سنستمتع. سيهتف الجمهور ويصفق لنا.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 9 — be going to",
+      "grammarImage": "",
+      "grammarNote": "نستخدم be going to للحديث عن خطط مستقبلية.\nI am going to play the guitar.\nShe is going to sing.\nThey are going to have a concert.\n\nالنفي: am / is / are + not + going to + الفعل.\nShe isn't going to sing.\n\nالسؤال: Are you going to play the drums?",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 9 — Music",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat is the band called? / ما اسم الفرقة؟,MJ / إم جي,AB / إيه بي,The Stars / النجوم,Music Club / نادي الموسيقى,1\nWhere are they going to play? / أين سيعزفون؟,At school / في المدرسة,At the Smile Theatre / في مسرح سمايل,In the park / في الحديقة,At the library / في المكتبة,2\nWho is going to sing? / من ستغني؟,Lily / ليلي,Maha / مها,Dana / دانا,Naya / نايا,1\nWhat is the narrator going to play? / على ماذا سيعزف الراوي؟,The piano / البيانو,The drums / الطبول,The guitar / الغيتار,The flute / الناي,3\nWhat did Maha do? / ماذا فعلت مها؟,She wrote the song / كتبت الأغنية,She composed the music / ألّفت الموسيقى,She played the drums / عزفت الطبول,She sang / غنّت,2",
+      "extraDict": "music=موسيقى\nband=فرقة موسيقية\nconcert=حفل موسيقي\ntheatre=مسرح\nvoice=صوت\nsing=يغني\nguitar=غيتار\npiano=بيانو\ndrums=طبول\nviolin=كمان\nflute=ناي\ntambourine=دف\ncompose=يؤلّف\naudience=جمهور\ncheer=يهتف\nclap=يصفق",
+      "scrambledWordCount": 6,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "music",
+          "ar": "موسيقى",
+          "approved": true
+        },
+        {
+          "en": "band",
+          "ar": "فرقة موسيقية",
+          "approved": true
+        },
+        {
+          "en": "concert",
+          "ar": "حفل موسيقي",
+          "approved": true
+        },
+        {
+          "en": "theatre",
+          "ar": "مسرح",
+          "approved": true
+        },
+        {
+          "en": "voice",
+          "ar": "صوت",
+          "approved": true
+        },
+        {
+          "en": "sing",
+          "ar": "يغني",
+          "approved": true
+        },
+        {
+          "en": "guitar",
+          "ar": "غيتار",
+          "approved": true
+        },
+        {
+          "en": "piano",
+          "ar": "بيانو",
+          "approved": true
+        },
+        {
+          "en": "drums",
+          "ar": "طبول",
+          "approved": true
+        },
+        {
+          "en": "violin",
+          "ar": "كمان",
+          "approved": true
+        },
+        {
+          "en": "flute",
+          "ar": "ناي",
+          "approved": true
+        },
+        {
+          "en": "tambourine",
+          "ar": "دف",
+          "approved": true
+        },
+        {
+          "en": "compose",
+          "ar": "يؤلّف",
+          "approved": true
+        },
+        {
+          "en": "audience",
+          "ar": "جمهور",
+          "approved": true
+        },
+        {
+          "en": "cheer",
+          "ar": "يهتف",
+          "approved": true
+        },
+        {
+          "en": "clap",
+          "ar": "يصفق",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_unit_10",
+      "lessonTitle": "الوحدة 10 — Technology | التكنولوجيا",
+      "note": "نتحدّث في هذه الوحدة عن الحواسيب والأجهزة الذكية وكيفية استخدامها، ونتدرّب على صيغة الأمر. استمع للنص ثم حلّ الأنشطة.",
+      "text": "Computers can do calculations, store information and play music. You can use a computer to write or play games. The first computers were very big; they were the size of a room. People didn't have them at home. Early computers could also be used as calculators. Today computers are smaller and cheaper. People all over the world can look for and share information on websites. Today, people can use smartphones to play games, send emails and surf the Internet. We should use technology carefully.",
+      "translation": "تستطيع الحواسيب إجراء العمليات الحسابية وتخزين المعلومات وتشغيل الموسيقى. يمكنك استخدام الحاسوب للكتابة أو لعب الألعاب. كانت الحواسيب الأولى كبيرة جداً؛ كانت بحجم غرفة. لم يكن الناس يملكونها في المنازل. كان يمكن استخدام الحواسيب القديمة كآلات حاسبة. اليوم أصبحت الحواسيب أصغر وأرخص. يستطيع الناس في جميع أنحاء العالم البحث عن المعلومات ومشاركتها على المواقع. اليوم يمكن للناس استخدام الهواتف الذكية للعب الألعاب وإرسال البريد الإلكتروني وتصفح الإنترنت. يجب أن نستخدم التكنولوجيا بحذر.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 10 — Imperatives and Technology Verbs",
+      "grammarImage": "",
+      "grammarNote": "نستخدم صيغة الأمر لإعطاء تعليمات.\nTurn on the computer.\nClick on the icon.\nSend the email.\nDon't write quickly.\n\nأفعال التكنولوجيا:\nturn on / turn off / click / type / download / save / connect / send / print / surf",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 10 — Technology",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat can computers do? / ماذا تستطيع الحواسيب أن تفعل؟,Only one thing / شيئاً واحداً فقط,Many things / أشياء كثيرة,Maths only / الرياضيات فقط,Nothing / لا شيء,2\nWhat were the first computers like? / كيف كانت الحواسيب الأولى؟,Very small / صغيرة جداً,Very big / كبيرة جداً,Very cheap / رخيصة جداً,Very light / خفيفة جداً,2\nWhy didn't people have computers at home? / لماذا لم يكن الناس يملكون حواسيب في المنازل؟,They were very big / كانت كبيرة جداً,They were too cheap / كانت رخيصة جداً,They were not useful / لم تكن مفيدة,They were dangerous / كانت خطيرة,1\nWhat can people use smartphones for? / فيم يمكن للناس استخدام الهواتف الذكية؟,\"Games, email and the Internet / الألعاب والبريد والإنترنت\",Cooking only / الطبخ فقط,Driving only / القيادة فقط,Farming only / الزراعة فقط,1\nWhich sentence is correct? / أي جملة صحيحة؟,Today computers are smaller and cheaper. / اليوم الحواسيب أصغر وأرخص.,Today computers are bigger and more expensive. / اليوم الحواسيب أكبر وأغلى.,Today computers are the same as before. / اليوم الحواسيب مثل السابق.,Today computers are not useful. / اليوم الحواسيب غير مفيدة.,1",
+      "extraDict": "computer=حاسوب\ntechnology=تكنولوجيا\nsmartphone=هاتف ذكي\ntablet=جهاز لوحي\ndesktop=حاسوب مكتبي\nlaptop=حاسوب محمول\nwebcam=كاميرا ويب\nrouter=موجّه إنترنت\nemail=بريد إلكتروني\nwebsite=موقع إلكتروني\ndownload=يحمّل\nsave=يحفظ\nconnect=يتصل\nclick=ينقر\ntype=يكتب\nsurf the internet=يتصفح الإنترنت",
+      "scrambledWordCount": 6,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "computer",
+          "ar": "حاسوب",
+          "approved": true
+        },
+        {
+          "en": "technology",
+          "ar": "تكنولوجيا",
+          "approved": true
+        },
+        {
+          "en": "smartphone",
+          "ar": "هاتف ذكي",
+          "approved": true
+        },
+        {
+          "en": "tablet",
+          "ar": "جهاز لوحي",
+          "approved": true
+        },
+        {
+          "en": "desktop",
+          "ar": "حاسوب مكتبي",
+          "approved": true
+        },
+        {
+          "en": "laptop",
+          "ar": "حاسوب محمول",
+          "approved": true
+        },
+        {
+          "en": "webcam",
+          "ar": "كاميرا ويب",
+          "approved": true
+        },
+        {
+          "en": "router",
+          "ar": "موجّه إنترنت",
+          "approved": true
+        },
+        {
+          "en": "email",
+          "ar": "بريد إلكتروني",
+          "approved": true
+        },
+        {
+          "en": "website",
+          "ar": "موقع إلكتروني",
+          "approved": true
+        },
+        {
+          "en": "download",
+          "ar": "يحمّل",
+          "approved": true
+        },
+        {
+          "en": "save",
+          "ar": "يحفظ",
+          "approved": true
+        },
+        {
+          "en": "connect",
+          "ar": "يتصل",
+          "approved": true
+        },
+        {
+          "en": "click",
+          "ar": "ينقر",
+          "approved": true
+        },
+        {
+          "en": "type",
+          "ar": "يكتب",
+          "approved": true
+        },
+        {
+          "en": "surf the Internet",
+          "ar": "يتصفح الإنترنت",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_unit_11",
+      "lessonTitle": "الوحدة 11 — Nature | الطبيعة",
+      "note": "نتعلّم في هذه الوحدة مفردات البيئة والطبيعة، ونتدرّب على must / mustn't للتعبير عن القواعد. استمع للنص ثم حلّ الأنشطة.",
+      "text": "The natural environment consists mainly of air, water and plants. It includes everything we see around us: trees, flowers, animals and birds. The environment provides us with the air we breathe, the water we drink and the food we eat. We are a part of it, so we must keep it clean. We must put rubbish in the bins, not on the ground. We must plant trees and water them. We mustn't cut down trees. We must protect our wonderful nature.",
+      "translation": "تتكوّن البيئة الطبيعية بشكل رئيسي من الهواء والماء والنباتات. وتشمل كل ما نراه حولنا: الأشجار والأزهار والحيوانات والطيور. توفّر لنا البيئة الهواء الذي نتنفسه والماء الذي نشربه والطعام الذي نأكله. نحن جزء منها، لذلك يجب أن نحافظ على نظافتها. يجب أن نضع النفايات في سلات المهملات، لا على الأرض. يجب أن نزرع الأشجار ونسقيها. لا يجب أن نقطع الأشجار. يجب أن نحمي طبيعتنا الرائعة.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 11 — must / mustn't",
+      "grammarImage": "",
+      "grammarNote": "نستخدم must للتعبير عن شيء يجب فعله.\nWe must keep nature clean.\n\nنستخدم mustn't للتعبير عن شيء ممنوع.\nWe mustn't throw rubbish on the ground.\n\nأمثلة:\nWe must plant trees.\nWe mustn't cut down trees.\nI must water plants.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 11 — Nature",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat does the environment consist of? / من ماذا تتكوّن البيئة؟,\"Air, water and plants / الهواء والماء والنباتات\",Cars and roads / السيارات والطرقات,Books and pens / الكتب والأقلام,Houses and shops / المنازل والمتاجر,1\nWhat does the environment provide us with? / ماذا توفّر لنا البيئة؟,\"Air, water and food / الهواء والماء والطعام\",Money and clothes / المال والملابس,Toys and games / الألعاب,Cars and buses / السيارات والحافلات,1\nWhat must we do with rubbish? / ماذا يجب أن نفعل بالنفايات؟,Throw it on the ground / نرميها على الأرض,Put it in the bins / نضعها في سلات المهملات,Burn it / نحرقها,Leave it in the street / نتركها في الشارع,2\nWhat mustn't we do? / ماذا لا يجب أن نفعل؟,Plant trees / نزرع الأشجار,Water plants / نسقي النباتات,Cut down trees / نقطع الأشجار,Keep nature clean / نحافظ على نظافة الطبيعة,3\nWhich sentence is correct? / أي جملة صحيحة؟,We must keep nature clean. / يجب أن نحافظ على نظافة الطبيعة.,We must to keep nature clean. / يجب أن نحافظ على نظافة الطبيعة.,We mustn't keep nature clean. / لا يجب أن نحافظ على نظافة الطبيعة.,We must keeping nature clean. / يجب أن نحافظ على نظافة الطبيعة.,1",
+      "extraDict": "nature=الطبيعة\nenvironment=البيئة\nair=هواء\nwater=ماء\nplants=نباتات\ntrees=أشجار\nflowers=أزهار\nanimals=حيوانات\nbirds=طيور\nrubbish=نفايات\nbin=سلة مهملات\nclean=نظيف\nprotect=يحمي\ncut down=يقطع\nplant=يزرع",
+      "scrambledWordCount": 6,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "nature",
+          "ar": "الطبيعة",
+          "approved": true
+        },
+        {
+          "en": "environment",
+          "ar": "البيئة",
+          "approved": true
+        },
+        {
+          "en": "air",
+          "ar": "هواء",
+          "approved": true
+        },
+        {
+          "en": "water",
+          "ar": "ماء",
+          "approved": true
+        },
+        {
+          "en": "plants",
+          "ar": "نباتات",
+          "approved": true
+        },
+        {
+          "en": "trees",
+          "ar": "أشجار",
+          "approved": true
+        },
+        {
+          "en": "flowers",
+          "ar": "أزهار",
+          "approved": true
+        },
+        {
+          "en": "animals",
+          "ar": "حيوانات",
+          "approved": true
+        },
+        {
+          "en": "birds",
+          "ar": "طيور",
+          "approved": true
+        },
+        {
+          "en": "rubbish",
+          "ar": "نفايات",
+          "approved": true
+        },
+        {
+          "en": "bin",
+          "ar": "سلة مهملات",
+          "approved": true
+        },
+        {
+          "en": "clean",
+          "ar": "نظيف",
+          "approved": true
+        },
+        {
+          "en": "protect",
+          "ar": "يحمي",
+          "approved": true
+        },
+        {
+          "en": "cut down",
+          "ar": "يقطع",
+          "approved": true
+        },
+        {
+          "en": "plant",
+          "ar": "يزرع",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_unit_12",
+      "lessonTitle": "الوحدة 12 — Jobs | الوظائف",
+      "note": "نتعلّم في هذه الوحدة أسماء الوظائف وأماكن العمل، ونتدرّب على أدوات السؤال وحروف الجر. استمع للنص ثم حلّ الأنشطة.",
+      "text": "Sami doesn't like visiting the dentist. But last week he had a bad toothache, so his mum phoned the dentist and made an appointment. He was frightened, but the dentist was kind and gentle. He said there was a cavity in one of Sami's teeth. He treated the tooth and filled it with white cement. On his way home, Sami was happy because the pain had gone. Dentists help people take care of their teeth.",
+      "translation": "لا يحب سامي زيارة طبيب الأسنان. لكن الأسبوع الماضي كان يعاني من ألم شديد في الأسنان، فاتصلت أمه بطبيب الأسنان وحجزت موعداً. كان خائفاً، لكن طبيب الأسنان كان لطيفاً وحنوناً. قال إن هناك تسوساً في أحد أسنان سامي. عالج السن وحشاه بإسمنت أبيض. في طريق عودته إلى المنزل، كان سامي سعيداً لأن الألم اختفى. يساعد أطباء الأسنان الناس على الاعتناء بأسنانهم.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 12 — Question Words and Prepositions",
+      "grammarImage": "",
+      "grammarNote": "أدوات السؤال:\nWhat / Where / When / Who / Why / How / How often\n\nأمثلة:\nWhat is her job?\nWhere does she work?\nWhen does she go on holiday?\nWhy is she happy? Because she likes her job.\nHow does she go to work? By bus.\n\nحروف الجر: in a clinic, on a farm, at school.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 12 — Jobs",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhy did Sami visit the dentist? / لماذا زار سامي طبيب الأسنان؟,He had a toothache / كان يعاني من ألم أسنان,He wanted a check-up / أراد فحصاً,He lost his toothbrush / فقد فرشاة أسنانه,He was hungry / كان جائعاً,1\nWhat did the dentist find? / ماذا وجد طبيب الأسنان؟,A cavity / تسوساً,A toothbrush / فرشاة أسنان,A book / كتاباً,A toy / لعبة,1\nWhat did the dentist fill the tooth with? / بماذا حشا الطبيب السن؟,White cement / إسمنت أبيض,Chocolate / شوكولاتة,Paper / ورق,Water / ماء,1\nHow did Sami feel on his way home? / كيف شعر سامي في طريق عودته؟,Sad / حزين,Angry / غاضب,Happy / سعيد,Tired / متعب,3\nWho works in a clinic and treats sick animals? / من يعمل في عيادة ويعالج الحيوانات المريضة؟,A dentist / طبيب أسنان,A vet / طبيب بيطري,A farmer / مزارع,A pilot / طيار,2",
+      "extraDict": "job=وظيفة\ndoctor=طبيب\nnurse=ممرض / ممرضة\ndentist=طبيب أسنان\npilot=طيار\nfarmer=مزارع\nengineer=مهندس\ncook=طاهٍ\npharmacist=صيدلي\npoliceman=شرطي\nfireman=رجل إطفاء\nbarber=حلاق\nvet=طبيب بيطري\nclinic=عيادة\nhospital=مستشفى\ntoothache=ألم أسنان\ncavity=تسوس\nappointment=موعد",
+      "scrambledWordCount": 6,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "job",
+          "ar": "وظيفة",
+          "approved": true
+        },
+        {
+          "en": "doctor",
+          "ar": "طبيب",
+          "approved": true
+        },
+        {
+          "en": "nurse",
+          "ar": "ممرض / ممرضة",
+          "approved": true
+        },
+        {
+          "en": "dentist",
+          "ar": "طبيب أسنان",
+          "approved": true
+        },
+        {
+          "en": "pilot",
+          "ar": "طيار",
+          "approved": true
+        },
+        {
+          "en": "farmer",
+          "ar": "مزارع",
+          "approved": true
+        },
+        {
+          "en": "engineer",
+          "ar": "مهندس",
+          "approved": true
+        },
+        {
+          "en": "cook",
+          "ar": "طاهٍ",
+          "approved": true
+        },
+        {
+          "en": "pharmacist",
+          "ar": "صيدلي",
+          "approved": true
+        },
+        {
+          "en": "policeman",
+          "ar": "شرطي",
+          "approved": true
+        },
+        {
+          "en": "fireman",
+          "ar": "رجل إطفاء",
+          "approved": true
+        },
+        {
+          "en": "barber",
+          "ar": "حلاق",
+          "approved": true
+        },
+        {
+          "en": "vet",
+          "ar": "طبيب بيطري",
+          "approved": true
+        },
+        {
+          "en": "clinic",
+          "ar": "عيادة",
+          "approved": true
+        },
+        {
+          "en": "hospital",
+          "ar": "مستشفى",
+          "approved": true
+        },
+        {
+          "en": "toothache",
+          "ar": "ألم أسنان",
+          "approved": true
+        },
+        {
+          "en": "cavity",
+          "ar": "تسوس",
+          "approved": true
+        },
+        {
+          "en": "appointment",
+          "ar": "موعد",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_unit_13",
+      "lessonTitle": "الوحدة 13 — Houses | المنازل",
+      "note": "نتحدّث في هذه الوحدة عن أنواع المنازل ووصفها، ونتدرّب على صيغ المقارنة والتفضيل. استمع للنص ثم حلّ الأنشطة.",
+      "text": "Dear Noah, How are you? I am excited because next month we are going to move to our new flat in a skyscraper. The new flat is higher and cooler than our house. It is also more modern and more comfortable. Our old house has two storeys. It is cozier, but it is much older. It is almost falling, so we can't live in it anymore. This month we are going to stay at my grandfather's villa in the country. The villa is the biggest and the most expensive. Tell me about your house. Leo",
+      "translation": "عزيزي نوح، كيف حالك؟ أنا متحمس لأننا سننتقل الشهر القادم إلى شقتنا الجديدة في ناطحة سحاب. الشقة الجديدة أعلى وأبرد من منزلنا. وهي أيضاً أكثر حداثة وراحة. منزلنا القديم مكوّن من طابقين. إنه أكثر دفئاً وألفة، لكنه أقدم بكثير. يكاد ينهار، لذلك لا يمكننا العيش فيه بعد الآن. هذا الشهر سنقيم في فيلا جدي في الريف. الفيلا هي الأكبر والأغلى. أخبرني عن منزلك. ليو",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 13 — Comparative and Superlative Adjectives",
+      "grammarImage": "",
+      "grammarNote": "المقارنة بين شيئين: صفة + er + than / more + صفة + than\nThis house is higher than that one.\nThe flat is more modern than the house.\n\nالتفضيل: the + صفة + est / the most + صفة\nThe villa is the biggest.\nThe villa is the most expensive.\n\nصفات شاذة: good → better → the best / bad → worse → the worst.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 13 — Houses",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhere is Leo's family going to move? / إلى أين ستنتقل عائلة ليو؟,To a house in the country / إلى منزل في الريف,To a flat in a skyscraper / إلى شقة في ناطحة سحاب,To a cottage / إلى كوخ,To a school / إلى مدرسة,2\nHow is the new flat? / كيف الشقة الجديدة؟,\"Higher, cooler, more modern and more comfortable / أعلى وأبرد وأكثر حداثة وراحة\",Smaller and older / أصغر وأقدم,Colder and more expensive / أبرد وأغلى,The same as the old house / مثل المنزل القديم,1\nHow many storeys does the old house have? / كم طابقاً في المنزل القديم؟,One / طابق واحد,Two / طابقان,Three / ثلاثة,Four / أربعة,2\nWhere are they going to stay this month? / أين سيقيمون هذا الشهر؟,At grandfather's villa / في فيلا الجد,In a hotel / في فندق,In the new flat / في الشقة الجديدة,At school / في المدرسة,1\nWhich is the biggest and the most expensive? / ما الأكبر والأغلى؟,The old house / المنزل القديم,The new flat / الشقة الجديدة,The villa / الفيلا,The cottage / الكوخ,3",
+      "extraDict": "house=منزل\nflat=شقة\nvilla=فيلا\ncottage=كوخ\nskyscraper=ناطحة سحاب\nstorey=طابق\nmodern=حديث\ncomfortable=مريح\ncozy=دافئ / مريح\nexpensive=غالٍ\ncheap=رخيص\nbig=كبير\nsmall=صغير\nhigh=عالٍ\nbeautiful=جميل\nold=قديم",
+      "scrambledWordCount": 6,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "house",
+          "ar": "منزل",
+          "approved": true
+        },
+        {
+          "en": "flat",
+          "ar": "شقة",
+          "approved": true
+        },
+        {
+          "en": "villa",
+          "ar": "فيلا",
+          "approved": true
+        },
+        {
+          "en": "cottage",
+          "ar": "كوخ",
+          "approved": true
+        },
+        {
+          "en": "skyscraper",
+          "ar": "ناطحة سحاب",
+          "approved": true
+        },
+        {
+          "en": "storey",
+          "ar": "طابق",
+          "approved": true
+        },
+        {
+          "en": "modern",
+          "ar": "حديث",
+          "approved": true
+        },
+        {
+          "en": "comfortable",
+          "ar": "مريح",
+          "approved": true
+        },
+        {
+          "en": "cozy",
+          "ar": "دافئ / مريح",
+          "approved": true
+        },
+        {
+          "en": "expensive",
+          "ar": "غالٍ",
+          "approved": true
+        },
+        {
+          "en": "cheap",
+          "ar": "رخيص",
+          "approved": true
+        },
+        {
+          "en": "big",
+          "ar": "كبير",
+          "approved": true
+        },
+        {
+          "en": "small",
+          "ar": "صغير",
+          "approved": true
+        },
+        {
+          "en": "high",
+          "ar": "عالٍ",
+          "approved": true
+        },
+        {
+          "en": "beautiful",
+          "ar": "جميل",
+          "approved": true
+        },
+        {
+          "en": "old",
+          "ar": "قديم",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_unit_14",
+      "lessonTitle": "الوحدة 14 — At the Sports Centre | في المركز الرياضي",
+      "note": "نتحدّث في هذه الوحدة عن الرياضة والمسابقات، ونتدرّب على الماضي المستمر مع الماضي البسيط. استمع للنص ثم حلّ الأنشطة.",
+      "text": "Yesterday, we had a sports competition at school. We played basketball, football and tennis, and we went running. I played football for our school team. I was standing on the football pitch when the school band started playing the national anthem. The match was in the afternoon. We were playing very well when it started to rain. My parents were cheering for me. We scored two goals. I was trying to score the third goal when the referee ended the match. We won 2-0.",
+      "translation": "أمس، كان لدينا مسابقة رياضية في المدرسة. لعبنا كرة السلة وكرة القدم والتنس، وذهبنا للجري. لعبت كرة القدم مع فريق مدرستنا. كنت أقف في ملعب كرة القدم عندما بدأت فرقة المدرسة عزف النشيد الوطني. كانت المباراة بعد الظهر. كنا نلعب جيداً جداً عندما بدأ المطر. كان والداي يشجّعانني. سجّلنا هدفين. كنت أحاول تسجيل الهدف الثالث عندما أنهى الحكم المباراة. فزنا 2-0.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 14 — Past Continuous and Past Simple",
+      "grammarImage": "",
+      "grammarNote": "الماضي المستمر: was / were + الفعل + ing\nلوصف فعل كان مستمراً في الماضي.\nI was playing football.\nThey were cheering.\n\nنستخدم when مع الماضي البسيط لحدث قطعه:\nI was trying to score when the referee ended the match.\n\nأمثلة:\nWe were playing well when it started to rain.\nShe was training yesterday morning.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 14 — At the Sports Centre",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat competition did they have at school? / ما المسابقة التي أقيمت في المدرسة؟,A music competition / مسابقة موسيقية,A sports competition / مسابقة رياضية,A reading competition / مسابقة قراءة,A cooking competition / مسابقة طبخ,2\nWhat sport did the narrator play? / ما الرياضة التي لعبها الراوي؟,Basketball / كرة السلة,Tennis / التنس,Football / كرة القدم,Baseball / البيسبول,3\nWhat was the narrator doing when the band started? / ماذا كان الراوي يفعل عندما بدأت الفرقة؟,Standing on the football pitch / كان يقف في ملعب كرة القدم,Running / كان يركض,Scoring a goal / كان يسجل هدفاً,Cheering / كان يشجّع,1\nWhat happened when they were playing well? / ماذا حدث عندما كانوا يلعبون جيداً؟,It started to rain / بدأ المطر,The match ended / انتهت المباراة,They scored / سجّلوا,The band stopped / توقفت الفرقة,1\nWhat was the final score? / ما النتيجة النهائية؟,1-0 / 1-0,2-0 / 2-0,2-1 / 2-1,3-0 / 3-0,2",
+      "extraDict": "sports centre=مركز رياضي\ncompetition=مسابقة\nmatch=مباراة\nfootball=كرة القدم\nbasketball=كرة السلة\ntennis=التنس\nbaseball=البيسبول\nbadminton=الريشة الطائرة\nboxing=الملاكمة\npitch=ملعب\nteam=فريق\nscore=يسجّل\ngoal=هدف\nreferee=حكم\ncheer=يشجّع\nnational anthem=النشيد الوطني\nrain=مطر",
+      "scrambledWordCount": 6,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "sports centre",
+          "ar": "مركز رياضي",
+          "approved": true
+        },
+        {
+          "en": "competition",
+          "ar": "مسابقة",
+          "approved": true
+        },
+        {
+          "en": "match",
+          "ar": "مباراة",
+          "approved": true
+        },
+        {
+          "en": "football",
+          "ar": "كرة القدم",
+          "approved": true
+        },
+        {
+          "en": "basketball",
+          "ar": "كرة السلة",
+          "approved": true
+        },
+        {
+          "en": "tennis",
+          "ar": "التنس",
+          "approved": true
+        },
+        {
+          "en": "baseball",
+          "ar": "البيسبول",
+          "approved": true
+        },
+        {
+          "en": "badminton",
+          "ar": "الريشة الطائرة",
+          "approved": true
+        },
+        {
+          "en": "boxing",
+          "ar": "الملاكمة",
+          "approved": true
+        },
+        {
+          "en": "pitch",
+          "ar": "ملعب",
+          "approved": true
+        },
+        {
+          "en": "team",
+          "ar": "فريق",
+          "approved": true
+        },
+        {
+          "en": "score",
+          "ar": "يسجّل",
+          "approved": true
+        },
+        {
+          "en": "goal",
+          "ar": "هدف",
+          "approved": true
+        },
+        {
+          "en": "referee",
+          "ar": "حكم",
+          "approved": true
+        },
+        {
+          "en": "cheer",
+          "ar": "يشجّع",
+          "approved": true
+        },
+        {
+          "en": "national anthem",
+          "ar": "النشيد الوطني",
+          "approved": true
+        },
+        {
+          "en": "rain",
+          "ar": "مطر",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_unit_15",
+      "lessonTitle": "الوحدة 15 — Sports Equipment | الأدوات الرياضية",
+      "note": "نتعلّم في هذه الوحدة أدوات الرياضة وضمائر الملكية وأحوال الكيفية، ونتدرّب على وصف المباريات. استمع للنص ثم حلّ الأنشطة.",
+      "text": "Yesterday, I went to a volleyball match. My friend Sami was in the red team and the other team was in blue. The teams walked quietly to the court. When the match started, I cheered for my friend's team loudly. His team was very active. They ran quickly and played very well. The other team players were tired. They ran slowly and played badly. At the end, Sami's team won, so they smiled happily, while the blue team went home sadly.",
+      "translation": "أمس، ذهبت إلى مباراة كرة طائرة. كان صديقي سامي في الفريق الأحمر وكان الفريق الآخر بالأزرق. سار الفريقان بهدوء إلى الملعب. عندما بدأت المباراة، شجّعت فريق صديقي بصوت عالٍ. كان فريقه نشيطاً جداً. ركضوا بسرعة ولعبوا جيداً جداً. كان لاعبو الفريق الآخر متعبين. ركضوا ببطء ولعبوا بشكل سيئ. في النهاية، فاز فريق سامي، فابتسموا بسعادة، بينما ذهب الفريق الأزرق إلى المنزل بحزن.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 15 — Possessive Pronouns and Adverbs of Manner",
+      "grammarImage": "",
+      "grammarNote": "ضمائر الملكية: mine, yours, his, hers, its, ours, theirs\nWhose bat is this? It is hers.\nThese gloves are yours.\n\nأحوال الكيفية: صفة + ly\nquiet → quietly / loud → loudly / quick → quickly / slow → slowly\n\nأمثلة:\nThe teams walked quietly.\nThey ran quickly.\nThey smiled happily.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 15 — Sports Equipment",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhere did the narrator go yesterday? / إلى أين ذهب الراوي أمس؟,To a football match / إلى مباراة كرة قدم,To a volleyball match / إلى مباراة كرة طائرة,To a basketball match / إلى مباراة كرة سلة,To school / إلى المدرسة,2\nWhat colour was Sami's team? / ما لون فريق سامي؟,Blue / أزرق,Red / أحمر,Green / أخضر,White / أبيض,2\nHow did the teams walk to the court? / كيف سار الفريقان إلى الملعب؟,Quietly / بهدوء,Loudly / بصوت عالٍ,Quickly / بسرعة,Sadly / بحزن,1\nHow did the red team play? / كيف لعب الفريق الأحمر؟,Badly / بشكل سيئ,Slowly / ببطء,Very well / جيداً جداً,Quietly / بهدوء,3\nHow did the blue team go home? / كيف ذهب الفريق الأزرق إلى المنزل؟,Happily / بسعادة,Sadly / بحزن,Quickly / بسرعة,Loudly / بصوت عالٍ,2",
+      "extraDict": "sports equipment=أدوات رياضية\nracket=مضرب\nbat=مضرب بيسبول\nball=كرة\ntrophy=كأس\nwhistle=صافرة\nvolleyball=كرة طائرة\ncourt=ملعب\nplayer=لاعب\nmine=ملكي\nyours=ملكك\nhis=ملكه\nhers=ملكها\nours=ملكنا\ntheirs=ملكهم\nquietly=بهدوء\nloudly=بصوت عالٍ\nquickly=بسرعة\nslowly=ببطء\nhappily=بسعادة",
+      "scrambledWordCount": 6,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "sports equipment",
+          "ar": "أدوات رياضية",
+          "approved": true
+        },
+        {
+          "en": "racket",
+          "ar": "مضرب",
+          "approved": true
+        },
+        {
+          "en": "bat",
+          "ar": "مضرب بيسبول",
+          "approved": true
+        },
+        {
+          "en": "ball",
+          "ar": "كرة",
+          "approved": true
+        },
+        {
+          "en": "trophy",
+          "ar": "كأس",
+          "approved": true
+        },
+        {
+          "en": "whistle",
+          "ar": "صافرة",
+          "approved": true
+        },
+        {
+          "en": "volleyball",
+          "ar": "كرة طائرة",
+          "approved": true
+        },
+        {
+          "en": "court",
+          "ar": "ملعب",
+          "approved": true
+        },
+        {
+          "en": "player",
+          "ar": "لاعب",
+          "approved": true
+        },
+        {
+          "en": "mine",
+          "ar": "ملكي",
+          "approved": true
+        },
+        {
+          "en": "yours",
+          "ar": "ملكك",
+          "approved": true
+        },
+        {
+          "en": "his",
+          "ar": "ملكه",
+          "approved": true
+        },
+        {
+          "en": "hers",
+          "ar": "ملكها",
+          "approved": true
+        },
+        {
+          "en": "ours",
+          "ar": "ملكنا",
+          "approved": true
+        },
+        {
+          "en": "theirs",
+          "ar": "ملكهم",
+          "approved": true
+        },
+        {
+          "en": "quietly",
+          "ar": "بهدوء",
+          "approved": true
+        },
+        {
+          "en": "loudly",
+          "ar": "بصوت عالٍ",
+          "approved": true
+        },
+        {
+          "en": "quickly",
+          "ar": "بسرعة",
+          "approved": true
+        },
+        {
+          "en": "slowly",
+          "ar": "ببطء",
+          "approved": true
+        },
+        {
+          "en": "happily",
+          "ar": "بسعادة",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_unit_16",
+      "lessonTitle": "الوحدة 16 — Food and Drinks | الطعام والشراب",
+      "note": "نتعلّم في هذه الوحدة أسماء الطعام والشراب وطريقة إعداد Pizza، ونتدرّب على some / any و how much / how many. استمع للنص ثم حلّ الأنشطة.",
+      "text": "Joe is hungry and Alex suggests making pizza. First, they roll out the dough into a round shape. After that, they spread some tomato sauce and grated cheese on it. Next, they add some mushrooms, olives and peppers on the top. Finally, they bake the pizza in the oven for about fifteen minutes. They need some dough, tomato sauce, cheese, mushrooms, olives and peppers. There is some dough in the fridge. How much cheese is there? There is some cheese. How many peppers are there? There are two peppers.",
+      "translation": "جو جائع واقترح أليكس إعداد البيتزا. أولاً، يفردان العجينة على شكل دائري. بعد ذلك، يدهنانها ببعض صلصة الطماطم والجبن المبشور. ثم يضيفان بعض الفطر والزيتون والفلفل على الوجه. أخيراً، يخبزان البيتزا في الفرن لمدة خمس عشرة دقيقة تقريباً. يحتاجان إلى بعض العجين وصلصة الطماطم والجبن والفطر والزيتون والفلفل. هناك بعض العجين في الثلاجة. كم مقدار الجبن الموجود؟ هناك بعض الجبن. كم عدد الفلفل الموجود؟ هناك فلفلان.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 16 — some / any, How much / How many",
+      "grammarImage": "",
+      "grammarNote": "some: في الجمل المثبتة مع الجمع أو غير المعدود.\nany: في النفي والسؤال.\n\nHow much + اسم غير معدود (sugar, milk, cheese)\nHow many + اسم جمع معدود (eggs, apples, peppers)\n\nأمثلة:\nThere is some butter in the fridge.\nThere isn't any coffee left.\nHow many apples do you need?\nHow much milk do you drink?",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 16 — Food and Drinks",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat are Joe and Alex making? / ماذا يعدّ جو وأليكس؟,Pasta / معكرونة,Pizza / بيتزا,Cake / كعكة,Soup / حساء,2\nWhat do they do first? / ماذا يفعلان أولاً؟,Roll out the dough / يفردان العجين,Bake the pizza / يخبزان البيتزا,Add peppers / يضيفان الفلفل,Spread cheese / يدهنان الجبن,1\nWhat do they add after the sauce and cheese? / ماذا يضيفان بعد الصلصة والجبن؟,\"Mushrooms, olives and peppers / الفطر والزيتون والفلفل\",Sugar and milk / السكر والحليب,Eggs and butter / البيض والزبدة,Rice and meat / الأرز واللحم,1\nHow long do they bake the pizza? / كم مدة خبز البيتزا؟,Five minutes / خمس دقائق,Ten minutes / عشر دقائق,About fifteen minutes / حوالي خمس عشرة دقيقة,One hour / ساعة,3\nHow many peppers are there? / كم عدد الفلفل الموجود؟,One / واحد,Two / اثنان,Three / ثلاثة,Four / أربعة,2",
+      "extraDict": "food=طعام\ndrink=شراب\npizza=بيتزا\ndough=عجين\ntomato sauce=صلصة طماطم\ncheese=جبن\nmushrooms=فطر\nolives=زيتون\npeppers=فلفل\noven=فرن\nbake=يخبز\nroll out=يفرد\nspread=يدهن\nadd=يضيف\nsome=بعض\nany=أي / أي مقدار\nmuch=مقدار كبير\nmany=عدد كبير",
+      "scrambledWordCount": 6,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "food",
+          "ar": "طعام",
+          "approved": true
+        },
+        {
+          "en": "drink",
+          "ar": "شراب",
+          "approved": true
+        },
+        {
+          "en": "pizza",
+          "ar": "بيتزا",
+          "approved": true
+        },
+        {
+          "en": "dough",
+          "ar": "عجين",
+          "approved": true
+        },
+        {
+          "en": "tomato sauce",
+          "ar": "صلصة طماطم",
+          "approved": true
+        },
+        {
+          "en": "cheese",
+          "ar": "جبن",
+          "approved": true
+        },
+        {
+          "en": "mushrooms",
+          "ar": "فطر",
+          "approved": true
+        },
+        {
+          "en": "olives",
+          "ar": "زيتون",
+          "approved": true
+        },
+        {
+          "en": "peppers",
+          "ar": "فلفل",
+          "approved": true
+        },
+        {
+          "en": "oven",
+          "ar": "فرن",
+          "approved": true
+        },
+        {
+          "en": "bake",
+          "ar": "يخبز",
+          "approved": true
+        },
+        {
+          "en": "roll out",
+          "ar": "يفرد",
+          "approved": true
+        },
+        {
+          "en": "spread",
+          "ar": "يدهن",
+          "approved": true
+        },
+        {
+          "en": "add",
+          "ar": "يضيف",
+          "approved": true
+        },
+        {
+          "en": "some",
+          "ar": "بعض",
+          "approved": true
+        },
+        {
+          "en": "any",
+          "ar": "أي / أي مقدار",
+          "approved": true
+        },
+        {
+          "en": "much",
+          "ar": "مقدار كبير",
+          "approved": true
+        },
+        {
+          "en": "many",
+          "ar": "عدد كبير",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_unit_17",
+      "lessonTitle": "الوحدة 17 — Farming | الزراعة",
+      "note": "نتعلّم في هذه الوحدة مفردات الزراعة والحيوانات والمحاصيل، ونتدرّب على in order to / to للتعبير عن الهدف. استمع للنص ثم حلّ الأنشطة.",
+      "text": "Farming is very important because almost everything we need to live comes from a farm. Farmers help society to have a strong food system and produce different products. There are two main types of farming: crops and animals. Some farmers plant seeds in order to grow crops for food, while others raise animals like cows, chickens and sheep. Some farms have both crops and animals in order to use them for food and making things. Many families can live on a farm. They produce and sell us the food we need. Farmers today need to be good at farming and business.",
+      "translation": "الزراعة مهمة جداً لأن تقريباً كل ما نحتاجه للعيش يأتي من مزرعة. يساعد المزارعون المجتمع على امتلاك نظام غذائي قوي وإنتاج منتجات مختلفة. هناك نوعان رئيسيان من الزراعة: المحاصيل والحيوانات. بعض المزارعين يزرعون البذور من أجل زراعة المحاصيل للطعام، بينما يربّي آخرون حيوانات مثل الأبقار والدجاج والأغنام. بعض المزارع فيها محاصيل وحيوانات معاً من أجل استخدامها للطعام وصنع الأشياء. يمكن للكثير من العائلات أن تعيش في مزرعة. ينتجون ويبيعون لنا الطعام الذي نحتاجه. يحتاج المزارعون اليوم إلى أن يكونوا جيدين في الزراعة والأعمال.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 17 — in order to / to",
+      "grammarImage": "",
+      "grammarNote": "نستخدم in order to / to للتعبير عن الهدف.\nFarmers plant seeds in order to grow crops.\nBees sip nectar to make honey.\nPeople go to the sea to swim.\n\nأمثلة:\nPlants need water to live.\nAnts work together to collect food.\nFarmers dig holes to put the seeds.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 17 — Farming",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhy is farming important? / لماذا الزراعة مهمة؟,Because almost everything we need comes from a farm / لأن تقريباً كل ما نحتاجه يأتي من مزرعة,Because it is easy / لأنها سهلة,Because it is a hobby / لأنها هواية,Because it is new / لأنها جديدة,1\nWhat are the two main types of farming? / ما نوعا الزراعة الرئيسيان؟,Crops and animals / المحاصيل والحيوانات,Cars and houses / السيارات والمنازل,Books and pens / الكتب والأقلام,Music and art / الموسيقى والفن,1\nWhy do farmers plant seeds? / لماذا يزرع المزارعون البذور؟,To grow crops for food / لزراعة المحاصيل للطعام,To build houses / لبناء المنازل,To make cars / لصنع السيارات,To play games / للعب,1\nWhat do some farms have? / ماذا يوجد في بعض المزارع؟,Only crops / محاصيل فقط,Only animals / حيوانات فقط,Both crops and animals / محاصيل وحيوانات معاً,Only machines / آلات فقط,3\nWhat do farmers need to be good at today? / فيم يحتاج المزارعون اليوم أن يكونوا جيدين؟,Farming and business / الزراعة والأعمال,Music and art / الموسيقى والفن,Driving and flying / القيادة والطيران,Cooking and cleaning / الطبخ والتنظيف,1",
+      "extraDict": "farming=الزراعة\nfarm=مزرعة\nfarmer=مزارع\ncrops=محاصيل\nseeds=بذور\nanimals=حيوانات\ncows=أبقار\nchickens=دجاج\nsheep=أغنام\ngrow=يزرع / ينمو\nraise=يربّي\nproduce=ينتج\nfood system=نظام غذائي\nsociety=مجتمع\nbusiness=أعمال\nin order to=من أجل\nhoney=عسل\nbees=نحل",
+      "scrambledWordCount": 6,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "farming",
+          "ar": "الزراعة",
+          "approved": true
+        },
+        {
+          "en": "farm",
+          "ar": "مزرعة",
+          "approved": true
+        },
+        {
+          "en": "farmer",
+          "ar": "مزارع",
+          "approved": true
+        },
+        {
+          "en": "crops",
+          "ar": "محاصيل",
+          "approved": true
+        },
+        {
+          "en": "seeds",
+          "ar": "بذور",
+          "approved": true
+        },
+        {
+          "en": "animals",
+          "ar": "حيوانات",
+          "approved": true
+        },
+        {
+          "en": "cows",
+          "ar": "أبقار",
+          "approved": true
+        },
+        {
+          "en": "chickens",
+          "ar": "دجاج",
+          "approved": true
+        },
+        {
+          "en": "sheep",
+          "ar": "أغنام",
+          "approved": true
+        },
+        {
+          "en": "grow",
+          "ar": "يزرع / ينمو",
+          "approved": true
+        },
+        {
+          "en": "raise",
+          "ar": "يربّي",
+          "approved": true
+        },
+        {
+          "en": "produce",
+          "ar": "ينتج",
+          "approved": true
+        },
+        {
+          "en": "food system",
+          "ar": "نظام غذائي",
+          "approved": true
+        },
+        {
+          "en": "society",
+          "ar": "مجتمع",
+          "approved": true
+        },
+        {
+          "en": "business",
+          "ar": "أعمال",
+          "approved": true
+        },
+        {
+          "en": "in order to",
+          "ar": "من أجل",
+          "approved": true
+        },
+        {
+          "en": "honey",
+          "ar": "عسل",
+          "approved": true
+        },
+        {
+          "en": "bees",
+          "ar": "نحل",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_unit_18",
+      "lessonTitle": "الوحدة 18 — At the Airport | في المطار",
+      "note": "نتعلّم في هذه الوحدة مفردات المطار والسفر، ونتدرّب على ضمائر غير محددة مثل somebody / anybody / nobody. استمع للنص ثم حلّ الأنشطة.",
+      "text": "Last week, my family and I were at the airport. We were at the check-in when someone came to us. He asked, \"Did anybody see my bag?\" Everybody looked at him, but no one said anything. Then I told him that I saw a bag in the airport hall. He ran quickly. Later, he came back with a big black bag. I felt happy because I helped someone find what he lost. At the airport, we check our passports, weigh our luggage and wait at the departure hall.",
+      "translation": "الأسبوع الماضي، كنت أنا وعائلتي في المطار. كنا عند تسجيل الوصول عندما جاء شخص نحونا. سأل: \"هل رأى أي شخص حقيبتي؟\" نظر الجميع إليه، لكن لا أحد قال شيئاً. ثم أخبرته أنني رأيت حقيبة في صالة المطار. ركض بسرعة. لاحقاً، عاد بحقيبة سوداء كبيرة. شعرت بالسعادة لأنني ساعدت شخصاً في العثور على ما فقده. في المطار، نتحقق من جوازات سفرنا ونزن أمتعتنا وننتظر في صالة المغادرة.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 18 — Indefinite Pronouns",
+      "grammarImage": "",
+      "grammarNote": "somebody / someone: شخص ما (في المثبت)\nanybody / anyone: أي شخص (في النفي والسؤال)\nnobody / no one: لا أحد\neverybody / everyone: الجميع\nsomething / anything / nothing / everything للأشياء.\n\nأمثلة:\nSomebody lost his bag.\nDid anybody see the bag?\nNobody took the luggage.\nEverybody was at the airport.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 18 — At the Airport",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhere was the family last week? / أين كانت العائلة الأسبوع الماضي؟,At school / في المدرسة,At the airport / في المطار,At the hospital / في المستشفى,At the market / في السوق,2\nWhat did someone ask? / ماذا سأل شخص ما؟,Did anybody see my bag? / هل رأى أي شخص حقيبتي؟,Where is the gate? / أين البوابة؟,How much is the ticket? / كم سعر التذكرة؟,Where is the pilot? / أين الطيار؟,1\nWho saw a bag in the airport hall? / من رأى حقيبة في صالة المطار؟,The pilot / الطيار,The narrator / الراوي,The flight attendant / مضيف الطيران,Nobody / لا أحد,2\nHow did the narrator feel? / كيف شعر الراوي؟,Sad / حزين,Angry / غاضب,Happy / سعيد,Tired / متعب,3\n\"Which word means 'every person'? / أي كلمة تعني \"\"كل شخص\"\"؟\",Nobody / لا أحد,Anybody / أي شخص,Everybody / الجميع,Somebody / شخص ما,3",
+      "extraDict": "airport=مطار\npilot=طيار\nflight attendant=مضيف طيران\nluggage=أمتعة\nseat=مقعد\npassport=جواز سفر\ncheck-in=تسجيل الوصول\nscale=ميزان\ndeparture hall=صالة المغادرة\ngate=بوابة\ninformation board=لوحة معلومات\nairline tickets=تذاكر طيران\nweigh=يزن\nlost=فقد\nsomebody=شخص ما\nanybody=أي شخص\nnobody=لا أحد\neverybody=الجميع",
+      "scrambledWordCount": 6,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "airport",
+          "ar": "مطار",
+          "approved": true
+        },
+        {
+          "en": "pilot",
+          "ar": "طيار",
+          "approved": true
+        },
+        {
+          "en": "flight attendant",
+          "ar": "مضيف طيران",
+          "approved": true
+        },
+        {
+          "en": "luggage",
+          "ar": "أمتعة",
+          "approved": true
+        },
+        {
+          "en": "seat",
+          "ar": "مقعد",
+          "approved": true
+        },
+        {
+          "en": "passport",
+          "ar": "جواز سفر",
+          "approved": true
+        },
+        {
+          "en": "check-in",
+          "ar": "تسجيل الوصول",
+          "approved": true
+        },
+        {
+          "en": "scale",
+          "ar": "ميزان",
+          "approved": true
+        },
+        {
+          "en": "departure hall",
+          "ar": "صالة المغادرة",
+          "approved": true
+        },
+        {
+          "en": "gate",
+          "ar": "بوابة",
+          "approved": true
+        },
+        {
+          "en": "information board",
+          "ar": "لوحة معلومات",
+          "approved": true
+        },
+        {
+          "en": "airline tickets",
+          "ar": "تذاكر طيران",
+          "approved": true
+        },
+        {
+          "en": "weigh",
+          "ar": "يزن",
+          "approved": true
+        },
+        {
+          "en": "lost",
+          "ar": "فقد",
+          "approved": true
+        },
+        {
+          "en": "somebody",
+          "ar": "شخص ما",
+          "approved": true
+        },
+        {
+          "en": "anybody",
+          "ar": "أي شخص",
+          "approved": true
+        },
+        {
+          "en": "nobody",
+          "ar": "لا أحد",
+          "approved": true
+        },
+        {
+          "en": "everybody",
+          "ar": "الجميع",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_unit_19",
+      "lessonTitle": "الوحدة 19 — Festivals | المهرجانات",
+      "note": "نتحدّث في هذه الوحدة عن المهرجانات والعيد وكيف تغيّرت العادات، ونتدرّب على الماضي البسيط مقابل المضارع. استمع للنص ثم حلّ الأنشطة.",
+      "text": "Tomorrow is Eid! I will get pocket money. I am excited! Mum prepared everything for Eid: sweets, clothes and coffee. Nowadays, we know it is Eid from TV. In the past, people saw the moon and knew it was Eid from the mosque. In the past, women gathered in the family house to make Eid sweets, but nowadays most people buy sweets from the shop. My clothes are wonderful! I bought them from the shops, but in the past women sewed clothes for their children. I am really happy.",
+      "translation": "غداً العيد! سأحصل على مصروف. أنا متحمس! أمي جهّزت كل شيء للعيد: الحلوى والملابس والقهوة. في أيامنا هذه، نعرف أن العيد جاء من التلفاز. في الماضي، كان الناس يرون القمر ويعرفون أن العيد جاء من المسجد. في الماضي، كانت النساء تتجمعن في بيت العائلة لصنع حلوى العيد، لكن في أيامنا هذه معظم الناس يشترون الحلوى من المتجر. ملابسي رائعة! اشتريتها من المتاجر، لكن في الماضي كانت النساء يخيطن الملابس لأطفالهن. أنا سعيد حقاً.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 19 — Past Simple vs Present Simple (In the past / Nowadays)",
+      "grammarImage": "",
+      "grammarNote": "نتحدث عن الماضي البسيط مع: in the past, yesterday, last week.\nPeople travelled on animals in the past.\nWomen made Eid sweets together.\n\nنتحدث عن الحاضر مع: nowadays, today, every day.\nNowadays, people buy sweets from the shop.\nShe sends emails.\n\nلاحظ الفرق:\nIn the past, she sent letters. / Nowadays, she sends emails.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 19 — Festivals",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat is tomorrow? / ماذا غداً؟,A school day / يوم مدرسي,Eid / العيد,A holiday / عطلة,A birthday / عيد ميلاد,2\nHow do people know it is Eid nowadays? / كيف يعرف الناس أن العيد جاء في أيامنا هذه؟,From TV / من التلفاز,From the mosque / من المسجد,From the moon / من القمر,From school / من المدرسة,1\nHow did people know it was Eid in the past? / كيف عرف الناس أن العيد جاء في الماضي؟,From TV / من التلفاز,From the moon and the mosque / من القمر والمسجد,From the Internet / من الإنترنت,From the shop / من المتجر,2\nWhat did women do in the past? / ماذا كانت النساء تفعل في الماضي؟,They gathered to make Eid sweets / كنّ يتجمعن لصنع حلوى العيد,They bought sweets from the shop / كنّ يشترين الحلوى من المتجر,They watched TV / كنّ يشاهدن التلفاز,They travelled / كنّ يسافرن,1\nWhat did people do with clothes in the past? / ماذا كان الناس يفعلون بالملابس في الماضي؟,They bought them online / كانوا يشترونها عبر الإنترنت,Women sewed clothes for their children / كانت النساء يخيطن الملابس لأطفالهن,They threw them away / كانوا يرمونها,They borrowed them / كانوا يستعيرونها,2",
+      "extraDict": "festival=مهرجان\neid=العيد\ncelebrate=يحتفل\npocket money=مصروف\nsweets=حلوى\nclothes=ملابس\nmoon=قمر\nmosque=مسجد\ngather=يتجمع\nsew=يخيط\nshop=متجر\nmarket=سوق\nin the past=في الماضي\nnowadays=في أيامنا هذه\nonline=عبر الإنترنت",
+      "scrambledWordCount": 6,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "festival",
+          "ar": "مهرجان",
+          "approved": true
+        },
+        {
+          "en": "Eid",
+          "ar": "العيد",
+          "approved": true
+        },
+        {
+          "en": "celebrate",
+          "ar": "يحتفل",
+          "approved": true
+        },
+        {
+          "en": "pocket money",
+          "ar": "مصروف",
+          "approved": true
+        },
+        {
+          "en": "sweets",
+          "ar": "حلوى",
+          "approved": true
+        },
+        {
+          "en": "clothes",
+          "ar": "ملابس",
+          "approved": true
+        },
+        {
+          "en": "moon",
+          "ar": "قمر",
+          "approved": true
+        },
+        {
+          "en": "mosque",
+          "ar": "مسجد",
+          "approved": true
+        },
+        {
+          "en": "gather",
+          "ar": "يتجمع",
+          "approved": true
+        },
+        {
+          "en": "sew",
+          "ar": "يخيط",
+          "approved": true
+        },
+        {
+          "en": "shop",
+          "ar": "متجر",
+          "approved": true
+        },
+        {
+          "en": "market",
+          "ar": "سوق",
+          "approved": true
+        },
+        {
+          "en": "in the past",
+          "ar": "في الماضي",
+          "approved": true
+        },
+        {
+          "en": "nowadays",
+          "ar": "في أيامنا هذه",
+          "approved": true
+        },
+        {
+          "en": "online",
+          "ar": "عبر الإنترنت",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_unit_20",
+      "lessonTitle": "الوحدة 20 — Places Around the World | أماكن حول العالم",
+      "note": "نتحدّث في هذه الوحدة عن السفر والأماكن السياحية، ونتدرّب على will و be going to للتعبير عن المستقبل. استمع للنص ثم حلّ الأنشطة.",
+      "text": "Rayan and Maria are famous travellers. They like travelling very much. They are going to write a travel guidebook called Across the World. They were on a TV show yesterday and won tickets to Australia. They are going to get the tickets today. Tomorrow, they will fly to Sydney and they will find a good hotel where they will eat and rest. They will stay for a few days but they won't spend the whole week there. The travellers will visit the Opera House and many interesting places. They are going to start a website for tourists very soon.",
+      "translation": "رايان وماريا مسافران مشهوران. يحبان السفر كثيراً. سيكتبان دليل سفر يُسمى \"حول العالم\". كانا في برنامج تلفزيوني أمس وفازا بتذاكر إلى أستراليا. سيحصلان على التذاكر اليوم. غداً، سيطيران إلى سيدني وسيجدان فندقاً جيداً حيث سيأكلان ويستريحان. سيبقيان لبضعة أيام لكنهما لن يقضيا الأسبوع كله هناك. سيزور المسافران دار الأوبرا وأماكن كثيرة مثيرة للاهتمام. سيبدآن موقعاً إلكترونياً للسياح قريباً جداً.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 20 — will and be going to (Future)",
+      "grammarImage": "",
+      "grammarNote": "نستخدم will للحديث عن المستقبل أو قرار لحظي.\nThey will fly to Sydney.\nThey won't spend the whole week there.\n\nنستخدم be going to للخطط المستقبلية.\nThey are going to write a guidebook.\n\nأمثلة:\nTomorrow, we will visit the museum.\nShe is going to start a website.\nWhat will you do tomorrow?",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 20 — Places Around the World",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhy are Rayan and Maria famous? / لماذا رايان وماريا مشهوران؟,They have a lot of money / لديهما الكثير من المال,They travel around the world / يسافران حول العالم,They are teachers / هما معلمان,They are doctors / هما طبيبان,2\nWhat are they going to write? / ماذا سيكتبان؟,A story / قصة,A travel guidebook / دليل سفر,A song / أغنية,A letter / رسالة,2\nWhere did they win tickets to? / إلى أين فازا بتذاكر؟,Australia / أستراليا,Canada / كندا,Britain / بريطانيا,Syria / سوريا,1\nWhere will they fly tomorrow? / إلى أين سيطيران غداً؟,To London / إلى لندن,To Sydney / إلى سيدني,To Paris / إلى باريس,To Cairo / إلى القاهرة,2\nWhat will they visit? / ماذا سيزوران؟,The Opera House / دار الأوبرا,The school / المدرسة,The farm / المزرعة,The airport / المطار,1",
+      "extraDict": "travel=يسافر\ntraveller=مسافر\ntourist=سائح\ntravel guidebook=دليل سفر\ntickets=تذاكر\nflight=رحلة جوية\nhotel=فندق\nopera house=دار الأوبرا\naustralia=أستراليا\nsydney=سيدني\nwebsite=موقع إلكتروني\nfamous=مشهور\naround the world=حول العالم\nholiday=عطلة\nvisit=يزور\nwill=سوف\nwon't=لن",
+      "scrambledWordCount": 6,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "travel",
+          "ar": "يسافر",
+          "approved": true
+        },
+        {
+          "en": "traveller",
+          "ar": "مسافر",
+          "approved": true
+        },
+        {
+          "en": "tourist",
+          "ar": "سائح",
+          "approved": true
+        },
+        {
+          "en": "travel guidebook",
+          "ar": "دليل سفر",
+          "approved": true
+        },
+        {
+          "en": "tickets",
+          "ar": "تذاكر",
+          "approved": true
+        },
+        {
+          "en": "flight",
+          "ar": "رحلة جوية",
+          "approved": true
+        },
+        {
+          "en": "hotel",
+          "ar": "فندق",
+          "approved": true
+        },
+        {
+          "en": "Opera House",
+          "ar": "دار الأوبرا",
+          "approved": true
+        },
+        {
+          "en": "Australia",
+          "ar": "أستراليا",
+          "approved": true
+        },
+        {
+          "en": "Sydney",
+          "ar": "سيدني",
+          "approved": true
+        },
+        {
+          "en": "website",
+          "ar": "موقع إلكتروني",
+          "approved": true
+        },
+        {
+          "en": "famous",
+          "ar": "مشهور",
+          "approved": true
+        },
+        {
+          "en": "around the world",
+          "ar": "حول العالم",
+          "approved": true
+        },
+        {
+          "en": "holiday",
+          "ar": "عطلة",
+          "approved": true
+        },
+        {
+          "en": "visit",
+          "ar": "يزور",
+          "approved": true
+        },
+        {
+          "en": "will",
+          "ar": "سوف",
+          "approved": true
+        },
+        {
+          "en": "won't",
+          "ar": "لن",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_wb_01",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 1: At School | في المدرسة",
+      "note": "تدريب إضافي من كتاب الأنشطة على الوحدة 1. راجع المفردات والقاعدة ثم حلّ الاختبار.",
+      "text": "In Britain, children go to nursery school when they are three. They go to primary school when they are five, and to secondary school when they are eleven. In Syria, children go to nursery school at the age of three, then to basic school at six, and secondary school at fifteen.",
+      "translation": "في بريطانيا، يذهب الأطفال إلى روضة الأطفال عندما يبلغون الثالثة. يذهبون إلى المدرسة الابتدائية عندما يبلغون الخامسة، وإلى المدرسة الثانوية عندما يبلغون الحادية عشرة. في سوريا، يذهب الأطفال إلى روضة الأطفال في سن الثالثة، ثم إلى المدرسة الأساسية في السادسة، وإلى الثانوية في الخامسة عشرة.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 1 — have to / has to",
+      "grammarImage": "",
+      "grammarNote": "نستخدم have to / has to للتعبير عن واجب أو شيء ضروري.\nI / you / we / they + have to\nHe / she / it + has to\n\nالنفي: don't have to / doesn't have to (لا يوجد واجب).\nالسؤال: Do / Does + الفاعل + have to ...?\n\nأمثلة:\nI have to listen to the teacher.\nHe has to wear a school uniform.\nWe don't have to bring a sandwich.\nDo we have to arrive on time?",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "تدريب الوحدة 1 — At School",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhere do children in Britain go at the age of five? / إلى أين يذهب الأطفال في بريطانيا في سن الخامسة؟,Nursery school / روضة أطفال,Primary school / مدرسة ابتدائية,Secondary school / مدرسة ثانوية,University / جامعة,2\nWhen do children in Syria start basic school? / متى يبدأ الأطفال في سوريا المدرسة الأساسية؟,At three / في الثالثة,At five / في الخامسة,At six / في السادسة,At fifteen / في الخامسة عشرة,3\nWhat do students have to do in the corridor? / ماذا يجب على الطلاب أن يفعلوا في الممر؟,Run / يركضوا,Walk / يمشوا,Sleep / يناموا,Shout / يصرخوا,2\nWhat do students have to take to go to university? / ماذا يجب على الطلاب أن يتقدّموا له للالتحاق بالجامعة؟,Special exams / امتحانات خاصة,A bus / حافلة,A book / كتاب,A uniform / زي مدرسي,1\nWhich sentence is correct? / أي جملة صحيحة؟,He have to listen. / هو يجب أن يستمع.,He has to listen. / هو يجب أن يستمع.,He has listen. / هو يستمع.,He do listen. / هو يستمع.,2",
+      "extraDict": "school=مدرسة\nclassroom=صف / غرفة صفية\nscience lab=مختبر علوم\ncomputer lab=مختبر حاسوب\nplayground=ساحة اللعب\nbathroom=حمام\nlibrary=مكتبة\ncorridor=ممر",
+      "scrambledWordCount": 5,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "school",
+          "ar": "مدرسة",
+          "approved": true
+        },
+        {
+          "en": "classroom",
+          "ar": "صف / غرفة صفية",
+          "approved": true
+        },
+        {
+          "en": "science lab",
+          "ar": "مختبر علوم",
+          "approved": true
+        },
+        {
+          "en": "computer lab",
+          "ar": "مختبر حاسوب",
+          "approved": true
+        },
+        {
+          "en": "playground",
+          "ar": "ساحة اللعب",
+          "approved": true
+        },
+        {
+          "en": "bathroom",
+          "ar": "حمام",
+          "approved": true
+        },
+        {
+          "en": "library",
+          "ar": "مكتبة",
+          "approved": true
+        },
+        {
+          "en": "corridor",
+          "ar": "ممر",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_wb_02",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 2: Family | العائلة",
+      "note": "تدريب إضافي من كتاب الأنشطة على الوحدة 2. راجع المفردات والقاعدة ثم حلّ الاختبار.",
+      "text": "Hello! My name is John. I am ten years old and I am from Canada.",
+      "translation": "مرحباً! اسمي جون. عمري عشر سنوات وأنا من كندا.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 2 — Possessive 's",
+      "grammarImage": "",
+      "grammarNote": "نستخدم 's لإظهار الملكية مع الأشخاص والحيوانات.\nJohn's mother = والدة جون\nmy father's sister = أخت والدي\n\nمع الجمع المنتظم نضيف ' فقط:\nthe students' books = كتب الطلاب\n\nأمثلة:\nCarla is Kevin's wife.\nLaura is John's sister.\nThose are the children's toys.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "تدريب الوحدة 2 — Family",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nHow old is John? / كم عمر جون؟,Eight / ثمانية,Nine / تسعة,Ten / عشرة,Eleven / أحد عشر,3\nWhere is John from? / من أين جون؟,Canada / كندا,Syria / سوريا,Britain / بريطانيا,Australia / أستراليا,1\nWho is Laura? / من هي لورا؟,John's mother / والدة جون,John's baby sister / أخت جون الصغيرة,John's aunt / خالة جون,John's teacher / معلمة جون,2\nWho is Olivia? / من هي أوليفيا؟,John's aunt / خالة جون,John's sister / أخت جون,John's mother / والدة جون,John's cousin / ابنة عم جون,1\nWhat is the name of John's cat? / ما اسم قطة جون؟,Puppy / بَبي,Lucy / لوسي,Liza / ليزا,Carla / كارلا,2",
+      "extraDict": "family=عائلة\nfather=أب\nmother=أم\nsister=أخت\nbrother=أخ\naunt=خالة / عمة\nuncle=خال / عم\ngrandparents=جدّان",
+      "scrambledWordCount": 5,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "family",
+          "ar": "عائلة",
+          "approved": true
+        },
+        {
+          "en": "father",
+          "ar": "أب",
+          "approved": true
+        },
+        {
+          "en": "mother",
+          "ar": "أم",
+          "approved": true
+        },
+        {
+          "en": "sister",
+          "ar": "أخت",
+          "approved": true
+        },
+        {
+          "en": "brother",
+          "ar": "أخ",
+          "approved": true
+        },
+        {
+          "en": "aunt",
+          "ar": "خالة / عمة",
+          "approved": true
+        },
+        {
+          "en": "uncle",
+          "ar": "خال / عم",
+          "approved": true
+        },
+        {
+          "en": "grandparents",
+          "ar": "جدّان",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_wb_03",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 3: Daily Routines | الروتين اليومي",
+      "note": "تدريب إضافي من كتاب الأنشطة على الوحدة 3. راجع المفردات والقاعدة ثم حلّ الاختبار.",
+      "text": "Hi, I am Eve. My mum always wakes me up at six o'clock. I have a shower, get dressed, pack my bag and leave for school at eight o'clock.",
+      "translation": "مرحباً، أنا إيف. أمي توقظني دائماً في السادسة. أستحم وأرتدي ملابسي وأحزم حقيبتي وأخرج إلى المدرسة في الثامنة.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 3 — Present Simple and Adverbs of Frequency",
+      "grammarImage": "",
+      "grammarNote": "نستخدم المضارع البسيط للعادات والروتين.\nI / you / we / they + الفعل الأساسي\nHe / she / it + s/es\n\nظروف التكرار: always, usually, often, sometimes, never.\nتأتي قبل الفعل الأساسي وبعد فعل be.\n\nأمثلة:\nI usually wake up at six o'clock.\nShe always goes to bed early.\nWe don't go to school by bus.\nDoes he play basketball?",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "تدريب الوحدة 3 — Daily Routines",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat time does Eve's mum wake her up? / في أي ساعة توقظ أم إيف إيف؟,At five o'clock / في الخامسة,At six o'clock / في السادسة,At seven o'clock / في السابعة,At eight o'clock / في الثامنة,2\nWhat does Eve usually do in the afternoon? / ماذا تفعل إيف عادةً بعد الظهر؟,She plays tennis / تلعب التنس,She does her homework / تفعل واجباتها,She cooks dinner / تطبخ العشاء,She goes to bed / تذهب للنوم,2\nWhat does Eve sometimes do before bed? / ماذا تفعل إيف أحياناً قبل النوم؟,She chats with friends online / تدردش مع أصدقائها عبر الإنترنت,She watches TV / تشاهد التلفاز,She reads a book / تقرأ كتاباً,She goes shopping / تتسوّق,1\nWhat time does Eve sleep? / في أي ساعة تنام إيف؟,At seven / في السابعة,At eight / في الثامنة,At nine / في التاسعة,At ten / في العاشرة,3\nWhich sentence is correct? / أي جملة صحيحة؟,She always sleep at nine. / هي دائماً تنام في التاسعة.,She always sleeps at nine. / هي دائماً تنام في التاسعة.,She sleep always at nine. / هي تنام دائماً في التاسعة.,She sleeps always at nine. / هي تنام دائماً في التاسعة.,2",
+      "extraDict": "daily routine=الروتين اليومي\nwake up=يستيقظ\nhave a shower=يستحم\nget dressed=يرتدي ملابسه\npack my bag=يحزم حقيبته\nleave=يغادر\nhomework=واجب منزلي\nset the table=يرتّب المائدة",
+      "scrambledWordCount": 5,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "daily routine",
+          "ar": "الروتين اليومي",
+          "approved": true
+        },
+        {
+          "en": "wake up",
+          "ar": "يستيقظ",
+          "approved": true
+        },
+        {
+          "en": "have a shower",
+          "ar": "يستحم",
+          "approved": true
+        },
+        {
+          "en": "get dressed",
+          "ar": "يرتدي ملابسه",
+          "approved": true
+        },
+        {
+          "en": "pack my bag",
+          "ar": "يحزم حقيبته",
+          "approved": true
+        },
+        {
+          "en": "leave",
+          "ar": "يغادر",
+          "approved": true
+        },
+        {
+          "en": "homework",
+          "ar": "واجب منزلي",
+          "approved": true
+        },
+        {
+          "en": "set the table",
+          "ar": "يرتّب المائدة",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_wb_04",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 4: The Five Senses | الحواس الخمس",
+      "note": "تدريب إضافي من كتاب الأنشطة على الوحدة 4. راجع المفردات والقاعدة ثم حلّ الاختبار.",
+      "text": "We use our five senses every day: sight, touch, smell, taste and hearing. They help us understand and enjoy the world around us. We see with our eyes, hear with our ears, smell with our nose, taste with our tongue and touch with our skin.",
+      "translation": "نستخدم حواسنا الخمس كل يوم: البصر واللمس والشم والتذوق والسمع. تساعدنا على فهم العالم من حولنا والاستمتاع به. نرى بأعيننا، ونسمع بآذاننا، ونشم بأنوفنا، ونتذوّق بألسنتنا، ونلمس بجلدنا.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 4 — Sense Verbs + Adjectives",
+      "grammarImage": "",
+      "grammarNote": "نستخدم أفعال الحواس: look, sound, smell, taste, feel + صفة.\nThe flowers smell nice.\nThe music sounds loud.\nThe jacket feels soft.\nThe soup tastes delicious.\n\nمع he / she / it نضيف s للفعل:\nThe rose smells nice.\n\nالسؤال:\nHow does it smell / taste / feel / sound / look?",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "تدريب الوحدة 4 — The Five Senses",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nHow many senses do we have? / كم حاسة لدينا؟,Three / ثلاث,Four / أربع,Five / خمس,Six / ست,3\nWhich sense uses the nose? / أي حاسة تستخدم الأنف؟,Sight / البصر,Smell / الشم,Hearing / السمع,Touch / اللمس,2\nWhich sense uses the tongue? / أي حاسة تستخدم اللسان؟,Taste / التذوّق,Sight / البصر,Smell / الشم,Touch / اللمس,1\nWhat can we do with our skin? / ماذا يمكننا أن نفعل بجلدنا؟,See / نرى,Hear / نسمع,Touch / نلمس,Taste / نتذوّق,3\nWhich sentence is correct? / أي جملة صحيحة؟,Flowers smell nice. / الأزهار رائحتها جميلة.,Flowers smells nice. / الأزهار رائحتها جميلة.,Flowers smell nicely. / الأزهار تشمّ جيداً.,Flowers is smell nice. / الأزهار رائحتها جميلة.,1",
+      "extraDict": "senses=حواس\nsight=البصر\ntouch=اللمس\nsmell=الشم\ntaste=التذوّق\nhearing=السمع\neyes=عيون\nears=آذان",
+      "scrambledWordCount": 5,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "senses",
+          "ar": "حواس",
+          "approved": true
+        },
+        {
+          "en": "sight",
+          "ar": "البصر",
+          "approved": true
+        },
+        {
+          "en": "touch",
+          "ar": "اللمس",
+          "approved": true
+        },
+        {
+          "en": "smell",
+          "ar": "الشم",
+          "approved": true
+        },
+        {
+          "en": "taste",
+          "ar": "التذوّق",
+          "approved": true
+        },
+        {
+          "en": "hearing",
+          "ar": "السمع",
+          "approved": true
+        },
+        {
+          "en": "eyes",
+          "ar": "عيون",
+          "approved": true
+        },
+        {
+          "en": "ears",
+          "ar": "آذان",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_wb_05",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 5: Clothes | الملابس",
+      "note": "تدريب إضافي من كتاب الأنشطة على الوحدة 5. راجع المفردات والقاعدة ثم حلّ الاختبار.",
+      "text": "It is morning and the children are getting dressed. Laura is wearing a pink floral dress, socks and shoes. John is wearing a blue T-shirt and trousers.",
+      "translation": "إنه الصباح والأطفال يرتدون ملابسهم. لورا ترتدي فستاناً وردياً مزهراً وجوارب وحذاء. جون يرتدي قميصاً أزرق وبنطالاً.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 5 — Present Continuous",
+      "grammarImage": "",
+      "grammarNote": "نستخدم المضارع المستمر للحديث عن فعل يحدث الآن.\nالتكوين: am / is / are + الفعل + ing\n\nأمثلة:\nShe is wearing a pink dress.\nThey are buying shoes.\nHe isn't wearing a scarf.\nAre you buying new jeans?\n\nقواعد الإضافة:\nwear → wearing / put → putting / have → having / swim → swimming",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "تدريب الوحدة 5 — Clothes",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat is Laura wearing? / ماذا ترتدي لورا؟,A blue T-shirt / قميص أزرق,A pink floral dress / فستان وردي مزهر,A red sweater / كنزة حمراء,A coat / معطف,2\nWhat is the customer looking for? / ماذا تبحث عنه الزبونة؟,A dress / فستان,A sweater / كنزة,Shoes / حذاء,A scarf / وشاح,2\nWhat size is the customer? / ما مقاس الزبونة؟,Thirty-six / 36,Thirty-seven / 37,Thirty-eight / 38,Thirty-nine / 39,3\nWhat colour sweater does she want? / ما لون الكنزة التي تريدها؟,Striped red / حمراء مخططة,Plain blue / زرقاء سادة,Floral pink / وردية مزهرة,Grey / رمادية,1\nHow much is the sweater? / كم سعر الكنزة؟,2000 SP / 2000 ليرة,3000 SP / 3000 ليرة,4000 SP / 4000 ليرة,5000 SP / 5000 ليرة,2",
+      "extraDict": "clothes=ملابس\ndress=فستان\nt-shirt=قميص قصير\ntrousers=بنطال\nsweater=كنزة\nblouse=بلوزة\nskirt=تنورة\ncoat=معطف",
+      "scrambledWordCount": 5,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "clothes",
+          "ar": "ملابس",
+          "approved": true
+        },
+        {
+          "en": "dress",
+          "ar": "فستان",
+          "approved": true
+        },
+        {
+          "en": "T-shirt",
+          "ar": "قميص قصير",
+          "approved": true
+        },
+        {
+          "en": "trousers",
+          "ar": "بنطال",
+          "approved": true
+        },
+        {
+          "en": "sweater",
+          "ar": "كنزة",
+          "approved": true
+        },
+        {
+          "en": "blouse",
+          "ar": "بلوزة",
+          "approved": true
+        },
+        {
+          "en": "skirt",
+          "ar": "تنورة",
+          "approved": true
+        },
+        {
+          "en": "coat",
+          "ar": "معطف",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_wb_06",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 6: Healthy Lifestyle | نمط الحياة الصحي",
+      "note": "تدريب إضافي من كتاب الأنشطة على الوحدة 6. راجع المفردات والقاعدة ثم حلّ الاختبار.",
+      "text": "Healthy eating can be easy and fun. There are four main food groups: dairy, meat and fish, grains, and fruit and vegetables. Dairy makes your teeth and bones strong.",
+      "translation": "يمكن أن يكون الأكل الصحي سهلاً وممتعاً. هناك أربع مجموعات غذائية رئيسية: الحليب ومشتقاته، واللحوم والأسماك، والحبوب، والفواكه والخضروات. الحليب ومشتقاته يجعلان أسنانك وعظامك قوية.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 6 — should / shouldn't / Why don't you ...?",
+      "grammarImage": "",
+      "grammarNote": "نستخدم should لتقديم نصيحة.\nYou should drink lots of water.\nYou shouldn't eat many sweets.\n\nللسؤال والاقتراح:\nWhy don't you walk for an hour every day?\n\nأمثلة:\nYou should get enough sleep.\nYou shouldn't spend a long time playing computer games.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "تدريب الوحدة 6 — Healthy Lifestyle",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nHow many main food groups are there? / كم مجموعة غذائية رئيسية هناك؟,Two / مجموعتان,Three / ثلاث,Four / أربع,Five / خمس,3\nWhat makes your teeth and bones strong? / ما الذي يجعل أسنانك وعظامك قوية؟,Dairy / الحليب ومشتقاته,Sweets / الحلوى,Coffee / القهوة,Chips / رقائق البطاطس,1\nWhat gives you energy? / ما الذي يمنحك الطاقة؟,Water / الماء,Meat and fish / اللحوم والأسماك,Sugar / السكر,Salt / الملح,2\nWhat should you do every day? / ماذا يجب أن تفعل كل يوم؟,Exercise / تمارس الرياضة,Eat many sweets / تأكل الكثير من الحلوى,Sleep late / تنام متأخراً,Watch TV all day / تشاهد التلفاز طوال اليوم,1\nWhich sentence is correct? / أي جملة صحيحة؟,You should eat many sweets. / يجب أن تأكل الكثير من الحلوى.,You shouldn't eat many sweets. / لا يجب أن تأكل الكثير من الحلوى.,You should to eat many sweets. / يجب أن تأكل الكثير من الحلوى.,You shouldn't to eat many sweets. / لا يجب أن تأكل الكثير من الحلوى.,2",
+      "extraDict": "healthy=صحي\nlifestyle=نمط حياة\nfood groups=مجموعات غذائية\ndairy=حليب ومشتقاته\nmeat=لحم\nfish=سمك\ngrains=حبوب\nfruit=فواكه",
+      "scrambledWordCount": 5,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "healthy",
+          "ar": "صحي",
+          "approved": true
+        },
+        {
+          "en": "lifestyle",
+          "ar": "نمط حياة",
+          "approved": true
+        },
+        {
+          "en": "food groups",
+          "ar": "مجموعات غذائية",
+          "approved": true
+        },
+        {
+          "en": "dairy",
+          "ar": "حليب ومشتقاته",
+          "approved": true
+        },
+        {
+          "en": "meat",
+          "ar": "لحم",
+          "approved": true
+        },
+        {
+          "en": "fish",
+          "ar": "سمك",
+          "approved": true
+        },
+        {
+          "en": "grains",
+          "ar": "حبوب",
+          "approved": true
+        },
+        {
+          "en": "fruit",
+          "ar": "فواكه",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_wb_07",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 7: Hobbies | الهوايات",
+      "note": "تدريب إضافي من كتاب الأنشطة على الوحدة 7. راجع المفردات والقاعدة ثم حلّ الاختبار.",
+      "text": "My name is Tala. I am ten years old and I am in grade five. I can do different things, but my favourite hobby is reading.",
+      "translation": "اسمي تالا. عمري عشر سنوات وأنا في الصف الخامس. أستطيع القيام بأشياء مختلفة، لكن هوايتي المفضلة هي القراءة.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 7 — can / can't",
+      "grammarImage": "",
+      "grammarNote": "نستخدم can للتعبير عن القدرة، و can't لعدم القدرة.\nI / you / he / she / we / they + can + الفعل الأساسي\n\nأمثلة:\nI can read in my free time.\nShe can't read difficult books.\nCan you ride a bike?\nYes, I can. / No, I can't.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "تدريب الوحدة 7 — Hobbies",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nHow old is Tala? / كم عمر تالا؟,Nine / تسع,Ten / عشر,Eleven / إحدى عشرة,Twelve / اثنتا عشرة,2\nWhat is Tala's favourite hobby? / ما هواية تالا المفضلة؟,Painting / الرسم,Reading / القراءة,Swimming / السباحة,Cooking / الطبخ,2\nWhen did she start reading? / متى بدأت القراءة؟,When she was four / عندما كان عمرها أربع سنوات,When she was six / عندما كان عمرها ست سنوات,When she was ten / عندما كان عمرها عشر سنوات,Last year / العام الماضي,2\nHow often does she go to the library? / كم مرة تذهب إلى المكتبة؟,Every day / كل يوم,Every month / كل شهر,Every week / كل أسبوع,Every year / كل سنة,3\nWhich sentence is correct? / أي جملة صحيحة؟,She can reads adventure stories. / هي تستطيع قراءة قصص المغامرات.,She can read adventure stories. / هي تستطيع قراءة قصص المغامرات.,She can reading adventure stories. / هي تستطيع قراءة قصص المغامرات.,She cans read adventure stories. / هي تستطيع قراءة قصص المغامرات.,2",
+      "extraDict": "hobby=هواية\nfree time=وقت الفراغ\nreading=القراءة\npainting=الرسم\ndrawing=الرسم بالقلم\ndancing=الرقص\ncooking=الطبخ\nplaying chess=لعب الشطرنج",
+      "scrambledWordCount": 5,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "hobby",
+          "ar": "هواية",
+          "approved": true
+        },
+        {
+          "en": "free time",
+          "ar": "وقت الفراغ",
+          "approved": true
+        },
+        {
+          "en": "reading",
+          "ar": "القراءة",
+          "approved": true
+        },
+        {
+          "en": "painting",
+          "ar": "الرسم",
+          "approved": true
+        },
+        {
+          "en": "drawing",
+          "ar": "الرسم بالقلم",
+          "approved": true
+        },
+        {
+          "en": "dancing",
+          "ar": "الرقص",
+          "approved": true
+        },
+        {
+          "en": "cooking",
+          "ar": "الطبخ",
+          "approved": true
+        },
+        {
+          "en": "playing chess",
+          "ar": "لعب الشطرنج",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_wb_08",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 8: Inventions | الاختراعات",
+      "note": "تدريب إضافي من كتاب الأنشطة على الوحدة 8. راجع المفردات والقاعدة ثم حلّ الاختبار.",
+      "text": "In the past, the first umbrellas were used to provide shade from the sun, not the rain. No one knows who invented them. The Chinese probably made this invention over 4,000 years ago.",
+      "translation": "في الماضي، كانت المظلات الأولى تُستخدم لتوفير الظل من الشمس، وليس من المطر. لا أحد يعرف من اخترعها. من المحتمل أن الصينيين صنعوا هذا الاختراع قبل أكثر من 4000 سنة.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 8 — Past Simple",
+      "grammarImage": "",
+      "grammarNote": "نستخدم الماضي البسيط للأحداث التي انتهت في الماضي.\nالأفعال المنتظمة: invent → invented / use → used / start → started\nالأفعال الشاذة: make → made / see → saw / know → knew\n\nالنفي: didn't + الفعل الأساسي.\nالسؤال: Did + الفاعل + الفعل الأساسي؟\n\nأمثلة:\nThe Chinese made umbrellas long ago.\nMen didn't use umbrellas at first.\nWhen did people start using umbrellas?",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "تدريب الوحدة 8 — Inventions",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat were the first umbrellas used for? / فيم استُخدمت المظلات الأولى؟,For rain / للمطر,For shade from the sun / للظل من الشمس,For snow / للثلج,For wind / للرياح,2\nWho probably made the first umbrellas? / من المحتمل أن يكون قد صنع المظلات الأولى؟,The Chinese / الصينيون,The British / البريطانيون,The Canadians / الكنديون,The Australians / الأستراليون,1\nWho used umbrellas in ancient Egypt and Greece? / من استخدم المظلات في مصر واليونان القديمتين؟,Children / الأطفال,Kings and rich people / الملوك والأثرياء,Farmers / المزارعون,Students / الطلاب,2\nWhen did people start using umbrellas in the rain? / متى بدأ الناس استخدام المظلات في المطر؟,In the 8th century / في القرن الثامن,In the 18th century / في القرن الثامن عشر,In the 20th century / في القرن العشرين,Last year / العام الماضي,2\nWhat do people use to make umbrellas now? / ماذا يستخدم الناس لصنع المظلات الآن؟,Tree leaves / أوراق الأشجار,Animal skins / جلود الحيوانات,Cloth / قماش,Paper / ورق,3",
+      "extraDict": "invention=اختراع\ninventor=مخترع\ninvent=يخترع\numbrella=مظلة\nshade=ظل\nrain=مطر\nancient=قديم\nking=ملك",
+      "scrambledWordCount": 5,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "invention",
+          "ar": "اختراع",
+          "approved": true
+        },
+        {
+          "en": "inventor",
+          "ar": "مخترع",
+          "approved": true
+        },
+        {
+          "en": "invent",
+          "ar": "يخترع",
+          "approved": true
+        },
+        {
+          "en": "umbrella",
+          "ar": "مظلة",
+          "approved": true
+        },
+        {
+          "en": "shade",
+          "ar": "ظل",
+          "approved": true
+        },
+        {
+          "en": "rain",
+          "ar": "مطر",
+          "approved": true
+        },
+        {
+          "en": "ancient",
+          "ar": "قديم",
+          "approved": true
+        },
+        {
+          "en": "king",
+          "ar": "ملك",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_wb_09",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 9: Music | الموسيقى",
+      "note": "تدريب إضافي من كتاب الأنشطة على الوحدة 9. راجع المفردات والقاعدة ثم حلّ الاختبار.",
+      "text": "My friends and I are in a band called MJ. We are going to play music next week in a concert at the Smile Theatre. We are excited.",
+      "translation": "أنا وأصدقائي في فرقة تُسمى MJ. سنعزف الموسيقى الأسبوع القادم في حفل في مسرح سمايل. نحن متحمسون.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 9 — be going to",
+      "grammarImage": "",
+      "grammarNote": "نستخدم be going to للحديث عن خطط مستقبلية.\nI am going to play the guitar.\nShe is going to sing.\nThey are going to have a concert.\n\nالنفي: am / is / are + not + going to + الفعل.\nShe isn't going to sing.\n\nالسؤال: Are you going to play the drums?",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "تدريب الوحدة 9 — Music",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat is the band called? / ما اسم الفرقة؟,MJ / إم جي,AB / إيه بي,The Stars / النجوم,Music Club / نادي الموسيقى,1\nWhere are they going to play? / أين سيعزفون؟,At school / في المدرسة,At the Smile Theatre / في مسرح سمايل,In the park / في الحديقة,At the library / في المكتبة,2\nWho is going to sing? / من ستغني؟,Lily / ليلي,Maha / مها,Dana / دانا,Naya / نايا,1\nWhat is the narrator going to play? / على ماذا سيعزف الراوي؟,The piano / البيانو,The drums / الطبول,The guitar / الغيتار,The flute / الناي,3\nWhat did Maha do? / ماذا فعلت مها؟,She wrote the song / كتبت الأغنية,She composed the music / ألّفت الموسيقى,She played the drums / عزفت الطبول,She sang / غنّت,2",
+      "extraDict": "music=موسيقى\nband=فرقة موسيقية\nconcert=حفل موسيقي\ntheatre=مسرح\nvoice=صوت\nsing=يغني\nguitar=غيتار\npiano=بيانو",
+      "scrambledWordCount": 5,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "music",
+          "ar": "موسيقى",
+          "approved": true
+        },
+        {
+          "en": "band",
+          "ar": "فرقة موسيقية",
+          "approved": true
+        },
+        {
+          "en": "concert",
+          "ar": "حفل موسيقي",
+          "approved": true
+        },
+        {
+          "en": "theatre",
+          "ar": "مسرح",
+          "approved": true
+        },
+        {
+          "en": "voice",
+          "ar": "صوت",
+          "approved": true
+        },
+        {
+          "en": "sing",
+          "ar": "يغني",
+          "approved": true
+        },
+        {
+          "en": "guitar",
+          "ar": "غيتار",
+          "approved": true
+        },
+        {
+          "en": "piano",
+          "ar": "بيانو",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_wb_10",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 10: Technology | التكنولوجيا",
+      "note": "تدريب إضافي من كتاب الأنشطة على الوحدة 10. راجع المفردات والقاعدة ثم حلّ الاختبار.",
+      "text": "Computers can do calculations, store information and play music. You can use a computer to write or play games. The first computers were very big; they were the size of a room.",
+      "translation": "تستطيع الحواسيب إجراء العمليات الحسابية وتخزين المعلومات وتشغيل الموسيقى. يمكنك استخدام الحاسوب للكتابة أو لعب الألعاب. كانت الحواسيب الأولى كبيرة جداً؛ كانت بحجم غرفة.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 10 — Imperatives and Technology Verbs",
+      "grammarImage": "",
+      "grammarNote": "نستخدم صيغة الأمر لإعطاء تعليمات.\nTurn on the computer.\nClick on the icon.\nSend the email.\nDon't write quickly.\n\nأفعال التكنولوجيا:\nturn on / turn off / click / type / download / save / connect / send / print / surf",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "تدريب الوحدة 10 — Technology",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat can computers do? / ماذا تستطيع الحواسيب أن تفعل؟,Only one thing / شيئاً واحداً فقط,Many things / أشياء كثيرة,Maths only / الرياضيات فقط,Nothing / لا شيء,2\nWhat were the first computers like? / كيف كانت الحواسيب الأولى؟,Very small / صغيرة جداً,Very big / كبيرة جداً,Very cheap / رخيصة جداً,Very light / خفيفة جداً,2\nWhy didn't people have computers at home? / لماذا لم يكن الناس يملكون حواسيب في المنازل؟,They were very big / كانت كبيرة جداً,They were too cheap / كانت رخيصة جداً,They were not useful / لم تكن مفيدة,They were dangerous / كانت خطيرة,1\nWhat can people use smartphones for? / فيم يمكن للناس استخدام الهواتف الذكية؟,\"Games, email and the Internet / الألعاب والبريد والإنترنت\",Cooking only / الطبخ فقط,Driving only / القيادة فقط,Farming only / الزراعة فقط,1\nWhich sentence is correct? / أي جملة صحيحة؟,Today computers are smaller and cheaper. / اليوم الحواسيب أصغر وأرخص.,Today computers are bigger and more expensive. / اليوم الحواسيب أكبر وأغلى.,Today computers are the same as before. / اليوم الحواسيب مثل السابق.,Today computers are not useful. / اليوم الحواسيب غير مفيدة.,1",
+      "extraDict": "computer=حاسوب\ntechnology=تكنولوجيا\nsmartphone=هاتف ذكي\ntablet=جهاز لوحي\ndesktop=حاسوب مكتبي\nlaptop=حاسوب محمول\nwebcam=كاميرا ويب\nrouter=موجّه إنترنت",
+      "scrambledWordCount": 5,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "computer",
+          "ar": "حاسوب",
+          "approved": true
+        },
+        {
+          "en": "technology",
+          "ar": "تكنولوجيا",
+          "approved": true
+        },
+        {
+          "en": "smartphone",
+          "ar": "هاتف ذكي",
+          "approved": true
+        },
+        {
+          "en": "tablet",
+          "ar": "جهاز لوحي",
+          "approved": true
+        },
+        {
+          "en": "desktop",
+          "ar": "حاسوب مكتبي",
+          "approved": true
+        },
+        {
+          "en": "laptop",
+          "ar": "حاسوب محمول",
+          "approved": true
+        },
+        {
+          "en": "webcam",
+          "ar": "كاميرا ويب",
+          "approved": true
+        },
+        {
+          "en": "router",
+          "ar": "موجّه إنترنت",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_wb_11",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 11: Nature | الطبيعة",
+      "note": "تدريب إضافي من كتاب الأنشطة على الوحدة 11. راجع المفردات والقاعدة ثم حلّ الاختبار.",
+      "text": "The natural environment consists mainly of air, water and plants. It includes everything we see around us: trees, flowers, animals and birds. The environment provides us with the air we breathe, the water we drink and the food we eat.",
+      "translation": "تتكوّن البيئة الطبيعية بشكل رئيسي من الهواء والماء والنباتات. وتشمل كل ما نراه حولنا: الأشجار والأزهار والحيوانات والطيور. توفّر لنا البيئة الهواء الذي نتنفسه والماء الذي نشربه والطعام الذي نأكله.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 11 — must / mustn't",
+      "grammarImage": "",
+      "grammarNote": "نستخدم must للتعبير عن شيء يجب فعله.\nWe must keep nature clean.\n\nنستخدم mustn't للتعبير عن شيء ممنوع.\nWe mustn't throw rubbish on the ground.\n\nأمثلة:\nWe must plant trees.\nWe mustn't cut down trees.\nI must water plants.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "تدريب الوحدة 11 — Nature",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat does the environment consist of? / من ماذا تتكوّن البيئة؟,\"Air, water and plants / الهواء والماء والنباتات\",Cars and roads / السيارات والطرقات,Books and pens / الكتب والأقلام,Houses and shops / المنازل والمتاجر,1\nWhat does the environment provide us with? / ماذا توفّر لنا البيئة؟,\"Air, water and food / الهواء والماء والطعام\",Money and clothes / المال والملابس,Toys and games / الألعاب,Cars and buses / السيارات والحافلات,1\nWhat must we do with rubbish? / ماذا يجب أن نفعل بالنفايات؟,Throw it on the ground / نرميها على الأرض,Put it in the bins / نضعها في سلات المهملات,Burn it / نحرقها,Leave it in the street / نتركها في الشارع,2\nWhat mustn't we do? / ماذا لا يجب أن نفعل؟,Plant trees / نزرع الأشجار,Water plants / نسقي النباتات,Cut down trees / نقطع الأشجار,Keep nature clean / نحافظ على نظافة الطبيعة,3\nWhich sentence is correct? / أي جملة صحيحة؟,We must keep nature clean. / يجب أن نحافظ على نظافة الطبيعة.,We must to keep nature clean. / يجب أن نحافظ على نظافة الطبيعة.,We mustn't keep nature clean. / لا يجب أن نحافظ على نظافة الطبيعة.,We must keeping nature clean. / يجب أن نحافظ على نظافة الطبيعة.,1",
+      "extraDict": "nature=الطبيعة\nenvironment=البيئة\nair=هواء\nwater=ماء\nplants=نباتات\ntrees=أشجار\nflowers=أزهار\nanimals=حيوانات",
+      "scrambledWordCount": 5,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "nature",
+          "ar": "الطبيعة",
+          "approved": true
+        },
+        {
+          "en": "environment",
+          "ar": "البيئة",
+          "approved": true
+        },
+        {
+          "en": "air",
+          "ar": "هواء",
+          "approved": true
+        },
+        {
+          "en": "water",
+          "ar": "ماء",
+          "approved": true
+        },
+        {
+          "en": "plants",
+          "ar": "نباتات",
+          "approved": true
+        },
+        {
+          "en": "trees",
+          "ar": "أشجار",
+          "approved": true
+        },
+        {
+          "en": "flowers",
+          "ar": "أزهار",
+          "approved": true
+        },
+        {
+          "en": "animals",
+          "ar": "حيوانات",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_wb_12",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 12: Jobs | الوظائف",
+      "note": "تدريب إضافي من كتاب الأنشطة على الوحدة 12. راجع المفردات والقاعدة ثم حلّ الاختبار.",
+      "text": "Sami doesn't like visiting the dentist. But last week he had a bad toothache, so his mum phoned the dentist and made an appointment. He was frightened, but the dentist was kind and gentle.",
+      "translation": "لا يحب سامي زيارة طبيب الأسنان. لكن الأسبوع الماضي كان يعاني من ألم شديد في الأسنان، فاتصلت أمه بطبيب الأسنان وحجزت موعداً. كان خائفاً، لكن طبيب الأسنان كان لطيفاً وحنوناً.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 12 — Question Words and Prepositions",
+      "grammarImage": "",
+      "grammarNote": "أدوات السؤال:\nWhat / Where / When / Who / Why / How / How often\n\nأمثلة:\nWhat is her job?\nWhere does she work?\nWhen does she go on holiday?\nWhy is she happy? Because she likes her job.\nHow does she go to work? By bus.\n\nحروف الجر: in a clinic, on a farm, at school.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "تدريب الوحدة 12 — Jobs",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhy did Sami visit the dentist? / لماذا زار سامي طبيب الأسنان؟,He had a toothache / كان يعاني من ألم أسنان,He wanted a check-up / أراد فحصاً,He lost his toothbrush / فقد فرشاة أسنانه,He was hungry / كان جائعاً,1\nWhat did the dentist find? / ماذا وجد طبيب الأسنان؟,A cavity / تسوساً,A toothbrush / فرشاة أسنان,A book / كتاباً,A toy / لعبة,1\nWhat did the dentist fill the tooth with? / بماذا حشا الطبيب السن؟,White cement / إسمنت أبيض,Chocolate / شوكولاتة,Paper / ورق,Water / ماء,1\nHow did Sami feel on his way home? / كيف شعر سامي في طريق عودته؟,Sad / حزين,Angry / غاضب,Happy / سعيد,Tired / متعب,3\nWho works in a clinic and treats sick animals? / من يعمل في عيادة ويعالج الحيوانات المريضة؟,A dentist / طبيب أسنان,A vet / طبيب بيطري,A farmer / مزارع,A pilot / طيار,2",
+      "extraDict": "job=وظيفة\ndoctor=طبيب\nnurse=ممرض / ممرضة\ndentist=طبيب أسنان\npilot=طيار\nfarmer=مزارع\nengineer=مهندس\ncook=طاهٍ",
+      "scrambledWordCount": 5,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "job",
+          "ar": "وظيفة",
+          "approved": true
+        },
+        {
+          "en": "doctor",
+          "ar": "طبيب",
+          "approved": true
+        },
+        {
+          "en": "nurse",
+          "ar": "ممرض / ممرضة",
+          "approved": true
+        },
+        {
+          "en": "dentist",
+          "ar": "طبيب أسنان",
+          "approved": true
+        },
+        {
+          "en": "pilot",
+          "ar": "طيار",
+          "approved": true
+        },
+        {
+          "en": "farmer",
+          "ar": "مزارع",
+          "approved": true
+        },
+        {
+          "en": "engineer",
+          "ar": "مهندس",
+          "approved": true
+        },
+        {
+          "en": "cook",
+          "ar": "طاهٍ",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_wb_13",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 13: Houses | المنازل",
+      "note": "تدريب إضافي من كتاب الأنشطة على الوحدة 13. راجع المفردات والقاعدة ثم حلّ الاختبار.",
+      "text": "Dear Noah, How are you? I am excited because next month we are going to move to our new flat in a skyscraper. The new flat is higher and cooler than our house.",
+      "translation": "عزيزي نوح، كيف حالك؟ أنا متحمس لأننا سننتقل الشهر القادم إلى شقتنا الجديدة في ناطحة سحاب. الشقة الجديدة أعلى وأبرد من منزلنا. وهي أيضاً أكثر حداثة وراحة.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 13 — Comparative and Superlative Adjectives",
+      "grammarImage": "",
+      "grammarNote": "المقارنة بين شيئين: صفة + er + than / more + صفة + than\nThis house is higher than that one.\nThe flat is more modern than the house.\n\nالتفضيل: the + صفة + est / the most + صفة\nThe villa is the biggest.\nThe villa is the most expensive.\n\nصفات شاذة: good → better → the best / bad → worse → the worst.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "تدريب الوحدة 13 — Houses",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhere is Leo's family going to move? / إلى أين ستنتقل عائلة ليو؟,To a house in the country / إلى منزل في الريف,To a flat in a skyscraper / إلى شقة في ناطحة سحاب,To a cottage / إلى كوخ,To a school / إلى مدرسة,2\nHow is the new flat? / كيف الشقة الجديدة؟,\"Higher, cooler, more modern and more comfortable / أعلى وأبرد وأكثر حداثة وراحة\",Smaller and older / أصغر وأقدم,Colder and more expensive / أبرد وأغلى,The same as the old house / مثل المنزل القديم,1\nHow many storeys does the old house have? / كم طابقاً في المنزل القديم؟,One / طابق واحد,Two / طابقان,Three / ثلاثة,Four / أربعة,2\nWhere are they going to stay this month? / أين سيقيمون هذا الشهر؟,At grandfather's villa / في فيلا الجد,In a hotel / في فندق,In the new flat / في الشقة الجديدة,At school / في المدرسة,1\nWhich is the biggest and the most expensive? / ما الأكبر والأغلى؟,The old house / المنزل القديم,The new flat / الشقة الجديدة,The villa / الفيلا,The cottage / الكوخ,3",
+      "extraDict": "house=منزل\nflat=شقة\nvilla=فيلا\ncottage=كوخ\nskyscraper=ناطحة سحاب\nstorey=طابق\nmodern=حديث\ncomfortable=مريح",
+      "scrambledWordCount": 5,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "house",
+          "ar": "منزل",
+          "approved": true
+        },
+        {
+          "en": "flat",
+          "ar": "شقة",
+          "approved": true
+        },
+        {
+          "en": "villa",
+          "ar": "فيلا",
+          "approved": true
+        },
+        {
+          "en": "cottage",
+          "ar": "كوخ",
+          "approved": true
+        },
+        {
+          "en": "skyscraper",
+          "ar": "ناطحة سحاب",
+          "approved": true
+        },
+        {
+          "en": "storey",
+          "ar": "طابق",
+          "approved": true
+        },
+        {
+          "en": "modern",
+          "ar": "حديث",
+          "approved": true
+        },
+        {
+          "en": "comfortable",
+          "ar": "مريح",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_wb_14",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 14: At the Sports Centre | في المركز الرياضي",
+      "note": "تدريب إضافي من كتاب الأنشطة على الوحدة 14. راجع المفردات والقاعدة ثم حلّ الاختبار.",
+      "text": "Yesterday, we had a sports competition at school. We played basketball, football and tennis, and we went running. I played football for our school team.",
+      "translation": "أمس، كان لدينا مسابقة رياضية في المدرسة. لعبنا كرة السلة وكرة القدم والتنس، وذهبنا للجري. لعبت كرة القدم مع فريق مدرستنا.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 14 — Past Continuous and Past Simple",
+      "grammarImage": "",
+      "grammarNote": "الماضي المستمر: was / were + الفعل + ing\nلوصف فعل كان مستمراً في الماضي.\nI was playing football.\nThey were cheering.\n\nنستخدم when مع الماضي البسيط لحدث قطعه:\nI was trying to score when the referee ended the match.\n\nأمثلة:\nWe were playing well when it started to rain.\nShe was training yesterday morning.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "تدريب الوحدة 14 — At the Sports Centre",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat competition did they have at school? / ما المسابقة التي أقيمت في المدرسة؟,A music competition / مسابقة موسيقية,A sports competition / مسابقة رياضية,A reading competition / مسابقة قراءة,A cooking competition / مسابقة طبخ,2\nWhat sport did the narrator play? / ما الرياضة التي لعبها الراوي؟,Basketball / كرة السلة,Tennis / التنس,Football / كرة القدم,Baseball / البيسبول,3\nWhat was the narrator doing when the band started? / ماذا كان الراوي يفعل عندما بدأت الفرقة؟,Standing on the football pitch / كان يقف في ملعب كرة القدم,Running / كان يركض,Scoring a goal / كان يسجل هدفاً,Cheering / كان يشجّع,1\nWhat happened when they were playing well? / ماذا حدث عندما كانوا يلعبون جيداً؟,It started to rain / بدأ المطر,The match ended / انتهت المباراة,They scored / سجّلوا,The band stopped / توقفت الفرقة,1\nWhat was the final score? / ما النتيجة النهائية؟,1-0 / 1-0,2-0 / 2-0,2-1 / 2-1,3-0 / 3-0,2",
+      "extraDict": "sports centre=مركز رياضي\ncompetition=مسابقة\nmatch=مباراة\nfootball=كرة القدم\nbasketball=كرة السلة\ntennis=التنس\nbaseball=البيسبول\nbadminton=الريشة الطائرة",
+      "scrambledWordCount": 5,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "sports centre",
+          "ar": "مركز رياضي",
+          "approved": true
+        },
+        {
+          "en": "competition",
+          "ar": "مسابقة",
+          "approved": true
+        },
+        {
+          "en": "match",
+          "ar": "مباراة",
+          "approved": true
+        },
+        {
+          "en": "football",
+          "ar": "كرة القدم",
+          "approved": true
+        },
+        {
+          "en": "basketball",
+          "ar": "كرة السلة",
+          "approved": true
+        },
+        {
+          "en": "tennis",
+          "ar": "التنس",
+          "approved": true
+        },
+        {
+          "en": "baseball",
+          "ar": "البيسبول",
+          "approved": true
+        },
+        {
+          "en": "badminton",
+          "ar": "الريشة الطائرة",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_wb_15",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 15: Sports Equipment | الأدوات الرياضية",
+      "note": "تدريب إضافي من كتاب الأنشطة على الوحدة 15. راجع المفردات والقاعدة ثم حلّ الاختبار.",
+      "text": "Yesterday, I went to a volleyball match. My friend Sami was in the red team and the other team was in blue. The teams walked quietly to the court.",
+      "translation": "أمس، ذهبت إلى مباراة كرة طائرة. كان صديقي سامي في الفريق الأحمر وكان الفريق الآخر بالأزرق. سار الفريقان بهدوء إلى الملعب.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 15 — Possessive Pronouns and Adverbs of Manner",
+      "grammarImage": "",
+      "grammarNote": "ضمائر الملكية: mine, yours, his, hers, its, ours, theirs\nWhose bat is this? It is hers.\nThese gloves are yours.\n\nأحوال الكيفية: صفة + ly\nquiet → quietly / loud → loudly / quick → quickly / slow → slowly\n\nأمثلة:\nThe teams walked quietly.\nThey ran quickly.\nThey smiled happily.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "تدريب الوحدة 15 — Sports Equipment",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhere did the narrator go yesterday? / إلى أين ذهب الراوي أمس؟,To a football match / إلى مباراة كرة قدم,To a volleyball match / إلى مباراة كرة طائرة,To a basketball match / إلى مباراة كرة سلة,To school / إلى المدرسة,2\nWhat colour was Sami's team? / ما لون فريق سامي؟,Blue / أزرق,Red / أحمر,Green / أخضر,White / أبيض,2\nHow did the teams walk to the court? / كيف سار الفريقان إلى الملعب؟,Quietly / بهدوء,Loudly / بصوت عالٍ,Quickly / بسرعة,Sadly / بحزن,1\nHow did the red team play? / كيف لعب الفريق الأحمر؟,Badly / بشكل سيئ,Slowly / ببطء,Very well / جيداً جداً,Quietly / بهدوء,3\nHow did the blue team go home? / كيف ذهب الفريق الأزرق إلى المنزل؟,Happily / بسعادة,Sadly / بحزن,Quickly / بسرعة,Loudly / بصوت عالٍ,2",
+      "extraDict": "sports equipment=أدوات رياضية\nracket=مضرب\nbat=مضرب بيسبول\nball=كرة\ntrophy=كأس\nwhistle=صافرة\nvolleyball=كرة طائرة\ncourt=ملعب",
+      "scrambledWordCount": 5,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "sports equipment",
+          "ar": "أدوات رياضية",
+          "approved": true
+        },
+        {
+          "en": "racket",
+          "ar": "مضرب",
+          "approved": true
+        },
+        {
+          "en": "bat",
+          "ar": "مضرب بيسبول",
+          "approved": true
+        },
+        {
+          "en": "ball",
+          "ar": "كرة",
+          "approved": true
+        },
+        {
+          "en": "trophy",
+          "ar": "كأس",
+          "approved": true
+        },
+        {
+          "en": "whistle",
+          "ar": "صافرة",
+          "approved": true
+        },
+        {
+          "en": "volleyball",
+          "ar": "كرة طائرة",
+          "approved": true
+        },
+        {
+          "en": "court",
+          "ar": "ملعب",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_wb_16",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 16: Food and Drinks | الطعام والشراب",
+      "note": "تدريب إضافي من كتاب الأنشطة على الوحدة 16. راجع المفردات والقاعدة ثم حلّ الاختبار.",
+      "text": "Joe is hungry and Alex suggests making pizza. First, they roll out the dough into a round shape. After that, they spread some tomato sauce and grated cheese on it.",
+      "translation": "جو جائع واقترح أليكس إعداد البيتزا. أولاً، يفردان العجينة على شكل دائري. بعد ذلك، يدهنانها ببعض صلصة الطماطم والجبن المبشور.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 16 — some / any, How much / How many",
+      "grammarImage": "",
+      "grammarNote": "some: في الجمل المثبتة مع الجمع أو غير المعدود.\nany: في النفي والسؤال.\n\nHow much + اسم غير معدود (sugar, milk, cheese)\nHow many + اسم جمع معدود (eggs, apples, peppers)\n\nأمثلة:\nThere is some butter in the fridge.\nThere isn't any coffee left.\nHow many apples do you need?\nHow much milk do you drink?",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "تدريب الوحدة 16 — Food and Drinks",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat are Joe and Alex making? / ماذا يعدّ جو وأليكس؟,Pasta / معكرونة,Pizza / بيتزا,Cake / كعكة,Soup / حساء,2\nWhat do they do first? / ماذا يفعلان أولاً؟,Roll out the dough / يفردان العجين,Bake the pizza / يخبزان البيتزا,Add peppers / يضيفان الفلفل,Spread cheese / يدهنان الجبن,1\nWhat do they add after the sauce and cheese? / ماذا يضيفان بعد الصلصة والجبن؟,\"Mushrooms, olives and peppers / الفطر والزيتون والفلفل\",Sugar and milk / السكر والحليب,Eggs and butter / البيض والزبدة,Rice and meat / الأرز واللحم,1\nHow long do they bake the pizza? / كم مدة خبز البيتزا؟,Five minutes / خمس دقائق,Ten minutes / عشر دقائق,About fifteen minutes / حوالي خمس عشرة دقيقة,One hour / ساعة,3\nHow many peppers are there? / كم عدد الفلفل الموجود؟,One / واحد,Two / اثنان,Three / ثلاثة,Four / أربعة,2",
+      "extraDict": "food=طعام\ndrink=شراب\npizza=بيتزا\ndough=عجين\ntomato sauce=صلصة طماطم\ncheese=جبن\nmushrooms=فطر\nolives=زيتون",
+      "scrambledWordCount": 5,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "food",
+          "ar": "طعام",
+          "approved": true
+        },
+        {
+          "en": "drink",
+          "ar": "شراب",
+          "approved": true
+        },
+        {
+          "en": "pizza",
+          "ar": "بيتزا",
+          "approved": true
+        },
+        {
+          "en": "dough",
+          "ar": "عجين",
+          "approved": true
+        },
+        {
+          "en": "tomato sauce",
+          "ar": "صلصة طماطم",
+          "approved": true
+        },
+        {
+          "en": "cheese",
+          "ar": "جبن",
+          "approved": true
+        },
+        {
+          "en": "mushrooms",
+          "ar": "فطر",
+          "approved": true
+        },
+        {
+          "en": "olives",
+          "ar": "زيتون",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_wb_17",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 17: Farming | الزراعة",
+      "note": "تدريب إضافي من كتاب الأنشطة على الوحدة 17. راجع المفردات والقاعدة ثم حلّ الاختبار.",
+      "text": "Farming is very important because almost everything we need to live comes from a farm. Farmers help society to have a strong food system and produce different products. There are two main types of farming: crops and animals.",
+      "translation": "الزراعة مهمة جداً لأن تقريباً كل ما نحتاجه للعيش يأتي من مزرعة. يساعد المزارعون المجتمع على امتلاك نظام غذائي قوي وإنتاج منتجات مختلفة. هناك نوعان رئيسيان من الزراعة: المحاصيل والحيوانات.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 17 — in order to / to",
+      "grammarImage": "",
+      "grammarNote": "نستخدم in order to / to للتعبير عن الهدف.\nFarmers plant seeds in order to grow crops.\nBees sip nectar to make honey.\nPeople go to the sea to swim.\n\nأمثلة:\nPlants need water to live.\nAnts work together to collect food.\nFarmers dig holes to put the seeds.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "تدريب الوحدة 17 — Farming",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhy is farming important? / لماذا الزراعة مهمة؟,Because almost everything we need comes from a farm / لأن تقريباً كل ما نحتاجه يأتي من مزرعة,Because it is easy / لأنها سهلة,Because it is a hobby / لأنها هواية,Because it is new / لأنها جديدة,1\nWhat are the two main types of farming? / ما نوعا الزراعة الرئيسيان؟,Crops and animals / المحاصيل والحيوانات,Cars and houses / السيارات والمنازل,Books and pens / الكتب والأقلام,Music and art / الموسيقى والفن,1\nWhy do farmers plant seeds? / لماذا يزرع المزارعون البذور؟,To grow crops for food / لزراعة المحاصيل للطعام,To build houses / لبناء المنازل,To make cars / لصنع السيارات,To play games / للعب,1\nWhat do some farms have? / ماذا يوجد في بعض المزارع؟,Only crops / محاصيل فقط,Only animals / حيوانات فقط,Both crops and animals / محاصيل وحيوانات معاً,Only machines / آلات فقط,3\nWhat do farmers need to be good at today? / فيم يحتاج المزارعون اليوم أن يكونوا جيدين؟,Farming and business / الزراعة والأعمال,Music and art / الموسيقى والفن,Driving and flying / القيادة والطيران,Cooking and cleaning / الطبخ والتنظيف,1",
+      "extraDict": "farming=الزراعة\nfarm=مزرعة\nfarmer=مزارع\ncrops=محاصيل\nseeds=بذور\nanimals=حيوانات\ncows=أبقار\nchickens=دجاج",
+      "scrambledWordCount": 5,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "farming",
+          "ar": "الزراعة",
+          "approved": true
+        },
+        {
+          "en": "farm",
+          "ar": "مزرعة",
+          "approved": true
+        },
+        {
+          "en": "farmer",
+          "ar": "مزارع",
+          "approved": true
+        },
+        {
+          "en": "crops",
+          "ar": "محاصيل",
+          "approved": true
+        },
+        {
+          "en": "seeds",
+          "ar": "بذور",
+          "approved": true
+        },
+        {
+          "en": "animals",
+          "ar": "حيوانات",
+          "approved": true
+        },
+        {
+          "en": "cows",
+          "ar": "أبقار",
+          "approved": true
+        },
+        {
+          "en": "chickens",
+          "ar": "دجاج",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_wb_18",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 18: At the Airport | في المطار",
+      "note": "تدريب إضافي من كتاب الأنشطة على الوحدة 18. راجع المفردات والقاعدة ثم حلّ الاختبار.",
+      "text": "Last week, my family and I were at the airport. We were at the check-in when someone came to us. He asked, \"Did anybody see my bag?\" Everybody looked at him, but no one said anything.",
+      "translation": "الأسبوع الماضي، كنت أنا وعائلتي في المطار. كنا عند تسجيل الوصول عندما جاء شخص نحونا. سأل: \"هل رأى أي شخص حقيبتي؟\" نظر الجميع إليه، لكن لا أحد قال شيئاً.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 18 — Indefinite Pronouns",
+      "grammarImage": "",
+      "grammarNote": "somebody / someone: شخص ما (في المثبت)\nanybody / anyone: أي شخص (في النفي والسؤال)\nnobody / no one: لا أحد\neverybody / everyone: الجميع\nsomething / anything / nothing / everything للأشياء.\n\nأمثلة:\nSomebody lost his bag.\nDid anybody see the bag?\nNobody took the luggage.\nEverybody was at the airport.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "تدريب الوحدة 18 — At the Airport",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhere was the family last week? / أين كانت العائلة الأسبوع الماضي؟,At school / في المدرسة,At the airport / في المطار,At the hospital / في المستشفى,At the market / في السوق,2\nWhat did someone ask? / ماذا سأل شخص ما؟,Did anybody see my bag? / هل رأى أي شخص حقيبتي؟,Where is the gate? / أين البوابة؟,How much is the ticket? / كم سعر التذكرة؟,Where is the pilot? / أين الطيار؟,1\nWho saw a bag in the airport hall? / من رأى حقيبة في صالة المطار؟,The pilot / الطيار,The narrator / الراوي,The flight attendant / مضيف الطيران,Nobody / لا أحد,2\nHow did the narrator feel? / كيف شعر الراوي؟,Sad / حزين,Angry / غاضب,Happy / سعيد,Tired / متعب,3\n\"Which word means 'every person'? / أي كلمة تعني \"\"كل شخص\"\"؟\",Nobody / لا أحد,Anybody / أي شخص,Everybody / الجميع,Somebody / شخص ما,3",
+      "extraDict": "airport=مطار\npilot=طيار\nflight attendant=مضيف طيران\nluggage=أمتعة\nseat=مقعد\npassport=جواز سفر\ncheck-in=تسجيل الوصول\nscale=ميزان",
+      "scrambledWordCount": 5,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "airport",
+          "ar": "مطار",
+          "approved": true
+        },
+        {
+          "en": "pilot",
+          "ar": "طيار",
+          "approved": true
+        },
+        {
+          "en": "flight attendant",
+          "ar": "مضيف طيران",
+          "approved": true
+        },
+        {
+          "en": "luggage",
+          "ar": "أمتعة",
+          "approved": true
+        },
+        {
+          "en": "seat",
+          "ar": "مقعد",
+          "approved": true
+        },
+        {
+          "en": "passport",
+          "ar": "جواز سفر",
+          "approved": true
+        },
+        {
+          "en": "check-in",
+          "ar": "تسجيل الوصول",
+          "approved": true
+        },
+        {
+          "en": "scale",
+          "ar": "ميزان",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_wb_19",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 19: Festivals | المهرجانات",
+      "note": "تدريب إضافي من كتاب الأنشطة على الوحدة 19. راجع المفردات والقاعدة ثم حلّ الاختبار.",
+      "text": "Tomorrow is Eid! I will get pocket money. I am excited!",
+      "translation": "غداً العيد! سأحصل على مصروف. أنا متحمس!",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 19 — Past Simple vs Present Simple (In the past / Nowadays)",
+      "grammarImage": "",
+      "grammarNote": "نتحدث عن الماضي البسيط مع: in the past, yesterday, last week.\nPeople travelled on animals in the past.\nWomen made Eid sweets together.\n\nنتحدث عن الحاضر مع: nowadays, today, every day.\nNowadays, people buy sweets from the shop.\nShe sends emails.\n\nلاحظ الفرق:\nIn the past, she sent letters. / Nowadays, she sends emails.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "تدريب الوحدة 19 — Festivals",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat is tomorrow? / ماذا غداً؟,A school day / يوم مدرسي,Eid / العيد,A holiday / عطلة,A birthday / عيد ميلاد,2\nHow do people know it is Eid nowadays? / كيف يعرف الناس أن العيد جاء في أيامنا هذه؟,From TV / من التلفاز,From the mosque / من المسجد,From the moon / من القمر,From school / من المدرسة,1\nHow did people know it was Eid in the past? / كيف عرف الناس أن العيد جاء في الماضي؟,From TV / من التلفاز,From the moon and the mosque / من القمر والمسجد,From the Internet / من الإنترنت,From the shop / من المتجر,2\nWhat did women do in the past? / ماذا كانت النساء تفعل في الماضي؟,They gathered to make Eid sweets / كنّ يتجمعن لصنع حلوى العيد,They bought sweets from the shop / كنّ يشترين الحلوى من المتجر,They watched TV / كنّ يشاهدن التلفاز,They travelled / كنّ يسافرن,1\nWhat did people do with clothes in the past? / ماذا كان الناس يفعلون بالملابس في الماضي؟,They bought them online / كانوا يشترونها عبر الإنترنت,Women sewed clothes for their children / كانت النساء يخيطن الملابس لأطفالهن,They threw them away / كانوا يرمونها,They borrowed them / كانوا يستعيرونها,2",
+      "extraDict": "festival=مهرجان\neid=العيد\ncelebrate=يحتفل\npocket money=مصروف\nsweets=حلوى\nclothes=ملابس\nmoon=قمر\nmosque=مسجد",
+      "scrambledWordCount": 5,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "festival",
+          "ar": "مهرجان",
+          "approved": true
+        },
+        {
+          "en": "Eid",
+          "ar": "العيد",
+          "approved": true
+        },
+        {
+          "en": "celebrate",
+          "ar": "يحتفل",
+          "approved": true
+        },
+        {
+          "en": "pocket money",
+          "ar": "مصروف",
+          "approved": true
+        },
+        {
+          "en": "sweets",
+          "ar": "حلوى",
+          "approved": true
+        },
+        {
+          "en": "clothes",
+          "ar": "ملابس",
+          "approved": true
+        },
+        {
+          "en": "moon",
+          "ar": "قمر",
+          "approved": true
+        },
+        {
+          "en": "mosque",
+          "ar": "مسجد",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_wb_20",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 20: Places Around the World | أماكن حول العالم",
+      "note": "تدريب إضافي من كتاب الأنشطة على الوحدة 20. راجع المفردات والقاعدة ثم حلّ الاختبار.",
+      "text": "Rayan and Maria are famous travellers. They like travelling very much. They are going to write a travel guidebook called Across the World.",
+      "translation": "رايان وماريا مسافران مشهوران. يحبان السفر كثيراً. سيكتبان دليل سفر يُسمى \"حول العالم\".",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 20 — will and be going to (Future)",
+      "grammarImage": "",
+      "grammarNote": "نستخدم will للحديث عن المستقبل أو قرار لحظي.\nThey will fly to Sydney.\nThey won't spend the whole week there.\n\nنستخدم be going to للخطط المستقبلية.\nThey are going to write a guidebook.\n\nأمثلة:\nTomorrow, we will visit the museum.\nShe is going to start a website.\nWhat will you do tomorrow?",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "تدريب الوحدة 20 — Places Around the World",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhy are Rayan and Maria famous? / لماذا رايان وماريا مشهوران؟,They have a lot of money / لديهما الكثير من المال,They travel around the world / يسافران حول العالم,They are teachers / هما معلمان,They are doctors / هما طبيبان,2\nWhat are they going to write? / ماذا سيكتبان؟,A story / قصة,A travel guidebook / دليل سفر,A song / أغنية,A letter / رسالة,2\nWhere did they win tickets to? / إلى أين فازا بتذاكر؟,Australia / أستراليا,Canada / كندا,Britain / بريطانيا,Syria / سوريا,1\nWhere will they fly tomorrow? / إلى أين سيطيران غداً؟,To London / إلى لندن,To Sydney / إلى سيدني,To Paris / إلى باريس,To Cairo / إلى القاهرة,2\nWhat will they visit? / ماذا سيزوران؟,The Opera House / دار الأوبرا,The school / المدرسة,The farm / المزرعة,The airport / المطار,1",
+      "extraDict": "travel=يسافر\ntraveller=مسافر\ntourist=سائح\ntravel guidebook=دليل سفر\ntickets=تذاكر\nflight=رحلة جوية\nhotel=فندق\nopera house=دار الأوبرا",
+      "scrambledWordCount": 5,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Matthew",
+        "lang": "en-GB",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "travel",
+          "ar": "يسافر",
+          "approved": true
+        },
+        {
+          "en": "traveller",
+          "ar": "مسافر",
+          "approved": true
+        },
+        {
+          "en": "tourist",
+          "ar": "سائح",
+          "approved": true
+        },
+        {
+          "en": "travel guidebook",
+          "ar": "دليل سفر",
+          "approved": true
+        },
+        {
+          "en": "tickets",
+          "ar": "تذاكر",
+          "approved": true
+        },
+        {
+          "en": "flight",
+          "ar": "رحلة جوية",
+          "approved": true
+        },
+        {
+          "en": "hotel",
+          "ar": "فندق",
+          "approved": true
+        },
+        {
+          "en": "Opera House",
+          "ar": "دار الأوبرا",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_1",
+      "lessonTitle": "الدرس الأول — الصف الخامس",
+      "note": "أهلاً بطلاب الصف الخامس الأبطال! استمعوا للنص جيداً، واضغطوا على أي كلمة لمعرفة لفظها وترجمتها، ثم حلوا الأنشطة والاختبار وأتموا المهام السبع جميعها.",
+      "text": "My name is Sami. I live in a big city with my family. Every morning, I wake up early, eat a healthy breakfast, and go to school by bus. My favorite subject is English because I love reading stories.",
+      "translation": "اسمي سامي. أعيش في مدينة كبيرة مع عائلتي. في كل صباح، أستيقظ مبكراً، وأتناول فطوراً صحياً، وأذهب إلى المدرسة بالحافلة. مادتي الدراسية المفضلة هي اللغة الإنجليزية لأنني أحب قراءة القصص.",
+      "youtubeUrl": "https://youtu.be/ljW-TzvGNMM?feature=shared",
+      "youtubeVideos": [
+        {
+          "title": "فيديو الدرس الأساسي",
+          "url": "https://youtu.be/ljW-TzvGNMM?feature=shared"
+        }
+      ],
+      "grammarTitle": "قاعدة الدرس",
+      "grammarImage": "",
+      "grammarNote": "",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الصف الخامس",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nHow does Sami go to school?,By bus,By car,On foot,By plane,1\nWhat is Sami's favorite subject?,Math,English,Science,Art,2",
+      "extraDict": "sami=سامي\nbus=حافلة",
+      "scrambledWordCount": 5,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "preset": "Joanna",
+        "lang": "en-GB",
+        "gender": "female",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.48,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "en": "City",
+          "ar": "مدينة",
+          "approved": true
+        },
+        {
+          "en": "Family",
+          "ar": "عائلة",
+          "approved": true
+        },
+        {
+          "en": "Morning",
+          "ar": "صباح",
+          "approved": true
+        },
+        {
+          "en": "Healthy",
+          "ar": "صحي",
+          "approved": true
+        },
+        {
+          "en": "Breakfast",
+          "ar": "فطور",
+          "approved": true
+        },
+        {
+          "en": "School",
+          "ar": "مدرسة",
+          "approved": true
+        },
+        {
+          "en": "Subject",
+          "ar": "مادة دراسية",
+          "approved": true
+        },
+        {
+          "en": "Stories",
+          "ar": "قصص",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "id": "lesson_5_1796060626029",
+      "lessonTitle": "الدرس 2",
+      "note": "السلام عليكم ورحمة الله وبركاته \nأهلا بطلاب الصف الخامس الأبطال معكم الدرس الثاني في يدسلسلة الدروس في اللغة الإنكليزية من كتاب الطالب صفحة 7",
+      "text": "Hello! My name is John. I am ten  years old and I am from Canada. I am  going to introduce my lovely family  to you. It is quite big and we are very  happy. My mother's name is Liza  and my father's name is Peter. My  mother has got black hair and she is  very kind. My father is tall and he is a  very funny person. My parents have  got two children. My baby sister  Laura and me. Laura is only one  year old. My father has got a sister.  Her name is Olivia. She is my aunt.  My mother has got a brother. His  name is Richard. He is my uncle. My  grandparents are Kevin and Carla.  We've got two pets, a cat called Lucy  and a dog called Puppy. He is my  favourite!",
+      "translation": "مرحبًا! اسمي جون. عمري عشر سنوات وأنا من كندا. سأقدّم لكم عائلتي المحبوبة. إنها كبيرة نوعًا ما ونحن سعداء جدًا. اسم والدتي ليزا واسم والدي بيتر. والدتي شعرها أسود وهي لطيفة جدًا. والدي طويل وهو شخص مضحك جدًا. لدى والديّ طفلان: أختي الصغيرة لورا وأنا. لورا عمرها سنة واحدة فقط. لدى والدي أخت. اسمها أوليفيا. هي خالتي. لدى والدتي أخ. اسمه ريتشارد. هو خالي. جدّي وجدّتي هما كيفن وكارلا. لدينا حيوانان أليفان: قطة اسمها لوسي وكلب اسمه بَبي. هو المفضّل عندي!",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الدرس",
+      "grammarImage": "",
+      "grammarNote": "",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الدرس",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "Question,Option1,Option2,Option3,Option4,Correct\n\"كم عمر جون؟ / How old is John?\",\"Ten years old / عشر سنوات\",\"Eight years old / ثماني سنوات\",\"Nine years old / تسع سنوات\",\"Eleven years old / إحدى عشرة سنة\",1\n\"من أين جون؟ / Where is John from?\",\"Canada / كندا\",\"America / أمريكا\",\"Britain / بريطانيا\",\"Australia / أستراليا\",1\n\"ما اسم والدة جون؟ / What is John's mother's name?\",\"Liza / ليزا\",\"Olivia / أوليفيا\",\"Laura / لورا\",\"Carla / كارلا\",1\n\"ما لون شعر والدة جون؟ / What color is John's mother's hair?\",\"Black / أسود\",\"Brown / بني\",\"Blonde / أشقر\",\"Red / أحمر\",1\n\"كيف يوصف والد جون؟ / How is John's father described?\",\"Tall and funny / طويل ومضحك\",\"Short and serious / قصير وجاد\",\"Tall and serious / طويل وجاد\",\"Short and funny / قصير ومضحك\",1\n\"كم عدد الأطفال لدى والدي جون؟ / How many children do John's parents have?\",\"Two / اثنان\",\"One / واحد\",\"Three / ثلاثة\",\"Four / أربعة\",1\n\"كم عمر لورا؟ / How old is Laura?\",\"One year old / سنة واحدة\",\"Two years old / سنتان\",\"Three years old / ثلاث سنوات\",\"Four years old / أربع سنوات\",1\n\"ما اسم عمة جون؟ / What is John's aunt's name?\",\"Olivia / أوليفيا\",\"Liza / ليزا\",\"Carla / كارلا\",\"Laura / لورا\",1\n\"ما اسم خال جون؟ / What is John's uncle's name?\",\"Richard / ريتشارد\",\"Peter / بيتر\",\"Kevin / كيفن\",\"Puppy / بَبي\",1\n\"ما اسم جدّي جون؟ / What are John's grandparents' names?\",\"Kevin and Carla / كيفن وكارلا\",\"Peter and Liza / بيتر وليزا\",\"Richard and Olivia / ريتشارد وأوليفيا\",\"John and Laura / جون ولورا\",1\n\"ما اسم قطة جون؟ / What is the name of John's cat?\",\"Lucy / لوسي\",\"Puppy / بَبي\",\"Laura / لورا\",\"Olivia / أوليفيا\",1\n\"ما اسم كلب جون؟ / What is the name of John's dog?\",\"Puppy / بَبي\",\"Lucy / لوسي\",\"Rex / ريكس\",\"Max / ماكس\",1\n\"ما الحيوان المفضل لدى جون؟ / Which pet is John's favourite?\",\"The dog / الكلب\",\"The cat / القطة\",\"The rabbit / الأرنب\",\"The bird / الطائر\",1",
+      "extraDict": "",
+      "scrambledWordCount": 10,
+      "voiceConfig": {
+        "provider": "webspeech",
+        "preset": "Russell",
+        "lang": "en-US",
+        "gender": "male",
+        "rvApiKey": "",
+        "customPassageAudioUrl": ""
+      },
+      "speeds": {
+        "ultraSlow": 0.25,
+        "slow": 0.72,
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow"
+      },
+      "words": [
+        {
+          "ar": "مرحبًا",
+          "approved": true,
+          "en": "Hello"
+        },
+        {
+          "approved": true,
+          "en": "name",
+          "ar": "الاسم:"
+        },
+        {
+          "approved": true,
+          "ar": "سنة",
+          "en": "year"
+        },
+        {
+          "ar": "قديم",
+          "approved": true,
+          "en": "old"
+        },
+        {
+          "approved": true,
+          "en": "introduce",
+          "ar": "يعرف شخصا ـ يُعرف ـ يمهد"
+        },
+        {
+          "approved": true,
+          "en": "lovely",
+          "ar": "جميل - محبوب"
+        },
+        {
+          "ar": "عائلة",
+          "approved": true,
+          "en": "family"
+        },
+        {
+          "en": "quite",
+          "ar": "تماما, فعلا",
+          "approved": true
+        },
+        {
+          "approved": true,
+          "en": "big",
+          "ar": "كبير"
+        },
+        {
+          "en": "happy",
+          "approved": true,
+          "ar": "سعيد"
+        },
+        {
+          "ar": "الأم",
+          "en": "mother",
+          "approved": true
+        },
+        {
+          "en": "father",
+          "ar": "الأب",
+          "approved": true
+        },
+        {
+          "en": "hair",
+          "ar": "شَعْر",
+          "approved": true
+        },
+        {
+          "ar": "نوع - صنف",
+          "approved": true,
+          "en": "kind"
+        },
+        {
+          "ar": "طويل",
+          "approved": true,
+          "en": "tall"
+        },
+        {
+          "ar": "مضحك",
+          "en": "funny",
+          "approved": true
+        },
+        {
+          "en": "person",
+          "approved": true,
+          "ar": "شخص"
+        },
+        {
+          "ar": "الوالدان",
+          "approved": true,
+          "en": "parents"
+        },
+        {
+          "approved": true,
+          "en": "two",
+          "ar": "2"
+        },
+        {
+          "ar": "الأطفال",
+          "approved": true,
+          "en": "children"
+        },
+        {
+          "ar": "طفل رضيع",
+          "en": "baby",
+          "approved": true
+        },
+        {
+          "ar": "أخت",
+          "en": "sister",
+          "approved": true
+        }
+      ]
+    }
+  ],
+  "activeLessonId": "lesson_5_unit_01",
+  "activeLessonIds": [
+    "lesson_5_unit_01"
+  ]
+}

@@ -217,7 +217,6 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
           <span id="displayActiveLessonTitle" style="font-size:1.05rem;font-weight:900;color:var(--secondary);line-height:1.7;">الدرس الحالي</span>
           <button class="btn btn-primary btn-sm" type="button" id="listenLessonTitleBtn" onclick="speakActiveLessonTitle()">🔊 استمع لعنوان الدرس</button>
         </div>
-        <div id="displayActiveLessonTranslation" style="margin-top:8px;padding:10px 14px;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;color:#9a3412;font-size:.95rem;line-height:1.9;font-weight:700;"></div>
       </div>
       <button class="btn btn-outline btn-sm" type="button" onclick="logoutStudent()">تغيير الطالب / الصف</button>
     </div>
@@ -389,9 +388,7 @@ function renderStudentLessonSelect(){
  if(!activeStudent) return;
  const current=getActiveGradeData();
  const titleEl=document.getElementById("displayActiveLessonTitle");
- const trEl=document.getElementById("displayActiveLessonTranslation");
  if(titleEl) titleEl.textContent=current.lessonTitle||"الدرس الحالي";
- if(trEl) trEl.textContent=current.translation||current.note||"لا توجد ترجمة متاحة لهذا الدرس حالياً.";
 }
 window.speakActiveLessonTitle=function(){
  if(!activeStudent) return;
