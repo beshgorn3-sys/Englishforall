@@ -524,7 +524,7 @@
             <div>
               <div class="admin-section-title">📚 مكتبة دروس الصف وتفعيل درس أو أكثر للطلاب</div>
               <div style="font-size:0.85rem; color:var(--muted);">
-                أضف دروساً متعددة واحفظها في Firestore، ثم فعّل درساً واحداً أو أكثر ليظهر في القائمة المنسدلة داخل صفحة الطالب.
+                أضف دروساً متعددة واحفظها في Firestore، ثم فعّل الدرس الذي تريد عرضه في صفحة الطالب.
               </div>
             </div>
             <button type="button" class="btn btn-primary btn-sm" onclick="createNewLessonDraft()">➕ إضافة درس جديد</button>
@@ -1040,7 +1040,9 @@
       const activeLessonIds = rawActiveIds.length
         ? rawActiveIds
         : [lessons.some(l => l.id === raw.activeLessonId) ? raw.activeLessonId : lessons[0].id];
-      const activeLessonId = activeLessonIds[0];
+      const activeLessonId = activeLessonIds.includes(raw.activeLessonId)
+        ? raw.activeLessonId
+        : activeLessonIds[0];
       const activeLesson = lessons.find(l => l.id === activeLessonId) || lessons[0];
 
       return { ...merged, ...activeLesson, activeLessonId, activeLessonIds, lessons };
@@ -1238,7 +1240,8 @@
         }
         nextIds = currentIds.filter(id => id !== lessonId);
       } else {
-        nextIds = [...currentIds, lessonId];
+        // صفحة الطالب تعرض درساً واحداً فقط، لذا فإن تفعيل درس جديد يجعله الدرس النشط الوحيد.
+        nextIds = [lessonId];
       }
 
       const firstLesson = (gData.lessons || []).find(l => l.id === nextIds[0]) || targetLesson;
@@ -1252,7 +1255,7 @@
         doc(db, "grades", grade), updatedGradePayload,
         isActive
           ? `⏸️ تم إيقاف ظهور الدرس «${targetLesson.lessonTitle}» للطلاب`
-          : `🚀 تم تفعيل الدرس «${targetLesson.lessonTitle}» — سيظهر في القائمة المنسدلة للطلاب`
+          : `🚀 تم تفعيل الدرس «${targetLesson.lessonTitle}» — سيظهر الآن في صفحة الطالب`
       );
       if (ok) {
         adminGradesData[grade] = normalizeGradeRecord(grade, updatedGradePayload);
@@ -1725,7 +1728,7 @@
       const prevActiveIds = Array.isArray(prev.activeLessonIds) && prev.activeLessonIds.length
         ? prev.activeLessonIds : [prev.activeLessonId];
       let nextActiveIds = prevActiveIds.filter(id => existingLessons.some(l => l.id === id));
-      if (activateForStudents && !nextActiveIds.includes(builtLesson.id)) nextActiveIds.push(builtLesson.id);
+      if (activateForStudents) nextActiveIds = [builtLesson.id];
       if (!nextActiveIds.length) nextActiveIds = [builtLesson.id];
       const lessonToServe = existingLessons.find(l => l.id === nextActiveIds[0]) || builtLesson;
       const updated = {
@@ -1735,7 +1738,7 @@
         activeLessonIds: nextActiveIds
       };
       const msg = activateForStudents
-        ? `🚀 تم حفظ الدرس «${builtLesson.lessonTitle}» وتفعيله ليظهر في القائمة المنسدلة للطلاب`
+        ? `🚀 تم حفظ الدرس «${builtLesson.lessonTitle}» وتفعيله ليظهر الآن في صفحة الطالب`
         : `✅ تم حفظ الدرس «${builtLesson.lessonTitle}» (${builtLesson.words.length} كلمة معتمدة) في قاعدة البيانات`;
       const ok = await persistDocSafely(doc(db, "grades", grade), updated, msg, btn);
       if (ok) {

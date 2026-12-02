@@ -331,7 +331,8 @@ function resolveActiveLessonForGrade(g,raw={}){
   const validIds=new Set(lessons.map(l=>l.id));
   const rawActiveIds=Array.isArray(raw.activeLessonIds)?raw.activeLessonIds.filter(id=>validIds.has(id)):[];
   const activeLessonIds=rawActiveIds.length?rawActiveIds:[lessons.some(l=>l.id===raw.activeLessonId)?raw.activeLessonId:lessons[0].id];
-  const chosen=lessons.find(l=>l.id===activeLessonIds[0])||lessons[0];
+  const preferredId=raw.activeLessonId&&activeLessonIds.includes(raw.activeLessonId)?raw.activeLessonId:activeLessonIds[0];
+  const chosen=lessons.find(l=>l.id===preferredId)||lessons[0];
   return {...merged,...chosen,activeLessonId:chosen.id,activeLessonIds,lessons,lessonTitle:chosen.lessonTitle||"الدرس النشط",voiceConfig:{...merged.voiceConfig,...(chosen.voiceConfig||{})},speeds:{...merged.speeds,...(chosen.speeds||{})}};
  }
  return {...merged,activeLessonId:raw.activeLessonId||`lesson_${g}_1`,activeLessonIds:raw.activeLessonIds||[raw.activeLessonId||`lesson_${g}_1`],lessonTitle:raw.lessonTitle||"الدرس النشط"};
@@ -365,8 +366,10 @@ function getActiveGradeData(){
  const lessons=Array.isArray(base.lessons)?base.lessons:[];
  if(!lessons.length)return base;
  const ids=Array.isArray(base.activeLessonIds)&&base.activeLessonIds.length?base.activeLessonIds:[base.activeLessonId];
- // صفحة الطالب تعرض درساً واحداً فقط: الدرس الأول المفعّل في لوحة المدير.
- const selectedId=ids.find(id=>lessons.some(l=>l.id===id))||lessons[0].id;
+ // صفحة الطالب تعرض درساً واحداً فقط: الدرس النشط المحدد في لوحة المدير.
+ const selectedId=(base.activeLessonId&&ids.includes(base.activeLessonId)&&lessons.some(l=>l.id===base.activeLessonId))
+  ? base.activeLessonId
+  : (ids.find(id=>lessons.some(l=>l.id===id))||lessons[0].id);
  if(activeStudent) activeStudent.lessonId=selectedId;
  const chosen=lessons.find(l=>l.id===selectedId)||lessons[0];
  return {...base,...chosen,activeLessonId:selectedId,activeLessonIds:ids,lessons,voiceConfig:{...DEFAULT_VOICE_CONFIG,...(base.voiceConfig||{}),...(chosen.voiceConfig||{})},speeds:{...DEFAULT_SPEEDS,...(base.speeds||{}),...(chosen.speeds||{})}};
