@@ -709,6 +709,13 @@
             </div>
           </div>
           <div class="form-group" style="margin-top:14px;">
+            <label for="adminQuizQuestionCountInput">عدد الأسئلة التي تظهر للطالب في الاختبار (الافتراضي 5):</label>
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+              <input type="number" id="adminQuizQuestionCountInput" min="1" max="100" value="5" style="max-width:150px;" oninput="updateQuizAvailableCount()" />
+              <span id="adminQuizAvailableCount" style="font-size:.9rem; color:var(--muted);">عدد الأسئلة المتوفرة: 0</span>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:14px;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:7px;">
               <label for="adminQuizCsvInput" style="margin:0;">أسئلة الاختبار بصيغة CSV (السؤال، الخيار 1..4، رقم الإجابة الصحيحة 1-4):</label>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -716,7 +723,7 @@
                 <button type="button" class="btn btn-outline btn-sm" onclick="toggleQuizPreview()">👁️ معاينة الأسئلة</button>
               </div>
             </div>
-            <textarea id="adminQuizCsvInput" dir="ltr" style="text-align:left; min-height:120px;"></textarea>
+            <textarea id="adminQuizCsvInput" dir="ltr" style="text-align:left; min-height:120px;" oninput="updateQuizAvailableCount()"></textarea>
           </div>
           <div id="adminQuizPreviewBox" class="quiz-preview-box hidden"></div>
         </div>
@@ -943,6 +950,7 @@
         quizTitle: base.quizTitle ?? "اختبار الدرس",
         quizAudioEnabled: base.quizAudioEnabled !== false,
         quizTranslationEnabled: base.quizTranslationEnabled !== false,
+        quizQuestionCount: Math.max(1, Math.min(100, parseInt(base.quizQuestionCount ?? 5, 10) || 5)),
         quizCsv: base.quizCsv ?? "",
         extraDict: base.extraDict ?? "",
         scrambledWordCount: Math.max(1, Math.min(30, parseInt(base.scrambledWordCount ?? 5, 10) || 5)),
@@ -1167,6 +1175,7 @@
         const isLive = activeIds.includes(lesson.id);
         const isEditing = lesson.id === editingId;
         const wordsCount = Array.isArray(lesson.words) ? lesson.words.length : 0;
+        const quizCount = parseAdminQuizQuestions(lesson.quizCsv || "").length;
         const safeId = escapeHtml(lesson.id);
         const safeTitle = escapeHtml(lesson.lessonTitle || "درس بدون عنوان");
         return `
@@ -1176,7 +1185,7 @@
                 <div class="lesson-item-title">${index + 1}. ${safeTitle}</div>
                 <span class="lesson-status-badge ${isLive ? "live" : "draft"}">${isLive ? "✅ مفعّل للطلاب" : "محفوظ"}</span>
               </div>
-              <div class="lesson-item-meta">الكلمات المعتمدة: ${wordsCount} • مدة القاعدة: ${escapeHtml(lesson.grammarRequiredSeconds || 15)} ث</div>
+              <div class="lesson-item-meta">الكلمات المعتمدة: ${wordsCount} • الأسئلة المتوفرة: ${quizCount} • يظهر: ${Math.min(quizCount, lesson.quizQuestionCount || 5)} • مدة القاعدة: ${escapeHtml(lesson.grammarRequiredSeconds || 15)} ث</div>
             </div>
             <div class="lesson-item-actions">
               <button type="button" class="btn btn-outline btn-sm" data-action="edit" data-lesson-id="${safeId}">✏️ تحرير</button>
@@ -1215,6 +1224,7 @@
         grammarRequiredSeconds: gData.grammarRequiredSeconds || 15,
         quizAudioEnabled: gData.quizAudioEnabled !== false,
         quizTranslationEnabled: gData.quizTranslationEnabled !== false,
+        quizQuestionCount: gData.quizQuestionCount || 5,
         scrambledWordCount: gData.scrambledWordCount || 5
       });
       gData.lessons = [...(gData.lessons || []), newLesson];
@@ -1616,11 +1626,48 @@
       else { img.src = ""; box.classList.add("hidden"); }
     };
 
+    function parseAdminCsvLine(line) {
+      const out = [];
+      let cur = "", quoted = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (quoted && line[i + 1] === '"') { cur += '"'; i++; }
+          else quoted = !quoted;
+        } else if (ch === "," && !quoted) {
+          out.push(cur.trim()); cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    function parseAdminQuizQuestions(csv) {
+      const lines = String(csv || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (!lines.length) return [];
+      const first = parseAdminCsvLine(lines[0]).join(" ").toLowerCase();
+      const start = first.includes("سؤال") || first.includes("question") ? 1 : 0;
+      return lines.slice(start).map(line => {
+        const parts = parseAdminCsvLine(line);
+        return { question: parts[0] || "", options: parts.slice(1, 5).filter(Boolean), correct: parts[5] || "1" };
+      }).filter(q => q.question && q.options.length >= 2);
+    }
+
+    window.updateQuizAvailableCount = function () {
+      const total = parseAdminQuizQuestions(document.getElementById("adminQuizCsvInput")?.value || "").length;
+      const requested = Math.max(1, Math.min(100, parseInt(document.getElementById("adminQuizQuestionCountInput")?.value, 10) || 5));
+      const label = document.getElementById("adminQuizAvailableCount");
+      if (label) label.textContent = `عدد الأسئلة المتوفرة: ${total} — سيظهر للطالب: ${Math.min(requested, total)} سؤالاً`;
+    };
+
     window.insertQuizTemplate = function () {
       document.getElementById("adminQuizCsvInput").value =
         "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\n" +
         "What is the capital of France?,Paris,London,Rome,Berlin,1\n" +
         "Which animal can fly?,Bird,Fish,Lion,Elephant,1";
+      updateQuizAvailableCount();
       showToast("📋 تم إدراج نموذج الأسئلة");
     };
 
@@ -1628,13 +1675,9 @@
       const box = document.getElementById("adminQuizPreviewBox");
       if (!box) return;
       if (!box.classList.contains("hidden")) { box.classList.add("hidden"); return; }
-      const csv = (document.getElementById("adminQuizCsvInput")?.value || "").trim();
-      const lines = csv.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      const start = lines[0]?.toLowerCase().includes("سؤال") || lines[0]?.toLowerCase().includes("question") ? 1 : 0;
-      const items = lines.slice(start).map((line, i) => {
-        const parts = line.split(",").map(p => p.trim());
-        return `<div style="margin-bottom:8px;"><strong>${i + 1}. ${escapeHtml(parts[0] || "")}</strong> — <span style="color:var(--success); font-weight:800;">الإجابة: ${escapeHtml(parts[parts.length - 1] || "")}</span></div>`;
-      });
+      const items = parseAdminQuizQuestions(document.getElementById("adminQuizCsvInput")?.value || "").map((q, i) =>
+        `<div style="margin-bottom:8px;"><strong>${i + 1}. ${escapeHtml(q.question)}</strong> — <span style="color:var(--success); font-weight:800;">الإجابة: ${escapeHtml(q.correct)}</span></div>`
+      );
       box.innerHTML = items.length ? items.join("") : `<div style="color:var(--muted);">لا توجد أسئلة لمعاينتها</div>`;
       box.classList.remove("hidden");
     };
@@ -1670,7 +1713,9 @@
       document.getElementById("adminQuizTitleInput").value = d.quizTitle || "";
       document.getElementById("adminQuizAudioEnabledInput").checked = d.quizAudioEnabled !== false;
       document.getElementById("adminQuizTranslationEnabledInput").checked = d.quizTranslationEnabled !== false;
+      document.getElementById("adminQuizQuestionCountInput").value = d.quizQuestionCount || 5;
       document.getElementById("adminQuizCsvInput").value = d.quizCsv || "";
+      updateQuizAvailableCount();
       renderWordsEditorRows(d.words || []);
       renderVideosEditorRows(d.youtubeVideos || [], d.youtubeUrl || "");
     }
@@ -1710,6 +1755,7 @@
         quizTitle: document.getElementById("adminQuizTitleInput").value || "",
         quizAudioEnabled: document.getElementById("adminQuizAudioEnabledInput").checked,
         quizTranslationEnabled: document.getElementById("adminQuizTranslationEnabledInput").checked,
+        quizQuestionCount: Math.max(1, Math.min(100, parseInt(document.getElementById("adminQuizQuestionCountInput").value, 10) || 5)),
         quizCsv: document.getElementById("adminQuizCsvInput").value || "",
         youtubeUrl: primaryUrl,
         youtubeVideos: videos

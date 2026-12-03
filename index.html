@@ -129,6 +129,9 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
 .drag-item{direction:ltr;background:#fff;border:2px solid var(--primary);color:var(--primary-dark);padding:11px 12px;border-radius:11px;font-weight:800;font-size:1rem;text-align:center;cursor:grab;user-select:none;display:flex;align-items:center;justify-content:center;gap:6px;transition:.15s}
 .drag-item.selected-touch{background:var(--primary);color:#fff}
 .drag-item.matched{background:var(--success-light);border-color:var(--success);color:var(--success);cursor:default;opacity:.78}
+.word-speak-btn{flex:0 0 auto;width:25px;height:25px;border:0;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-size:.78rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.word-speak-btn:hover{background:#bfdbfe}
+.drag-item.matched .word-speak-btn{background:#bbf7d0;color:#166534}
 .drop-zone{background:#f8fafc;border:2px dashed #94a3b8;padding:11px 12px;border-radius:11px;font-weight:700;font-size:.98rem;text-align:center;min-height:49px;display:flex;align-items:center;justify-content:center;transition:.15s}
 .drop-zone.drag-over{border-color:var(--primary);background:var(--primary-light)}
 .drop-zone.matched{background:var(--success-light);border:2px solid var(--success);color:#14532d}
@@ -143,8 +146,12 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
 .mem-front,.mem-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:11px;display:flex;align-items:center;justify-content:center;padding:6px;text-align:center;font-weight:800;word-break:break-word}
 .mem-front{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-size:1.15rem;box-shadow:var(--shadow-sm)}
 .mem-front.ar-front{background:linear-gradient(135deg,#0f766e,#0d9488)}
-.mem-back{background:#fff;color:var(--text);border:2px solid var(--primary);transform:rotateY(180deg);font-size:.85rem;line-height:1.25}
+.mem-back{background:#fff;color:var(--text);border:2px solid var(--primary);transform:rotateY(180deg);font-size:.85rem;line-height:1.25;padding:6px 6px 26px}
 .mem-back.en{direction:ltr;color:var(--primary-dark)}
+.mem-number{font-size:1.35rem;font-weight:900;letter-spacing:1px}
+.mem-speak-btn{position:absolute;bottom:5px;left:5px;width:24px;height:24px;border:0;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-size:.72rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.mem-speak-btn:hover{background:#bfdbfe}
+.mem-card.matched .mem-speak-btn{background:#bbf7d0;color:#166534}
 .mem-card.matched .mem-back{background:var(--success-light);border-color:var(--success);color:#14532d}
 .scramble-card{background:linear-gradient(180deg,#f8fafc 0%,#eff6ff 100%);border:1.5px solid #bfdbfe;border-radius:18px;padding:24px 20px;text-align:center;max-width:620px;margin:0 auto}
 .scramble-step-badge{display:inline-block;background:#fff;color:var(--primary-dark);border:1px solid #bfdbfe;padding:4px 14px;border-radius:999px;font-size:.86rem;font-weight:800;margin-bottom:12px}
@@ -201,7 +208,7 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
 .video-status-text{font-size:.9rem;font-weight:700;color:#334155}
 .empty-video-state{text-align:center;padding:42px 20px;background:#f8fafc;border:2px dashed #cbd5e1;border-radius:15px;color:var(--muted)}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:11px 22px;border-radius:11px;font-weight:700;z-index:9999;box-shadow:0 10px 24px rgba(15,23,42,.25)}
-@media(max-width:600px){.dnd-columns{gap:8px}.mem-back{font-size:.75rem}.memory-grid{gap:7px}.english-passage{font-size:1.15rem;padding:16px}.letter-tile{width:44px;height:44px;font-size:1.05rem}.word-slot{width:38px;height:42px;font-size:1.05rem}.tabs{grid-template-columns:1fr 1fr}.about-edge-btn{padding:10px 8px;font-size:.84rem}}
+@media(max-width:600px){.dnd-columns{gap:8px}.mem-back{font-size:.72rem;padding:4px 4px 22px}.mem-speak-btn{width:20px;height:20px;font-size:.65rem;bottom:3px;left:3px}.mem-number{font-size:1.2rem}.memory-grid{gap:7px}.english-passage{font-size:1.15rem;padding:16px}.letter-tile{width:44px;height:44px;font-size:1.05rem}.word-slot{width:38px;height:42px;font-size:1.05rem}.tabs{grid-template-columns:1fr 1fr}.about-edge-btn{padding:10px 8px;font-size:.84rem}}
 </style>
 </head>
 <body>
@@ -242,7 +249,7 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
     <div class="tabs" role="tablist" aria-label="تبويبات منصة الطالب">
       <button class="tab-btn" id="tabBtn1" type="button" onclick="openStudentTabModal(1)"><span class="tab-icon">📖</span><span>النص وقراءته</span><span class="tab-sub">استماع كامل وترجمة فورية</span></button>
       <button class="tab-btn" id="tabBtn2" type="button" onclick="openStudentTabModal(2)"><span class="tab-icon">🔗</span><span>توصيل الكلمات</span><span class="tab-sub">مطابقة الكلمة ومعناها</span></button>
-      <button class="tab-btn" id="tabBtn3" type="button" onclick="openStudentTabModal(3)"><span class="tab-icon">🧠</span><span>لعبة الذاكرة</span><span class="tab-sub">بطاقات إنجليزي / عربي</span></button>
+      <button class="tab-btn" id="tabBtn3" type="button" onclick="openStudentTabModal(3)"><span class="tab-icon">🧠</span><span>لعبة الذاكرة</span><span class="tab-sub">بطاقات مرقمة وصوت</span></button>
       <button class="tab-btn" id="tabBtn4" type="button" onclick="openStudentTabModal(4)"><span class="tab-icon">🔤</span><span>الكلمات المبعثرة</span><span class="tab-sub">رتّب حروف الكلمة</span></button>
       <button class="tab-btn" id="tabBtn6" type="button" onclick="openStudentTabModal(6)"><span class="tab-icon">📐</span><span>القاعدة الإنجليزية</span><span class="tab-sub">صورة بملء الشاشة ونص القاعدة</span></button>
       <button class="tab-btn" id="tabBtn5" type="button" onclick="openStudentTabModal(5)"><span class="tab-icon">🎬</span><span>فيديوهات يوتيوب</span><span class="tab-sub">متابعة إلزامية حتى النهاية</span></button>
@@ -269,7 +276,7 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
       </div>
       <div id="tabContent3" class="card hidden">
         <div class="activity-topbar"><div><h3 id="memoryTitle">لعبة الذاكرة</h3><span id="memScoreLabel" style="font-size:.9rem;color:var(--muted);">الأزواج المكتشفة: <strong id="memScore">0</strong> / <span id="memTotal">0</span></span></div><button class="btn btn-primary btn-sm" type="button" onclick="initMemoryGame()">🔄 خلط البطاقات</button></div>
-        <div class="memory-wrapper"><div class="memory-zone-label" id="memoryTopLabel">🇬🇧 النصف العلوي: الكلمات الإنجليزية (مخلوطة)</div><div class="memory-grid" id="memoryTopGrid"></div><hr class="memory-divider" /><div class="memory-zone-label" id="memoryBottomLabel">🇸🇦 النصف السفلي: الترجمة العربية (مخلوطة)</div><div class="memory-grid" id="memoryBottomGrid"></div></div>
+        <div class="memory-wrapper"><div class="memory-zone-label" id="memoryTopLabel">🃏 البطاقات مرقمة — اقلب بطاقتين لتطابق الكلمة الإنجليزية بمعناها العربي</div><div class="memory-grid" id="memoryTopGrid"></div></div>
       </div>
       <div id="tabContent4" class="card hidden">
         <div class="activity-topbar"><div><h3>نشاط الكلمات المبعثرة</h3><span id="scrambleProgressLabel" style="font-size:.9rem;color:var(--muted);">الكلمة: <strong id="scrambleCurrentNum">1</strong> / <strong id="scrambleTotalNum">1</strong></span></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-outline btn-sm" type="button" id="scrambleShapeBtn" onclick="toggleScrambleShape()">⭕ شكل دائري / مستطيل</button><button class="btn btn-primary btn-sm" type="button" onclick="initScrambleGame()">🔄 إعادة النشاط</button></div></div>
@@ -368,7 +375,7 @@ let rawEnglishText="",rawArabicTranslation="",listeningBackupTimer=null,explored
 const apiTranslationCache=(()=>{try{return JSON.parse(sessionStorage.getItem(API_KEY)||"{}")||{};}catch(e){return{};}})(),phraseTranslationCache={};
 const sevenTasksState={listening:false,dnd:false,memory:false,scramble:false,grammar:false,video:false,quiz:false};
 let finalAchievementSaved=false,grammarTimerInterval=null,grammarRemainingSeconds=0,grammarFitContain=true;
-let studentQuizAnswers={},studentQuizSubmitted=false,parsedQuizQuestions=[];
+let studentQuizAnswers={},studentQuizSubmitted=false,parsedQuizQuestions=[],quizAllQuestions=[],quizSelectionKey="";
 let activeCloudAudioEl=null,sequencePlaySessionId=0,selectedDndWord=null;
 let scrambleWords=[],scrambleIndex=0,scrambleShapeCircular=true,scrambleSlots=[],scrambleSolved=false;
 let ytApiReady=Boolean(window.YT&&window.YT.Player),ytPlayerInstance=null,pendingYoutubeVideoId=null,videoWatchMonitorInterval=null,completedVideoIndices=new Set(),videoWasPlaying=false;
@@ -468,7 +475,7 @@ async function speakSequenceItems(items,rate=.88){if(!Array.isArray(items)||!ite
 function updateSevenTasksUI(){const g=activeStudent?getActiveGradeData():null;const hasVideo=Array.isArray(g?.youtubeVideos)&&g.youtubeVideos.some(v=>v&&v.url);const map=[["listening","taskChip_listening","1. الاستماع للنص كاملاً"],["dnd","taskChip_dnd","2. توصيل الكلمات"],["memory","taskChip_memory","3. لعبة الذاكرة"],["scramble","taskChip_scramble","4. الكلمات المبعثرة"],["grammar","taskChip_grammar","5. استعراض القاعدة للمدة المحددة"],["video","taskChip_video",hasVideo?"6. متابعة الفيديو للنهاية":"6. لا يوجد فيديو مطلوب (مكتمل)"],["quiz","taskChip_quiz","7. إتمام الاختبار"]];let n=0;map.forEach(([key,id,label])=>{const done=Boolean(sevenTasksState[key]);if(done)n++;const el=document.getElementById(id);if(el){el.classList.toggle("completed",done);el.textContent=`${done?"✅":"⬜"} ${label}`;}});const pill=document.getElementById("tasksCounterPill");if(pill){pill.textContent=`المهام المنجزة: ${n} / 7`;pill.classList.toggle("done-all",n===7);}}
 async function checkAndSaveAllSevenTasksAchievement(){if(!activeStudent||finalAchievementSaved)return;const all=Object.values(sevenTasksState).every(Boolean);if(!all)return;finalAchievementSaved=true;const g=getActiveGradeData(),entry={name:String(activeStudent.name).trim(),grade:activeStudent.grade==="5"?"الصف الخامس":"الصف السادس",lessonTitle:g.lessonTitle||"",action:"أتم المهام السبع جميعها",details:`الدرس: ${g.lessonTitle||"-"} — أنهى الاستماع للنص + توصيل الكلمات + لعبة الذاكرة + الكلمات المبعثرة + القاعدة للمدة المحددة + مشاهدة الفيديو للنهاية + الاختبار (7/7)`,completedTasksCount:7,allSevenCompleted:true,tasks:{...sevenTasksState},time:new Date().toLocaleString("ar-EG"),timestamp:Date.now()};try{await addDoc(collection(db,"student_logs"),entry);showToast("🎉 مبروك! أتممت المهام السبع جميعها وتم حفظ إنجازك في قاعدة البيانات!");}catch(err){finalAchievementSaved=false;console.error("حفظ الإنجاز:",err);showToast("⚠️ تعذر حفظ الإنجاز في Firestore، تحقق من صلاحيات Rules");}}
 function markSevenTaskDone(key,msg=""){if(!activeStudent)return;if(!sevenTasksState[key]){sevenTasksState[key]=true;updateSevenTasksUI();if(msg)showToast(msg);}checkAndSaveAllSevenTasksAchievement();}
-function resetLessonSessionState(g){Object.keys(sevenTasksState).forEach(k=>sevenTasksState[k]=false);finalAchievementSaved=false;exploredWordsSet=new Set();completedVideoIndices=new Set();selectedVideoIndex=0;studentQuizAnswers={};studentQuizSubmitted=false;grammarRemainingSeconds=Math.max(1,parseInt(g?.grammarRequiredSeconds||15,10)||15);selectedDndWord=null;scrambleWords=[];scrambleIndex=0;const hasVideo=Array.isArray(g?.youtubeVideos)&&g.youtubeVideos.some(v=>v&&v.url);if(!hasVideo)sevenTasksState.video=true;updateSevenTasksUI();}
+function resetLessonSessionState(g){Object.keys(sevenTasksState).forEach(k=>sevenTasksState[k]=false);finalAchievementSaved=false;exploredWordsSet=new Set();completedVideoIndices=new Set();selectedVideoIndex=0;studentQuizAnswers={};studentQuizSubmitted=false;quizAllQuestions=[];quizSelectionKey="";grammarRemainingSeconds=Math.max(1,parseInt(g?.grammarRequiredSeconds||15,10)||15);selectedDndWord=null;scrambleWords=[];scrambleIndex=0;const hasVideo=Array.isArray(g?.youtubeVideos)&&g.youtubeVideos.some(v=>v&&v.url);if(!hasVideo)sevenTasksState.video=true;updateSevenTasksUI();}
 
 function hideWordPopover(){const p=document.getElementById("wordPopover");if(p)p.classList.add("hidden");document.querySelectorAll(".clickable-word.active-word").forEach(el=>el.classList.remove("active-word"));}
 document.addEventListener("click",e=>{if(!e.target.closest(".clickable-word")&&!e.target.closest("#wordPopover"))hideWordPopover();});
@@ -494,14 +501,95 @@ window.pauseResumeSpeech=function(){if(activeCloudAudioEl){if(activeCloudAudioEl
 window.toggleFullTranslation=function(){const box=document.getElementById("fullArabicTranslationBox"),btn=document.getElementById("toggleTranslationBtn");if(!box||!btn)return;const show=box.classList.contains("hidden");box.classList.toggle("hidden",!show);btn.textContent=show?"🙈 إخفاء الترجمة":"🌐 ترجمة النص";};
 
 window.toggleDndInstructions=function(){const b=document.getElementById("dndInstructionsBox");if(b)b.classList.toggle("hidden");};
-window.initDragAndDrop=function(){const src=document.getElementById("dndSourceCol"),tgt=document.getElementById("dndTargetCol");if(!src||!tgt)return;src.innerHTML="";tgt.innerHTML="";selectedDndWord=null;const words=shuffle(approvedWords()).slice(0,10);const score=document.getElementById("dndScore");if(score)score.textContent="0";const total=document.getElementById("dndTotal");if(total)total.textContent=String(words.length);
- words.forEach(w=>{const el=document.createElement("div");el.className="drag-item";el.textContent=w.en;el.draggable=true;el.dataset.key=w.en.toLowerCase();el.addEventListener("dragstart",e=>e.dataTransfer.setData("text/plain",w.en));el.addEventListener("click",()=>{document.querySelectorAll(".drag-item.selected-touch").forEach(x=>x.classList.remove("selected-touch"));el.classList.add("selected-touch");selectedDndWord=w.en;});src.appendChild(el);});
- shuffle(words).forEach(w=>{const el=document.createElement("div");el.className="drop-zone";el.textContent=w.ar;el.dataset.key=w.en.toLowerCase();el.addEventListener("dragover",e=>{e.preventDefault();el.classList.add("drag-over");});el.addEventListener("dragleave",()=>el.classList.remove("drag-over"));el.addEventListener("drop",e=>{e.preventDefault();el.classList.remove("drag-over");attemptDndMatch(e.dataTransfer.getData("text/plain"),el);});el.addEventListener("click",()=>{if(selectedDndWord)attemptDndMatch(selectedDndWord,el);});tgt.appendChild(el);});};
-function attemptDndMatch(en,zone){if(!en||zone.classList.contains("matched"))return;if(en.toLowerCase()===zone.dataset.key){zone.classList.add("matched");zone.textContent="✅ "+zone.textContent;const s=Array.from(document.querySelectorAll("#dndSourceCol .drag-item")).find(x=>x.dataset.key===en.toLowerCase());if(s){s.classList.add("matched");s.classList.remove("selected-touch");s.draggable=false;}selectedDndWord=null;const matched=document.querySelectorAll("#dndTargetCol .matched").length,total=document.querySelectorAll("#dndTargetCol .drop-zone").length;const sc=document.getElementById("dndScore");if(sc)sc.textContent=String(matched);if(matched===total)markSevenTaskDone("dnd","✅ أحسنت! أكملت توصيل جميع الكلمات");}else{zone.classList.add("wrong");setTimeout(()=>zone.classList.remove("wrong"),500);showToast("❌ الترجمة غير صحيحة، حاول مرة أخرى");}}
+function speakWordEnglish(word){const clean=String(word||"").trim();if(!clean)return;speakUnifiedText(clean,.86,null,"",{preferBrowserFirst:true});}
+window.initDragAndDrop=function(){
+ const src=document.getElementById("dndSourceCol"),tgt=document.getElementById("dndTargetCol");
+ if(!src||!tgt)return;
+ src.innerHTML="";tgt.innerHTML="";selectedDndWord=null;
+ const words=shuffle(approvedWords()).slice(0,10);
+ const score=document.getElementById("dndScore");if(score)score.textContent="0";
+ const total=document.getElementById("dndTotal");if(total)total.textContent=String(words.length);
+ words.forEach(w=>{
+  const el=document.createElement("div");
+  el.className="drag-item";
+  el.draggable=true;
+  el.dataset.key=w.en.toLowerCase();
+  const label=document.createElement("span");label.textContent=w.en;
+  const speakBtn=document.createElement("button");
+  speakBtn.type="button";speakBtn.className="word-speak-btn";speakBtn.textContent="🔊";
+  speakBtn.title="استمع للفظ الكلمة";speakBtn.setAttribute("aria-label",`استمع إلى ${w.en}`);speakBtn.draggable=false;
+  speakBtn.addEventListener("click",e=>{e.stopPropagation();speakWordEnglish(w.en);});
+  el.append(label,speakBtn);
+  el.addEventListener("dragstart",e=>e.dataTransfer.setData("text/plain",w.en));
+  el.addEventListener("click",()=>{document.querySelectorAll(".drag-item.selected-touch").forEach(x=>x.classList.remove("selected-touch"));el.classList.add("selected-touch");selectedDndWord=w.en;});
+  src.appendChild(el);
+ });
+ shuffle(words).forEach(w=>{
+  const el=document.createElement("div");
+  el.className="drop-zone";el.textContent=w.ar;el.dataset.key=w.en.toLowerCase();
+  el.addEventListener("dragover",e=>{e.preventDefault();el.classList.add("drag-over");});
+  el.addEventListener("dragleave",()=>el.classList.remove("drag-over"));
+  el.addEventListener("drop",e=>{e.preventDefault();el.classList.remove("drag-over");attemptDndMatch(e.dataTransfer.getData("text/plain"),el);});
+  el.addEventListener("click",()=>{if(selectedDndWord)attemptDndMatch(selectedDndWord,el);});
+  tgt.appendChild(el);
+ });
+};
+function attemptDndMatch(en,zone){
+ if(!en||zone.classList.contains("matched"))return;
+ if(en.toLowerCase()===zone.dataset.key){
+  zone.classList.add("matched");zone.textContent="✅ "+zone.textContent;
+  const s=Array.from(document.querySelectorAll("#dndSourceCol .drag-item")).find(x=>x.dataset.key===en.toLowerCase());
+  if(s){s.classList.add("matched");s.classList.remove("selected-touch");s.draggable=false;}
+  selectedDndWord=null;speakWordEnglish(en);
+  const matched=document.querySelectorAll("#dndTargetCol .matched").length,total=document.querySelectorAll("#dndTargetCol .drop-zone").length;
+  const sc=document.getElementById("dndScore");if(sc)sc.textContent=String(matched);
+  if(matched===total)markSevenTaskDone("dnd","✅ أحسنت! أكملت توصيل جميع الكلمات");
+ }else{
+  zone.classList.add("wrong");setTimeout(()=>zone.classList.remove("wrong"),500);
+  showToast("❌ الترجمة غير صحيحة، حاول مرة أخرى");
+ }
+}
 
-function initMemoryGame(){const top=document.getElementById("memoryTopGrid"),bottom=document.getElementById("memoryBottomGrid");if(!top||!bottom)return;top.innerHTML="";bottom.innerHTML="";let first=null,lock=false,matched=0;const words=shuffle(approvedWords()).slice(0,8);const score=document.getElementById("memScore");if(score)score.textContent="0";const total=document.getElementById("memTotal");if(total)total.textContent=String(words.length);
- const make=(w,face)=>{const card=document.createElement("div");card.className="mem-card";card.dataset.key=w.en.toLowerCase();card.innerHTML=`<div class="mem-inner"><div class="mem-front ${face==="ar"?"ar-front":""}">${escapeHtml(face==="en"?w.en:w.ar)}</div><div class="mem-back ${face==="en"?"en":""}">${escapeHtml(face==="en"?w.ar:w.en)}</div></div>`;card.onclick=()=>{if(lock||card.classList.contains("matched")||card===first)return;card.classList.add("flipped");if(!first){first=card;return;}if(first.dataset.key===card.dataset.key){first.classList.add("matched");card.classList.add("matched");first=null;matched++;if(score)score.textContent=String(matched);if(matched===words.length)markSevenTaskDone("memory","🎉 رائع! أكملت لعبة الذاكرة");}else{lock=true;const a=first,b=card;setTimeout(()=>{a.classList.remove("flipped");b.classList.remove("flipped");first=null;lock=false;},800);}};return card;};
- shuffle(words).forEach(w=>top.appendChild(make(w,"en")));shuffle(words).forEach(w=>bottom.appendChild(make(w,"ar")));}
+function initMemoryGame(){
+ const grid=document.getElementById("memoryTopGrid");
+ if(!grid)return;
+ grid.innerHTML="";
+ let first=null,lock=false,matched=0;
+ const words=shuffle(approvedWords()).slice(0,8);
+ const score=document.getElementById("memScore");if(score)score.textContent="0";
+ const total=document.getElementById("memTotal");if(total)total.textContent=String(words.length);
+ const deck=[];
+ words.forEach(w=>{
+  deck.push({key:w.en.toLowerCase(),en:w.en,text:w.en,face:"en"});
+  deck.push({key:w.en.toLowerCase(),en:w.en,text:w.ar,face:"ar"});
+ });
+ shuffle(deck).forEach((item,index)=>{
+  const card=document.createElement("div");
+  card.className="mem-card";
+  card.dataset.key=item.key;
+  card.dataset.face=item.face;
+  card.innerHTML=`<div class="mem-inner"><div class="mem-front"><span class="mem-number">${index+1}</span></div><div class="mem-back ${item.face==="en"?"en":""}"><span>${escapeHtml(item.text)}</span><button type="button" class="mem-speak-btn" title="استمع للفظ الكلمة" aria-label="استمع إلى ${escapeHtml(item.en)}">🔊</button></div></div>`;
+  const speakBtn=card.querySelector(".mem-speak-btn");
+  speakBtn.addEventListener("click",e=>{e.stopPropagation();speakWordEnglish(item.en);});
+  card.addEventListener("click",()=>{
+   if(lock||card.classList.contains("matched")||card.classList.contains("flipped"))return;
+   card.classList.add("flipped");
+   speakWordEnglish(item.en);
+   if(!first){first=card;return;}
+   const second=card;
+   if(first.dataset.key===second.dataset.key&&first.dataset.face!==second.dataset.face){
+    first.classList.add("matched");second.classList.add("matched");first=null;matched++;
+    if(score)score.textContent=String(matched);
+    if(matched===words.length)markSevenTaskDone("memory","🎉 رائع! أكملت لعبة الذاكرة");
+   }else{
+    lock=true;
+    const a=first,b=second;
+    setTimeout(()=>{a.classList.remove("flipped");b.classList.remove("flipped");first=null;lock=false;},900);
+   }
+  });
+  grid.appendChild(card);
+ });
+}
 
 function initScrambleGame(){scrambleWords=shuffle(approvedWords()).slice(0,Math.max(1,Math.min(30,parseInt(getActiveGradeData().scrambledWordCount||5,10)||5)));scrambleIndex=0;scrambleShapeCircular=true;renderScrambleWord();}
 function renderScrambleWord(){const slots=document.getElementById("builtWordSlots"),pool=document.getElementById("scrambledLettersPool"),fb=document.getElementById("scrambleFeedback"),next=document.getElementById("nextScrambledWordBtn");if(!slots||!pool)return;if(scrambleIndex>=scrambleWords.length){slots.innerHTML="";pool.innerHTML="";if(fb)fb.textContent="🎉 أكملت جميع الكلمات المبعثرة";if(next)next.classList.add("hidden");markSevenTaskDone("scramble","🎉 أحسنت! أكملت نشاط الكلمات المبعثرة");return;}const w=scrambleWords[scrambleIndex],letters=shuffle(String(w.en).replace(/[^A-Za-z]/g,"").split(""));scrambleSlots=new Array(letters.length).fill("");scrambleSolved=false;if(fb)fb.textContent="";if(next)next.classList.add("hidden");const cur=document.getElementById("scrambleCurrentNum"),tot=document.getElementById("scrambleTotalNum"),badge=document.getElementById("scrambleStepBadge"),hint=document.getElementById("scrambleMeaningHint");if(cur)cur.textContent=String(scrambleIndex+1);if(tot)tot.textContent=String(scrambleWords.length);if(badge)badge.textContent=`البطاقة ${scrambleIndex+1}`;if(hint)hint.textContent=`المعنى: ${w.ar||translateWord(w.en)||"—"}`;
@@ -524,7 +612,24 @@ window.toggleVideoPlayPause=function(){if(!ytPlayerInstance||typeof ytPlayerInst
 
 function parseCsvLine(line){const out=[];let cur="",q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'){if(q&&line[i+1]==='"'){cur+='"';i++;}else q=!q;}else if(c===','&&!q){out.push(cur.trim());cur="";}else cur+=c;}out.push(cur.trim());return out;}
 function parseQuizCsv(csv){const lines=String(csv||"").split(/\r?\n/).map(l=>l.trim()).filter(Boolean);if(!lines.length)return[];const first=parseCsvLine(lines[0]).join(" ").toLowerCase();const start=first.includes("سؤال")||first.includes("question")?1:0;return lines.slice(start).map(line=>{const p=parseCsvLine(line);return{question:p[0]||"",options:[p[1]||"",p[2]||"",p[3]||"",p[4]||""].filter(Boolean),correct:Math.max(1,Math.min(4,parseInt(p[5],10)||1))};}).filter(q=>q.question&&q.options.length>=2);}
-function renderStudentQuiz(){const box=document.getElementById("studentQuizContainer"),title=document.getElementById("quizDisplayTitle"),voiceLbl=document.getElementById("quizVoicePresetLabel");const g=getActiveGradeData();if(title)title.textContent=g.quizTitle||"اختبارات الدرس";if(voiceLbl)voiceLbl.textContent=`الصوت المعتمد: ${getActiveVoiceConfig().preset||"Brian"}`;if(!box)return;parsedQuizQuestions=parseQuizCsv(g.quizCsv);box.innerHTML="";if(!parsedQuizQuestions.length){box.innerHTML=`<div class="empty-video-state">لا توجد أسئلة اختبار مضافة بعد من لوحة المدير.</div>`;return;}
+function renderStudentQuiz(){
+ const box=document.getElementById("studentQuizContainer"),title=document.getElementById("quizDisplayTitle"),voiceLbl=document.getElementById("quizVoicePresetLabel"),subtitle=document.getElementById("quizSubtitle");
+ const g=getActiveGradeData();
+ if(title)title.textContent=g.quizTitle||"اختبارات الدرس";
+ if(voiceLbl)voiceLbl.textContent=`الصوت المعتمد: ${getActiveVoiceConfig().preset||"Brian"}`;
+ if(!box)return;
+ const allQuestions=parseQuizCsv(g.quizCsv||"");
+ const requested=Math.max(1,Math.min(100,parseInt(g.quizQuestionCount??5,10)||5));
+ const selectionKey=`${g.id||g.activeLessonId||""}|${requested}|${allQuestions.length}`;
+ if(selectionKey!==quizSelectionKey){
+  quizAllQuestions=allQuestions;
+  parsedQuizQuestions=allQuestions.slice(0,Math.min(requested,allQuestions.length));
+  quizSelectionKey=selectionKey;
+  studentQuizAnswers={};studentQuizSubmitted=false;
+ }
+ if(subtitle)subtitle.textContent=parsedQuizQuestions.length?`يعرض ${parsedQuizQuestions.length} من ${allQuestions.length} سؤالاً — اضغط على أي زر استماع لسماع السؤال أو الخيارات`:"اضغط على أي زر استماع لسماع السؤال أو الخيارات";
+ box.innerHTML="";
+ if(!parsedQuizQuestions.length){box.innerHTML=`<div class="empty-video-state">لا توجد أسئلة اختبار مضافة بعد من لوحة المدير.</div>`;return;}
  parsedQuizQuestions.forEach((q,qi)=>{const card=document.createElement("div");card.className="quiz-question-card";const head=document.createElement("div");head.className="quiz-question-header";const qt=document.createElement("div");qt.className="quiz-question-title";qt.textContent=`${qi+1}. ${q.question}`;head.appendChild(qt);if(g.quizAudioEnabled!==false){const acts=document.createElement("div");acts.className="quiz-audio-actions";const b=document.createElement("button");b.type="button";b.className="quiz-speak-btn";b.textContent="🔊 استمع للسؤال";b.onclick=()=>speakSequenceItems([q.question,...q.options],getActiveSpeeds()[getActiveSpeeds().defaultPreset]||.48);acts.appendChild(b);head.appendChild(acts);}card.appendChild(head);if(g.quizTranslationEnabled!==false){const tr=document.createElement("div");tr.className="quiz-ar-translation";tr.textContent="🌐 "+translatePhrase(q.question);card.appendChild(tr);}const list=document.createElement("div");list.className="quiz-options-list";q.options.forEach((opt,oi)=>{const row=document.createElement("div");row.className="quiz-option-row"+(studentQuizSubmitted?(oi+1===q.correct?" correct-ans":studentQuizAnswers[qi]===oi+1?" wrong-ans":""):(studentQuizAnswers[qi]===oi+1?" selected-touch":""));row.dataset.qi=String(qi);row.dataset.oi=String(oi+1);const top=document.createElement("div");top.className="quiz-option-top";const label=document.createElement("label");label.className="quiz-option-label";const radio=document.createElement("input");radio.type="radio";radio.name=`q_${qi}`;radio.checked=studentQuizAnswers[qi]===oi+1;radio.onchange=()=>{studentQuizAnswers[qi]=oi+1;renderStudentQuiz();};label.append(radio,document.createTextNode(String.fromCharCode(65+oi)+") "+opt));top.appendChild(label);if(g.quizAudioEnabled!==false){const sb=document.createElement("button");sb.type="button";sb.className="quiz-speak-btn";sb.textContent="🔊";sb.onclick=e=>{e.stopPropagation();speakUnifiedText(opt,.88,null,"",{preferBrowserFirst:true});};top.appendChild(sb);}row.appendChild(top);if(g.quizTranslationEnabled!==false){const ot=document.createElement("div");ot.className="quiz-option-ar";ot.textContent=translatePhrase(opt);row.appendChild(ot);}row.onclick=()=>{studentQuizAnswers[qi]=oi+1;renderStudentQuiz();};list.appendChild(row);});card.appendChild(list);box.appendChild(card);});
  const bar=document.createElement("div");bar.style.cssText="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;";const sub=document.createElement("button");sub.type="button";sub.className="btn btn-success";sub.textContent="✅ إرسال الإجابات";sub.onclick=submitStudentQuiz;bar.appendChild(sub);box.appendChild(bar);
  if(studentQuizSubmitted){let score=0;parsedQuizQuestions.forEach((q,i)=>{if(studentQuizAnswers[i]===q.correct)score++;});const res=document.createElement("div");res.className="quiz-result-box";res.textContent=`النتيجة: ${score} / ${parsedQuizQuestions.length}`;box.appendChild(res);}
