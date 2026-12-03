@@ -3,6 +3,16 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="منصة تفاعلية لدعم قراءة اللغة الإنجليزية والأنشطة والاختبارات للصفين الخامس والسادس." />
+<meta name="theme-color" content="#0f172a" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="منصة الطالب" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="assets/icons/icon-16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/icon-180.png" />
 <title>منصة الطالب - القراءة والأنشطة والاختبارات</title>
 <style>
 :root{--primary:#2563eb;--primary-dark:#1d4ed8;--primary-light:#eff6ff;--secondary:#0f172a;--accent:#f59e0b;--accent-dark:#d97706;--success:#16a34a;--success-light:#dcfce7;--danger:#dc2626;--danger-light:#fee2e2;--bg:#f1f5f9;--card:#fff;--border:#cbd5e1;--text:#1e293b;--muted:#64748b;--shadow-sm:0 2px 8px rgba(15,23,42,.05);--shadow-md:0 8px 24px rgba(15,23,42,.08)}
@@ -211,6 +221,7 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
     <div class="form-group"><label for="studentNameInput">اسم الطالب:</label><input type="text" id="studentNameInput" placeholder="اكتب اسمك هنا..." onkeyup="if(event.key==='Enter') enterStudentDashboard()" /></div>
     <div class="form-group"><label>اختر الصف الدراسي:</label><div class="grade-options"><div class="grade-option active" id="gradeOpt5" onclick="selectLoginGrade('5')">الصف الخامس</div><div class="grade-option" id="gradeOpt6" onclick="selectLoginGrade('6')">الصف السادس</div></div></div>
     <button class="btn btn-primary btn-block" id="studentEnterBtn" type="button" onclick="enterStudentDashboard()">دخول إلى الصفحة الرئيسية 🚀</button>
+    <button class="btn btn-accent btn-block" id="pwaInstallBtn" type="button" onclick="installPwa()" style="margin-top:12px;">📲 تثبيت التطبيق على الجهاز</button>
   </div>
   <div id="studentDashboard" class="hidden">
     <div class="student-banner">
@@ -363,6 +374,7 @@ let scrambleWords=[],scrambleIndex=0,scrambleShapeCircular=true,scrambleSlots=[]
 let ytApiReady=Boolean(window.YT&&window.YT.Player),ytPlayerInstance=null,pendingYoutubeVideoId=null,videoWatchMonitorInterval=null,completedVideoIndices=new Set(),videoWasPlaying=false;
 
 function showToast(msg){const el=document.getElementById("toastMsg");if(!el)return;el.textContent=msg;el.classList.remove("hidden");clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>el.classList.add("hidden"),3000);}
+window.showToast=showToast;
 function getActiveGradeData(){
  if(!activeStudent)return DEFAULT_DATA["5"];
  const base=appData[activeStudent.grade]||DEFAULT_DATA[activeStudent.grade];
@@ -532,6 +544,41 @@ window.closeStudentTabModal=function(){if(videoWatchMonitorInterval){clearInterv
 function renderStudentContent(){if(!activeStudent)return;const g=getActiveGradeData(),name=document.getElementById("displayStudentName"),grade=document.getElementById("displayStudentGrade"),lesson=document.getElementById("displayActiveLessonTitle"),note=document.getElementById("studentTeacherNote"),rateSel=document.getElementById("speechRate");if(name)name.textContent=activeStudent.name;if(grade)grade.textContent=activeStudent.grade==="5"?"الصف الخامس":"الصف السادس";if(lesson)lesson.textContent=g.lessonTitle||"الدرس الحالي";if(activeStudent&&g.activeLessonId)activeStudent.lessonId=g.activeLessonId;renderStudentLessonSelect();if(note)note.textContent=g.note||"لا توجد ملاحظات";const sp=getActiveSpeeds();if(rateSel){rateSel.innerHTML="";[["ultraSlow",sp.ultraSlow,"أبطأ من البطيئة"],["slow",sp.slow,"بطيئة"],["normal",sp.normal,"عادية"]].forEach(([k,v,l])=>{const op=document.createElement("option");op.value=k;op.textContent=`${l} (${v})`;rateSel.appendChild(op);});rateSel.value=sp.defaultPreset||"ultraSlow";}renderPassage();initDragAndDrop();initMemoryGame();initScrambleGame();renderGrammarSection();renderYoutubePlayer();renderStudentQuiz();updateSevenTasksUI();}
 (async function bootFirebase(){try{const timeout=new Promise((_,rej)=>setTimeout(()=>rej(new Error("firebase-load-timeout")),10000));const [appMod,fsMod]=await Promise.race([Promise.all([import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")]),timeout]);({initializeApp}=appMod);({getFirestore,collection,doc,setDoc,addDoc,onSnapshot}=fsMod);db=getFirestore(initializeApp(firebaseConfig));firebaseAvailable=true;startFirebaseSync();}catch(err){console.warn("تعذر تحميل Firebase:",err);}})();
 if(window.YT&&window.YT.Player)ytApiReady=true;
+})();
+</script>
+<script>
+(function(){
+  const installBtn=document.getElementById("pwaInstallBtn");
+  let deferredPrompt=null;
+  const standalone=()=>window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+  const hideInstallBtn=()=>{if(installBtn)installBtn.classList.add("hidden");};
+  if(standalone())hideInstallBtn();
+  window.addEventListener("beforeinstallprompt",(event)=>{
+    event.preventDefault();
+    deferredPrompt=event;
+    if(!standalone()&&installBtn)installBtn.classList.remove("hidden");
+  });
+  window.installPwa=async function(){
+    if(standalone()){window.showToast("✅ التطبيق مثبت بالفعل على جهازك");return;}
+    if(!deferredPrompt){window.showToast("📲 من قائمة المتصفح اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»");return;}
+    deferredPrompt.prompt();
+    try{
+      const choice=await deferredPrompt.userChoice;
+      window.showToast(choice&&choice.outcome==="accepted"?"✅ جارٍ تثبيت التطبيق على جهازك":"يمكنك تثبيت التطبيق لاحقاً من قائمة المتصفح");
+    }catch(error){}
+    deferredPrompt=null;
+    hideInstallBtn();
+  };
+  window.addEventListener("appinstalled",()=>{
+    deferredPrompt=null;
+    hideInstallBtn();
+    window.showToast("✅ تم تثبيت التطبيق بنجاح");
+  });
+  if("serviceWorker" in navigator){
+    window.addEventListener("load",()=>{
+      navigator.serviceWorker.register("sw.js",{scope:"./"}).catch((error)=>console.warn("تعذر تسجيل Service Worker:",error));
+    });
+  }
 })();
 </script>
 </body>
