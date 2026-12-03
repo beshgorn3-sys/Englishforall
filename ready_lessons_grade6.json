@@ -1,6 +1,23 @@
 {
-  "activeLessonId": "lesson_6_unit_01",
   "text": "There are seven continents on the Earth. They vary in size and in the number of people. They are: Asia, Africa, Europe, Australia, North America, South America and Antarctica. There are five oceans between these continents. Russia is the biggest country in the world. It is part of both Europe and Asia. Moscow is the capital city of Russia. Russian is the official language there. On the other hand, China is the country with the most people. It is located in East Asia. The capital city is Beijing. Chinese is the official language with the most native speakers. Our Earth is an amazing place.",
+  "id": "lesson_6_unit_01",
+  "extraDict": "continents=القارات\nsize=حجم / مساحة\npeople=الناس / السكان\noceans=المحيطات\nbiggest=الأكبر\ncountry=دولة\ncapital city=العاصمة\nofficial language=اللغة الرسمية\nnative speakers=المتحدثون الأصليون\namazing=مذهل",
+  "grammarRequiredSeconds": 15,
+  "activeLessonId": "lesson_6_unit_01",
+  "note": "أهلاً بطلاب الصف السادس! في هذه الوحدة نتحدّث عن القارات والدول والجنسيات واللغات. استمع للنص، ثم تدرّب على الكلمات والأنشطة والاختبار.",
+  "grammarTitle": "قاعدة الوحدة 1 — Subject and Object Pronouns",
+  "grammarNote": "ضمائر الفاعل: I, you, he, she, it, we, they\nضمائر المفعول: me, you, him, her, it, us, them\n\nأمثلة:\nMs. Helen said, \"Listen to me!\"\nThey will join us on a live video call.\nWe will tell them about our country.\n\nنستخدم ضمير الفاعل قبل الفعل، وضمير المفعول بعد الفعل أو حرف الجر.",
+  "quizTranslationEnabled": true,
+  "speeds": {
+    "normal": 0.95,
+    "ultraSlow": 0.48,
+    "defaultPreset": "ultraSlow",
+    "slow": 0.72
+  },
+  "activeLessonIds": [
+    "lesson_6_unit_01"
+  ],
+  "quizQuestionCount": 5,
   "lessons": [
     {
       "id": "lesson_6_unit_01",
@@ -8,8 +25,13 @@
       "note": "أهلاً بطلاب الصف السادس! في هذه الوحدة نتحدّث عن القارات والدول والجنسيات واللغات. استمع للنص، ثم تدرّب على الكلمات والأنشطة والاختبار.",
       "text": "There are seven continents on the Earth. They vary in size and in the number of people. They are: Asia, Africa, Europe, Australia, North America, South America and Antarctica. There are five oceans between these continents. Russia is the biggest country in the world. It is part of both Europe and Asia. Moscow is the capital city of Russia. Russian is the official language there. On the other hand, China is the country with the most people. It is located in East Asia. The capital city is Beijing. Chinese is the official language with the most native speakers. Our Earth is an amazing place.",
       "translation": "هناك سبع قارات على الأرض. تختلف في المساحة وعدد السكان. وهي: آسيا، أفريقيا، أوروبا، أستراليا، أمريكا الشمالية، أمريكا الجنوبية والقارة القطبية الجنوبية. هناك خمسة محيطات بين هذه القارات. روسيا هي أكبر دولة في العالم. وهي جزء من أوروبا وآسيا معاً. موسكو هي عاصمة روسيا. الروسية هي اللغة الرسمية هناك. من ناحية أخرى، الصين هي الدولة الأكثر سكاناً. تقع في شرق آسيا. العاصمة هي بكين. الصينية هي اللغة الرسمية التي لديها أكبر عدد من المتحدثين الأصليين. أرضنا مكان مذهل.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=tk54tybepac",
+      "youtubeVideos": [
+        {
+          "title": "فيديو الوحدة 1 — My Country",
+          "url": "https://www.youtube.com/watch?v=tk54tybepac"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 1 — Subject and Object Pronouns",
       "grammarImage": "",
       "grammarNote": "ضمائر الفاعل: I, you, he, she, it, we, they\nضمائر المفعول: me, you, him, her, it, us, them\n\nأمثلة:\nMs. Helen said, \"Listen to me!\"\nThey will join us on a live video call.\nWe will tell them about our country.\n\nنستخدم ضمير الفاعل قبل الفعل، وضمير المفعول بعد الفعل أو حرف الجر.",
@@ -94,8 +116,13 @@
       "note": "في هذه الوحدة نتعلّم مفردات المسرح والتمثيل، ونستخدم صفات الملكية وضمائر الملكية. ركّز على الفرق بين my وmine وour وours.",
       "text": "The students are practising the play on the stage. They are wearing their costumes. Mr. Hisham, the teacher, is directing the students who will be the actresses and the actors in the play. He also wants to choose the right curtains and lights. He hopes that the audience will enjoy the play. The students' families will be in the front seats. They will feel happy when they watch their children acting on the stage. Tickets will be available at the Art Theatre at 7.00 p.m. next Tuesday.",
       "translation": "الطلاب يتدرّبون على المسرحية على المسرح. يرتدون أزياءهم المسرحية. السيد هشام، المعلم، يخرج الطلاب الذين سيكونون الممثلات والممثلين في المسرحية. يريد أيضاً اختيار الستائر والأضواء المناسبة. يأمل أن يستمتع الجمهور بالمسرحية. ستكون عائلات الطلاب في المقاعد الأمامية. سيشعرون بالسعادة عندما يشاهدون أطفالهم يمثلون على المسرح. ستكون التذاكر متاحة في مسرح الفنون الساعة 7:00 مساءً يوم الثلاثاء القادم.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=uxPl9Ahn700",
+      "youtubeVideos": [
+        {
+          "title": "فيديو الوحدة 2 — At the Theatre",
+          "url": "https://www.youtube.com/watch?v=uxPl9Ahn700"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 2 — Possessive Adjectives and Pronouns",
       "grammarImage": "",
       "grammarNote": "صفات الملكية: my, your, his, her, its, our, their\nضمائر الملكية: mine, yours, his, hers, ours, theirs\n\nأمثلة:\nThis is my ticket. → The ticket is mine.\nThese are our seats. → They are ours.\nThe students are wearing their costumes. → The costumes are theirs.\n\nصفة الملكية تأتي قبل الاسم، وضمير الملكية يأتي بدل الاسم.",
@@ -185,8 +212,13 @@
       "note": "هذه الوحدة عن الحيوانات البحرية والحيتان. لاحظ استخدام المضارع البسيط للحقائق، مثل: Whales live in the ocean.",
       "text": "Whales are mammals, which live in the ocean. There are many different kinds of whales. The blue whale is the biggest animal on the Earth. It's almost 100 feet long. Whales can swim at a speed up to 30 miles per hour. They eat fish, seals and other sea animals. They need to eat 50-150 kg of meat every day. Whales breathe air through their blowholes. They rise to the surface of the water to breathe. They can live a long time, even up to 90 years. Whales don't sleep, but they take quick naps. Some humpback whales make sounds that are like songs. A whale might sing for twenty minutes. Not all humpback whales sing. Only male whales sing. They sing mostly in winter. Some people think singing is their way to talk to other whales.",
       "translation": "الحيتان ثدييات تعيش في المحيط. هناك أنواع كثيرة ومختلفة من الحيتان. الحوت الأزرق هو أكبر حيوان على الأرض. طوله يقارب 100 قدم. تستطيع الحيتان السباحة بسرعة تصل إلى 30 ميلاً في الساعة. تأكل الأسماك والفقمات وحيوانات بحرية أخرى. تحتاج إلى تناول 50-150 كيلوغراماً من اللحم يومياً. تتنفس الحيتان الهواء عبر فتحات النفخ. تصعد إلى سطح الماء لتتنفس. يمكنها أن تعيش طويلاً، حتى 90 سنة. لا تنام الحيتان، لكنها تأخذ غفوات سريعة. بعض الحيتان الحدباء تصدر أصواتاً تشبه الأغاني. قد يغني الحوت لمدة عشرين دقيقة. ليست كل الحيتان الحدباء تغني. ذكور الحيتان فقط تغني. تغني غالباً في الشتاء. يعتقد بعض الناس أن الغناء هو طريقتها للتحدث مع الحيتان الأخرى.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=Oxw6FoUNeT4",
+      "youtubeVideos": [
+        {
+          "title": "فيديو الوحدة 3 — The Big Blue",
+          "url": "https://www.youtube.com/watch?v=Oxw6FoUNeT4"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 3 — Present Simple for Facts",
       "grammarImage": "",
       "grammarNote": "نستخدم المضارع البسيط للحقائق والمواقف الثابتة.\nI / You / We / They + الفعل الأساسي: They dive in the ocean.\nHe / She / It + s/es: He catches fish.\nالنفي: don't / doesn't + الفعل الأساسي.\nالسؤال: Do / Does + الفاعل + الفعل الأساسي؟\n\nأمثلة:\nWhales live in the ocean.\nThe blue whale is the biggest animal.\nIt doesn't swim well.",
@@ -281,8 +313,13 @@
       "note": "نتعلّم في هذه الوحدة أسماء الفنون والمواد والأدوات، ونستخدم المضارع المستمر للحديث عن أفعال تحدث الآن.",
       "text": "Hello! I am Tim. I am studying Fine Arts. I want to be a sculptor. It needs hard work. Now, I am making a sculpture. I can use wood, stone, plastic, clay or other things but I am making it from wood, stone and some metal. Of course, there's a model to make my work of art. I am carving the wood and casting the metal. I am using a drill, a knife and a hammer. I am searching the Internet to find new ideas. Here, they say that I can use paper clips to make designs and that's a photo of a carved wall. Actually, I can create many different shapes, statues or coins and I can carve on walls.",
       "translation": "مرحباً! أنا تيم. أدرس الفنون الجميلة. أريد أن أصبح نحاتاً. هذا يحتاج إلى عمل شاق. الآن، أنا أصنع منحوتة. يمكنني استخدام الخشب أو الحجر أو البلاستيك أو الطين أو أشياء أخرى، لكنني أصنعها من الخشب والحجر وبعض المعدن. بالطبع، هناك نموذج لصنع عملي الفني. أنا أنحت الخشب وأصب المعدن. أستخدم مثقاباً وسكيناً ومطرقة. أبحث في الإنترنت عن أفكار جديدة. هنا يقولون إنني أستطيع استخدام مشابك الورق لصنع تصاميم، وهذه صورة لجدار منحوت. في الواقع، يمكنني إنشاء أشكال كثيرة ومختلفة وتماثيل أو عملات معدنية، ويمكنني النحت على الجدران.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=tSG4oleq_us",
+      "youtubeVideos": [
+        {
+          "title": "فيديو الوحدة 4 — Arts",
+          "url": "https://www.youtube.com/watch?v=tSG4oleq_us"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 4 — Present Continuous",
       "grammarImage": "",
       "grammarNote": "نستخدم المضارع المستمر للحديث عن فعل يحدث الآن أو في هذه الفترة.\nالتكوين: am / is / are + الفعل + ing\nأمثلة:\nI am looking at the paintings now.\nHe is wearing a strange suit today.\nThey aren't learning their words now.\nWhat is she doing? / Are they drawing a portrait?\n\nعلامات مثل: now, today, at the moment.",
@@ -377,8 +414,13 @@
       "note": "في هذه الوحدة نتحدّث عن البرامج التلفزيونية ونستخدم المضارع البسيط والمستمر معاً. لاحظ الفرق بين usually وnow.",
       "text": "A pretty princess, Snow White, and her stepmother live in a castle. The evil queen is always in front of her magic mirror asking, \"Mirror, mirror on the wall, who is the most beautiful of us all?\" \"It's Snow White,\" says the mirror. She tells a hunter to take Snow White to the forest. Snow White sees a little cottage and she goes in. Seven dwarfs are at home now. \"You can stay in our cottage,\" they say. They are working and Snow White is cooking and cleaning. Knock! Knock! There is an old woman with a red apple. Snow White takes the apple and eats it. It is poisoned! Snow White falls to the ground. She is lying in the glass box and the dwarfs are crying. A prince is passing by. \"What a beautiful girl!\" he says. He moves her and she wakes up. The prince says to her, \"Will you marry me?\" They get married and live happily ever after.",
       "translation": "الأميرة الجميلة سنو وايت وزوجة أبيها تعيشان في قلعة. الملكة الشريرة تقف دائماً أمام مرآتها السحرية وتسأل: \"مرآة، مرآة على الحائط، من الأجمل بيننا جميعاً؟\" تقول المرآة: \"إنها سنو وايت.\" تأمر الملكة صياداً بأن يأخذ سنو وايت إلى الغابة. ترى سنو وايت كوخاً صغيراً وتدخله. الأقزام السبعة في البيت الآن. يقولون: \"يمكنك البقاء في كوخنا.\" هم يعملون وسنو وايت تطبخ وتنظف. طرق! طرق! هناك امرأة عجوز مع تفاحة حمراء. تأخذ سنو وايت التفاحة وتأكلها. إنها مسمومة! تسقط سنو وايت على الأرض. ترقد في الصندوق الزجاجي والأقزام يبكون. يمر أمير. يقول: \"يا لها من فتاة جميلة!\" يحرّكها فتستيقظ. يقول لها الأمير: \"هل تتزوجينني؟\" يتزوجان ويعيشان بسعادة إلى الأبد.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=vgEN1Pe-p9U",
+      "youtubeVideos": [
+        {
+          "title": "فيديو الوحدة 5 — What's on TV?",
+          "url": "https://www.youtube.com/watch?v=vgEN1Pe-p9U"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 5 — Present Simple and Present Continuous",
       "grammarImage": "",
       "grammarNote": "المضارع البسيط: للعادات والروتين.\nI usually watch cartoons in the evening.\nShe often goes shopping on Mondays.\n\nالمضارع المستمر: لما يحدث الآن أو اليوم.\nToday, I'm watching a film.\nThis Monday, she's staying at home.\n\nThe mirror says, \"It's Snow White.\" → حقيقة/كلام مباشر.\nThey are working and Snow White is cooking now. → يحدث الآن.",
@@ -473,8 +515,13 @@
       "note": "نتعلّم مفردات المرض والعلاج، ونستخدم الماضي البسيط للحديث عن أحداث انتهت. تدرّب على الأفعال الشاذة مثل go→went وtake→took.",
       "text": "Tom is a young man from Britain. He worked as a swimming coach until he had an accident. Three weeks ago, he dived into the cool water and hit his head on the floor. He couldn't get out of the water. He stayed for a minute until his friend rescued him and took him to the hospital. He stayed in the intensive care unit. Everybody was sad because the doctor said that Tom couldn't respond to the treatment. Everybody wished he would be well and waited. One day, Tom suddenly opened his eyes. The nurse, standing next to his bed, was surprised. She called the doctor right away. Everyone was happy. The doctor couldn't believe his eyes. This was a miracle.",
       "translation": "توم شاب من بريطانيا. عمل مدرب سباحة حتى تعرّض لحادث. قبل ثلاثة أسابيع، غاص في الماء البارد وضرب رأسه بالأرض. لم يستطع الخروج من الماء. بقي لمدة دقيقة حتى أنقذه صديقه وأخذه إلى المستشفى. بقي في وحدة العناية المركزة. كان الجميع حزينين لأن الطبيب قال إن توم لا يستجيب للعلاج. تمنّى الجميع أن يتحسن وانتظروا. في أحد الأيام، فتح توم عينيه فجأة. كانت الممرضة الواقفة بجانب سريره مفاجأة. اتصلت بالطبيب فوراً. كان الجميع سعداء. لم يستطع الطبيب أن يصدق عينيه. كانت هذه معجزة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=r06kDev9D1s",
+      "youtubeVideos": [
+        {
+          "title": "فيديو الوحدة 6 — At the Hospital",
+          "url": "https://www.youtube.com/watch?v=r06kDev9D1s"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 6 — Past Simple",
       "grammarImage": "",
       "grammarNote": "نستخدم الماضي البسيط لأحداث انتهت في الماضي.\nالأفعال المنتظمة: walk → walked / play → played / like → liked\nالأفعال الشاذة: go → went / take → took / eat → ate / cut → cut\nالنفي: didn't + الفعل الأساسي.\nالسؤال: Did + الفاعل + الفعل الأساسي؟\n\nأمثلة:\nI helped sick people.\nI didn't stay in my bed.\nDid you go to the doctor?",
@@ -564,8 +611,13 @@
       "note": "نتعلّم عبارات الاعتذار والطلب والاقتراح، ونتحدث عن أنشطة وقت الفراغ. استخدم: Can/Could you...? / Let's... / Why don't we...?",
       "text": "Sandy and Mary are in the restaurant talking about their weekend. Sandy: Last Saturday, I invited my friends to visit me. You know we usually meet at the shopping centre, but this time I was so tired, so we just stayed at home and watched a comedy film. Mary: But why were you so tired? Sandy: Well, during the week, I have tennis practice and piano lessons but last week I had a science test, so I had to study a lot. Mary: Well, the best thing for me is to spend my free time at home surfing the net. Waiter: I'm sorry for the delay, here you are. Anything else? Mary: Could you give me the Wi-Fi password, please? Waiter: Yes, of course. You're welcome. Sandy: But this way you don't hang out with your friends and you don't exercise. Mary: You're right about exercising. But I often meet my friends on Facebook. Sandy: I think meeting face to face is better. Why don't you go with them next week? Mary: You're right. I will ask them.",
       "translation": "ساندي وماري في المطعم تتحدثان عن عطلة نهاية الأسبوع. ساندي: السبت الماضي، دعوت صديقاتي لزيارتي. تعرفين أننا عادة نلتقي في مركز التسوق، لكن هذه المرة كنت متعبة جداً، لذا بقينا في المنزل وشاهدنا فيلماً كوميدياً. ماري: لكن لماذا كنت متعبة جداً؟ ساندي: حسناً، خلال الأسبوع، لدي تدريب تنس ودروس بيانو، لكن الأسبوع الماضي كان لدي اختبار علوم، لذلك اضطررت إلى الدراسة كثيراً. ماري: حسناً، أفضل شيء بالنسبة لي هو قضاء وقت فراغي في المنزل وأنا أتصفح الإنترنت. النادل: أعتذر عن التأخير، تفضلوا. أي شيء آخر؟ ماري: هل يمكنك إعطائي كلمة مرور الواي فاي من فضلك؟ النادل: نعم، بالطبع. على الرحب والسعة. ساندي: لكن بهذه الطريقة لا تخرجين مع صديقاتك ولا تمارسين الرياضة. ماري: أنت محقة بخصوص الرياضة. لكنني غالباً ألتقي صديقاتي على فيسبوك. ساندي: أعتقد أن اللقاء وجهاً لوجه أفضل. لمَ لا تذهبين معهن الأسبوع القادم؟ ماري: أنت محقة. سأسألهن.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=N1o4oOXLOZc",
+      "youtubeVideos": [
+        {
+          "title": "فيديو الوحدة 7 — Free Time",
+          "url": "https://www.youtube.com/watch?v=N1o4oOXLOZc"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 7 — Apologies, Requests and Suggestions",
       "grammarImage": "",
       "grammarNote": "الاعتذار: I'm really sorry. / I'm terribly sorry.\nالطلب: Can / Could you lend me your pen, please?\nالاقتراح: Let's watch a film. / Why don't we go for a walk? / What about reading stories?\n\nأمثلة من الدرس:\nI'm really sorry, I got a traffic jam.\nCould you give me the Wi-Fi password, please?\nWhy don't you go with them next week?",
@@ -660,8 +712,13 @@
       "note": "نتعلّم وصف المظهر والشخصية وترتيب الصفات. تذكّر: الرأي ثم الحجم ثم الشكل ثم العمر ثم اللون قبل الاسم.",
       "text": "Well, let me introduce myself and my family. My name is Joury. I am 12 years old. I am a medium height slim girl. I have got long straight blond hair. My friends say that I am hardworking and serious because I always do well at school. My father is a tall thin middle-aged man. He has got short straight brown hair. He is a clever reliable man. My mother is a medium height plump middle-aged woman. She has got long curly blond hair. My mum is smart and lovely. My brother is a tall well-built young boy. He has got short brown curly hair. He is strong and energetic. He is a footballer.",
       "translation": "حسناً، دعني أعرّفكم بنفسي وبعائلتي. اسمي جوري. عمري 12 سنة. أنا فتاة نحيلة متوسطة الطول. لدي شعر طويل أملس أشقر. يقول أصدقائي إنني مجتهدة وجدية لأنني دائماً أتفوق في المدرسة. والدي رجل طويل نحيل في منتصف العمر. لديه شعر قصير أملس بني. إنه رجل ذكي وموثوق. والدتي امرأة متوسطة الطول ممتلئة الجسم في منتصف العمر. لديها شعر طويل مجعد أشقر. أمي ذكية وجميلة. أخي ولد طويل قوي البنية وشاب. لديه شعر قصير بني مجعد. إنه قوي ونشيط. إنه لاعب كرة قدم.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=nL3s2uZQyh0",
+      "youtubeVideos": [
+        {
+          "title": "فيديو الوحدة 8 — Appearance",
+          "url": "https://www.youtube.com/watch?v=nL3s2uZQyh0"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 8 — Adjective Order",
       "grammarImage": "",
       "grammarNote": "ترتيب الصفات قبل الاسم:\nالرأي + الحجم + الشكل + العمر + اللون + الاسم\n\nأمثلة:\nLaila is a nice tall slim girl.\nLaila is nice, tall and slim.\nI have a lovely fat white cat.\nMy cat is lovely, fat and white.\n\nعند وجود صفتين أو أكثر يمكن استخدام and أو الفاصلة.",
@@ -756,8 +813,13 @@
       "note": "نتعلّم مفردات المزرعة والحيوانات والأدوات، ونستخدم a/an/the وsome/any. انتبه إلى جمع الأفعال مع he/she/it.",
       "text": "My grandpa lives on a farm. He grows vegetables and keeps animals. He has six horses, five cows, twenty sheep, four goats, fifteen chickens, eleven geese, and twelve ducks. He also has a field with a lot of fruit trees. He is very busy every day. There are a lot of things to do. He gets up very early and never stops working before the sun sets. He milks the cows and feeds them and their calves. He takes the horses out of the barn to the field. He watches the sheep and goats with their lambs and kids in the field. He rakes the leaves with a shovel. He works with the tractor every day. My grandma collects the eggs and waters the flowers. She also feeds the hens and chicks. In the evening, he takes a ride on his horse, Starry. My grandpa cleans and feeds it after they finish their ride.",
       "translation": "جدي يعيش في مزرعة. يزرع الخضروات ويربي الحيوانات. لديه ستة أحصنة وخمس بقرات وعشرون خروفاً وأربعة ماعز وخمسة عشر دجاجة وإحدى عشرة إوزة واثنتا عشرة بطة. لديه أيضاً حقل فيه الكثير من أشجار الفاكهة. إنه مشغول جداً كل يوم. هناك الكثير من الأشياء للقيام بها. يستيقظ مبكراً جداً ولا يتوقف عن العمل قبل غروب الشمس. يحلب البقرات ويطعمها هي وعجولها. يأخذ الأحصنة من الحظيرة إلى الحقل. يراقب الأغنام والماعز مع صغارها في الحقل. يجمع الأوراق بمجرفة. يعمل بالتراكتور كل يوم. جدتي تجمع البيض وتسقي الأزهار. تطعم أيضاً الدجاجات والكتاكيت. في المساء، يأخذ جولة على حصانه ستاري. ينظفه جدي ويطعمه بعد أن ينتهيا من الجولة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=ecI22qitQxE",
+      "youtubeVideos": [
+        {
+          "title": "فيديو الوحدة 9 — Farming",
+          "url": "https://www.youtube.com/watch?v=ecI22qitQxE"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 9 — Articles a / an / the, some and any",
       "grammarImage": "",
       "grammarNote": "a / an: للاسم المفرد غير المحدد.\nthe: للاسم المحدد أو المعروف.\nsome: في الجمل المثبتة مع الجمع أو غير المعدود.\nany: في النفي والسؤال مع الجمع أو غير المعدود.\n\nأمثلة:\nHe lives in a large farmhouse.\nThere is an orange goldfish in the pond.\nMy grandpa milks the cows.\nThere are some trees in the garden.\nThere aren't any apple trees on the farm.\n\nجمع شاذ: calf→calves, leaf→leaves, goose→geese, sheep→sheep, fish→fish.",
@@ -872,8 +934,13 @@
       "note": "نتعلّم مفردات البيئة وإعادة التدوير، ونستخدم many/too many مع المعدود وmuch/too much مع غير المعدود.",
       "text": "In our daily activities, we produce many kinds of waste. So, recycling is one of the best ways to keep our environment clean, because it reduces too much pollution. It needs much less energy which helps to protect natural resources. People can recycle paper, plastic bottles, glass containers and many other things like wood, clothes and children toys. Everyone should care about the importance of recycling if he wants to stay healthy.",
       "translation": "في أنشطتنا اليومية، ننتج أنواعاً كثيرة من النفايات. لذلك، فإن إعادة التدوير هي واحدة من أفضل الطرق للحفاظ على بيئتنا نظيفة، لأنها تقلل من التلوث الكثير. تحتاج إلى طاقة أقل بكثير، مما يساعد على حماية الموارد الطبيعية. يمكن للناس إعادة تدوير الورق وزجاجات البلاستيك والحاويات الزجاجية وأشياء أخرى كثيرة مثل الخشب والملابس وألعاب الأطفال. يجب على الجميع الاهتمام بأهمية إعادة التدوير إذا أراد البقاء بصحة جيدة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=6jQ7y_qQYUA",
+      "youtubeVideos": [
+        {
+          "title": "فيديو الوحدة 10 — Recycling and Reusing",
+          "url": "https://www.youtube.com/watch?v=6jQ7y_qQYUA"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 10 — many / too many / much / too much",
       "grammarImage": "",
       "grammarNote": "many / too many + الأسماء المعدودة (الجمع):\nPeople produce many kinds of waste.\nThere are too many cars in the street.\n\nmuch / too much + الأسماء غير المعدودة:\nRecycling doesn't need much energy.\nCars cause too much pollution.\n\nmany = كثير من / much = كثير من (لغير المعدود)\ntoo many / too much = أكثر من اللازم.",
@@ -963,8 +1030,13 @@
       "note": "نتعلّم مفردات الطبخ والطعام، ونستخدم المضارع التام مع just وyet. لاحظ: have/has + past participle.",
       "text": "Mum: What have you prepared, children? Luna: I have chopped the tomatoes and the onion. Jad: I've just sliced the pepper, but I haven't grated the cheese yet. Mum: And I have just mixed the sauce. Have you kneaded the dough yet? Dad: No, I haven't. It is still a bit hard. Luna: Oh! Mum, I've just tasted the sauce, it's bland. Mum: Wait! I haven't added salt yet. Jad: Don't forget to add some oregano, mum. Mum: I've already added oregano. And I have just added salt. Taste it now, please! Luna: Mmm. It's delicious. Now it is tasty. Mum: Dad has finished kneading the dough. So, everything is ready. Let's start baking the pizza.",
       "translation": "أمي: ماذا أعددتم يا أطفال؟ لونا: لقد قطعت الطماطم والبصل. جاد: لقد قطعت الفلفل للتو، لكنني لم أبشر الجبن بعد. أمي: وأنا خلطت الصلصة للتو. هل عجنتم العجين بعد؟ أبي: لا، لم نفعل. ما زال صلباً قليلاً. لونا: أوه! أمي، لقد تذوقت الصلصة للتو، إنها باهتة الطعم. أمي: انتظري! لم أضف الملح بعد. جاد: لا تنسي إضافة بعض الأوريغانو يا أمي. أمي: لقد أضفت الأوريغانو بالفعل. وأضفت الملح للتو. تذوقوها الآن من فضلكم! لونا: ممم. إنها لذيذة. الآن أصبحت شهية. أمي: أبي انتهى من عجن العجين. إذن كل شيء جاهز. لنبدأ بخبز البيتزا.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=n3Q9_je13F0",
+      "youtubeVideos": [
+        {
+          "title": "فيديو الوحدة 11 — Tasty Food",
+          "url": "https://www.youtube.com/watch?v=n3Q9_je13F0"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 11 — Present Perfect with just and yet",
       "grammarImage": "",
       "grammarNote": "المضارع التام: have / has + التصريف الثالث للفعل (past participle).\njust: للتو / منذ لحظات قليلة.\nyet: بعد / حتى الآن، وتستخدم غالباً في النفي والسؤال.\n\nأمثلة:\nI've just sliced the pepper.\nI haven't grated the cheese yet.\nHave you kneaded the dough yet?\nMum has mixed the sauce.\nShe hasn't added the salt yet.",
@@ -1074,8 +1146,13 @@
       "note": "نتعلّم الحديث عن تجارب التسوق باستخدام ever/never، وعن المدة باستخدام for/since/how long مع المضارع التام.",
       "text": "Teacher: Today, Rahaf and Ali want to tell us about a lovely thing they have bought. You can start, Ali. Ali: I have bought these super trainers. I have had them for two months. I got them from the sports shop in the city centre. They gave me this cap for free. I like this shop. They always make special offers. Rahaf: I've seen this cute money box in the Blue Sky, which is my favourite store. There was a 10% discount on it. I like it because it's in the shape of a unicorn. In fact, I have saved money since July. So now, I've got a place to keep my money.",
       "translation": "المعلم: اليوم، رهف وعلي يريدان أن يخبرانا عن شيء جميل اشتراه. يمكنك البدء يا علي. علي: لقد اشتريت حذاء رياضي رائعاً. لقد امتلكته لمدة شهرين. حصلت عليه من متجر الرياضة في وسط المدينة. أعطوني هذه القبعة مجاناً. أحب هذا المتجر. يقدمون دائماً عروضاً خاصة. رهف: لقد رأيت حصالة النقود اللطيفة هذه في متجر بلو سكاي، وهو متجري المفضل. كان عليها خصم 10%. أحبها لأنها على شكل وحيد القرن. في الحقيقة، لقد وفرت المال منذ يوليو. لذا الآن، لدي مكان لحفظ أموالي.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=UjJ7y9fGx2A",
+      "youtubeVideos": [
+        {
+          "title": "فيديو الوحدة 12 — Shopping World",
+          "url": "https://www.youtube.com/watch?v=UjJ7y9fGx2A"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 12 — Present Perfect: ever, never, for, since",
       "grammarImage": "",
       "grammarNote": "المضارع التام: have / has + التصريف الثالث.\never / never: للتجارب.\nHave you ever been to a Sunday market?\nI have never bought an antique.\n\nfor + مدة: for two months / for a week.\nsince + نقطة بداية: since July / since 2020.\nHow long have you had it?\nI have had it for two months.",
@@ -1170,8 +1247,13 @@
       "note": "نتعلّم مفردات المشاعر الإيجابية والسلبية، والسوابق واللواحق مثل un- وdis- و-ness و-less.",
       "text": "Getting high marks in exams needs hard work. Some people feel nervous and afraid when they do exams, whereas others feel confident and relaxed. I sometimes feel unconfident and scared before doing my exams, but I always feel relaxed. My friend, Rula, always feels happy and secure, because she prepares well and thinks carefully before giving any answer. My friend, Nour is very calm, relaxed and intelligent. I am really very impressed by her. We shouldn't be careless or worried about exams because studying well is the only way to get good results.",
       "translation": "الحصول على درجات عالية في الاختبارات يحتاج إلى عمل شاق. بعض الناس يشعرون بالتوتر والخوف عندما يؤدون الاختبارات، بينما يشعر آخرون بالثقة والاسترخاء. أنا أحياناً أشعر بعدم الثقة والخوف قبل أداء اختباراتي، لكنني أشعر دائماً بالاسترخاء. صديقتي رولا تشعر دائماً بالسعادة والأمان، لأنها تستعد جيداً وتفكر بعناية قبل إعطاء أي إجابة. صديقتي نور هادئة جداً ومسترخية وذكية. أنا معجبة بها حقاً. لا ينبغي أن نكون مهملين أو قلقين بشأن الاختبارات لأن الدراسة الجيدة هي الطريقة الوحيدة للحصول على نتائج جيدة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=j1bIdWfeutI",
+      "youtubeVideos": [
+        {
+          "title": "فيديو الوحدة 13 — Feelings",
+          "url": "https://www.youtube.com/watch?v=j1bIdWfeutI"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 13 — Prefixes and Suffixes",
       "grammarImage": "",
       "grammarNote": "السوابق (prefixes) تُضاف قبل الكلمة وتغيّر معناها:\nun- → unhappy, unconfident\n dis- → disappointed, dislike\n\nاللواحق (suffixes) تُضاف بعد الكلمة:\n-ness → happiness, sadness\n-less → careless, helpless\n-ed → relaxed, scared\n\nأمثلة:\nI like reading books. / I dislike watching horror films.\nI feel happy. / Happiness is a nice feeling.",
@@ -1276,8 +1358,13 @@
       "note": "نتعلّم الموارد الطبيعية وواجب المحافظة عليها، ونستخدم should / have to / must + المصدر.",
       "text": "There are different kinds of natural resources, but the most important ones that we must care about are air, soil, forests, water and oil. Clean air is important for all living things to stay alive. So, we have to work hard to reduce air pollution. Soil is also very important because it helps plants grow. People should plant trees to have more forests because they provide clean air. Everyone must care about water, which is the main source of life.",
       "translation": "هناك أنواع مختلفة من الموارد الطبيعية، لكن أهمها التي يجب أن نهتم بها هي الهواء والتربة والغابات والماء والنفط. الهواء النظيف مهم لجميع الكائنات الحية للبقاء على قيد الحياة. لذلك، علينا أن نعمل بجد لتقليل تلوث الهواء. التربة مهمة أيضاً لأنها تساعد النباتات على النمو. يجب على الناس زراعة الأشجار للحصول على المزيد من الغابات لأنها توفر الهواء النظيف. يجب على الجميع الاهتمام بالماء، فهو المصدر الرئيسي للحياة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=ajk-pvm5vfQ",
+      "youtubeVideos": [
+        {
+          "title": "فيديو الوحدة 14 — Natural Resources",
+          "url": "https://www.youtube.com/watch?v=ajk-pvm5vfQ"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 14 — should / have to / must + infinitive",
       "grammarImage": "",
       "grammarNote": "should: ينبغي (نصيحة).\nhave to: يجب (ضرورة).\nmust: يجب (إلزام قوي).\n\nأمثلة:\nWe must protect forests.\nWe have to work hard to reduce air pollution.\nPeople should care about natural resources.\n\nالنفي:\nmustn't = يحظر / لا يجب.\ndon't have to = ليس ضرورياً.\nshouldn't = لا ينبغي.",
@@ -1372,8 +1459,13 @@
       "note": "نتعلّم حقوق الطفل وواجبات الكبار، ونستخدم أدوات الربط and / but / so / or.",
       "text": "The United Nations has more than 50 rights that are listed in the UN Convention on the Rights of the Child. They are basic needs – things that every child must have or be able to do to live a safe, healthy and happy life. According to the United Nations, everyone under 18 has the same rights no matter who they are, what language they speak, what their culture is, whether they are boys or girls, whether they are rich or poor or anything else. All rights are equally important. Adults should do what is best for the child. As children grow, they have more responsibility to make choices and exercise their rights.",
       "translation": "لدى الأمم المتحدة أكثر من 50 حقاً مدرجة في اتفاقية الأمم المتحدة لحقوق الطفل. إنها احتياجات أساسية – أشياء يجب أن يمتلكها كل طفل أو يكون قادراً على القيام بها ليعيش حياة آمنة وصحية وسعيدة. وفقاً للأمم المتحدة، كل شخص تحت سن 18 لديه الحقوق نفسها بغض النظر عن من يكون، وما اللغة التي يتحدثها، وما ثقافته، وسواء كان ولداً أو بنتاً، وسواء كان غنياً أو فقيراً أو أي شيء آخر. جميع الحقوق متساوية في الأهمية. يجب على الكبار أن يفعلوا ما هو أفضل للطفل. ومع نمو الأطفال، تصبح لديهم مسؤولية أكبر لاتخاذ الخيارات وممارسة حقوقهم.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=TafvHxXFzUM",
+      "youtubeVideos": [
+        {
+          "title": "فيديو الوحدة 15 — I Know My Rights",
+          "url": "https://www.youtube.com/watch?v=TafvHxXFzUM"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 15 — Conjunctions and / but / so / or",
       "grammarImage": "",
       "grammarNote": "and: للربط والإضافة.\nbut: للتعارض.\nso: للنتيجة.\nor: للاختيار.\n\nأمثلة:\nChildren have the right to grow and learn, so they must go to school.\nChildren can help their parents, but they mustn't work.\nAll children have the same rights whether they are boys or girls.\nParents make decisions, but they should respect children's rights.",
@@ -1487,8 +1579,13 @@
       "note": "نتعلّم في هذه الوحدة الحديث عن الحفلات وتجهيزاتها، ونستخدم الماضي المستمر مع while وwhen.",
       "text": "Hi, I am Jane. I'm eleven years old. Last night, my family organized a special party to celebrate my birthday. My mum was decorating the sitting room with balloons and coloured ribbons while I was writing some invitation cards to my friends and my neighbors. My little sister was blowing up some balloons when my dad came in. My grandma was making the birthday cake while my brother was wrapping up a present for me. He didn't show me what it was. I had a lot of fun with my family while we were preparing for my day. It was a wonderful day.",
       "translation": "مرحباً، أنا جين. عمري إحدى عشرة سنة. الليلة الماضية نظّمت عائلتي حفلة خاصة للاحتفال بعيد ميلادي. كانت أمي تزيّن غرفة الجلوس بالبالونات والشرائط الملوّنة بينما كنت أكتب بطاقات دعوة لأصدقائي وجيراني. كانت أختي الصغيرة تنفخ البالونات عندما دخل أبي. كانت جدتي تصنع كعكة عيد الميلاد بينما كان أخي يغلّف هدية لي. لم يُرِني ما كانت. لقد استمتعت كثيراً مع عائلتي بينما كنا نستعد ليومي. كان يوماً رائعاً.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=jQGroy9rjfA",
+      "youtubeVideos": [
+        {
+          "title": "فيديو الوحدة 16 — Parties",
+          "url": "https://www.youtube.com/watch?v=jQGroy9rjfA"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nHow old is Jane? / كم عمر جين؟,Ten / عشر سنوات,Eleven / إحدى عشرة سنة,Twelve / اثنتا عشرة سنة,Thirteen / ثلاث عشرة سنة,2\nWhat was Mum doing? / ماذا كانت الأم تفعل؟,Decorating the sitting room / تزيّن غرفة الجلوس,Making a cake / تصنع كعكة,Writing cards / تكتب بطاقات,Wrapping a present / تغلّف هدية,1\nWhat was Jane's sister doing? / ماذا كانت أخت جين تفعل؟,Blowing up balloons / تنفخ البالونات,Singing / تغني,Cooking / تطبخ,Dancing / ترقص,1\nWhat was Grandma making? / ماذا كانت الجدة تصنع؟,A birthday cake / كعكة عيد ميلاد,A present / هدية,Invitation cards / بطاقات دعوة,Balloons / بالونات,1\nWhat was Jane's brother doing? / ماذا كان أخو جين يفعل؟,Writing cards / يكتب بطاقات,Wrapping up a present / يغلّف هدية,Decorating / يزيّن,Blowing balloons / ينفخ بالونات,2\n\"What does \"\"decorating\"\" mean in Arabic?\",جيران,يزيّن,نظّم,شرائط ملوّنة,2\n\"What is the English word for \"\"نظّم\"\"?\",invitation cards,coloured ribbons,balloons,organized,4\n\"What does \"\"celebrate\"\" mean in Arabic?\",نظّم,جيران,هدية,يحتفل,4\n\"What is the English word for \"\"هدية\"\"?\",celebrate,wonderful,blowing up,present,4\n\"What does \"\"blowing up\"\" mean in Arabic?\",شرائط ملوّنة,يغلّف,جيران,ينفخ,4\n",
       "extraDict": "organized=نظّم\ncelebrate=يحتفل\ndecorating=يزيّن\nballoons=بالونات\ncoloured ribbons=شرائط ملوّنة\ninvitation cards=بطاقات دعوة\nneighbors=جيران\nblowing up=ينفخ\nwrapping up=يغلّف\npresent=هدية\nwonderful=رائع",
       "words": [
@@ -1578,8 +1675,13 @@
       "note": "نتعلّم الأعداد الأصلية والترتيبية والعمليات الحسابية، ونتحدث عن المواد الدراسية والاختبارات.",
       "text": "Today is Saturday, the 10th of November. I am in grade six at Seasons School. We have twelve subjects at school. My favourite subjects are maths, science and arts. This month we're having tests and tomorrow is my maths test. I enjoy doing maths. I like it best and I want to get a high mark! In maths, we study about numbers, shapes, addition and subtraction, multiplication and division. We use maths in our life. We look around and see circles, rectangles and triangles. We go to the shops and pay money, we add or subtract, multiply or divide. We use it most of the time. We do puzzles and solve riddles about maths. It's interesting to think about a maths problem and solve it.",
       "translation": "اليوم هو السبت، العاشر من تشرين الثاني (نوفمبر). أنا في الصف السادس في مدرسة الفصول. لدينا اثنا عشر مادة دراسية. موادي المفضلة هي الرياضيات والعلوم والفنون. هذا الشهر لدينا اختبارات، وغداً اختبار الرياضيات. أستمتع بالرياضيات وأحبها أكثر من غيرها وأريد الحصول على درجة عالية. في الرياضيات ندرس الأعداد والأشكال والجمع والطرح والضرب والقسمة. نستخدم الرياضيات في حياتنا: نرى الدوائر والمستطيلات والمثلثات، ونذهب إلى المتاجر وندفع المال ونجمع ونطرح ونضرب ونقسم. نستخدمها معظم الوقت. نحل الألغاز والأحاجي المتعلقة بالرياضيات، ومن الممتع التفكير في مسألة رياضية وحلها.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=B-vCPBBwiDQ",
+      "youtubeVideos": [
+        {
+          "title": "فيديو الوحدة 17 — Maths",
+          "url": "https://www.youtube.com/watch?v=B-vCPBBwiDQ"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat grade is the speaker in? / في أي صف المتحدثة؟,Sixth / السادس,Seventh / السابع,Eighth / الثامن,Twelfth / الثاني عشر,1\nWhen is the maths test? / متى اختبار الرياضيات؟,On the 6th of November / في السادس من نوفمبر,On the 8th of November / في الثامن من نوفمبر,On the 11th of November / في الحادي عشر من نوفمبر,On the 10th of November / في العاشر من نوفمبر,3\nWhich subject does she like best? / أي مادة تحبها أكثر؟,Science / العلوم,Arabic / العربية,Maths / الرياضيات,Arts / الفنون,3\n\"Circles, triangles and rectangles are ______. / الدوائر والمثلثات والمستطيلات هي ______.\",numbers / أعداد,shapes / أشكال,money / نقود,subjects / مواد,2\n7 + 10 = 17. This is called ______. / 7 + 10 = 17. هذا يسمى ______.,addition / جمع,subtraction / طرح,multiplication / ضرب,division / قسمة,1\n\"What does \"\"subtraction\"\" mean in Arabic?\",أحاجي,مواد دراسية,طرح,درجة عالية,3\n\"What is the English word for \"\"فنون\"\"?\",multiplication,grade,arts,science,3\n\"What does \"\"subjects\"\" mean in Arabic?\",أشكال,جمع,فنون,مواد دراسية,4\n\"What is the English word for \"\"علوم\"\"?\",shapes,high mark,science,addition,3\n\"What does \"\"riddles\"\" mean in Arabic?\",رياضيات,أحاجي,صف دراسي,علوم,2\n",
       "extraDict": "grade=صف دراسي\nsubjects=مواد دراسية\nmaths=رياضيات\nscience=علوم\narts=فنون\ntest=اختبار\nhigh mark=درجة عالية\nshapes=أشكال\naddition=جمع\nsubtraction=طرح\nmultiplication=ضرب\ndivision=قسمة\npuzzles=ألغاز\nriddles=أحاجي",
       "words": [
@@ -1684,8 +1786,13 @@
       "note": "نتعلّم الحديث عن تكنولوجيا المستقبل، ونستخدم will وbe going to للتنبؤات.",
       "text": "Science of today is technology of the future. Technology will change life in ways we cannot imagine. Here are some predictions: Robots will replace humans in different jobs. Robots will also be at home to do difficult work we don't like to do. They will look like people and they will speak like them. In the future, space travel will become very popular. So, people will go into space and spend their holidays there. Flying cars and cars without drivers will be the best means of transportation. They will work on solar power. People can get to where they want to go faster and safer. People will live in smart homes. They will control everything in the house via their smartphones, even when they are away from the house.",
       "translation": "علم اليوم هو تكنولوجيا الغد. ستغيّر التكنولوجيا الحياة بطرق لا يمكننا تخيلها. هذه بعض التوقعات: ستحل الروبوتات محل البشر في وظائف مختلفة، وستكون في المنازل لتقوم بالأعمال الصعبة التي لا نحب القيام بها. ستبدو مثل الناس وتتحدث مثلهم. في المستقبل، ستصبح رحلات الفضاء شائعة جداً، وسيذهب الناس إلى الفضاء ويقضون عطلاتهم هناك. ستكون السيارات الطائرة والسيارات بلا سائق أفضل وسائل النقل، وستعمل بالطاقة الشمسية. سيتمكن الناس من الوصول إلى أماكنهم بسرعة وأمان أكبر. سيعيش الناس في منازل ذكية، وسيتحكمون بكل شيء فيها عبر هواتفهم الذكية حتى عند وجودهم بعيداً عن المنزل.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=difvQyWFmxw",
+      "youtubeVideos": [
+        {
+          "title": "فيديو الوحدة 18 — Technology",
+          "url": "https://www.youtube.com/watch?v=difvQyWFmxw"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat will robots do at home? / ماذا ستفعل الروبوتات في المنزل؟,Easy work / أعمالاً سهلة,Difficult work / أعمالاً صعبة,Nothing / لا شيء,Only cooking / الطبخ فقط,2\nHow will flying cars make travelling? / كيف ستجعل السيارات الطائرة السفر؟,Slower and louder / أبطأ وأعلى صوتاً,Faster and safer / أسرع وأكثر أماناً,More expensive only / أغلى فقط,More dangerous / أكثر خطورة,2\nWhat will future cars work on? / على ماذا ستعمل سيارات المستقبل؟,Fuel / الوقود,Water / الماء,Solar power / الطاقة الشمسية,Coal / الفحم,3\nWhere can people control a smart home from? / من أين يمكن التحكم بالمنزل الذكي؟,Inside only / من الداخل فقط,Outside only / من الخارج فقط,Inside and outside / من الداخل والخارج,Nowhere / من أي مكان,3\nWhich sentence is a prediction with evidence? / أي جملة تنبؤ مبني على دليل؟,I think people will live longer. / أعتقد أن الناس سيعيشون أطول.,Robots will replace humans. / ستحل الروبوتات محل البشر.,Look at the sky! It is going to rain. / انظر إلى السماء! ستمطر.,People will live in smart homes. / سيعيش الناس في منازل ذكية.,3\n\"What does \"\"replace\"\" mean in Arabic?\",يحل محل,منازل ذكية,بلا سائق,عمل صعب,1\n\"What is the English word for \"\"البشر\"\"?\",smart homes,control,future,humans,4\n\"What does \"\"technology\"\" mean in Arabic?\",عمل صعب,طاقة شمسية,تكنولوجيا,منازل ذكية,3\n\"What is the English word for \"\"بلا سائق\"\"?\",control,difficult work,future,driverless,4\n\"What does \"\"difficult work\"\" mean in Arabic?\",رحلات الفضاء,عمل صعب,طاقة شمسية,منازل ذكية,2\n",
       "extraDict": "technology=تكنولوجيا\nfuture=مستقبل\npredictions=توقعات\nreplace=يحل محل\nhumans=البشر\ndifficult work=عمل صعب\nspace travel=رحلات الفضاء\nflying cars=سيارات طائرة\ndriverless=بلا سائق\nsolar power=طاقة شمسية\nsmart homes=منازل ذكية\ncontrol=يتحكم",
       "words": [
@@ -1780,8 +1887,13 @@
       "note": "نتعلّم الحديث عن العطلات والأنشطة الخارجية، ونستخدم be going to للنية وwill للقرار اللحظي.",
       "text": "Dina: Are you going to travel this Summer? Julia: Yes, we're going to have an adventure holiday. It's called the Adventure Week Journey. Dina: Great! When are you going to go? And where? Julia: It's from 30th June to 6th July. We are going to stay in a hotel. But we are going to go out every day to do a different activity. Dina: Interesting! Tell me more about it. Julia: Actually, we are going to leave Damascus on Saturday evening. The programme starts on 1st July. We are going to do mountain biking which is my favourite. Climbing is on Monday, but we are going to climb a special high wall. I can't wait to try the zip wiring on the next day, it's so exciting. On Wednesday we are going to the beach to do some water activities, snorkelling and surfing. There is a barbecue party on the last day. Dina: Wow! That's really amazing. I'll tell my mum about your journey today. Julia: Yes, and I'll send you the journey programme to check it at home.",
       "translation": "دينا: هل ستسافرين هذا الصيف؟ جوليا: نعم، سنقضي عطلة مغامرات باسم رحلة أسبوع المغامرة. دينا: رائع! متى ستذهبون؟ وأين؟ جوليا: من 30 حزيران (يونيو) إلى 6 تموز (يوليو). سنقيم في فندق، لكننا سنخرج كل يوم لممارسة نشاط مختلف. دينا: مثير للاهتمام! أخبريني المزيد. جوليا: في الواقع، سنغادر دمشق مساء السبت. يبدأ البرنامج في 1 تموز (يوليو). سنمارس ركوب الدراجات الجبلية وهو المفضل لدي. التسلق يوم الاثنين، لكننا سنتسلق جداراً عالياً خاصاً. لا أستطيع الانتظار لتجربة الانزلاق بالحبال (zip wiring) في اليوم التالي، إنه مثير جداً. يوم الأربعاء سنذهب إلى الشاطئ للقيام بأنشطة مائية: الغوص السطحي وركوب الأمواج. وهناك حفلة شواء في اليوم الأخير. دينا: واو! هذا رائع حقاً. سأخبر أمي عن رحلتك اليوم. جوليا: نعم، وسأرسل لك برنامج الرحلة لتطلعي عليه في المنزل.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=OPeU8LoJTCA",
+      "youtubeVideos": [
+        {
+          "title": "فيديو الوحدة 19 — Holidays",
+          "url": "https://www.youtube.com/watch?v=OPeU8LoJTCA"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat kind of holiday is Julia going to have? / ما نوع العطلة التي ستقضيها جوليا؟,A beach holiday / عطلة شاطئية,An adventure holiday / عطلة مغامرات,A sightseeing holiday / عطلة مشاهدة معالم,A camping holiday / عطلة تخييم,2\nWhen is the journey? / متى الرحلة؟,From 30th June to 6th July / من 30 يونيو إلى 6 يوليو,From 1st July to 10th July / من 1 يوليو إلى 10 يوليو,From 30th May to 6th June / من 30 مايو إلى 6 يونيو,In August / في أغسطس,1\nWhere are they going to stay? / أين سيقيمون؟,In a hotel / في فندق,In a tent / في خيمة,At school / في المدرسة,With friends / مع أصدقاء,1\nWhat is Julia's favourite activity? / ما نشاط جوليا المفضل؟,Climbing / التسلق,Mountain biking / ركوب الدراجات الجبلية,Snorkelling / الغوص السطحي,Surfing / ركوب الأمواج,2\nWhich activity is on Wednesday? / أي نشاط يوم الأربعاء؟,Mountain biking / الدراجات الجبلية,Climbing / التسلق,Water activities at the beach / أنشطة مائية على الشاطئ,A barbecue party / حفلة شواء,3\n\"What does \"\"climbing\"\" mean in Arabic?\",تسلق,ركوب الدراجات الجبلية,انزلاق بالحبال,برنامج,1\n\"What is the English word for \"\"انزلاق بالحبال\"\"?\",mountain biking,climbing,zip wiring,journey,3\n\"What does \"\"programme\"\" mean in Arabic?\",ركوب الدراجات الجبلية,يقيم في فندق,برنامج,تسلق,3\n\"What is the English word for \"\"حفلة شواء\"\"?\",barbecue,stay in a hotel,water activities,climbing,1\n\"What does \"\"water activities\"\" mean in Arabic?\",عطلة مغامرات,أنشطة مائية,انزلاق بالحبال,برنامج,2\n",
       "extraDict": "adventure holiday=عطلة مغامرات\njourney=رحلة\nstay in a hotel=يقيم في فندق\nmountain biking=ركوب الدراجات الجبلية\nclimbing=تسلق\nzip wiring=انزلاق بالحبال\nsnorkelling=غوص سطحي\nsurfing=ركوب الأمواج\nbarbecue=حفلة شواء\nprogramme=برنامج\nleave=يغادر\nwater activities=أنشطة مائية",
       "words": [
@@ -1876,8 +1988,13 @@
       "note": "نتعلّم أسماء الكواكب وخصائصها، ونستخدم صيغ المقارنة والتفضيل.",
       "text": "There are eight planets in the solar system. They are Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune. All planets orbit the sun. Mercury is the nearest to the sun. Venus is the hottest of all planets. The Earth is the third planet in the solar system. There is life on Earth. Then comes Mars, which is also called the red planet. The fifth and the largest planet is Jupiter. The sixth planet is Saturn. It is yellow and has beautiful rings around it. The seventh planet is Uranus, which is covered with a thick layer of gas. The eighth and the farthest planet is Neptune.",
       "translation": "هناك ثمانية كواكب في النظام الشمسي: عطارد والزهرة والأرض والمريخ والمشتري وزحل وأورانوس ونبتون. جميع الكواكب تدور حول الشمس. عطارد هو الأقرب إلى الشمس. الزهرة هو الأشد حرارة بين جميع الكواكب. الأرض هو الكوكب الثالث في النظام الشمسي، وتوجد عليها الحياة. ثم يأتي المريخ، ويسمى أيضاً الكوكب الأحمر. الكوكب الخامس والأكبر هو المشتري. الكوكب السادس هو زحل، وهو أصفر وله حلقات جميلة حوله. الكوكب السابع هو أورانوس، وهو مغطى بطبقة سميكة من الغاز. الكوكب الثامن والأبعد هو نبتون.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=sD1-rS_TM2o",
+      "youtubeVideos": [
+        {
+          "title": "فيديو الوحدة 20 — The Solar System",
+          "url": "https://www.youtube.com/watch?v=sD1-rS_TM2o"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nHow many planets are there in the solar system? / كم عدد كواكب النظام الشمسي؟,Seven / سبعة,Eight / ثمانية,Nine / تسعة,Ten / عشرة,2\nWhich planet is the nearest to the Sun? / أي كوكب هو الأقرب إلى الشمس؟,Venus / الزهرة,Earth / الأرض,Mercury / عطارد,Mars / المريخ,3\nWhich planet is the hottest? / أي كوكب هو الأشد حرارة؟,Mercury / عطارد,Venus / الزهرة,Jupiter / المشتري,Neptune / نبتون,2\nWhich planet is called the red planet? / أي كوكب يسمى الكوكب الأحمر؟,Mars / المريخ,Saturn / زحل,Uranus / أورانوس,Venus / الزهرة,1\nWhich planet is the farthest from the Sun? / أي كوكب هو الأبعد عن الشمس؟,Jupiter / المشتري,Saturn / زحل,Uranus / أورانوس,Neptune / نبتون,4\n\"What does \"\"layer of gas\"\" mean in Arabic?\",حياة,الأشد حرارة,طبقة غاز,الأقرب,3\n\"What is the English word for \"\"يدور حول\"\"?\",orbit,farthest,planets,third planet,1\n\"What does \"\"rings\"\" mean in Arabic?\",حلقات,النظام الشمسي,حياة,كواكب,1\n\"What is the English word for \"\"الأكبر\"\"?\",rings,largest,third planet,nearest,2\n\"What does \"\"third planet\"\" mean in Arabic?\",الأبعد,الأقرب,الكوكب الثالث,كواكب,3\n",
       "extraDict": "solar system=النظام الشمسي\nplanets=كواكب\norbit=يدور حول\nnearest=الأقرب\nhottest=الأشد حرارة\nthird planet=الكوكب الثالث\nred planet=الكوكب الأحمر\nlargest=الأكبر\nrings=حلقات\nlayer of gas=طبقة غاز\nfarthest=الأبعد\nlife=حياة",
       "words": [
@@ -1953,11 +2070,11 @@
       "note": "أعزائي طلاب الصف السادس: ركزوا على نطق الكلمات الجديدة واستخدموا زر ترجمة النص للتحقق من فهمكم، وأتموا المهام السبع جميعها.",
       "text": "Nature is very important for all living things on Earth. Trees give us clean air and shade during hot summer days. We must protect our environment by planting more trees and keeping our parks clean.",
       "translation": "الطبيعة مهمة جداً لجميع الكائنات الحية على كوكب الأرض. تمنحنا الأشجار الهواء النظيف والظل خلال أيام الصيف الحارة. يجب علينا حماية بيئتنا من خلال زراعة المزيد من الأشجار والحفاظ على نظافة حدائقنا.",
-      "youtubeUrl": "https://www.youtube.com/watch?v=WmVLcj-XbdM",
+      "youtubeUrl": "https://www.youtube.com/watch?v=dljuHZNOI0I",
       "youtubeVideos": [
         {
-          "title": "فيديو الطبيعة والبيئة",
-          "url": "https://www.youtube.com/watch?v=WmVLcj-XbdM"
+          "title": "فيديو الدرس — Nature",
+          "url": "https://www.youtube.com/watch?v=dljuHZNOI0I"
         }
       ],
       "grammarTitle": "قاعدة الدرس",
@@ -2053,8 +2170,13 @@
       "note": "درس تدريبي من كتاب الأنشطة عن المواطنة الصالحة، مع أسئلة فهم ومفردات.",
       "text": "Citizenship means to be a good citizen in your community, following rules and helping people. Good citizens are kind and helpful people. It is not very difficult to be a good citizen. Ramez, for example, is a good citizen. He goes to school every day. Ramez likes to read about the world. He learns about the history of different countries and their cultures. This way, he can respect others and take care of things. Ramez is very nice to everyone. He also helps old people. At weekends, Ramez does some voluntary work with his friends to protect the environment. They pick up rubbish in parks and plant trees. We can all be good citizens. It feels great to make the world a better place.",
       "translation": "المواطنة تعني أن تكون مواطناً صالحاً في مجتمعك، وتتبع القواعد وتساعد الناس. المواطنون الصالحون لطفاء ومفيدون، وليس صعباً أن تكون مواطناً صالحاً. رامز مثال على المواطن الصالح: يذهب إلى المدرسة كل يوم، ويحب القراءة عن العالم، ويتعلم تاريخ الدول وثقافاتها، فيحترم الآخرين ويعتني بالأشياء. رامز لطيف مع الجميع ويساعد كبار السن. في عطلة نهاية الأسبوع يقوم بعمل تطوعي مع أصدقائه لحماية البيئة: يجمعون القمامة في الحدائق ويزرعون الأشجار. يمكننا جميعاً أن نكون مواطنين صالحين، ومن الرائع أن نجعل العالم مكاناً أفضل.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=LKCtzuvBZPc",
+      "youtubeVideos": [
+        {
+          "title": "فيديو كتاب الأنشطة — الوحدة 1: Good Citizenship",
+          "url": "https://www.youtube.com/watch?v=LKCtzuvBZPc"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat does citizenship mean? / ماذا تعني المواطنة؟,Being a good citizen and helping the community / أن تكون مواطناً صالحاً وتساعد المجتمع,Living alone / العيش وحيداً,Breaking rules / مخالفة القواعد,Going to the market / الذهاب إلى السوق,1\nWhat does Ramez do every day? / ماذا يفعل رامز كل يوم؟,He goes to school / يذهب إلى المدرسة,He plays video games / يلعب ألعاب الفيديو,He sleeps late / ينام متأخراً,He watches TV / يشاهد التلفاز,1\nWhy does Ramez learn about history and cultures? / لماذا يتعلم رامز التاريخ والثقافات؟,To respect others / ليحترم الآخرين,To travel only / ليسافر فقط,To buy things / ليشتري الأشياء,To play sports / ليلعب الرياضة,1\nWhat does Ramez do at weekends? / ماذا يفعل رامز في عطلة نهاية الأسبوع؟,He does voluntary work / يقوم بعمل تطوعي,He stays in bed / يبقى في السرير,He goes shopping / يذهب للتسوق,He watches films / يشاهد أفلاماً,1\nHow does making the world better make us feel? / كيف يجعلنا تحسين العالم نشعر؟,Great / رائعين,Sad / حزينين,Angry / غاضبين,Afraid / خائفين,1\n\"What does \"\"plant trees\"\" mean in Arabic?\",مكان أفضل,مواطنة,مفيد,يزرع الأشجار,4\n\"What is the English word for \"\"مجتمع\"\"?\",rules,protect,community,plant trees,3\n\"What does \"\"pick up rubbish\"\" mean in Arabic?\",يجمع القمامة,يحترم,يحمي,البيئة,1\n\"What is the English word for \"\"البيئة\"\"?\",helpful,respect,environment,community,3\n\"What does \"\"protect\"\" mean in Arabic?\",قواعد,يجمع القمامة,يحمي,مواطنة,3\n",
       "extraDict": "citizenship=مواطنة\ncommunity=مجتمع\nrules=قواعد\nhelpful=مفيد\nrespect=يحترم\ncultures=ثقافات\nvoluntary work=عمل تطوعي\nprotect=يحمي\nenvironment=البيئة\npick up rubbish=يجمع القمامة\nplant trees=يزرع الأشجار\nbetter place=مكان أفضل",
       "words": [
@@ -2149,8 +2271,13 @@
       "note": "درس تدريبي من كتاب الأنشطة عن أنواع المسارح وتاريخها في سوريا.",
       "text": "The history of theatres goes back to ancient times. Theatres have different kinds such as the puppet theatre, the shadow theatre, the carriage theatre and the modern theatre. Actors and actresses perform plays on the stage in order to entertain the audience and teach moral lessons. In Syria, all kinds of theatres, the old and the modern ones, are active. Visitors from all around the world come to Bosra Theatre or to Aleppo Castle theatre to watch and enjoy the beautiful dances, songs, plays and shows which are performed on those stages.",
       "translation": "يعود تاريخ المسارح إلى العصور القديمة. وللمسارح أنواع مختلفة مثل مسرح الدمى ومسرح الظل والمسرح المتحرك والمسرح الحديث. يؤدي الممثلون والممثلات المسرحيات على خشبة المسرح لإمتاع الجمهور وتعليم دروس أخلاقية. في سوريا، جميع أنواع المسارح قديمها وحديثها نشطة. يأتي الزوار من جميع أنحاء العالم إلى مسرح بصرى أو مسرح قلعة حلب لمشاهدة والاستمتاع بالرقصات والأغاني والمسرحيات والعروض الجميلة التي تُؤدى على تلك المسارح.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=uxPl9Ahn700",
+      "youtubeVideos": [
+        {
+          "title": "فيديو كتاب الأنشطة — الوحدة 2: At the Theatre",
+          "url": "https://www.youtube.com/watch?v=uxPl9Ahn700"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nHow old is the history of theatres? / كم يبلغ عمر تاريخ المسارح؟,It is new / إنه جديد,It goes back to ancient times / يعود إلى العصور القديمة,It started last year / بدأ العام الماضي,It is modern only / إنه حديث فقط,2\nWhich is NOT a type of theatre mentioned? / أي مما يلي ليس نوعاً من المسارح المذكورة؟,Puppet theatre / مسرح الدمى,Shadow theatre / مسرح الظل,Carriage theatre / المسرح المتحرك,Space theatre / مسرح الفضاء,4\nWhy do actors perform plays? / لماذا يؤدي الممثلون المسرحيات؟,To entertain and teach moral lessons / للإمتاع وتعليم دروس أخلاقية,To sell tickets only / لبيع التذاكر فقط,To sleep / للنوم,To cook / للطبخ,1\nWhere can visitors watch plays in Syria? / أين يمكن للزوار مشاهدة المسرحيات في سوريا؟,In Bosra and Aleppo Castle / في بصرى وقلعة حلب,In schools only / في المدارس فقط,In hospitals / في المستشفيات,In farms / في المزارع,1\nAre old and modern theatres active in Syria? / هل المسارح القديمة والحديثة نشطة في سوريا؟,Yes / نعم,No / لا,Only old ones / القديمة فقط,Only modern ones / الحديثة فقط,1\n\"What does \"\"carriage theatre\"\" mean in Arabic?\",زوار,دروس أخلاقية,مسرح بصرى,المسرح المتحرك,4\n\"What is the English word for \"\"يمتع\"\"?\",entertain,ancient times,actresses,Bosra Theatre,1\n\"What does \"\"audience\"\" mean in Arabic?\",يمتع,المسرح المتحرك,الجمهور,نشط,3\n\"What is the English word for \"\"مسرح الدمى\"\"?\",carriage theatre,visitors,Bosra Theatre,puppet theatre,4\n\"What does \"\"shadow theatre\"\" mean in Arabic?\",خشبة المسرح,نشط,المسرح الحديث,مسرح الظل,4\n",
       "extraDict": "history=تاريخ\nancient times=العصور القديمة\npuppet theatre=مسرح الدمى\nshadow theatre=مسرح الظل\ncarriage theatre=المسرح المتحرك\nmodern theatre=المسرح الحديث\nactors=ممثلون\nactresses=ممثلات\nstage=خشبة المسرح\nentertain=يمتع\naudience=الجمهور\nmoral lessons=دروس أخلاقية\nactive=نشط\nvisitors=زوار\nBosra Theatre=مسرح بصرى",
       "words": [
@@ -2260,8 +2387,13 @@
       "note": "درس تدريبي من كتاب الأنشطة عن السلاحف البحرية وخصائصها.",
       "text": "Turtles are amazing sea animals. They are reptiles. They have hard shells to protect them. Their shells are covered with scales. Not all turtles can tuck their heads inside the shells. They have webbed feet. They can hold their breath for one hour. They can float in water. Turtles can lay eggs. They only come out of water to lay eggs.",
       "translation": "السلاحف حيوانات بحرية مذهلة. إنها زواحف. لديها أصداف صلبة تحميها، وأصدافها مغطاة بالحراشف. ليست كل السلاحف تستطيع إدخال رؤوسها داخل أصدافها. لديها أقدام مكففة، وتستطيع حبس أنفاسها لمدة ساعة، وتستطيع الطفو في الماء. تستطيع السلاحف وضع البيض، ولا تخرج من الماء إلا لتضع بيضها.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=Oxw6FoUNeT4",
+      "youtubeVideos": [
+        {
+          "title": "فيديو كتاب الأنشطة — الوحدة 3: The Big Blue",
+          "url": "https://www.youtube.com/watch?v=Oxw6FoUNeT4"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat kind of animals are turtles? / ما نوع حيوانات السلاحف؟,Mammals / ثدييات,Reptiles / زواحف,Birds / طيور,Fish / أسماك,2\nWhat protects turtles? / ما الذي يحمي السلاحف؟,Their hard shells / أصدافها الصلبة,Their teeth / أسنانها,Their wings / أجنحتها,Their fur / فروها,1\nHow long can turtles hold their breath? / كم تستطيع السلاحف حبس أنفاسها؟,One minute / دقيقة,Ten minutes / عشر دقائق,One hour / ساعة,One day / يوم,3\nWhy do turtles come out of water? / لماذا تخرج السلاحف من الماء؟,To lay eggs / لتضع البيض,To sleep / لتنام,To eat grass / لتأكل العشب,To fly / لتطير,1\nWhich sentence is true? / أي جملة صحيحة؟,All turtles can tuck their heads / كل السلاحف تستطيع إدخال رؤوسها,Turtles have webbed feet / السلاحف لديها أقدام مكففة,Turtles are mammals / السلاحف ثدييات,Turtles cannot float / السلاحف لا تستطيع الطفو,2\n\"What does \"\"float\"\" mean in Arabic?\",سلاحف,يخرج من الماء,يطفو,أصداف صلبة,3\n\"What is the English word for \"\"يُدخل / يضم\"\"?\",tuck,sea animals,scales,hold their breath,1\n\"What does \"\"webbed feet\"\" mean in Arabic?\",يحمي,يُدخل / يضم,أقدام مكففة,أصداف صلبة,3\n\"What is the English word for \"\"حراشف\"\"?\",tuck,lay eggs,scales,reptiles,3\n\"What does \"\"hard shells\"\" mean in Arabic?\",أصداف صلبة,يطفو,حراشف,يحبس أنفاسه,1\n",
       "extraDict": "turtles=سلاحف\nsea animals=حيوانات بحرية\nreptiles=زواحف\nhard shells=أصداف صلبة\nprotect=يحمي\nscales=حراشف\ntuck=يُدخل / يضم\nwebbed feet=أقدام مكففة\nhold their breath=يحبس أنفاسه\nfloat=يطفو\nlay eggs=يضع البيض\ncome out of water=يخرج من الماء",
       "words": [
@@ -2356,8 +2488,13 @@
       "note": "درس تدريبي من كتاب الأنشطة على شكل حوار عن تصوير فيلم ومهام طاقم العمل.",
       "text": "Tina: Wow! It's amazing here! Lola: Yes, look. Is that Marta? Tim: Ah! Yes, she's my favourite actress. What is she doing? Tina: She's talking to the director. Tim: I think he wants her to repeat the scene. Tina: What is she wearing? Lola: She's wearing a strange suit. Tim: Yes, the film is about space. The costumes must be strange. Lola: The director is angry. He's shouting all the time. He isn't talking quietly. Tina: The cameraman seems very busy. He is moving the camera to another place. Tim: And that man is fixing the lights. Lola: There are lots of men building the set. Tina: The actors are reading the script. Tim: I am excited! I can't wait to see the film in the cinema.",
       "translation": "تينا: واو! إنه مكان مذهل! لولا: نعم، انظروا. هل تلك مارتا؟ تيم: آه! نعم، إنها ممثلتي المفضلة. ماذا تفعل؟ تينا: تتحدث إلى المخرج. تيم: أعتقد أنه يريدها أن تعيد المشهد. تينا: ماذا ترتدي؟ لولا: ترتدي بذلة غريبة. تيم: نعم، الفيلم عن الفضاء، لذا يجب أن تكون الأزياء غريبة. لولا: المخرج غاضب، إنه يصرخ طوال الوقت ولا يتحدث بهدوء. تينا: يبدو المصور مشغولاً جداً، إنه ينقل الكاميرا إلى مكان آخر. تيم: وذلك الرجل يصلح الأضواء. لولا: هناك الكثير من الرجال يبنون الديكور. تينا: الممثلون يقرؤون النص. تيم: أنا متحمس! لا أستطيع الانتظار لمشاهدة الفيلم في السينما.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=k1Mo6lketFM",
+      "youtubeVideos": [
+        {
+          "title": "فيديو كتاب الأنشطة — الوحدة 4: Behind the Scenes",
+          "url": "https://www.youtube.com/watch?v=k1Mo6lketFM"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWho is Marta? / من هي مارتا؟,The director / المخرج,Tim's favourite actress / ممثلة تيم المفضلة,The cameraman / المصور,Tina's sister / أخت تينا,2\nWhat is Marta doing? / ماذا تفعل مارتا؟,Talking to the director / تتحدث إلى المخرج,Reading a book / تقرأ كتاباً,Cooking / تطبخ,Driving / تقود,1\nWhy are the costumes strange? / لماذا الأزياء غريبة؟,Because the film is about space / لأن الفيلم عن الفضاء,Because it is cold / لأن الجو بارد,Because they are old / لأنها قديمة,Because they are cheap / لأنها رخيصة,1\nWhat is the cameraman doing? / ماذا يفعل المصور؟,Shouting / يصرخ,Moving the camera / ينقل الكاميرا,Building the set / يبني الديكور,Reading the script / يقرأ النص,2\nHow does Tim feel? / كيف يشعر تيم؟,Bored / ملول,Excited / متحمس,Angry / غاضب,Afraid / خائف,2\n\"What does \"\"angry\"\" mean in Arabic?\",غاضب,ممثلة,يبني الديكور,مذهل,1\n\"What is the English word for \"\"يصلح الأضواء\"\"?\",costumes,script,excited,fixing the lights,4\n\"What does \"\"building the set\"\" mean in Arabic?\",أزياء,يبني الديكور,بذلة غريبة,ممثلة,2\n\"What is the English word for \"\"يعيد المشهد\"\"?\",amazing,space,repeat the scene,script,3\n\"What does \"\"strange suit\"\" mean in Arabic?\",بذلة غريبة,نص,يصرخ,يعيد المشهد,1\n",
       "extraDict": "amazing=مذهل\nactress=ممثلة\ndirector=مخرج\nrepeat the scene=يعيد المشهد\nstrange suit=بذلة غريبة\nspace=فضاء\ncostumes=أزياء\nangry=غاضب\nshouting=يصرخ\ncameraman=مصور\nfixing the lights=يصلح الأضواء\nbuilding the set=يبني الديكور\nscript=نص\nexcited=متحمس",
       "words": [
@@ -2462,8 +2599,13 @@
       "note": "درس تدريبي من كتاب الأنشطة عن عادات مشاهدة التلفاز والبرامج المفضلة.",
       "text": "I'm Naya and I'm a student. I usually watch TV for an hour every day after doing my homework. I only switch on the TV when I know there is something I want to watch, and now I'm watching a new Disney film. I sometimes watch the news because I think it's important to know what's happening in the world. I also like to watch documentaries, especially the ones about space and the natural world. However, I don't like many other programmes, like TV series. There are too many of them and nothing interesting ever happens. When they are on, I get the remote control and switch the TV off!",
       "translation": "أنا نايا، طالبة. عادة أشاهد التلفاز ساعة كل يوم بعد أداء واجباتي. لا أشغّل التلفاز إلا عندما أعرف أن هناك شيئاً أريد مشاهدته، والآن أشاهد فيلم ديزني جديداً. أشاهد الأخبار أحياناً لأنني أعتقد أنه من المهم معرفة ما يحدث في العالم. أحب أيضاً مشاهدة الأفلام الوثائقية، خصوصاً تلك التي تتحدث عن الفضاء والعالم الطبيعي. لكنني لا أحب برامج كثيرة أخرى مثل المسلسلات، فهي كثيرة جداً ولا يحدث فيها شيء ممتع. عندما تُعرض، آخذ جهاز التحكم وأطفئ التلفاز!",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=vgEN1Pe-p9U",
+      "youtubeVideos": [
+        {
+          "title": "فيديو كتاب الأنشطة — الوحدة 5: What's on TV?",
+          "url": "https://www.youtube.com/watch?v=vgEN1Pe-p9U"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhen does Naya usually watch TV? / متى تشاهد نايا التلفاز عادة؟,All day long / طوال اليوم,After doing her homework / بعد أداء واجباتها,Before school / قبل المدرسة,Every evening only / كل مساء فقط,2\nWhat is Naya watching now? / ماذا تشاهد نايا الآن؟,A film / فيلماً,A cartoon / رسوماً متحركة,A series / مسلسلاً,The news / الأخبار,1\nWhy does she watch the news? / لماذا تشاهد الأخبار؟,To know what's happening in the world / لتعرف ما يحدث في العالم,To see films / لترى أفلاماً,To learn cooking / لتتعلم الطبخ,To play games / لتلعب,1\nWhat does Naya do when an uninteresting programme is on? / ماذا تفعل نايا عندما يُعرض برنامج غير ممتع؟,She switches on the TV / تشغّل التلفاز,She changes the channel / تغيّر القناة,She switches the TV off / تطفئ التلفاز,She calls a friend / تتصل بصديقة,3\nWhat is the opposite of 'switch off'? / ما عكس switch off؟,turn on / يشغّل,turn down / يخفض,turn up / يرفع,turn back / يعود,1\n\"What does \"\"remote control\"\" mean in Arabic?\",أخبار,العالم الطبيعي,مسلسلات,جهاز تحكم,4\n\"What is the English word for \"\"فضاء\"\"?\",news,remote control,natural world,space,4\n\"What does \"\"switch on\"\" mean in Arabic?\",جهاز تحكم,فضاء,طالبة,يشغّل,4\n\"What is the English word for \"\"طالبة\"\"?\",student,remote control,space,switch on,1\n\"What does \"\"homework\"\" mean in Arabic?\",واجب منزلي,فضاء,طالبة,العالم الطبيعي,1\n",
       "extraDict": "student=طالبة\nhomework=واجب منزلي\nswitch on=يشغّل\nnews=أخبار\nimportant=مهم\ndocumentaries=أفلام وثائقية\nspace=فضاء\nnatural world=العالم الطبيعي\nTV series=مسلسلات\ninteresting=ممتع / مثير للاهتمام\nremote control=جهاز تحكم\nswitch off=يطفئ",
       "words": [
@@ -2558,8 +2700,13 @@
       "note": "درس تدريبي من كتاب الأنشطة عن المرض والعلاج في المستشفى.",
       "text": "Yesterday, Mrs. Brown was very ill. She had a fever. She phoned the doctor and made an appointment. When she arrived at the hospital, there were many patients. A man was suffering from backache. A woman had a sore throat and a little girl had a leg injury. The doctor called Mrs. Brown and examined her. He took her temperature. He asked her some questions. She told him that she coughed, sneezed and had a runny nose. She had a headache. The doctor said she had flu and gave her the treatment: a syrup for the cough, tablets for the headache and injections. He advised her to stay in bed for three days.",
       "translation": "بالأمس كانت السيدة براون مريضة جداً. كان لديها حمى. اتصلت بالطبيب وحجزت موعداً. عندما وصلت إلى المستشفى، كان هناك مرضى كثيرون: رجل يعاني من ألم في الظهر، وامرأة مصابة بالتهاب في الحلق، وفتاة صغيرة لديها إصابة في الساق. نادى الطبيب السيدة براون وفحصها، وقاس حرارتها، وسألها بعض الأسئلة. أخبرته أنها تسعل وتعطس ولديها سيلان في الأنف وصداع. قال الطبيب إنها مصابة بالإنفلونزا وأعطاها العلاج: شراباً للسعال، وحبوباً للصداع، وحقناً. نصحها بالبقاء في السرير لمدة ثلاثة أيام.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=r06kDev9D1s",
+      "youtubeVideos": [
+        {
+          "title": "فيديو كتاب الأنشطة — الوحدة 6: At the Hospital",
+          "url": "https://www.youtube.com/watch?v=r06kDev9D1s"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat was the matter with Mrs. Brown? / ماذا كان يعاني منه السيدة براون؟,She had flu / كانت مصابة بالإنفلونزا,She had a broken arm / كان لديها ذراع مكسورة,She had a toothache / كان لديها ألم في الأسنان,She had a cut / كان لديها جرح,1\nWhat did the doctor give her? / ماذا أعطاها الطبيب؟,\"A syrup, tablets and injections / شراباً وحبوباً وحقناً\",Only water / ماءً فقط,A cast / جبيرة,A bandage / ضمادة,1\nHow long did the doctor advise her to stay in bed? / كم يوماً نصحها الطبيب بالبقاء في السرير؟,One day / يوماً واحداً,Two days / يومين,Three days / ثلاثة أيام,A week / أسبوعاً,3\nWhat was the little girl's problem? / ما مشكلة الفتاة الصغيرة؟,A leg injury / إصابة في الساق,A headache / صداع,A fever / حمى,A cough / سعال,1\nWhich of these is a symptom of flu? / أي مما يلي من أعراض الإنفلونزا؟,A runny nose / سيلان الأنف,A broken leg / ساق مكسورة,A cut finger / إصبع مجروح,A sprained ankle / التواء في الكاحل,1\n\"What does \"\"headache\"\" mean in Arabic?\",صداع,موعد,حمى,حبوب,1\n\"What is the English word for \"\"مرضى\"\"?\",headache,sore throat,flu,patients,4\n\"What does \"\"phoned the doctor\"\" mean in Arabic?\",درجة الحرارة,سيلان الأنف,حبوب,اتصل بالطبيب,4\n\"What is the English word for \"\"عطس\"\"?\",leg injury,sneezed,syrup,sore throat,2\n\"What does \"\"leg injury\"\" mean in Arabic?\",حبوب,مرضى,شراب,إصابة في الساق,4\n",
       "extraDict": "ill=مريض\nfever=حمى\nphoned the doctor=اتصل بالطبيب\nappointment=موعد\npatients=مرضى\nbackache=ألم في الظهر\nsore throat=التهاب في الحلق\nleg injury=إصابة في الساق\nexamined=فحص\ntemperature=درجة الحرارة\ncoughed=سعل\nsneezed=عطس\nrunny nose=سيلان الأنف\nheadache=صداع\nflu=إنفلونزا\ntreatment=علاج\nsyrup=شراب\ntablets=حبوب\ninjections=حقن",
       "words": [
@@ -2689,8 +2836,13 @@
       "note": "درس تدريبي من كتاب الأنشطة على شكل حوارات عن وقت الفراغ والاعتذار والاقتراح.",
       "text": "Rana: Why don't we go to the concert tonight? Helen: Sorry, it doesn't sound much fun to me. Let's go to the gym. It has been a long time since we worked out. Rana: OK, that's a great idea. Helen: How do you spend your free time? Rana: I read adventure stories. Helen: That's fine. Could you lend me some of them, please? Rana: Yes, of course. I have various collections of stories. Rana: I'm really sorry, sir. Teacher: Why are you so late, Rana? Rana: I was stuck in a traffic jam. Teacher: Next time please come earlier or you will miss the lesson.",
       "translation": "رنا: لمَ لا نذهب إلى الحفل الموسيقي الليلة؟ هيلين: آسفة، لا يبدو الأمر ممتعاً بالنسبة لي. لنذهب إلى النادي الرياضي، فقد مضى وقت طويل منذ أن تمرّنّا. رنا: حسناً، هذه فكرة رائعة. هيلين: كيف تقضين وقت فراغك؟ رنا: أقرأ قصص المغامرات. هيلين: هذا جيد. هل يمكنك أن تعيريني بعضاً منها من فضلك؟ رنا: نعم، بالطبع. لدي مجموعات متنوعة من القصص. رنا: أنا آسفة جداً يا أستاذ. الأستاذ: لماذا تأخرتِ كثيراً يا رنا؟ رنا: لقد كنت عالقة في ازدحام مروري. الأستاذ: في المرة القادمة تعالي مبكراً وإلا ستفوتين الدرس.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=N1o4oOXLOZc",
+      "youtubeVideos": [
+        {
+          "title": "فيديو كتاب الأنشطة — الوحدة 7: Free Time",
+          "url": "https://www.youtube.com/watch?v=N1o4oOXLOZc"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhy was Rana late? / لماذا تأخرت رنا؟,Because of the traffic / بسبب الازدحام المروري,Because of the rain / بسبب المطر,Because of the snow / بسبب الثلج,Because she was ill / لأنها كانت مريضة,1\nWhere did Rana and Helen decide to go? / أين قررت رنا وهيلين الذهاب؟,To the concert / إلى الحفل الموسيقي,To the gym / إلى النادي الرياضي,To the bookshop / إلى المكتبة,To the cinema / إلى السينما,2\nWhat does Rana read in her free time? / ماذا تقرأ رنا في وقت فراغها؟,History books / كتب التاريخ,Poetry books / كتب الشعر,Adventure stories / قصص المغامرات,Science books / كتب العلوم,3\nWhat does Helen ask Rana to lend her? / ماذا تطلب هيلين من رنا أن تعيرها؟,Some stories / بعض القصص,A pen / قلماً,A book about history / كتاباً عن التاريخ,A mobile phone / هاتفاً,1\nWhich sentence is a suggestion? / أي جملة اقتراح؟,I'm really sorry / أنا آسفة جداً,Why don't we go to the concert? / لمَ لا نذهب إلى الحفل؟,I was stuck in a traffic jam / كنت عالقة في ازدحام,You will miss the lesson / ستفوتك الحصة,2\n\"What does \"\"worked out\"\" mean in Arabic?\",مجموعات متنوعة,تمرّن,ممتع,يعير,2\n\"What is the English word for \"\"يفوّت الدرس\"\"?\",lend,miss the lesson,worked out,gym,2\n\"What does \"\"gym\"\" mean in Arabic?\",نادٍ رياضي,يعير,قصص مغامرات,يفوّت الدرس,1\n\"What is the English word for \"\"مجموعات متنوعة\"\"?\",various collections,free time,late,concert,1\n\"What does \"\"adventure stories\"\" mean in Arabic?\",تمرّن,قصص مغامرات,ازدحام مروري,يعير,2\n",
       "extraDict": "concert=حفل موسيقي\nfun=ممتع\ngym=نادٍ رياضي\nworked out=تمرّن\nfree time=وقت الفراغ\nadventure stories=قصص مغامرات\nlend=يعير\nvarious collections=مجموعات متنوعة\nlate=متأخر\ntraffic jam=ازدحام مروري\nmiss the lesson=يفوّت الدرس",
       "words": [
@@ -2780,8 +2932,13 @@
       "note": "درس تدريبي من كتاب الأنشطة في وصف المظهر والشخصية لثلاثة أشخاص.",
       "text": "Hi, I am Linda. I am a student. I am short and slim. I've got long wavy blonde hair and big blue eyes. I look like my mum. I have a lot of friends. I like to meet new people because I am outgoing and funny. Hi, I am Fayez. I am a teacher. I am tall and slim. I've got short curly blonde hair and small green eyes. I like to read books. I always learn new things about my job. All my students love me because I am a hardworking and honest teacher. She is Janet. She is a doctor. She is a medium-height plump girl. She's got long straight black hair and big black eyes. She looks like her father. She is kind and smart. She knows how to take care of her patients.",
       "translation": "مرحباً، أنا ليندا. طالبة، قصيرة ونحيلة. لدي شعر طويل مموج أشقر وعينان زرقاوان كبيرتان. أشبه أمي. لدي أصدقاء كثيرون، وأحب التعرف إلى أشخاص جدد لأنني اجتماعية ومرحة. مرحباً، أنا فايز. معلم، طويل ونحيل. لدي شعر قصير مجعد أشقر وعينان خضراوان صغيرتان. أحب قراءة الكتب، وأتعلم دائماً أشياء جديدة عن عملي. طلابي يحبونني لأنني معلم مجتهد وصادق. هي جانيت. طبيبة. متوسطة الطول وممتلئة. لديها شعر طويل أملس أسود وعينان سوداوان كبيرتان. تشبه أباها. لطيفة وذكية وتعرف كيف تعتني بمرضاها.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=nL3s2uZQyh0",
+      "youtubeVideos": [
+        {
+          "title": "فيديو كتاب الأنشطة — الوحدة 8: Appearance",
+          "url": "https://www.youtube.com/watch?v=nL3s2uZQyh0"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat does Linda look like? / كيف تبدو ليندا؟,Short and slim with long wavy blonde hair / قصيرة ونحيلة وشعرها طويل مموج أشقر,Tall and slim with short curly hair / طويلة ونحيلة وشعرها قصير مجعد,Medium height and plump / متوسطة الطول وممتلئة,Tall and well-built / طويلة وقوية البنية,1\nWhat is Fayez like? / كيف فايز؟,Hardworking and honest / مجتهد وصادق,Lazy and careless / كسول ومهمل,Funny and shy / مرح وخجول,Angry and quiet / غاضب وهادئ,1\nWho does Janet look like? / بمن تشبه جانيت؟,Her mother / أمها,Her father / أباها,Her sister / أختها,Her teacher / معلمها,2\nWhat is Janet like? / كيف جانيت؟,Kind and smart / لطيفة وذكية,Rude and lazy / وقحة وكسولة,Quiet and afraid / هادئة وخائفة,Tall and plump / طويلة وممتلئة,1\nWho does Linda look like? / بمن تشبه ليندا؟,Her mother / أمها,Her father / أباها,Her brother / أخيها,Her friend / صديقتها,1\n\"What does \"\"wavy\"\" mean in Arabic?\",مموج,قصير,أملس,مرح,1\n\"What is the English word for \"\"أشقر\"\"?\",plump,short,blonde,curly,3\n\"What does \"\"funny\"\" mean in Arabic?\",مموج,طالبة,ذكي,مرح,4\n\"What is the English word for \"\"طبية\"\"?\",blonde,doctor,outgoing,student,2\n\"What does \"\"kind\"\" mean in Arabic?\",مجتهد,معلم,لطيف,ذكي,3\n",
       "extraDict": "student=طالبة\nshort=قصير\nslim=نحيل\nwavy=مموج\nblonde=أشقر\noutgoing=اجتماعي\nfunny=مرح\nteacher=معلم\ncurly=مجعد\nhardworking=مجتهد\nhonest=صادق\ndoctor=طبية\nplump=ممتلئ الجسم\nstraight=أملس\nkind=لطيف\nsmart=ذكي\npatients=مرضى",
       "words": [
@@ -2901,8 +3058,13 @@
       "note": "درس تدريبي من كتاب الأنشطة عن النباتات وأجزائها وفوائدها.",
       "text": "Plants are living things. Trees, flowers, grass and bushes are common plants. Plants make their own food from water, sunlight and soil. They reproduce with seeds. They have different parts: seeds, roots, stems, leaves, flowers and fruits. Most plants start as seeds. Seeds need a safe place to be buried in the soil before they can grow. The seed produces a plant. Some plants grow above the ground like tomatoes, aubergines and cabbage. Others have parts that grow under the ground like turnips, potatoes and beetroot. We use plants for food and drink. We also use them for medicines and making things like clothes.",
       "translation": "النباتات كائنات حية. الأشجار والأزهار والعشب والشجيرات نباتات شائعة. تصنع النباتات غذاءها بنفسها من الماء وضوء الشمس والتربة. تتكاثر بالبذور. ولها أجزاء مختلفة: البذور والجذور والسيقان والأوراق والأزهار والثمار. معظم النباتات تبدأ بذوراً. تحتاج البذور إلى مكان آمن لتُدفن في التربة قبل أن تنمو. تنتج البذرة نباتاً. بعض النباتات تنمو فوق الأرض مثل الطماطم والباذنجان والملفوف، وبعضها له أجزاء تنمو تحت الأرض مثل اللفت والبطاطا والبنجر. نستخدم النباتات للطعام والشراب، ونستخدمها أيضاً للأدوية وصنع أشياء مثل الملابس.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=p3St51F4kE8",
+      "youtubeVideos": [
+        {
+          "title": "فيديو كتاب الأنشطة — الوحدة 9: Parts of a Plant",
+          "url": "https://www.youtube.com/watch?v=p3St51F4kE8"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat do plants need to make their own food? / ماذا تحتاج النباتات لتصنع غذاءها؟,\"Water, sunlight and soil / الماء وضوء الشمس والتربة\",Only water / الماء فقط,Only meat / اللحم فقط,Only air / الهواء فقط,1\nWhich parts are parts of a plant? / أي الأجزاء من أجزاء النبات؟,\"Roots, leaves and stems / الجذور والأوراق والسيقان\",Cars and buses / السيارات والحافلات,Books and pens / الكتب والأقلام,Chairs and tables / الكراسي والطاولات,1\nWhere must seeds be put to grow? / أين يجب وضع البذور لتنمو؟,In the grass / في العشب,In medicine / في الدواء,In the soil / في التربة,In water only / في الماء فقط,3\nWhich plant grows under the ground? / أي نبات ينمو تحت الأرض؟,Tomatoes / الطماطم,Potatoes / البطاطا,Cabbage / الملفوف,Aubergines / الباذنجان,2\nWe use plants for ______. / نستخدم النباتات من أجل ______.,food and clothes / الطعام والملابس,cars only / السيارات فقط,phones only / الهواتف فقط,nothing / لا شيء,1\n\"What does \"\"leaves\"\" mean in Arabic?\",يتكاثر,جذور,فوق الأرض,أوراق,4\n\"What is the English word for \"\"ضوء الشمس\"\"?\",sunlight,seeds,flowers,soil,1\n\"What does \"\"bushes\"\" mean in Arabic?\",غذاء,شجيرات,ثمار,عشب,2\n\"What is the English word for \"\"ملابس\"\"?\",leaves,food,water,clothes,4\n\"What does \"\"grass\"\" mean in Arabic?\",جذور,فوق الأرض,مدفون,عشب,4\n",
       "extraDict": "living things=كائنات حية\ntrees=أشجار\nflowers=أزهار\ngrass=عشب\nbushes=شجيرات\nfood=غذاء\nwater=ماء\nsunlight=ضوء الشمس\nsoil=تربة\nreproduce=يتكاثر\nseeds=بذور\nroots=جذور\nstems=سيقان\nleaves=أوراق\nfruits=ثمار\nburied=مدفون\nabove the ground=فوق الأرض\nunder the ground=تحت الأرض\nmedicines=أدوية\nclothes=ملابس",
       "words": [
@@ -3037,8 +3199,13 @@
       "note": "درس تدريبي من كتاب الأنشطة عن إعادة استخدام الأشياء القديمة بدل رميها.",
       "text": "Most of us want to help the environment today through many ways, and reusing is one of them. Instead of buying new things, we can reuse old ones. For example, we can reuse empty plastic bottles as planters for flowers, moneyboxes and pencil cases. Plastic and glass jars can be reused as containers for rice and sugar. We also can turn towels and cotton shirts into drying rags. So, giving our children information about the importance of reusing can help to have a greener and healthier place.",
       "translation": "معظمنا يريد مساعدة البيئة اليوم بطرق كثيرة، وإعادة الاستخدام إحداها. بدلاً من شراء أشياء جديدة، يمكننا إعادة استخدام الأشياء القديمة. مثلاً، يمكننا إعادة استخدام زجاجات البلاستيك الفارغة كأوعية للزهور وحصالات وقلميات. ويمكن إعادة استخدام الجرار البلاستيكية والزجاجية كحاويات للأرز والسكر. ويمكننا أيضاً تحويل المناشف والقمصان القطنية إلى قطع قماش للتجفيف. لذلك، إعطاء الأطفال معلومات عن أهمية إعادة الاستخدام يساعد في الحصول على مكان أكثر خضرة وصحة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=6jQ7y_qQYUA",
+      "youtubeVideos": [
+        {
+          "title": "فيديو كتاب الأنشطة — الوحدة 10: Recycling and Reusing",
+          "url": "https://www.youtube.com/watch?v=6jQ7y_qQYUA"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat is one way to help the environment? / ما إحدى طرق مساعدة البيئة؟,Reusing old things / إعادة استخدام الأشياء القديمة,Throwing everything away / رمي كل شيء,Buying more things / شراء المزيد,Burning rubbish / حرق القمامة,1\nWhat can empty plastic bottles be reused as? / ماذا يمكن أن تصبح زجاجات البلاستيك الفارغة؟,\"Planters, moneyboxes and pencil cases / أوعية للزرع وحصالات وقلميات\",Cars / سيارات,Books / كتب,Shoes / أحذية,1\nWhat can plastic and glass jars hold? / ماذا يمكن أن تحفظ الجرار البلاستيكية والزجاجية؟,Rice and sugar / الأرز والسكر,Water only / الماء فقط,Clothes / الملابس,Books / الكتب,1\nWhat can cotton shirts become? / ماذا يمكن أن تصبح القمصان القطنية؟,Drying rags / قطع قماش للتجفيف,Windows / نوافذ,Plates / أطباق,Pens / أقلام,1\nWho should learn about reusing? / من يجب أن يتعلم إعادة الاستخدام؟,Children / الأطفال,Only adults / الكبار فقط,Only teachers / المعلمون فقط,Nobody / لا أحد,1\n\"What does \"\"pencil cases\"\" mean in Arabic?\",البيئة,قلميات,أكثر صحة,قمصان قطنية,2\n\"What is the English word for \"\"حصالات\"\"?\",containers,greener,instead of,moneyboxes,4\n\"What does \"\"greener\"\" mean in Arabic?\",جرار زجاجية,أكثر خضرة,سكر,زجاجات بلاستيك فارغة,2\n\"What is the English word for \"\"أرز\"\"?\",sugar,glass jars,rice,drying rags,3\n\"What does \"\"drying rags\"\" mean in Arabic?\",حاويات,زجاجات بلاستيك فارغة,قطع قماش للتجفيف,أكثر صحة,3\n",
       "extraDict": "environment=البيئة\nreusing=إعادة الاستخدام\ninstead of=بدلاً من\nempty plastic bottles=زجاجات بلاستيك فارغة\nplanters=أوعية للزرع\nmoneyboxes=حصالات\npencil cases=قلميات\nglass jars=جرار زجاجية\ncontainers=حاويات\nrice=أرز\nsugar=سكر\ntowels=مناشف\ncotton shirts=قمصان قطنية\ndrying rags=قطع قماش للتجفيف\ngreener=أكثر خضرة\nhealthier=أكثر صحة",
       "words": [
@@ -3153,8 +3320,13 @@
       "note": "درس تدريبي من كتاب الأنشطة عن تجربة فواكه غريبة في الكهف الاستوائي.",
       "text": "Hi. I'm Natali from Tartous. I want to tell you about what I have done recently. I have visited the Tropical Cave by the Syrian coast. I've eaten the most delicious fruit ever. It was an amazing place. I went there with my family. We thought we were in the Amazon. There were all those strange-looking fruit, like the star fruit and the jackfruit. In a restaurant there, we tried some of those fresh fruit. I tried the chocolate pudding fruit. It was a little bitter, but it really tasted like chocolate. Then we tried others, like the dragon fruit, which had a sweet taste, and the papaya, which was juicy just like mango. Actually, it was a real adventure. I was really pleased.",
       "translation": "مرحباً، أنا ناتالي من طرطوس. أريد أن أخبركم بما فعلته مؤخراً. لقد زرت الكهف الاستوائي على الساحل السوري، وأكلت ألذ فاكهة على الإطلاق. كان مكاناً مذهلاً. ذهبت مع عائلتي، وشعرنا وكأننا في الأمازون. كانت هناك فواكه غريبة الشكل مثل فاكهة النجمة والجاك فروت. في مطعم هناك جرّبنا بعض تلك الفواكه الطازجة. جرّبت فاكهة بودنغ الشوكولاتة، كانت مرّة قليلاً لكن طعمها يشبه الشوكولاتة. ثم جرّبنا غيرها مثل فاكهة التنين ذات الطعم الحلو، والبابايا التي كانت غنية بالعصارة مثل المانجو. في الحقيقة كانت مغامرة حقيقية، وكنت سعيدة جداً.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=-OZYnOr2m58",
+      "youtubeVideos": [
+        {
+          "title": "فيديو كتاب الأنشطة — الوحدة 11: Fruit Vocabulary",
+          "url": "https://www.youtube.com/watch?v=-OZYnOr2m58"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhere did Natali go? / أين ذهبت ناتالي؟,To the Tropical Cave / إلى الكهف الاستوائي,To the mountains / إلى الجبال,To the desert / إلى الصحراء,To the cinema / إلى السينما,1\nWho did she go with? / مع من ذهبت؟,Her family / عائلتها,Her teacher / معلمتها,Her friends only / أصدقائها فقط,Alone / وحدها,1\nHow did the chocolate pudding fruit taste? / كيف كان طعم فاكهة بودنغ الشوكولاتة؟,Like chocolate / مثل الشوكولاتة,Like mango / مثل المانجو,Like lemon / مثل الليمون,Like bread / مثل الخبز,1\nWhich fruit was juicy like mango? / أي فاكهة كانت غنية بالعصارة مثل المانجو؟,The papaya / البابايا,The star fruit / فاكهة النجمة,The jackfruit / الجاك فروت,The dragon fruit / فاكهة التنين,1\nHow did Natali feel about the trip? / كيف شعرت ناتالي بالرحلة؟,Pleased / سعيدة,Sad / حزينة,Angry / غاضبة,Bored / ملولة,1\n\"What does \"\"strange-looking\"\" mean in Arabic?\",جاك فروت,مر,غريب الشكل,فاكهة النجمة,3\n\"What is the English word for \"\"مغامرة\"\"?\",adventure,strange-looking,mango,pleased,1\n\"What does \"\"Tropical Cave\"\" mean in Arabic?\",الكهف الاستوائي,سعيد / راضٍ,حلو,جاك فروت,1\n\"What is the English word for \"\"طازج\"\"?\",papaya,pleased,chocolate pudding fruit,fresh,4\n\"What does \"\"recently\"\" mean in Arabic?\",مؤخراً,سعيد / راضٍ,لذيذ,حلو,1\n",
       "extraDict": "recently=مؤخراً\nTropical Cave=الكهف الاستوائي\nSyrian coast=الساحل السوري\ndelicious=لذيذ\nfruit=فاكهة\namazing=مذهل\nstrange-looking=غريب الشكل\nstar fruit=فاكهة النجمة\njackfruit=جاك فروت\nfresh=طازج\nchocolate pudding fruit=فاكهة بودنغ الشوكولاتة\nbitter=مر\ndragon fruit=فاكهة التنين\nsweet=حلو\npapaya=بابايا\njuicy=غني بالعصارة\nmango=مانجو\nadventure=مغامرة\npleased=سعيد / راضٍ",
       "words": [
@@ -3284,8 +3456,13 @@
       "note": "درس تدريبي من كتاب الأنشطة عن التسوق في السوق الأسبوعي والأشياء القديمة.",
       "text": "Hello, I'm Nabil. I have never bought anything online. I really like going round the markets with my friends. There is a market every Friday near my house. The market contains different parts. You can do your weekly grocery shopping from the food area where my parents always go. There is also the clothes section, which my sister loves. Actually, you can find everything in this market: books, furniture, glasses and many amazing goods. I have found an old paperweight there. It's made of heavy glass and it's wonderful because you can see different colours in it. I think it is an antique.",
       "translation": "مرحباً، أنا نبيل. لم أشترِ شيئاً عبر الإنترنت قط. أحب التجول في الأسواق مع أصدقائي. هناك سوق كل يوم جمعة قرب منزلي، ويتكون من أقسام مختلفة. يمكنك شراء حاجياتك الأسبوعية من قسم الطعام الذي يذهب إليه والداي دائماً. وهناك أيضاً قسم الملابس الذي تحبه أختي. في الحقيقة يمكنك أن تجد كل شيء في هذا السوق: كتباً وأثاثاً ونظارات وسلعاً مذهلة كثيرة. لقد وجدت هناك ثقالة ورق قديمة، مصنوعة من الزجاج الثقيل وهي رائعة لأنك ترى ألواناً مختلفة فيها. أعتقد أنها قطعة أثرية.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=UjJ7y9fGx2A",
+      "youtubeVideos": [
+        {
+          "title": "فيديو كتاب الأنشطة — الوحدة 12: Shopping World",
+          "url": "https://www.youtube.com/watch?v=UjJ7y9fGx2A"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat has Nabil never done? / ما الذي لم يفعله نبيل قط؟,Bought anything online / شراء أي شيء عبر الإنترنت,Gone to the market / الذهاب إلى السوق,Bought clothes / شراء الملابس,Met his friends / لقاء أصدقائه,1\nWhen is the market near Nabil's house? / متى يكون السوق قرب منزل نبيل؟,Every Friday / كل جمعة,Every Sunday / كل أحد,Every Tuesday / كل ثلاثاء,Every month / كل شهر,1\nWhich section does Nabil's sister love? / أي قسم تحب أخت نبيل؟,The clothes section / قسم الملابس,The food area / قسم الطعام,The book section / قسم الكتب,The furniture section / قسم الأثاث,1\nWhat did Nabil find? / ماذا وجد نبيل؟,An old paperweight / ثقالة ورق قديمة,A new phone / هاتفاً جديداً,A car / سيارة,A book / كتاباً,1\nWhat is the paperweight made of? / من ماذا تصنع ثقالة الورق؟,Heavy glass / زجاج ثقيل,Wood / خشب,Metal / معدن,Plastic / بلاستيك,1\n\"What does \"\"valuable\"\" mean in Arabic?\",قسم الملابس,سلع,قسم الطعام,قيّم,4\n\"What is the English word for \"\"عبر الإنترنت\"\"?\",online,antique,valuable,goods,1\n\"What does \"\"antique\"\" mean in Arabic?\",رائع,ثقالة ورق,زجاج ثقيل,قطعة أثرية,4\n\"What is the English word for \"\"قسم الطعام\"\"?\",valuable,weekly grocery shopping,food area,glasses,3\n\"What does \"\"wonderful\"\" mean in Arabic?\",التسوق الأسبوعي,رائع,قيّم,أثاث,2\n",
       "extraDict": "online=عبر الإنترنت\nmarkets=أسواق\nFriday=الجمعة\nweekly grocery shopping=التسوق الأسبوعي\nfood area=قسم الطعام\nclothes section=قسم الملابس\nfurniture=أثاث\nglasses=نظارات\ngoods=سلع\npaperweight=ثقالة ورق\nheavy glass=زجاج ثقيل\nantique=قطعة أثرية\nvaluable=قيّم\nwonderful=رائع",
       "words": [
@@ -3390,8 +3567,13 @@
       "note": "درس تدريبي من كتاب الأنشطة عن مفاجأة سعيدة ولمّ شمل صديقتين.",
       "text": "Usually, surprises give happiness and pleasure. Last week, we planned a surprise reunion for my mother, Nadia. We sent an invitation to her close old friend, who lived in France, to spend the weekend at my grandparents' villa. In the afternoon, we went to our grandparents' villa. There, my mum was surprised when she saw her old friend, Maria, who came from France. Maria was impressed and pleased to have such an exciting meeting. My mum was very excited and proud of us. We had a lovely weekend.",
       "translation": "عادةً تمنحنا المفاجآت السعادة والمتعة. الأسبوع الماضي خططنا لمفاجأة ولمّ شمل لوالدتي نادية. أرسلنا دعوة إلى صديقتها القديمة المقربة التي تعيش في فرنسا لقضاء عطلة نهاية الأسبوع في فيلا جدّي وجدّتي. بعد الظهر ذهبنا إلى الفيلا، وهناك فوجئت أمي عندما رأت صديقتها القديمة ماريا القادمة من فرنسا. كانت ماريا معجبة وسعيدة بهذا اللقاء المثير. وكانت أمي متحمسة جداً وفخورة بنا. لقد قضينا عطلة نهاية أسبوع رائعة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=j1bIdWfeutI",
+      "youtubeVideos": [
+        {
+          "title": "فيديو كتاب الأنشطة — الوحدة 13: Feelings",
+          "url": "https://www.youtube.com/watch?v=j1bIdWfeutI"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat did the family plan? / ماذا خططت العائلة؟,A surprise reunion / لمّ شمل مفاجئ,A trip to France / رحلة إلى فرنسا,A birthday party / حفلة عيد ميلاد,A school test / اختبار مدرسي,1\nWhere was the reunion? / أين كان لمّ الشمل؟,At the grandparents' villa / في فيلا الجدين,At a restaurant / في مطعم,At school / في المدرسة,At the airport / في المطار,1\nWho came from France? / من جاءت من فرنسا؟,Maria / ماريا,Nadia / نادية,The mother / الأم,The teacher / المعلمة,1\nHow did Maria feel? / كيف شعرت ماريا؟,Impresssed and pleased / معجبة وسعيدة,Sad and angry / حزينة وغاضبة,Bored and tired / ملولة ومتعبة,Afraid / خائفة,1\nHow was the weekend? / كيف كانت عطلة نهاية الأسبوع؟,Lovely / رائعة,Unhappy / غير سعيدة,Boring / مملة,Terrible / سيئة,1\n\"What does \"\"pleasure\"\" mean in Arabic?\",فخور,صديقة قديمة مقربة,متعة,مثير,3\n\"What is the English word for \"\"فخور\"\"?\",spend the weekend,close old friend,proud,planned,3\n\"What does \"\"lovely weekend\"\" mean in Arabic?\",فخور,عطلة نهاية أسبوع رائعة,لمّ شمل مفاجئ,مثير,2\n\"What is the English word for \"\"معجب\"\"?\",happiness,villa,lovely weekend,impressed,4\n\"What does \"\"villa\"\" mean in Arabic?\",مفاجآت,فيلا,لمّ شمل مفاجئ,سعيد / راضٍ,2\n",
       "extraDict": "surprises=مفاجآت\nhappiness=سعادة\npleasure=متعة\nplanned=خطط\nsurprise reunion=لمّ شمل مفاجئ\ninvitation=دعوة\nclose old friend=صديقة قديمة مقربة\nspend the weekend=يقضي عطلة نهاية الأسبوع\nvilla=فيلا\nimpressed=معجب\npleased=سعيد / راضٍ\nexciting=مثير\nexcited=متحمس\nproud=فخور\nlovely weekend=عطلة نهاية أسبوع رائعة",
       "words": [
@@ -3501,8 +3683,13 @@
       "note": "درس تدريبي من كتاب الأنشطة عن مصادر الطاقة البديلة والطاقة الشمسية.",
       "text": "The world uses too much oil, gas and coal. These natural resources will not last for a long time. So, we must look for other sources like solar power, wind power, and wave power. The solar power comes from the Sun which is the main source of energy for all living things. We should use the sunlight to change it into useful forms of energy such as electricity. This is one way to protect the natural resources. The Sun power doesn't cause pollution, and we can use it again and again.",
       "translation": "يستخدم العالم الكثير من النفط والغاز والفحم. هذه الموارد الطبيعية لن تدوم طويلاً. لذلك يجب أن نبحث عن مصادر أخرى مثل الطاقة الشمسية وطاقة الرياح وطاقة الأمواج. الطاقة الشمسية تأتي من الشمس التي هي المصدر الرئيسي للطاقة لجميع الكائنات الحية. يجب أن نستخدم ضوء الشمس لتحويله إلى أشكال مفيدة من الطاقة مثل الكهرباء. هذه إحدى طرق حماية الموارد الطبيعية. طاقة الشمس لا تسبب التلوث، ويمكننا استخدامها مراراً وتكراراً.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=2O0JaROLuUY",
+      "youtubeVideos": [
+        {
+          "title": "فيديو كتاب الأنشطة — الوحدة 14: Solar Energy",
+          "url": "https://www.youtube.com/watch?v=2O0JaROLuUY"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat resources does the world use too much? / ما الموارد التي يستخدمها العالم بكثرة؟,\"Oil, gas and coal / النفط والغاز والفحم\",Solar and wind power / الطاقة الشمسية وطاقة الرياح,Water and air / الماء والهواء,Wood and paper / الخشب والورق,1\n\"Will oil, gas and coal last forever? / هل سيدوم النفط والغاز والفحم إلى الأبد؟\",Yes / نعم,No / لا,Only oil / النفط فقط,Only gas / الغاز فقط,2\nWhat is the main source of energy for all living things? / ما المصدر الرئيسي للطاقة لجميع الكائنات الحية؟,The Moon / القمر,The Sun / الشمس,The wind / الرياح,The sea / البحر,2\nWhat can solar power be changed into? / إلى ماذا يمكن تحويل الطاقة الشمسية؟,Electricity / الكهرباء,Oil / النفط,Coal / الفحم,Gas / الغاز,1\nDoes solar power cause pollution? / هل تسبب الطاقة الشمسية التلوث؟,Yes / نعم,No / لا,Sometimes / أحياناً,Only at night / في الليل فقط,2\n\"What does \"\"wave power\"\" mean in Arabic?\",كائنات حية,طاقة الأمواج,كهرباء,غاز,2\n\"What is the English word for \"\"طاقة الرياح\"\"?\",wave power,main source of energy,last,wind power,4\n\"What does \"\"natural resources\"\" mean in Arabic?\",غاز,كائنات حية,موارد طبيعية,طاقة الأمواج,3\n\"What is the English word for \"\"ضوء الشمس\"\"?\",sunlight,natural resources,main source of energy,solar power,1\n\"What does \"\"electricity\"\" mean in Arabic?\",كائنات حية,غاز,نفط,كهرباء,4\n",
       "extraDict": "oil=نفط\ngas=غاز\ncoal=فحم\nnatural resources=موارد طبيعية\nlast=يدوم\nsources=مصادر\nsolar power=طاقة شمسية\nwind power=طاقة الرياح\nwave power=طاقة الأمواج\nSun=الشمس\nmain source of energy=المصدر الرئيسي للطاقة\nliving things=كائنات حية\nsunlight=ضوء الشمس\nelectricity=كهرباء\npollution=تلوث",
       "words": [
@@ -3612,8 +3799,13 @@
       "note": "درس تدريبي من كتاب الأنشطة عن اليوم العالمي للطفل وحقوق الأطفال.",
       "text": "The United Nations listed the child's rights on the 20th November 1989 and this date is now the World Children's Day. It is a day to celebrate children because they are important in society. Every year on this day, teachers and parents around the world give ideas for children to learn about their rights and celebrate them. They do activities that are fun, practical and easy. They celebrate every year to ask for a better future for every child.",
       "translation": "أدرجت الأمم المتحدة حقوق الطفل في 20 تشرين الثاني (نوفمبر) 1989، وأصبح هذا التاريخ هو اليوم العالمي للطفل. إنه يوم للاحتفال بالأطفال لأنهم مهمون في المجتمع. كل عام في هذا اليوم، يقدم المعلمون والآباء حول العالم أفكاراً للأطفال ليتعلموا حقوقهم ويحتفلوا بها. يقومون بأنشطة ممتعة وعملية وسهلة. يحتفلون كل عام للمطالبة بمستقبل أفضل لكل طفل.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=TafvHxXFzUM",
+      "youtubeVideos": [
+        {
+          "title": "فيديو كتاب الأنشطة — الوحدة 15: I Know My Rights",
+          "url": "https://www.youtube.com/watch?v=TafvHxXFzUM"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhen did the United Nations list the child's rights? / متى أدرجت الأمم المتحدة حقوق الطفل؟,20th November 1989 / 20 نوفمبر 1989,20th November 1998 / 20 نوفمبر 1998,12th December 1989 / 12 ديسمبر 1989,2nd October 1989 / 2 أكتوبر 1989,1\nWhat is 20th November now? / ماذا يمثل 20 نوفمبر الآن؟,World Children's Day / اليوم العالمي للطفل,Mother's Day / عيد الأم,Teachers' Day / عيد المعلم,New Year / رأس السنة,1\nWhy do people celebrate children? / لماذا يحتفل الناس بالأطفال؟,Because they are important in society / لأنهم مهمون في المجتمع,Because they work / لأنهم يعملون,Because they are rich / لأنهم أغنياء,Because they are famous / لأنهم مشهورون,1\nWho gives ideas for children to learn about their rights? / من يقدم أفكاراً للأطفال ليتعلموا حقوقهم؟,Teachers and parents / المعلمون والآباء,Only children / الأطفال فقط,Only doctors / الأطباء فقط,Only farmers / المزارعون فقط,1\nWhat kind of activities do children do? / ما نوع الأنشطة التي يقوم بها الأطفال؟,\"Fun, practical and easy / ممتعة وعملية وسهلة\",Difficult and boring / صعبة ومملة,Dangerous / خطيرة,Only writing / كتابة فقط,1\n\"What does \"\"20th November 1989\"\" mean in Arabic?\",يحتفل,مجتمع,يتعلم,20 نوفمبر 1989,4\n\"What is the English word for \"\"آباء\"\"?\",parents,easy,teachers,ideas,1\n\"What does \"\"society\"\" mean in Arabic?\",مجتمع,اليوم العالمي للطفل,أفكار,عملي,1\n\"What is the English word for \"\"مهم\"\"?\",easy,better future,activities,important,4\n\"What does \"\"better future\"\" mean in Arabic?\",20 نوفمبر 1989,الأمم المتحدة,مستقبل أفضل,مهم,3\n",
       "extraDict": "United Nations=الأمم المتحدة\nchild's rights=حقوق الطفل\n20th November 1989=20 نوفمبر 1989\nWorld Children's Day=اليوم العالمي للطفل\ncelebrate=يحتفل\nimportant=مهم\nsociety=مجتمع\nteachers=معلمون\nparents=آباء\nideas=أفكار\nlearn=يتعلم\nactivities=أنشطة\nfun=ممتع\npractical=عملي\neasy=سهل\nbetter future=مستقبل أفضل",
       "words": [
@@ -3728,8 +3920,13 @@
       "note": "درس تدريبي من كتاب الأنشطة عن حفلة عيد الأم وتجهيزاتها.",
       "text": "One of my best occasions is Mother's Day. Last March, we celebrated it at a restaurant and invited all our relatives. Each one of us had something to do. My sister chose the cake and the sweets. My brother bought the present. My dad booked tables at the restaurant. On the day of the party, when we arrived at the restaurant, the restaurant staff were decorating the place with balloons and hanging lights. It was a surprise for my mum. We were clapping and singing when the waitress came with a huge cake. We were cheering while my mum was cutting the cake, then we ate the cake and had a good time. It was delicious. It was the most enjoyable party I've ever had. My mom was so happy. We gave her the present and said 'Happy Mother's Day'.",
       "translation": "من أفضل مناسباتي عيد الأم. في آذار (مارس) الماضي احتفلنا به في مطعم ودعونا جميع أقاربنا. كان لكل واحد منا مهمة: أختي اختارت الكعكة والحلويات، وأخي اشترى الهدية، وأبي حجز طاولات في المطعم. يوم الحفلة، عندما وصلنا إلى المطعم، كان العاملون يزيّنون المكان بالبالونات والأضواء المعلقة. كانت مفاجأة لأمي. كنا نصفق ونغني عندما جاءت النادلة بكعكة ضخمة. كنا نهتف بينما كانت أمي تقطع الكعكة، ثم أكلنا الكعكة واستمتعنا بوقت رائع. كانت لذيذة. كانت أكثر حفلة ممتعة حضرتها. كانت أمي سعيدة جداً. أعطيناها الهدية وقلنا: عيد أم سعيد.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=qwexExIijQ4",
+      "youtubeVideos": [
+        {
+          "title": "فيديو كتاب الأنشطة — الوحدة 16: Mother's Day",
+          "url": "https://www.youtube.com/watch?v=qwexExIijQ4"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhere did they celebrate Mother's Day? / أين احتفلوا بعيد الأم؟,At a restaurant / في مطعم,At a coffee shop / في مقهى,At school / في المدرسة,At home / في المنزل,1\nWho chose the cake and sweets? / من اختار الكعكة والحلويات؟,The sister / الأخت,The brother / الأخ,The father / الأب,The mother / الأم,1\nWho bought the present? / من اشترى الهدية؟,The brother / الأخ,The sister / الأخت,The father / الأب,The waitress / النادلة,1\nWhat were the restaurant staff doing? / ماذا كان عاملو المطعم يفعلون؟,Decorating the place / يزيّنون المكان,Cooking only / يطبخون فقط,Singing / يغنون,Dancing / يرقصون,1\nHow was the party? / كيف كانت الحفلة؟,The most enjoyable / الأكثر متعة,Boring / مملة,Terrible / سيئة,Sad / حزينة,1\n\"What does \"\"decorating\"\" mean in Arabic?\",حجز طاولات,يزيّن,مناسبات,أقارب,2\n\"What is the English word for \"\"يصفق\"\"?\",enjoyable,clapping,balloons,surprise,2\n\"What does \"\"singing\"\" mean in Arabic?\",مطعم,اشترى الهدية,كعكة ضخمة,يغني,4\n\"What is the English word for \"\"يقطع الكعكة\"\"?\",staff,hanging lights,enjoyable,cutting the cake,4\n\"What does \"\"balloons\"\" mean in Arabic?\",عيد الأم,أضواء معلقة,يغني,بالونات,4\n",
       "extraDict": "occasions=مناسبات\nMother's Day=عيد الأم\ncelebrated=احتفل\nrestaurant=مطعم\nrelatives=أقارب\nchose the cake=اختار الكعكة\nsweets=حلويات\nbought the present=اشترى الهدية\nbooked tables=حجز طاولات\nstaff=عاملون\ndecorating=يزيّن\nballoons=بالونات\nhanging lights=أضواء معلقة\nsurprise=مفاجأة\nclapping=يصفق\nsinging=يغني\nhuge cake=كعكة ضخمة\ncheering=يهتف\ncutting the cake=يقطع الكعكة\ndelicious=لذيذ\nenjoyable=ممتع",
       "words": [
@@ -3869,8 +4066,13 @@
       "note": "درس تدريبي من كتاب الأنشطة يعتمد على الألغاز الحسابية وحل المسائل.",
       "text": "Figure me out! The number of sports games I've been to is the product of multiplying two by two. You can know how tall I am by adding one hundred to seventy-one. The number of pets I have is adding three plus one. My birthday is when you divide forty-six by two. The number of people in my family is multiplying two by three. The number of sisters I have is the difference of subtracting one from four. My age is the product of multiplying thirteen by three. My birth month is the result of dividing seventy-seven by seven.",
       "translation": "اكتشف معلوماتي! عدد المباريات الرياضية التي حضرتها هو حاصل ضرب اثنين في اثنين. يمكنك معرفة طولي بجمع مئة وواحد وسبعين. عدد الحيوانات الأليفة لدي هو جمع ثلاثة زائد واحد. عيد ميلادي هو ناتج قسمة ستة وأربعين على اثنين. عدد أفراد عائلتي هو حاصل ضرب اثنين في ثلاثة. عدد أخواتي هو الفرق بين أربعة وواحد. عمري هو حاصل ضرب ثلاثة عشر في ثلاثة. شهر ميلادي هو ناتج قسمة سبعة وسبعين على سبعة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=B-vCPBBwiDQ",
+      "youtubeVideos": [
+        {
+          "title": "فيديو كتاب الأنشطة — الوحدة 17: Maths",
+          "url": "https://www.youtube.com/watch?v=B-vCPBBwiDQ"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nHow old is Tia? / كم عمر تيا؟,13 / 13,26 / 26,39 / 39,42 / 42,3\nWhich month was she born in? / في أي شهر ولدت؟,July / يوليو,September / سبتمبر,November / نوفمبر,December / ديسمبر,3\nWhen is her birthday? / متى عيد ميلادها؟,23rd / 23,26th / 26,30th / 30,46th / 46,1\nHow many sisters does she have? / كم أختاً لديها؟,One / واحدة,Two / اثنتان,Three / ثلاث,Four / أربع,3\nHow many pets does she have? / كم حيواناً أليفاً لديها؟,Two / اثنان,Three / ثلاثة,Four / أربعة,Five / خمسة,3\n\"What does \"\"difference\"\" mean in Arabic?\",أخوات,الفرق,طرح,اكتشف معلوماتي,2\n\"What is the English word for \"\"حاصل الضرب\"\"?\",product,sports games,sisters,adding,1\n\"What does \"\"figure me out\"\" mean in Arabic?\",اكتشف معلوماتي,نتيجة,ضرب,الفرق,1\n\"What is the English word for \"\"نتيجة\"\"?\",multiplying,birthday,figure me out,result,4\n\"What does \"\"birth month\"\" mean in Arabic?\",مباريات رياضية,أخوات,قسمة,شهر الميلاد,4\n",
       "extraDict": "figure me out=اكتشف معلوماتي\nproduct=حاصل الضرب\nmultiplying=ضرب\nadding=جمع\ndivide=قسمة\ndifference=الفرق\nsubtracting=طرح\nheight=طول\nbirthday=عيد ميلاد\nage=عمر\nbirth month=شهر الميلاد\nresult=نتيجة\nsports games=مباريات رياضية\npets=حيوانات أليفة\nsisters=أخوات",
       "words": [
@@ -3980,8 +4182,13 @@
       "note": "درس تدريبي من كتاب الأنشطة عن الحاجة إلى الابتعاد عن الشاشات والعودة إلى الطبيعة.",
       "text": "We are chained to technology! We are always sitting in front of a screen sending and receiving phone calls, text messages or emails. We live with the mobile and its apps, photos, and videos, as well as the Internet. We play games, listen to music, use GPS, and much more. We need a break from technology. Every weekend, we should switch off the computer and the mobile phone and get out in nature with family or friends. We should go for long walks and enjoy the outdoors. It is going to be very relaxing, and this way we are going to have a balance between science and nature.",
       "translation": "نحن مقيّدون بالتكنولوجيا! نجلس دائماً أمام شاشة ونرسل ونتلقى مكالمات هاتفية أو رسائل نصية أو بريداً إلكترونياً. نعيش مع الهاتف المحمول وتطبيقاته وصوره وفيديوهاته، بالإضافة إلى الإنترنت. نلعب ونستمع إلى الموسيقى ونستخدم نظام تحديد المواقع والكثير غير ذلك. نحتاج إلى استراحة من التكنولوجيا. كل عطلة نهاية أسبوع يجب أن نطفئ الحاسوب والهاتف المحمول ونخرج إلى الطبيعة مع العائلة أو الأصدقاء. يجب أن نمشي طويلاً ونستمتع بالهواء الطلق. سيكون الأمر مريحاً جداً، وبهذه الطريقة سنحصل على توازن بين العلم والطبيعة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=difvQyWFmxw",
+      "youtubeVideos": [
+        {
+          "title": "فيديو كتاب الأنشطة — الوحدة 18: Technology",
+          "url": "https://www.youtube.com/watch?v=difvQyWFmxw"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat are we always sitting in front of? / أمام ماذا نجلس دائماً؟,A screen / شاشة,A window / نافذة,A tree / شجرة,A book / كتاب,1\nWhat should we do every weekend? / ماذا يجب أن نفعل كل عطلة نهاية أسبوع؟,Switch off the computer and mobile / نطفئ الحاسوب والهاتف,Use the phone more / نستخدم الهاتف أكثر,Play more games / نلعب أكثر,Stay indoors / نبقى في الداخل,1\nWhy should we go out in nature? / لماذا يجب أن نخرج إلى الطبيعة؟,To relax and have balance / لنرتاح ونحقق التوازن,To work more / لنعمل أكثر,To buy phones / لنشتري هواتف,To sleep / لننام,1\nWhat is the text asking us to reduce? / ما الذي يطلب النص تقليله؟,Time with screens / وقت الشاشات,Time with family / وقت العائلة,Walking / المشي,Outdoor activities / الأنشطة الخارجية,1\nWhat kind of balance does the text want? / أي توازن يريد النص؟,Between science and nature / بين العلم والطبيعة,Between work and sleep / بين العمل والنوم,Between food and drink / بين الطعام والشراب,Between school and TV / بين المدرسة والتلفاز,1\n\"What does \"\"text messages\"\" mean in Arabic?\",نظام تحديد المواقع,مقيّد,تطبيقات,رسائل نصية,4\n\"What is the English word for \"\"تكنولوجيا\"\"?\",phone calls,technology,switch off,text messages,2\n\"What does \"\"outdoors\"\" mean in Arabic?\",يطفئ,الهواء الطلق,مقيّد,شاشة,2\n\"What is the English word for \"\"تطبيقات\"\"?\",phone calls,apps,outdoors,chained,2\n\"What does \"\"break\"\" mean in Arabic?\",بريد إلكتروني,مقيّد,استراحة,تكنولوجيا,3\n",
       "extraDict": "break=استراحة\ntechnology=تكنولوجيا\nchained=مقيّد\nscreen=شاشة\nphone calls=مكالمات هاتفية\ntext messages=رسائل نصية\nemails=بريد إلكتروني\napps=تطبيقات\nInternet=الإنترنت\nGPS=نظام تحديد المواقع\nswitch off=يطفئ\nnature=طبيعة\noutdoors=الهواء الطلق\nrelaxing=مريح\nbalance=توازن\nscience=علم",
       "words": [
@@ -4096,8 +4303,13 @@
       "note": "درس تدريبي من كتاب الأنشطة عن التخطيط لعطلة تخييم في الطبيعة.",
       "text": "Next summer, we are going to camp in one of the most amazing campsites in my country. It's in a forest near a lake. I like the direct contact with nature and that is the best part about camping. We can do many outdoor activities like boating, hiking and fishing. I'm going to go on a night walk with my parents this year too. Another good thing about camping is that we can play with other children all day. We can swim and ride bikes. At night, we're going to sit around fire, play music and sing. My dad says we aren't going to take a tent or any equipment for camping, because the site has everything we need. However, I'll take my camera and my guitar. I'm so excited.",
       "translation": "الصيف القادم سنخيّم في أحد أجمل مواقع التخييم في بلدي. يقع في غابة قرب بحيرة. أحب التواصل المباشر مع الطبيعة، وهذا أفضل ما في التخييم. يمكننا القيام بأنشطة خارجية كثيرة مثل ركوب القوارب والمشي لمسافات طويلة وصيد السمك. سأذهب في نزهة ليلية مع والديّ هذا العام أيضاً. من الأشياء الجيدة في التخييم أننا نستطيع اللعب مع أطفال آخرين طوال اليوم، والسباحة وركوب الدراجات. في الليل سنجلس حول النار ونعزف الموسيقى ونغني. يقول أبي إننا لن نأخذ خيمة أو أي معدات تخييم لأن الموقع يضم كل ما نحتاجه. لكنني سآخذ كاميرتي وغيتاري. أنا متحمس جداً.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=OPeU8LoJTCA",
+      "youtubeVideos": [
+        {
+          "title": "فيديو كتاب الأنشطة — الوحدة 19: Holidays",
+          "url": "https://www.youtube.com/watch?v=OPeU8LoJTCA"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat kind of holiday is Andy going to have? / ما نوع العطلة التي سيقضيها آندي؟,A sightseeing holiday / عطلة مشاهدة معالم,A camping holiday / عطلة تخييم,A backpacking holiday / عطلة بحقيبة ظهر,A beach holiday / عطلة شاطئية,2\nWhere is the campsite? / أين موقع التخييم؟,In a forest near a lake / في غابة قرب بحيرة,In a city / في مدينة,On a mountain only / على جبل فقط,Near a school / قرب مدرسة,1\nWhat activities can they do? / ما الأنشطة التي يمكنهم القيام بها؟,Outdoor activities / أنشطة خارجية,Indoor activities only / أنشطة داخلية فقط,Dangerous activities / أنشطة خطيرة,Nothing / لا شيء,1\nWhat will Andy take? / ماذا سيأخذ آندي؟,A camera and a guitar / كاميرا وغيتاراً,A tent and equipment / خيمة ومعدات,A computer / حاسوباً,A TV / تلفازاً,1\nWhy aren't they going to take a tent? / لماذا لن يأخذوا خيمة؟,Because the site has everything they need / لأن الموقع يضم كل ما يحتاجونه,Because they forgot it / لأنهم نسوها,Because it is expensive / لأنها غالية,Because it is raining / لأن الجو ممطر,1\n\"What does \"\"hiking\"\" mean in Arabic?\",صيد السمك,بحيرة,مشي لمسافات طويلة,يسبح,3\n\"What is the English word for \"\"غيتار\"\"?\",excited,guitar,swim,camera,2\n\"What does \"\"excited\"\" mean in Arabic?\",متحمس,غابة,خيمة,حول النار,1\n\"What is the English word for \"\"مواقع تخييم\"\"?\",camera,forest,campsites,direct contact with nature,3\n\"What does \"\"equipment\"\" mean in Arabic?\",معدات,كاميرا,غيتار,يسبح,1\n",
       "extraDict": "next summer=الصيف القادم\ncamp=يخيّم\ncampsites=مواقع تخييم\nforest=غابة\nlake=بحيرة\ndirect contact with nature=تواصل مباشر مع الطبيعة\noutdoor activities=أنشطة خارجية\nboating=ركوب القوارب\nhiking=مشي لمسافات طويلة\nfishing=صيد السمك\nnight walk=نزهة ليلية\nswim=يسبح\nride bikes=يركب الدراجات\naround fire=حول النار\ntent=خيمة\nequipment=معدات\ncamera=كاميرا\nguitar=غيتار\nexcited=متحمس",
       "words": [
@@ -4227,8 +4439,13 @@
       "note": "درس تدريبي من كتاب الأنشطة عن النظام الشمسي ودوران الأرض.",
       "text": "The solar system consists of the Sun and the eight planets. The Sun is not a planet. It's a star. It's in the center of the solar system. All planets orbit the Sun. The Earth takes 365 days to go round the Sun; this is how we have the four seasons. Some planets take less or more days than the others. Mercury takes fewer days than the Earth because it's the closest to the Sun. The Earth also rotates around itself. It takes 24 hours to have a full round. This is why we have day and night. When it is day at one part of the Earth, it's night at the other part.",
       "translation": "يتكون النظام الشمسي من الشمس وثمانية كواكب. الشمس ليست كوكباً بل نجم، وهي في مركز النظام الشمسي. جميع الكواكب تدور حول الشمس. تحتاج الأرض إلى 365 يوماً لتكمل دورتها حول الشمس، وبهذا تحدث الفصول الأربعة. بعض الكواكب تحتاج أياماً أقل أو أكثر من غيرها. عطارد يحتاج أياماً أقل من الأرض لأنه الأقرب إلى الشمس. تدور الأرض أيضاً حول نفسها، وتحتاج 24 ساعة لإكمال دورة كاملة، ولهذا يحدث الليل والنهار. عندما يكون النهار في جزء من الأرض يكون الليل في الجزء الآخر.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=sD1-rS_TM2o",
+      "youtubeVideos": [
+        {
+          "title": "فيديو كتاب الأنشطة — الوحدة 20: The Solar System",
+          "url": "https://www.youtube.com/watch?v=sD1-rS_TM2o"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat is the Sun? / ما الشمس؟,A planet / كوكب,A star / نجم,A moon / قمر,A comet / مذنب,2\nHow many days does the Earth take to go round the Sun? / كم يوماً تحتاج الأرض لتدور حول الشمس؟,24 days / 24 يوماً,30 days / 30 يوماً,365 days / 365 يوماً,100 days / 100 يوماً,3\nWhat causes the four seasons? / ما سبب الفصول الأربعة؟,The Earth going round the Sun / دوران الأرض حول الشمس,The Moon going round the Earth / دوران القمر حول الأرض,The stars moving / حركة النجوم,The wind / الرياح,1\nHow long does the Earth take to rotate around itself? / كم تحتاج الأرض لتدور حول نفسها؟,12 hours / 12 ساعة,24 hours / 24 ساعة,365 hours / 365 ساعة,30 hours / 30 ساعة,2\nWhy do we have day and night? / لماذا يحدث الليل والنهار؟,Because the Earth rotates around itself / لأن الأرض تدور حول نفسها,Because the Sun moves around the Earth / لأن الشمس تدور حول الأرض,Because of the seasons / بسبب الفصول,Because of the Moon / بسبب القمر,1\n\"What does \"\"star\"\" mean in Arabic?\",نجم,24 ساعة,الفصول الأربعة,365 يوماً,1\n\"What is the English word for \"\"مركز\"\"?\",center,365 days,four seasons,Mercury,1\n\"What does \"\"24 hours\"\" mean in Arabic?\",الشمس,نجم,24 ساعة,يدور حول,3\n\"What is the English word for \"\"عطارد\"\"?\",24 hours,Mercury,star,four seasons,2\n\"What does \"\"rotates\"\" mean in Arabic?\",النظام الشمسي,يدور حول نفسه,نجم,الأقرب,2\n",
       "extraDict": "solar system=النظام الشمسي\nSun=الشمس\nstar=نجم\ncenter=مركز\norbit=يدور حول\n365 days=365 يوماً\nfour seasons=الفصول الأربعة\nMercury=عطارد\nclosest=الأقرب\nrotates=يدور حول نفسه\n24 hours=24 ساعة\nday and night=الليل والنهار",
       "words": [
@@ -4304,8 +4521,13 @@
       "note": "مراجعة سريعة لمفردات الوحدة 1 وقواعدها. استمع للنص، راجع الكلمات، ثم حل تدريبات المفردات.",
       "text": "Review Unit 1 — My Country\nLet's review the key words of this unit.\nRead and listen to these words: continents, size, people, oceans, biggest, country, capital city, official language, native speakers, amazing.\nSay each word aloud, then match it with its Arabic meaning in the activities.",
       "translation": "مراجعة الوحدة 1 — بلدي\nلنراجع كلمات هذه الوحدة المهمة.\nاقرأ واستمع إلى هذه الكلمات: القارات، حجم / مساحة، الناس / السكان، المحيطات، الأكبر، دولة، العاصمة، اللغة الرسمية، المتحدثون الأصليون، مذهل.\nقل كل كلمة بصوت عالٍ، ثم اربطها بمعناها العربي في الأنشطة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=tk54tybepac",
+      "youtubeVideos": [
+        {
+          "title": "فيديو مراجعة الوحدة 1 — My Country",
+          "url": "https://www.youtube.com/watch?v=tk54tybepac"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 1 — Subject and Object Pronouns",
       "grammarImage": "",
       "grammarNote": "ضمائر الفاعل: I, you, he, she, it, we, they\nضمائر المفعول: me, you, him, her, it, us, them\n\nأمثلة:\nMs. Helen said, \"Listen to me!\"\nThey will join us on a live video call.\nWe will tell them about our country.\n\nنستخدم ضمير الفاعل قبل الفعل، وضمير المفعول بعد الفعل أو حرف الجر.",
@@ -4390,8 +4612,13 @@
       "note": "مراجعة سريعة لمفردات الوحدة 2 وقواعدها. استمع للنص، راجع الكلمات، ثم حل تدريبات المفردات.",
       "text": "Review Unit 2 — At the Theatre\nLet's review the key words of this unit.\nRead and listen to these words: theatre, play, stage, costumes, direct, curtains, audience, tickets, front seats, actor.\nSay each word aloud, then match it with its Arabic meaning in the activities.",
       "translation": "مراجعة الوحدة 2 — في المسرح\nلنراجع كلمات هذه الوحدة المهمة.\nاقرأ واستمع إلى هذه الكلمات: مسرح، مسرحية، خشبة المسرح، أزياء مسرحية، يخرج / يوجّه، ستائر، الجمهور، تذاكر، المقاعد الأمامية، ممثل.\nقل كل كلمة بصوت عالٍ، ثم اربطها بمعناها العربي في الأنشطة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=uxPl9Ahn700",
+      "youtubeVideos": [
+        {
+          "title": "فيديو مراجعة الوحدة 2 — At the Theatre",
+          "url": "https://www.youtube.com/watch?v=uxPl9Ahn700"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 2 — Possessive Adjectives and Pronouns",
       "grammarImage": "",
       "grammarNote": "صفات الملكية: my, your, his, her, its, our, their\nضمائر الملكية: mine, yours, his, hers, ours, theirs\n\nأمثلة:\nThis is my ticket. → The ticket is mine.\nThese are our seats. → They are ours.\nThe students are wearing their costumes. → The costumes are theirs.\n\nصفة الملكية تأتي قبل الاسم، وضمير الملكية يأتي بدل الاسم.",
@@ -4481,8 +4708,13 @@
       "note": "مراجعة سريعة لمفردات الوحدة 3 وقواعدها. استمع للنص، راجع الكلمات، ثم حل تدريبات المفردات.",
       "text": "Review Unit 3 — The Big Blue\nLet's review the key words of this unit.\nRead and listen to these words: mammals, ocean, biggest, speed, breathe, blowholes, surface, humpback whales, male, winter.\nSay each word aloud, then match it with its Arabic meaning in the activities.",
       "translation": "مراجعة الوحدة 3 — البحر الكبير\nلنراجع كلمات هذه الوحدة المهمة.\nاقرأ واستمع إلى هذه الكلمات: ثدييات، محيط، الأكبر، سرعة، يتنفس، فتحات النفخ، سطح، الحيتان الحدباء، ذكر، الشتاء.\nقل كل كلمة بصوت عالٍ، ثم اربطها بمعناها العربي في الأنشطة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=Oxw6FoUNeT4",
+      "youtubeVideos": [
+        {
+          "title": "فيديو مراجعة الوحدة 3 — The Big Blue",
+          "url": "https://www.youtube.com/watch?v=Oxw6FoUNeT4"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 3 — Present Simple for Facts",
       "grammarImage": "",
       "grammarNote": "نستخدم المضارع البسيط للحقائق والمواقف الثابتة.\nI / You / We / They + الفعل الأساسي: They dive in the ocean.\nHe / She / It + s/es: He catches fish.\nالنفي: don't / doesn't + الفعل الأساسي.\nالسؤال: Do / Does + الفاعل + الفعل الأساسي؟\n\nأمثلة:\nWhales live in the ocean.\nThe blue whale is the biggest animal.\nIt doesn't swim well.",
@@ -4577,8 +4809,13 @@
       "note": "مراجعة سريعة لمفردات الوحدة 4 وقواعدها. استمع للنص، راجع الكلمات، ثم حل تدريبات المفردات.",
       "text": "Review Unit 4 — Arts\nLet's review the key words of this unit.\nRead and listen to these words: sculptor, sculpture, wood, stone, metal, carve, cast, drill, knife, hammer.\nSay each word aloud, then match it with its Arabic meaning in the activities.",
       "translation": "مراجعة الوحدة 4 — الفنون\nلنراجع كلمات هذه الوحدة المهمة.\nاقرأ واستمع إلى هذه الكلمات: نحات، منحوتة، خشب، حجر، معدن، ينحت، يصب / يسبك، مثقاب، سكين، مطرقة.\nقل كل كلمة بصوت عالٍ، ثم اربطها بمعناها العربي في الأنشطة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=tSG4oleq_us",
+      "youtubeVideos": [
+        {
+          "title": "فيديو مراجعة الوحدة 4 — Arts",
+          "url": "https://www.youtube.com/watch?v=tSG4oleq_us"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 4 — Present Continuous",
       "grammarImage": "",
       "grammarNote": "نستخدم المضارع المستمر للحديث عن فعل يحدث الآن أو في هذه الفترة.\nالتكوين: am / is / are + الفعل + ing\nأمثلة:\nI am looking at the paintings now.\nHe is wearing a strange suit today.\nThey aren't learning their words now.\nWhat is she doing? / Are they drawing a portrait?\n\nعلامات مثل: now, today, at the moment.",
@@ -4673,8 +4910,13 @@
       "note": "مراجعة سريعة لمفردات الوحدة 5 وقواعدها. استمع للنص، راجع الكلمات، ثم حل تدريبات المفردات.",
       "text": "Review Unit 5 — What's on TV?\nLet's review the key words of this unit.\nRead and listen to these words: princess, stepmother, castle, evil queen, magic mirror, hunter, forest, cottage, dwarfs, poisoned.\nSay each word aloud, then match it with its Arabic meaning in the activities.",
       "translation": "مراجعة الوحدة 5 — ماذا على التلفاز؟\nلنراجع كلمات هذه الوحدة المهمة.\nاقرأ واستمع إلى هذه الكلمات: أميرة، زوجة الأب، قلعة، ملكة شريرة، مرآة سحرية، صياد، غابة، كوخ، أقزام، مسموم.\nقل كل كلمة بصوت عالٍ، ثم اربطها بمعناها العربي في الأنشطة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=vgEN1Pe-p9U",
+      "youtubeVideos": [
+        {
+          "title": "فيديو مراجعة الوحدة 5 — What's on TV?",
+          "url": "https://www.youtube.com/watch?v=vgEN1Pe-p9U"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 5 — Present Simple and Present Continuous",
       "grammarImage": "",
       "grammarNote": "المضارع البسيط: للعادات والروتين.\nI usually watch cartoons in the evening.\nShe often goes shopping on Mondays.\n\nالمضارع المستمر: لما يحدث الآن أو اليوم.\nToday, I'm watching a film.\nThis Monday, she's staying at home.\n\nThe mirror says, \"It's Snow White.\" → حقيقة/كلام مباشر.\nThey are working and Snow White is cooking now. → يحدث الآن.",
@@ -4769,8 +5011,13 @@
       "note": "مراجعة سريعة لمفردات الوحدة 6 وقواعدها. استمع للنص، راجع الكلمات، ثم حل تدريبات المفردات.",
       "text": "Review Unit 6 — At the Hospital\nLet's review the key words of this unit.\nRead and listen to these words: swimming coach, accident, dived, hit, rescued, hospital, intensive care unit, respond, treatment, nurse.\nSay each word aloud, then match it with its Arabic meaning in the activities.",
       "translation": "مراجعة الوحدة 6 — في المستشفى\nلنراجع كلمات هذه الوحدة المهمة.\nاقرأ واستمع إلى هذه الكلمات: مدرب سباحة، حادث، غاص، ضرب / اصطدم، أنقذ، مستشفى، وحدة العناية المركزة، يستجيب، علاج، ممرضة.\nقل كل كلمة بصوت عالٍ، ثم اربطها بمعناها العربي في الأنشطة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=r06kDev9D1s",
+      "youtubeVideos": [
+        {
+          "title": "فيديو مراجعة الوحدة 6 — At the Hospital",
+          "url": "https://www.youtube.com/watch?v=r06kDev9D1s"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 6 — Past Simple",
       "grammarImage": "",
       "grammarNote": "نستخدم الماضي البسيط لأحداث انتهت في الماضي.\nالأفعال المنتظمة: walk → walked / play → played / like → liked\nالأفعال الشاذة: go → went / take → took / eat → ate / cut → cut\nالنفي: didn't + الفعل الأساسي.\nالسؤال: Did + الفاعل + الفعل الأساسي؟\n\nأمثلة:\nI helped sick people.\nI didn't stay in my bed.\nDid you go to the doctor?",
@@ -4860,8 +5107,13 @@
       "note": "مراجعة سريعة لمفردات الوحدة 7 وقواعدها. استمع للنص، راجع الكلمات، ثم حل تدريبات المفردات.",
       "text": "Review Unit 7 — Free Time\nLet's review the key words of this unit.\nRead and listen to these words: free time, invited, shopping centre, tired, comedy film, tennis practice, piano lessons, science test, surfing the net, delay.\nSay each word aloud, then match it with its Arabic meaning in the activities.",
       "translation": "مراجعة الوحدة 7 — وقت الفراغ\nلنراجع كلمات هذه الوحدة المهمة.\nاقرأ واستمع إلى هذه الكلمات: وقت الفراغ، دعا، مركز تسوق، متعب، فيلم كوميدي، تدريب تنس، دروس بيانو، اختبار علوم، تصفح الإنترنت، تأخير.\nقل كل كلمة بصوت عالٍ، ثم اربطها بمعناها العربي في الأنشطة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=N1o4oOXLOZc",
+      "youtubeVideos": [
+        {
+          "title": "فيديو مراجعة الوحدة 7 — Free Time",
+          "url": "https://www.youtube.com/watch?v=N1o4oOXLOZc"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 7 — Apologies, Requests and Suggestions",
       "grammarImage": "",
       "grammarNote": "الاعتذار: I'm really sorry. / I'm terribly sorry.\nالطلب: Can / Could you lend me your pen, please?\nالاقتراح: Let's watch a film. / Why don't we go for a walk? / What about reading stories?\n\nأمثلة من الدرس:\nI'm really sorry, I got a traffic jam.\nCould you give me the Wi-Fi password, please?\nWhy don't you go with them next week?",
@@ -4956,8 +5208,13 @@
       "note": "مراجعة سريعة لمفردات الوحدة 8 وقواعدها. استمع للنص، راجع الكلمات، ثم حل تدريبات المفردات.",
       "text": "Review Unit 8 — Appearance\nLet's review the key words of this unit.\nRead and listen to these words: introduce, medium height, slim, straight, blond, hardworking, serious, reliable, plump, well-built.\nSay each word aloud, then match it with its Arabic meaning in the activities.",
       "translation": "مراجعة الوحدة 8 — المظهر\nلنراجع كلمات هذه الوحدة المهمة.\nاقرأ واستمع إلى هذه الكلمات: يعرّف، متوسط الطول، نحيل، أملس / مستقيم، أشقر، مجتهد، جاد، موثوق، ممتلئ الجسم، قوي البنية.\nقل كل كلمة بصوت عالٍ، ثم اربطها بمعناها العربي في الأنشطة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=nL3s2uZQyh0",
+      "youtubeVideos": [
+        {
+          "title": "فيديو مراجعة الوحدة 8 — Appearance",
+          "url": "https://www.youtube.com/watch?v=nL3s2uZQyh0"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 8 — Adjective Order",
       "grammarImage": "",
       "grammarNote": "ترتيب الصفات قبل الاسم:\nالرأي + الحجم + الشكل + العمر + اللون + الاسم\n\nأمثلة:\nLaila is a nice tall slim girl.\nLaila is nice, tall and slim.\nI have a lovely fat white cat.\nMy cat is lovely, fat and white.\n\nعند وجود صفتين أو أكثر يمكن استخدام and أو الفاصلة.",
@@ -5052,8 +5309,13 @@
       "note": "مراجعة سريعة لمفردات الوحدة 9 وقواعدها. استمع للنص، راجع الكلمات، ثم حل تدريبات المفردات.",
       "text": "Review Unit 9 — Farming\nLet's review the key words of this unit.\nRead and listen to these words: farm, vegetables, keeps animals, horses, cows, sheep, goats, chickens, geese, ducks.\nSay each word aloud, then match it with its Arabic meaning in the activities.",
       "translation": "مراجعة الوحدة 9 — الزراعة\nلنراجع كلمات هذه الوحدة المهمة.\nاقرأ واستمع إلى هذه الكلمات: مزرعة، خضروات، يربي الحيوانات، أحصنة، بقرات، أغنام، ماعز، دجاج، إوز، بط.\nقل كل كلمة بصوت عالٍ، ثم اربطها بمعناها العربي في الأنشطة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=ecI22qitQxE",
+      "youtubeVideos": [
+        {
+          "title": "فيديو مراجعة الوحدة 9 — Farming",
+          "url": "https://www.youtube.com/watch?v=ecI22qitQxE"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 9 — Articles a / an / the, some and any",
       "grammarImage": "",
       "grammarNote": "a / an: للاسم المفرد غير المحدد.\nthe: للاسم المحدد أو المعروف.\nsome: في الجمل المثبتة مع الجمع أو غير المعدود.\nany: في النفي والسؤال مع الجمع أو غير المعدود.\n\nأمثلة:\nHe lives in a large farmhouse.\nThere is an orange goldfish in the pond.\nMy grandpa milks the cows.\nThere are some trees in the garden.\nThere aren't any apple trees on the farm.\n\nجمع شاذ: calf→calves, leaf→leaves, goose→geese, sheep→sheep, fish→fish.",
@@ -5168,8 +5430,13 @@
       "note": "مراجعة سريعة لمفردات الوحدة 10 وقواعدها. استمع للنص، راجع الكلمات، ثم حل تدريبات المفردات.",
       "text": "Review Unit 10 — Recycling and Reusing\nLet's review the key words of this unit.\nRead and listen to these words: daily activities, waste, recycling, environment, pollution, energy, natural resources, paper, plastic bottles, glass containers.\nSay each word aloud, then match it with its Arabic meaning in the activities.",
       "translation": "مراجعة الوحدة 10 — إعادة التدوير وإعادة الاستخدام\nلنراجع كلمات هذه الوحدة المهمة.\nاقرأ واستمع إلى هذه الكلمات: الأنشطة اليومية، نفايات، إعادة التدوير، البيئة، تلوث، طاقة، موارد طبيعية، ورق، زجاجات بلاستيك، حاويات زجاجية.\nقل كل كلمة بصوت عالٍ، ثم اربطها بمعناها العربي في الأنشطة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=6jQ7y_qQYUA",
+      "youtubeVideos": [
+        {
+          "title": "فيديو مراجعة الوحدة 10 — Recycling and Reusing",
+          "url": "https://www.youtube.com/watch?v=6jQ7y_qQYUA"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 10 — many / too many / much / too much",
       "grammarImage": "",
       "grammarNote": "many / too many + الأسماء المعدودة (الجمع):\nPeople produce many kinds of waste.\nThere are too many cars in the street.\n\nmuch / too much + الأسماء غير المعدودة:\nRecycling doesn't need much energy.\nCars cause too much pollution.\n\nmany = كثير من / much = كثير من (لغير المعدود)\ntoo many / too much = أكثر من اللازم.",
@@ -5259,8 +5526,13 @@
       "note": "مراجعة سريعة لمفردات الوحدة 11 وقواعدها. استمع للنص، راجع الكلمات، ثم حل تدريبات المفردات.",
       "text": "Review Unit 11 — Tasty Food\nLet's review the key words of this unit.\nRead and listen to these words: prepared, chopped, onion, sliced, pepper, grated, cheese, mixed, sauce, kneaded.\nSay each word aloud, then match it with its Arabic meaning in the activities.",
       "translation": "مراجعة الوحدة 11 — طعام لذيذ\nلنراجع كلمات هذه الوحدة المهمة.\nاقرأ واستمع إلى هذه الكلمات: أعدّ، قطّع، بصل، قطّع شرائح، فلفل، بشر، جبن، خلط، صلصة، عجن.\nقل كل كلمة بصوت عالٍ، ثم اربطها بمعناها العربي في الأنشطة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=n3Q9_je13F0",
+      "youtubeVideos": [
+        {
+          "title": "فيديو مراجعة الوحدة 11 — Tasty Food",
+          "url": "https://www.youtube.com/watch?v=n3Q9_je13F0"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 11 — Present Perfect with just and yet",
       "grammarImage": "",
       "grammarNote": "المضارع التام: have / has + التصريف الثالث للفعل (past participle).\njust: للتو / منذ لحظات قليلة.\nyet: بعد / حتى الآن، وتستخدم غالباً في النفي والسؤال.\n\nأمثلة:\nI've just sliced the pepper.\nI haven't grated the cheese yet.\nHave you kneaded the dough yet?\nMum has mixed the sauce.\nShe hasn't added the salt yet.",
@@ -5370,8 +5642,13 @@
       "note": "مراجعة سريعة لمفردات الوحدة 12 وقواعدها. استمع للنص، راجع الكلمات، ثم حل تدريبات المفردات.",
       "text": "Review Unit 12 — Shopping World\nLet's review the key words of this unit.\nRead and listen to these words: trainers, sports shop, city centre, free, special offers, cute, money box, favourite store, discount, unicorn.\nSay each word aloud, then match it with its Arabic meaning in the activities.",
       "translation": "مراجعة الوحدة 12 — عالم التسوق\nلنراجع كلمات هذه الوحدة المهمة.\nاقرأ واستمع إلى هذه الكلمات: حذاء رياضي، متجر رياضي، وسط المدينة، مجاني، عروض خاصة، لطيف، حصالة نقود، متجر مفضل، خصم، وحيد القرن.\nقل كل كلمة بصوت عالٍ، ثم اربطها بمعناها العربي في الأنشطة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=UjJ7y9fGx2A",
+      "youtubeVideos": [
+        {
+          "title": "فيديو مراجعة الوحدة 12 — Shopping World",
+          "url": "https://www.youtube.com/watch?v=UjJ7y9fGx2A"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 12 — Present Perfect: ever, never, for, since",
       "grammarImage": "",
       "grammarNote": "المضارع التام: have / has + التصريف الثالث.\never / never: للتجارب.\nHave you ever been to a Sunday market?\nI have never bought an antique.\n\nfor + مدة: for two months / for a week.\nsince + نقطة بداية: since July / since 2020.\nHow long have you had it?\nI have had it for two months.",
@@ -5466,8 +5743,13 @@
       "note": "مراجعة سريعة لمفردات الوحدة 13 وقواعدها. استمع للنص، راجع الكلمات، ثم حل تدريبات المفردات.",
       "text": "Review Unit 13 — Feelings\nLet's review the key words of this unit.\nRead and listen to these words: high marks, nervous, afraid, confident, relaxed, unconfident, scared, secure, prepares, calm.\nSay each word aloud, then match it with its Arabic meaning in the activities.",
       "translation": "مراجعة الوحدة 13 — المشاعر\nلنراجع كلمات هذه الوحدة المهمة.\nاقرأ واستمع إلى هذه الكلمات: درجات عالية، متوتر، خائف، واثق، مسترخٍ، غير واثق، خائف، آمن، يستعد، هادئ.\nقل كل كلمة بصوت عالٍ، ثم اربطها بمعناها العربي في الأنشطة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=j1bIdWfeutI",
+      "youtubeVideos": [
+        {
+          "title": "فيديو مراجعة الوحدة 13 — Feelings",
+          "url": "https://www.youtube.com/watch?v=j1bIdWfeutI"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 13 — Prefixes and Suffixes",
       "grammarImage": "",
       "grammarNote": "السوابق (prefixes) تُضاف قبل الكلمة وتغيّر معناها:\nun- → unhappy, unconfident\n dis- → disappointed, dislike\n\nاللواحق (suffixes) تُضاف بعد الكلمة:\n-ness → happiness, sadness\n-less → careless, helpless\n-ed → relaxed, scared\n\nأمثلة:\nI like reading books. / I dislike watching horror films.\nI feel happy. / Happiness is a nice feeling.",
@@ -5572,8 +5854,13 @@
       "note": "مراجعة سريعة لمفردات الوحدة 14 وقواعدها. استمع للنص، راجع الكلمات، ثم حل تدريبات المفردات.",
       "text": "Review Unit 14 — Natural Resources\nLet's review the key words of this unit.\nRead and listen to these words: natural resources, air, soil, forests, water, oil, alive, reduce, air pollution, plants.\nSay each word aloud, then match it with its Arabic meaning in the activities.",
       "translation": "مراجعة الوحدة 14 — الموارد الطبيعية\nلنراجع كلمات هذه الوحدة المهمة.\nاقرأ واستمع إلى هذه الكلمات: موارد طبيعية، هواء، تربة، غابات، ماء، نفط، على قيد الحياة، يقلل، تلوث الهواء، نباتات.\nقل كل كلمة بصوت عالٍ، ثم اربطها بمعناها العربي في الأنشطة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=ajk-pvm5vfQ",
+      "youtubeVideos": [
+        {
+          "title": "فيديو مراجعة الوحدة 14 — Natural Resources",
+          "url": "https://www.youtube.com/watch?v=ajk-pvm5vfQ"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 14 — should / have to / must + infinitive",
       "grammarImage": "",
       "grammarNote": "should: ينبغي (نصيحة).\nhave to: يجب (ضرورة).\nmust: يجب (إلزام قوي).\n\nأمثلة:\nWe must protect forests.\nWe have to work hard to reduce air pollution.\nPeople should care about natural resources.\n\nالنفي:\nmustn't = يحظر / لا يجب.\ndon't have to = ليس ضرورياً.\nshouldn't = لا ينبغي.",
@@ -5668,8 +5955,13 @@
       "note": "مراجعة سريعة لمفردات الوحدة 15 وقواعدها. استمع للنص، راجع الكلمات، ثم حل تدريبات المفردات.",
       "text": "Review Unit 15 — I Know My Rights\nLet's review the key words of this unit.\nRead and listen to these words: rights, United Nations, convention, basic needs, safe, healthy, happy, equally, adults, responsibility.\nSay each word aloud, then match it with its Arabic meaning in the activities.",
       "translation": "مراجعة الوحدة 15 — أعرف حقوقي\nلنراجع كلمات هذه الوحدة المهمة.\nاقرأ واستمع إلى هذه الكلمات: حقوق، الأمم المتحدة، اتفاقية، احتياجات أساسية، آمن، صحي، سعيد، بالتساوي، الكبار، مسؤولية.\nقل كل كلمة بصوت عالٍ، ثم اربطها بمعناها العربي في الأنشطة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=TafvHxXFzUM",
+      "youtubeVideos": [
+        {
+          "title": "فيديو مراجعة الوحدة 15 — I Know My Rights",
+          "url": "https://www.youtube.com/watch?v=TafvHxXFzUM"
+        }
+      ],
       "grammarTitle": "قاعدة الوحدة 15 — Conjunctions and / but / so / or",
       "grammarImage": "",
       "grammarNote": "and: للربط والإضافة.\nbut: للتعارض.\nso: للنتيجة.\nor: للاختيار.\n\nأمثلة:\nChildren have the right to grow and learn, so they must go to school.\nChildren can help their parents, but they mustn't work.\nAll children have the same rights whether they are boys or girls.\nParents make decisions, but they should respect children's rights.",
@@ -5783,8 +6075,13 @@
       "note": "مراجعة سريعة لمفردات الوحدة 16 وقواعدها. استمع للنص، راجع الكلمات، ثم حل تدريبات المفردات.",
       "text": "Review Unit 16 — Parties\nLet's review the key words of this unit.\nRead and listen to these words: organized, celebrate, decorating, balloons, coloured ribbons, invitation cards, neighbors, blowing up, wrapping up, present.\nSay each word aloud, then match it with its Arabic meaning in the activities.",
       "translation": "مراجعة الوحدة 16 — الحفلات\nلنراجع كلمات هذه الوحدة المهمة.\nاقرأ واستمع إلى هذه الكلمات: نظّم، يحتفل، يزيّن، بالونات، شرائط ملوّنة، بطاقات دعوة، جيران، ينفخ، يغلّف، هدية.\nقل كل كلمة بصوت عالٍ، ثم اربطها بمعناها العربي في الأنشطة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=jQGroy9rjfA",
+      "youtubeVideos": [
+        {
+          "title": "فيديو مراجعة الوحدة 16 — Parties",
+          "url": "https://www.youtube.com/watch?v=jQGroy9rjfA"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\n\"What is the English word for \"\"بالونات\"\"?\",coloured ribbons,organized,celebrate,balloons,4\n\"What does \"\"coloured ribbons\"\" mean in Arabic?\",رائع,شرائط ملوّنة,نظّم,يزيّن,2\n\"What is the English word for \"\"يغلّف\"\"?\",balloons,wrapping up,organized,present,2\n\"What does \"\"celebrate\"\" mean in Arabic?\",يحتفل,ينفخ,يغلّف,بالونات,1\n\"What is the English word for \"\"جيران\"\"?\",neighbors,organized,celebrate,decorating,1\n\"What does \"\"blowing up\"\" mean in Arabic?\",ينفخ,جيران,شرائط ملوّنة,يحتفل,1\n\"What is the English word for \"\"بطاقات دعوة\"\"?\",decorating,invitation cards,present,coloured ribbons,2\n\"What does \"\"organized\"\" mean in Arabic?\",يغلّف,جيران,ينفخ,نظّم,4\n\"What is the English word for \"\"يزيّن\"\"?\",decorating,present,balloons,invitation cards,1\n\"What does \"\"present\"\" mean in Arabic?\",رائع,هدية,بالونات,ينفخ,2\n",
       "extraDict": "organized=نظّم\ncelebrate=يحتفل\ndecorating=يزيّن\nballoons=بالونات\ncoloured ribbons=شرائط ملوّنة\ninvitation cards=بطاقات دعوة\nneighbors=جيران\nblowing up=ينفخ\nwrapping up=يغلّف\npresent=هدية\nwonderful=رائع",
       "words": [
@@ -5874,8 +6171,13 @@
       "note": "مراجعة سريعة لمفردات الوحدة 17 وقواعدها. استمع للنص، راجع الكلمات، ثم حل تدريبات المفردات.",
       "text": "Review Unit 17 — Maths\nLet's review the key words of this unit.\nRead and listen to these words: grade, subjects, maths, science, arts, test, high mark, shapes, addition, subtraction.\nSay each word aloud, then match it with its Arabic meaning in the activities.",
       "translation": "مراجعة الوحدة 17 — الرياضيات\nلنراجع كلمات هذه الوحدة المهمة.\nاقرأ واستمع إلى هذه الكلمات: صف دراسي، مواد دراسية، رياضيات، علوم، فنون، اختبار، درجة عالية، أشكال، جمع، طرح.\nقل كل كلمة بصوت عالٍ، ثم اربطها بمعناها العربي في الأنشطة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=B-vCPBBwiDQ",
+      "youtubeVideos": [
+        {
+          "title": "فيديو مراجعة الوحدة 17 — Maths",
+          "url": "https://www.youtube.com/watch?v=B-vCPBBwiDQ"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\n\"What is the English word for \"\"رياضيات\"\"?\",subtraction,science,maths,division,3\n\"What does \"\"addition\"\" mean in Arabic?\",ألغاز,قسمة,جمع,أشكال,3\n\"What is the English word for \"\"أحاجي\"\"?\",subjects,multiplication,riddles,subtraction,3\n\"What does \"\"division\"\" mean in Arabic?\",قسمة,أشكال,ألغاز,علوم,1\n\"What is the English word for \"\"اختبار\"\"?\",puzzles,shapes,maths,test,4\n\"What does \"\"shapes\"\" mean in Arabic?\",أشكال,ألغاز,ضرب,مواد دراسية,1\n\"What is the English word for \"\"طرح\"\"?\",multiplication,subtraction,arts,high mark,2\n\"What does \"\"multiplication\"\" mean in Arabic?\",ضرب,قسمة,أحاجي,درجة عالية,1\n\"What is the English word for \"\"فنون\"\"?\",puzzles,arts,division,high mark,2\n\"What does \"\"subjects\"\" mean in Arabic?\",ألغاز,صف دراسي,مواد دراسية,طرح,3\n",
       "extraDict": "grade=صف دراسي\nsubjects=مواد دراسية\nmaths=رياضيات\nscience=علوم\narts=فنون\ntest=اختبار\nhigh mark=درجة عالية\nshapes=أشكال\naddition=جمع\nsubtraction=طرح\nmultiplication=ضرب\ndivision=قسمة\npuzzles=ألغاز\nriddles=أحاجي",
       "words": [
@@ -5980,8 +6282,13 @@
       "note": "مراجعة سريعة لمفردات الوحدة 18 وقواعدها. استمع للنص، راجع الكلمات، ثم حل تدريبات المفردات.",
       "text": "Review Unit 18 — Technology\nLet's review the key words of this unit.\nRead and listen to these words: technology, future, predictions, replace, humans, difficult work, space travel, flying cars, driverless, solar power.\nSay each word aloud, then match it with its Arabic meaning in the activities.",
       "translation": "مراجعة الوحدة 18 — التكنولوجيا\nلنراجع كلمات هذه الوحدة المهمة.\nاقرأ واستمع إلى هذه الكلمات: تكنولوجيا، مستقبل، توقعات، يحل محل، البشر، عمل صعب، رحلات الفضاء، سيارات طائرة، بلا سائق، طاقة شمسية.\nقل كل كلمة بصوت عالٍ، ثم اربطها بمعناها العربي في الأنشطة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=difvQyWFmxw",
+      "youtubeVideos": [
+        {
+          "title": "فيديو مراجعة الوحدة 18 — Technology",
+          "url": "https://www.youtube.com/watch?v=difvQyWFmxw"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\n\"What is the English word for \"\"مستقبل\"\"?\",smart homes,future,solar power,predictions,2\n\"What does \"\"space travel\"\" mean in Arabic?\",البشر,بلا سائق,يتحكم,رحلات الفضاء,4\n\"What is the English word for \"\"عمل صعب\"\"?\",flying cars,solar power,difficult work,humans,3\n\"What does \"\"predictions\"\" mean in Arabic?\",تكنولوجيا,رحلات الفضاء,طاقة شمسية,توقعات,4\n\"What is the English word for \"\"سيارات طائرة\"\"?\",smart homes,replace,difficult work,flying cars,4\n\"What does \"\"control\"\" mean in Arabic?\",رحلات الفضاء,مستقبل,يتحكم,البشر,3\n\"What is the English word for \"\"البشر\"\"?\",predictions,technology,solar power,humans,4\n\"What does \"\"driverless\"\" mean in Arabic?\",بلا سائق,مستقبل,يتحكم,عمل صعب,1\n\"What is the English word for \"\"تكنولوجيا\"\"?\",future,flying cars,smart homes,technology,4\n\"What does \"\"replace\"\" mean in Arabic?\",بلا سائق,تكنولوجيا,يحل محل,يتحكم,3\n",
       "extraDict": "technology=تكنولوجيا\nfuture=مستقبل\npredictions=توقعات\nreplace=يحل محل\nhumans=البشر\ndifficult work=عمل صعب\nspace travel=رحلات الفضاء\nflying cars=سيارات طائرة\ndriverless=بلا سائق\nsolar power=طاقة شمسية\nsmart homes=منازل ذكية\ncontrol=يتحكم",
       "words": [
@@ -6076,8 +6383,13 @@
       "note": "مراجعة سريعة لمفردات الوحدة 19 وقواعدها. استمع للنص، راجع الكلمات، ثم حل تدريبات المفردات.",
       "text": "Review Unit 19 — Holidays\nLet's review the key words of this unit.\nRead and listen to these words: adventure holiday, journey, stay in a hotel, mountain biking, climbing, zip wiring, snorkelling, surfing, barbecue, programme.\nSay each word aloud, then match it with its Arabic meaning in the activities.",
       "translation": "مراجعة الوحدة 19 — العطلات\nلنراجع كلمات هذه الوحدة المهمة.\nاقرأ واستمع إلى هذه الكلمات: عطلة مغامرات، رحلة، يقيم في فندق، ركوب الدراجات الجبلية، تسلق، انزلاق بالحبال، غوص سطحي، ركوب الأمواج، حفلة شواء، برنامج.\nقل كل كلمة بصوت عالٍ، ثم اربطها بمعناها العربي في الأنشطة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=OPeU8LoJTCA",
+      "youtubeVideos": [
+        {
+          "title": "فيديو مراجعة الوحدة 19 — Holidays",
+          "url": "https://www.youtube.com/watch?v=OPeU8LoJTCA"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\n\"What is the English word for \"\"أنشطة مائية\"\"?\",snorkelling,programme,leave,water activities,4\n\"What does \"\"mountain biking\"\" mean in Arabic?\",أنشطة مائية,حفلة شواء,ركوب الدراجات الجبلية,ركوب الأمواج,3\n\"What is the English word for \"\"انزلاق بالحبال\"\"?\",programme,zip wiring,mountain biking,surfing,2\n\"What does \"\"leave\"\" mean in Arabic?\",يغادر,أنشطة مائية,ركوب الأمواج,حفلة شواء,1\n\"What is the English word for \"\"عطلة مغامرات\"\"?\",leave,snorkelling,barbecue,adventure holiday,4\n\"What does \"\"snorkelling\"\" mean in Arabic?\",حفلة شواء,أنشطة مائية,غوص سطحي,يقيم في فندق,3\n\"What is the English word for \"\"رحلة\"\"?\",mountain biking,zip wiring,journey,stay in a hotel,3\n\"What does \"\"stay in a hotel\"\" mean in Arabic?\",انزلاق بالحبال,ركوب الدراجات الجبلية,غوص سطحي,يقيم في فندق,4\n\"What is the English word for \"\"ركوب الأمواج\"\"?\",journey,mountain biking,surfing,programme,3\n\"What does \"\"climbing\"\" mean in Arabic?\",ركوب الدراجات الجبلية,أنشطة مائية,انزلاق بالحبال,تسلق,4\n",
       "extraDict": "adventure holiday=عطلة مغامرات\njourney=رحلة\nstay in a hotel=يقيم في فندق\nmountain biking=ركوب الدراجات الجبلية\nclimbing=تسلق\nzip wiring=انزلاق بالحبال\nsnorkelling=غوص سطحي\nsurfing=ركوب الأمواج\nbarbecue=حفلة شواء\nprogramme=برنامج\nleave=يغادر\nwater activities=أنشطة مائية",
       "words": [
@@ -6172,8 +6484,13 @@
       "note": "مراجعة سريعة لمفردات الوحدة 20 وقواعدها. استمع للنص، راجع الكلمات، ثم حل تدريبات المفردات.",
       "text": "Review Unit 20 — The Solar System\nLet's review the key words of this unit.\nRead and listen to these words: solar system, planets, orbit, nearest, hottest, third planet, red planet, largest, rings, layer of gas.\nSay each word aloud, then match it with its Arabic meaning in the activities.",
       "translation": "مراجعة الوحدة 20 — النظام الشمسي\nلنراجع كلمات هذه الوحدة المهمة.\nاقرأ واستمع إلى هذه الكلمات: النظام الشمسي، كواكب، يدور حول، الأقرب، الأشد حرارة، الكوكب الثالث، الكوكب الأحمر، الأكبر، حلقات، طبقة غاز.\nقل كل كلمة بصوت عالٍ، ثم اربطها بمعناها العربي في الأنشطة.",
-      "youtubeUrl": "",
-      "youtubeVideos": [],
+      "youtubeUrl": "https://www.youtube.com/watch?v=sD1-rS_TM2o",
+      "youtubeVideos": [
+        {
+          "title": "فيديو مراجعة الوحدة 20 — The Solar System",
+          "url": "https://www.youtube.com/watch?v=sD1-rS_TM2o"
+        }
+      ],
       "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\n\"What is the English word for \"\"النظام الشمسي\"\"?\",hottest,solar system,layer of gas,orbit,2\n\"What does \"\"rings\"\" mean in Arabic?\",الكوكب الأحمر,حلقات,يدور حول,النظام الشمسي,2\n\"What is the English word for \"\"كواكب\"\"?\",planets,farthest,largest,nearest,1\n\"What does \"\"layer of gas\"\" mean in Arabic?\",طبقة غاز,حياة,حلقات,الأشد حرارة,1\n\"What is the English word for \"\"الكوكب الأحمر\"\"?\",third planet,farthest,red planet,solar system,3\n\"What does \"\"hottest\"\" mean in Arabic?\",يدور حول,حياة,الأشد حرارة,الأقرب,3\n\"What is the English word for \"\"الأقرب\"\"?\",orbit,nearest,farthest,largest,2\n\"What does \"\"life\"\" mean in Arabic?\",النظام الشمسي,طبقة غاز,حياة,حلقات,3\n\"What is the English word for \"\"يدور حول\"\"?\",layer of gas,third planet,orbit,nearest,3\n\"What does \"\"farthest\"\" mean in Arabic?\",الأبعد,يدور حول,حلقات,الأكبر,1\n",
       "extraDict": "solar system=النظام الشمسي\nplanets=كواكب\norbit=يدور حول\nnearest=الأقرب\nhottest=الأشد حرارة\nthird planet=الكوكب الثالث\nred planet=الكوكب الأحمر\nlargest=الأكبر\nrings=حلقات\nlayer of gas=طبقة غاز\nfarthest=الأبعد\nlife=حياة",
       "words": [
@@ -6244,6 +6561,10 @@
       "quizQuestionCount": 5
     }
   ],
+  "youtubeUrl": "https://www.youtube.com/watch?v=tk54tybepac",
+  "scrambledWordCount": 6,
+  "grammarImage": "",
+  "quizAudioEnabled": true,
   "words": [
     {
       "en": "continents",
@@ -6296,38 +6617,22 @@
       "approved": true
     }
   ],
-  "note": "أهلاً بطلاب الصف السادس! في هذه الوحدة نتحدّث عن القارات والدول والجنسيات واللغات. استمع للنص، ثم تدرّب على الكلمات والأنشطة والاختبار.",
-  "scrambledWordCount": 6,
-  "quizTranslationEnabled": true,
-  "translation": "هناك سبع قارات على الأرض. تختلف في المساحة وعدد السكان. وهي: آسيا، أفريقيا، أوروبا، أستراليا، أمريكا الشمالية، أمريكا الجنوبية والقارة القطبية الجنوبية. هناك خمسة محيطات بين هذه القارات. روسيا هي أكبر دولة في العالم. وهي جزء من أوروبا وآسيا معاً. موسكو هي عاصمة روسيا. الروسية هي اللغة الرسمية هناك. من ناحية أخرى، الصين هي الدولة الأكثر سكاناً. تقع في شرق آسيا. العاصمة هي بكين. الصينية هي اللغة الرسمية التي لديها أكبر عدد من المتحدثين الأصليين. أرضنا مكان مذهل.",
-  "quizAudioEnabled": true,
+  "quizTitle": "اختبار الوحدة 1 — My Country",
   "lessonTitle": "الوحدة 1 — My Country | بلدي",
-  "speeds": {
-    "normal": 0.95,
-    "defaultPreset": "ultraSlow",
-    "ultraSlow": 0.48,
-    "slow": 0.72
-  },
   "voiceConfig": {
-    "provider": "streamelements",
-    "gender": "male",
     "lang": "en-GB",
     "customPassageAudioUrl": "",
+    "gender": "male",
     "preset": "Matthew",
+    "provider": "streamelements",
     "rvApiKey": ""
   },
-  "extraDict": "continents=القارات\nsize=حجم / مساحة\npeople=الناس / السكان\noceans=المحيطات\nbiggest=الأكبر\ncountry=دولة\ncapital city=العاصمة\nofficial language=اللغة الرسمية\nnative speakers=المتحدثون الأصليون\namazing=مذهل",
-  "grammarNote": "ضمائر الفاعل: I, you, he, she, it, we, they\nضمائر المفعول: me, you, him, her, it, us, them\n\nأمثلة:\nMs. Helen said, \"Listen to me!\"\nThey will join us on a live video call.\nWe will tell them about our country.\n\nنستخدم ضمير الفاعل قبل الفعل، وضمير المفعول بعد الفعل أو حرف الجر.",
-  "id": "lesson_6_unit_01",
-  "grammarTitle": "قاعدة الوحدة 1 — Subject and Object Pronouns",
-  "quizTitle": "اختبار الوحدة 1 — My Country",
-  "grammarRequiredSeconds": 15,
-  "youtubeVideos": [],
-  "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nHow many continents are there on Earth? / كم عدد القارات على الأرض؟,Five / خمس,Six / ست,Seven / سبع,Eight / ثمان,3\nWhich country is the biggest in the world? / ما أكبر دولة في العالم؟,China / الصين,Russia / روسيا,Australia / أستراليا,Egypt / مصر,2\nWhat is the capital city of Russia? / ما عاصمة روسيا؟,Beijing / بكين,London / لندن,Moscow / موسكو,Damascus / دمشق,3\nWhich country has the most people? / أي دولة لديها أكبر عدد من السكان؟,Russia / روسيا,China / الصين,Canada / كندا,Italy / إيطاليا,2\nWhere is China located? / أين تقع الصين؟,In East Asia / في شرق آسيا,In Europe / في أوروبا,In Africa / في أفريقيا,In Antarctica / في القطب الجنوبي,1\n\"What does \"\"official language\"\" mean in Arabic?\",اللغة الرسمية,الأكبر,دولة,المتحدثون الأصليون,1\n\"What is the English word for \"\"حجم / مساحة\"\"?\",amazing,country,continents,size,4\n\"What does \"\"native speakers\"\" mean in Arabic?\",العاصمة,مذهل,المتحدثون الأصليون,المحيطات,3\n\"What is the English word for \"\"المحيطات\"\"?\",native speakers,country,oceans,capital city,3\n\"What does \"\"amazing\"\" mean in Arabic?\",القارات,مذهل,دولة,المحيطات,2\n",
-  "grammarImage": "",
-  "youtubeUrl": "",
-  "activeLessonIds": [
-    "lesson_6_unit_01"
+  "youtubeVideos": [
+    {
+      "title": "فيديو الوحدة 1 — My Country",
+      "url": "https://www.youtube.com/watch?v=tk54tybepac"
+    }
   ],
-  "quizQuestionCount": 5
+  "translation": "هناك سبع قارات على الأرض. تختلف في المساحة وعدد السكان. وهي: آسيا، أفريقيا، أوروبا، أستراليا، أمريكا الشمالية، أمريكا الجنوبية والقارة القطبية الجنوبية. هناك خمسة محيطات بين هذه القارات. روسيا هي أكبر دولة في العالم. وهي جزء من أوروبا وآسيا معاً. موسكو هي عاصمة روسيا. الروسية هي اللغة الرسمية هناك. من ناحية أخرى، الصين هي الدولة الأكثر سكاناً. تقع في شرق آسيا. العاصمة هي بكين. الصينية هي اللغة الرسمية التي لديها أكبر عدد من المتحدثين الأصليين. أرضنا مكان مذهل.",
+  "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nHow many continents are there on Earth? / كم عدد القارات على الأرض؟,Five / خمس,Six / ست,Seven / سبع,Eight / ثمان,3\nWhich country is the biggest in the world? / ما أكبر دولة في العالم؟,China / الصين,Russia / روسيا,Australia / أستراليا,Egypt / مصر,2\nWhat is the capital city of Russia? / ما عاصمة روسيا؟,Beijing / بكين,London / لندن,Moscow / موسكو,Damascus / دمشق,3\nWhich country has the most people? / أي دولة لديها أكبر عدد من السكان؟,Russia / روسيا,China / الصين,Canada / كندا,Italy / إيطاليا,2\nWhere is China located? / أين تقع الصين؟,In East Asia / في شرق آسيا,In Europe / في أوروبا,In Africa / في أفريقيا,In Antarctica / في القطب الجنوبي,1\n\"What does \"\"official language\"\" mean in Arabic?\",اللغة الرسمية,الأكبر,دولة,المتحدثون الأصليون,1\n\"What is the English word for \"\"حجم / مساحة\"\"?\",amazing,country,continents,size,4\n\"What does \"\"native speakers\"\" mean in Arabic?\",العاصمة,مذهل,المتحدثون الأصليون,المحيطات,3\n\"What is the English word for \"\"المحيطات\"\"?\",native speakers,country,oceans,capital city,3\n\"What does \"\"amazing\"\" mean in Arabic?\",القارات,مذهل,دولة,المحيطات,2\n"
 }
