@@ -4196,7 +4196,7 @@
       "grammarTitle": "قاعدة الدرس",
       "grammarImage": "assets/grammar/generic-grammar.webp",
       "grammarNote": "",
-      "grammarRequiredSeconds": 15,
+      "grammarRequiredSeconds": 100,
       "quizTitle": "اختبار الصف الخامس",
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
