@@ -124,7 +124,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 1 — have to / has to",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-01.webp",
       "grammarNote": "نستخدم have to / has to للتعبير عن واجب أو شيء ضروري.\nI / you / we / they + have to\nHe / she / it + has to\n\nالنفي: don't have to / doesn't have to (لا يوجد واجب).\nالسؤال: Do / Does + الفاعل + have to ...?\n\nأمثلة:\nI have to listen to the teacher.\nHe has to wear a school uniform.\nWe don't have to bring a sandwich.\nDo we have to arrive on time?",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 1 — At School",
@@ -240,7 +240,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 2 — Possessive 's",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-02.webp",
       "grammarNote": "نستخدم 's لإظهار الملكية مع الأشخاص والحيوانات.\nJohn's mother = والدة جون\nmy father's sister = أخت والدي\n\nمع الجمع المنتظم نضيف ' فقط:\nthe students' books = كتب الطلاب\n\nأمثلة:\nCarla is Kevin's wife.\nLaura is John's sister.\nThose are the children's toys.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 2 — Family",
@@ -351,7 +351,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 3 — Present Simple and Adverbs of Frequency",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-03.webp",
       "grammarNote": "نستخدم المضارع البسيط للعادات والروتين.\nI / you / we / they + الفعل الأساسي\nHe / she / it + s/es\n\nظروف التكرار: always, usually, often, sometimes, never.\nتأتي قبل الفعل الأساسي وبعد فعل be.\n\nأمثلة:\nI usually wake up at six o'clock.\nShe always goes to bed early.\nWe don't go to school by bus.\nDoes he play basketball?",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 3 — Daily Routines",
@@ -472,7 +472,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 4 — Sense Verbs + Adjectives",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-04.webp",
       "grammarNote": "نستخدم أفعال الحواس: look, sound, smell, taste, feel + صفة.\nThe flowers smell nice.\nThe music sounds loud.\nThe jacket feels soft.\nThe soup tastes delicious.\n\nمع he / she / it نضيف s للفعل:\nThe rose smells nice.\n\nالسؤال:\nHow does it smell / taste / feel / sound / look?",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 4 — The Five Senses",
@@ -603,7 +603,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 5 — Present Continuous",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-05.webp",
       "grammarNote": "نستخدم المضارع المستمر للحديث عن فعل يحدث الآن.\nالتكوين: am / is / are + الفعل + ing\n\nأمثلة:\nShe is wearing a pink dress.\nThey are buying shoes.\nHe isn't wearing a scarf.\nAre you buying new jeans?\n\nقواعد الإضافة:\nwear → wearing / put → putting / have → having / swim → swimming",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 5 — Clothes",
@@ -724,7 +724,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 6 — should / shouldn't / Why don't you ...?",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-06.webp",
       "grammarNote": "نستخدم should لتقديم نصيحة.\nYou should drink lots of water.\nYou shouldn't eat many sweets.\n\nللسؤال والاقتراح:\nWhy don't you walk for an hour every day?\n\nأمثلة:\nYou should get enough sleep.\nYou shouldn't spend a long time playing computer games.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 6 — Healthy Lifestyle",
@@ -840,7 +840,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 7 — can / can't",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-07.webp",
       "grammarNote": "نستخدم can للتعبير عن القدرة، و can't لعدم القدرة.\nI / you / he / she / we / they + can + الفعل الأساسي\n\nأمثلة:\nI can read in my free time.\nShe can't read difficult books.\nCan you ride a bike?\nYes, I can. / No, I can't.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 7 — Hobbies",
@@ -951,7 +951,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 8 — Past Simple",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-08.webp",
       "grammarNote": "نستخدم الماضي البسيط للأحداث التي انتهت في الماضي.\nالأفعال المنتظمة: invent → invented / use → used / start → started\nالأفعال الشاذة: make → made / see → saw / know → knew\n\nالنفي: didn't + الفعل الأساسي.\nالسؤال: Did + الفاعل + الفعل الأساسي؟\n\nأمثلة:\nThe Chinese made umbrellas long ago.\nMen didn't use umbrellas at first.\nWhen did people start using umbrellas?",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 8 — Inventions",
@@ -1062,7 +1062,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 9 — be going to",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-09.webp",
       "grammarNote": "نستخدم be going to للحديث عن خطط مستقبلية.\nI am going to play the guitar.\nShe is going to sing.\nThey are going to have a concert.\n\nالنفي: am / is / are + not + going to + الفعل.\nShe isn't going to sing.\n\nالسؤال: Are you going to play the drums?",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 9 — Music",
@@ -1183,7 +1183,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 10 — Imperatives and Technology Verbs",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-10.webp",
       "grammarNote": "نستخدم صيغة الأمر لإعطاء تعليمات.\nTurn on the computer.\nClick on the icon.\nSend the email.\nDon't write quickly.\n\nأفعال التكنولوجيا:\nturn on / turn off / click / type / download / save / connect / send / print / surf",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 10 — Technology",
@@ -1304,7 +1304,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 11 — must / mustn't",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-11.webp",
       "grammarNote": "نستخدم must للتعبير عن شيء يجب فعله.\nWe must keep nature clean.\n\nنستخدم mustn't للتعبير عن شيء ممنوع.\nWe mustn't throw rubbish on the ground.\n\nأمثلة:\nWe must plant trees.\nWe mustn't cut down trees.\nI must water plants.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 11 — Nature",
@@ -1420,7 +1420,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 12 — Question Words and Prepositions",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-12.webp",
       "grammarNote": "أدوات السؤال:\nWhat / Where / When / Who / Why / How / How often\n\nأمثلة:\nWhat is her job?\nWhere does she work?\nWhen does she go on holiday?\nWhy is she happy? Because she likes her job.\nHow does she go to work? By bus.\n\nحروف الجر: in a clinic, on a farm, at school.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 12 — Jobs",
@@ -1551,7 +1551,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 13 — Comparative and Superlative Adjectives",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-13.webp",
       "grammarNote": "المقارنة بين شيئين: صفة + er + than / more + صفة + than\nThis house is higher than that one.\nThe flat is more modern than the house.\n\nالتفضيل: the + صفة + est / the most + صفة\nThe villa is the biggest.\nThe villa is the most expensive.\n\nصفات شاذة: good → better → the best / bad → worse → the worst.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 13 — Houses",
@@ -1672,7 +1672,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 14 — Past Continuous and Past Simple",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-14.webp",
       "grammarNote": "الماضي المستمر: was / were + الفعل + ing\nلوصف فعل كان مستمراً في الماضي.\nI was playing football.\nThey were cheering.\n\nنستخدم when مع الماضي البسيط لحدث قطعه:\nI was trying to score when the referee ended the match.\n\nأمثلة:\nWe were playing well when it started to rain.\nShe was training yesterday morning.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 14 — At the Sports Centre",
@@ -1798,7 +1798,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 15 — Possessive Pronouns and Adverbs of Manner",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-15.webp",
       "grammarNote": "ضمائر الملكية: mine, yours, his, hers, its, ours, theirs\nWhose bat is this? It is hers.\nThese gloves are yours.\n\nأحوال الكيفية: صفة + ly\nquiet → quietly / loud → loudly / quick → quickly / slow → slowly\n\nأمثلة:\nThe teams walked quietly.\nThey ran quickly.\nThey smiled happily.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 15 — Sports Equipment",
@@ -1939,7 +1939,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 16 — some / any, How much / How many",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-16.webp",
       "grammarNote": "some: في الجمل المثبتة مع الجمع أو غير المعدود.\nany: في النفي والسؤال.\n\nHow much + اسم غير معدود (sugar, milk, cheese)\nHow many + اسم جمع معدود (eggs, apples, peppers)\n\nأمثلة:\nThere is some butter in the fridge.\nThere isn't any coffee left.\nHow many apples do you need?\nHow much milk do you drink?",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 16 — Food and Drinks",
@@ -2070,7 +2070,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 17 — in order to / to",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-17.webp",
       "grammarNote": "نستخدم in order to / to للتعبير عن الهدف.\nFarmers plant seeds in order to grow crops.\nBees sip nectar to make honey.\nPeople go to the sea to swim.\n\nأمثلة:\nPlants need water to live.\nAnts work together to collect food.\nFarmers dig holes to put the seeds.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 17 — Farming",
@@ -2201,7 +2201,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 18 — Indefinite Pronouns",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-18.webp",
       "grammarNote": "somebody / someone: شخص ما (في المثبت)\nanybody / anyone: أي شخص (في النفي والسؤال)\nnobody / no one: لا أحد\neverybody / everyone: الجميع\nsomething / anything / nothing / everything للأشياء.\n\nأمثلة:\nSomebody lost his bag.\nDid anybody see the bag?\nNobody took the luggage.\nEverybody was at the airport.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 18 — At the Airport",
@@ -2332,7 +2332,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 19 — Past Simple vs Present Simple (In the past / Nowadays)",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-19.webp",
       "grammarNote": "نتحدث عن الماضي البسيط مع: in the past, yesterday, last week.\nPeople travelled on animals in the past.\nWomen made Eid sweets together.\n\nنتحدث عن الحاضر مع: nowadays, today, every day.\nNowadays, people buy sweets from the shop.\nShe sends emails.\n\nلاحظ الفرق:\nIn the past, she sent letters. / Nowadays, she sends emails.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 19 — Festivals",
@@ -2448,7 +2448,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 20 — will and be going to (Future)",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-20.webp",
       "grammarNote": "نستخدم will للحديث عن المستقبل أو قرار لحظي.\nThey will fly to Sydney.\nThey won't spend the whole week there.\n\nنستخدم be going to للخطط المستقبلية.\nThey are going to write a guidebook.\n\nأمثلة:\nTomorrow, we will visit the museum.\nShe is going to start a website.\nWhat will you do tomorrow?",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 20 — Places Around the World",
@@ -2574,7 +2574,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 1 — have to / has to",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-01.webp",
       "grammarNote": "نستخدم have to / has to للتعبير عن واجب أو شيء ضروري.\nI / you / we / they + have to\nHe / she / it + has to\n\nالنفي: don't have to / doesn't have to (لا يوجد واجب).\nالسؤال: Do / Does + الفاعل + have to ...?\n\nأمثلة:\nI have to listen to the teacher.\nHe has to wear a school uniform.\nWe don't have to bring a sandwich.\nDo we have to arrive on time?",
       "grammarRequiredSeconds": 15,
       "quizTitle": "تدريب الوحدة 1 — At School",
@@ -2655,7 +2655,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 2 — Possessive 's",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-02.webp",
       "grammarNote": "نستخدم 's لإظهار الملكية مع الأشخاص والحيوانات.\nJohn's mother = والدة جون\nmy father's sister = أخت والدي\n\nمع الجمع المنتظم نضيف ' فقط:\nthe students' books = كتب الطلاب\n\nأمثلة:\nCarla is Kevin's wife.\nLaura is John's sister.\nThose are the children's toys.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "تدريب الوحدة 2 — Family",
@@ -2736,7 +2736,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 3 — Present Simple and Adverbs of Frequency",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-03.webp",
       "grammarNote": "نستخدم المضارع البسيط للعادات والروتين.\nI / you / we / they + الفعل الأساسي\nHe / she / it + s/es\n\nظروف التكرار: always, usually, often, sometimes, never.\nتأتي قبل الفعل الأساسي وبعد فعل be.\n\nأمثلة:\nI usually wake up at six o'clock.\nShe always goes to bed early.\nWe don't go to school by bus.\nDoes he play basketball?",
       "grammarRequiredSeconds": 15,
       "quizTitle": "تدريب الوحدة 3 — Daily Routines",
@@ -2817,7 +2817,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 4 — Sense Verbs + Adjectives",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-04.webp",
       "grammarNote": "نستخدم أفعال الحواس: look, sound, smell, taste, feel + صفة.\nThe flowers smell nice.\nThe music sounds loud.\nThe jacket feels soft.\nThe soup tastes delicious.\n\nمع he / she / it نضيف s للفعل:\nThe rose smells nice.\n\nالسؤال:\nHow does it smell / taste / feel / sound / look?",
       "grammarRequiredSeconds": 15,
       "quizTitle": "تدريب الوحدة 4 — The Five Senses",
@@ -2898,7 +2898,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 5 — Present Continuous",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-05.webp",
       "grammarNote": "نستخدم المضارع المستمر للحديث عن فعل يحدث الآن.\nالتكوين: am / is / are + الفعل + ing\n\nأمثلة:\nShe is wearing a pink dress.\nThey are buying shoes.\nHe isn't wearing a scarf.\nAre you buying new jeans?\n\nقواعد الإضافة:\nwear → wearing / put → putting / have → having / swim → swimming",
       "grammarRequiredSeconds": 15,
       "quizTitle": "تدريب الوحدة 5 — Clothes",
@@ -2979,7 +2979,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 6 — should / shouldn't / Why don't you ...?",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-06.webp",
       "grammarNote": "نستخدم should لتقديم نصيحة.\nYou should drink lots of water.\nYou shouldn't eat many sweets.\n\nللسؤال والاقتراح:\nWhy don't you walk for an hour every day?\n\nأمثلة:\nYou should get enough sleep.\nYou shouldn't spend a long time playing computer games.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "تدريب الوحدة 6 — Healthy Lifestyle",
@@ -3060,7 +3060,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 7 — can / can't",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-07.webp",
       "grammarNote": "نستخدم can للتعبير عن القدرة، و can't لعدم القدرة.\nI / you / he / she / we / they + can + الفعل الأساسي\n\nأمثلة:\nI can read in my free time.\nShe can't read difficult books.\nCan you ride a bike?\nYes, I can. / No, I can't.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "تدريب الوحدة 7 — Hobbies",
@@ -3141,7 +3141,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 8 — Past Simple",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-08.webp",
       "grammarNote": "نستخدم الماضي البسيط للأحداث التي انتهت في الماضي.\nالأفعال المنتظمة: invent → invented / use → used / start → started\nالأفعال الشاذة: make → made / see → saw / know → knew\n\nالنفي: didn't + الفعل الأساسي.\nالسؤال: Did + الفاعل + الفعل الأساسي؟\n\nأمثلة:\nThe Chinese made umbrellas long ago.\nMen didn't use umbrellas at first.\nWhen did people start using umbrellas?",
       "grammarRequiredSeconds": 15,
       "quizTitle": "تدريب الوحدة 8 — Inventions",
@@ -3222,7 +3222,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 9 — be going to",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-09.webp",
       "grammarNote": "نستخدم be going to للحديث عن خطط مستقبلية.\nI am going to play the guitar.\nShe is going to sing.\nThey are going to have a concert.\n\nالنفي: am / is / are + not + going to + الفعل.\nShe isn't going to sing.\n\nالسؤال: Are you going to play the drums?",
       "grammarRequiredSeconds": 15,
       "quizTitle": "تدريب الوحدة 9 — Music",
@@ -3303,7 +3303,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 10 — Imperatives and Technology Verbs",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-10.webp",
       "grammarNote": "نستخدم صيغة الأمر لإعطاء تعليمات.\nTurn on the computer.\nClick on the icon.\nSend the email.\nDon't write quickly.\n\nأفعال التكنولوجيا:\nturn on / turn off / click / type / download / save / connect / send / print / surf",
       "grammarRequiredSeconds": 15,
       "quizTitle": "تدريب الوحدة 10 — Technology",
@@ -3384,7 +3384,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 11 — must / mustn't",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-11.webp",
       "grammarNote": "نستخدم must للتعبير عن شيء يجب فعله.\nWe must keep nature clean.\n\nنستخدم mustn't للتعبير عن شيء ممنوع.\nWe mustn't throw rubbish on the ground.\n\nأمثلة:\nWe must plant trees.\nWe mustn't cut down trees.\nI must water plants.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "تدريب الوحدة 11 — Nature",
@@ -3465,7 +3465,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 12 — Question Words and Prepositions",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-12.webp",
       "grammarNote": "أدوات السؤال:\nWhat / Where / When / Who / Why / How / How often\n\nأمثلة:\nWhat is her job?\nWhere does she work?\nWhen does she go on holiday?\nWhy is she happy? Because she likes her job.\nHow does she go to work? By bus.\n\nحروف الجر: in a clinic, on a farm, at school.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "تدريب الوحدة 12 — Jobs",
@@ -3546,7 +3546,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 13 — Comparative and Superlative Adjectives",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-13.webp",
       "grammarNote": "المقارنة بين شيئين: صفة + er + than / more + صفة + than\nThis house is higher than that one.\nThe flat is more modern than the house.\n\nالتفضيل: the + صفة + est / the most + صفة\nThe villa is the biggest.\nThe villa is the most expensive.\n\nصفات شاذة: good → better → the best / bad → worse → the worst.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "تدريب الوحدة 13 — Houses",
@@ -3627,7 +3627,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 14 — Past Continuous and Past Simple",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-14.webp",
       "grammarNote": "الماضي المستمر: was / were + الفعل + ing\nلوصف فعل كان مستمراً في الماضي.\nI was playing football.\nThey were cheering.\n\nنستخدم when مع الماضي البسيط لحدث قطعه:\nI was trying to score when the referee ended the match.\n\nأمثلة:\nWe were playing well when it started to rain.\nShe was training yesterday morning.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "تدريب الوحدة 14 — At the Sports Centre",
@@ -3708,7 +3708,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 15 — Possessive Pronouns and Adverbs of Manner",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-15.webp",
       "grammarNote": "ضمائر الملكية: mine, yours, his, hers, its, ours, theirs\nWhose bat is this? It is hers.\nThese gloves are yours.\n\nأحوال الكيفية: صفة + ly\nquiet → quietly / loud → loudly / quick → quickly / slow → slowly\n\nأمثلة:\nThe teams walked quietly.\nThey ran quickly.\nThey smiled happily.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "تدريب الوحدة 15 — Sports Equipment",
@@ -3789,7 +3789,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 16 — some / any, How much / How many",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-16.webp",
       "grammarNote": "some: في الجمل المثبتة مع الجمع أو غير المعدود.\nany: في النفي والسؤال.\n\nHow much + اسم غير معدود (sugar, milk, cheese)\nHow many + اسم جمع معدود (eggs, apples, peppers)\n\nأمثلة:\nThere is some butter in the fridge.\nThere isn't any coffee left.\nHow many apples do you need?\nHow much milk do you drink?",
       "grammarRequiredSeconds": 15,
       "quizTitle": "تدريب الوحدة 16 — Food and Drinks",
@@ -3870,7 +3870,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 17 — in order to / to",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-17.webp",
       "grammarNote": "نستخدم in order to / to للتعبير عن الهدف.\nFarmers plant seeds in order to grow crops.\nBees sip nectar to make honey.\nPeople go to the sea to swim.\n\nأمثلة:\nPlants need water to live.\nAnts work together to collect food.\nFarmers dig holes to put the seeds.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "تدريب الوحدة 17 — Farming",
@@ -3951,7 +3951,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 18 — Indefinite Pronouns",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-18.webp",
       "grammarNote": "somebody / someone: شخص ما (في المثبت)\nanybody / anyone: أي شخص (في النفي والسؤال)\nnobody / no one: لا أحد\neverybody / everyone: الجميع\nsomething / anything / nothing / everything للأشياء.\n\nأمثلة:\nSomebody lost his bag.\nDid anybody see the bag?\nNobody took the luggage.\nEverybody was at the airport.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "تدريب الوحدة 18 — At the Airport",
@@ -4032,7 +4032,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 19 — Past Simple vs Present Simple (In the past / Nowadays)",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-19.webp",
       "grammarNote": "نتحدث عن الماضي البسيط مع: in the past, yesterday, last week.\nPeople travelled on animals in the past.\nWomen made Eid sweets together.\n\nنتحدث عن الحاضر مع: nowadays, today, every day.\nNowadays, people buy sweets from the shop.\nShe sends emails.\n\nلاحظ الفرق:\nIn the past, she sent letters. / Nowadays, she sends emails.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "تدريب الوحدة 19 — Festivals",
@@ -4113,7 +4113,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 20 — will and be going to (Future)",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-20.webp",
       "grammarNote": "نستخدم will للحديث عن المستقبل أو قرار لحظي.\nThey will fly to Sydney.\nThey won't spend the whole week there.\n\nنستخدم be going to للخطط المستقبلية.\nThey are going to write a guidebook.\n\nأمثلة:\nTomorrow, we will visit the museum.\nShe is going to start a website.\nWhat will you do tomorrow?",
       "grammarRequiredSeconds": 15,
       "quizTitle": "تدريب الوحدة 20 — Places Around the World",
@@ -4194,7 +4194,7 @@
         }
       ],
       "grammarTitle": "قاعدة الدرس",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/generic-grammar.webp",
       "grammarNote": "",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الصف الخامس",
@@ -4275,7 +4275,7 @@
         }
       ],
       "grammarTitle": "قاعدة الدرس",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/generic-grammar.webp",
       "grammarNote": "",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الدرس",
@@ -4426,7 +4426,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 1 — have to / has to",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-01.webp",
       "grammarNote": "نستخدم have to / has to للتعبير عن واجب أو شيء ضروري.\nI / you / we / they + have to\nHe / she / it + has to\n\nالنفي: don't have to / doesn't have to (لا يوجد واجب).\nالسؤال: Do / Does + الفاعل + have to ...?\n\nأمثلة:\nI have to listen to the teacher.\nHe has to wear a school uniform.\nWe don't have to bring a sandwich.\nDo we have to arrive on time?",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 1 — At School",
@@ -4542,7 +4542,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 2 — Possessive 's",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-02.webp",
       "grammarNote": "نستخدم 's لإظهار الملكية مع الأشخاص والحيوانات.\nJohn's mother = والدة جون\nmy father's sister = أخت والدي\n\nمع الجمع المنتظم نضيف ' فقط:\nthe students' books = كتب الطلاب\n\nأمثلة:\nCarla is Kevin's wife.\nLaura is John's sister.\nThose are the children's toys.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 2 — Family",
@@ -4653,7 +4653,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 3 — Present Simple and Adverbs of Frequency",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-03.webp",
       "grammarNote": "نستخدم المضارع البسيط للعادات والروتين.\nI / you / we / they + الفعل الأساسي\nHe / she / it + s/es\n\nظروف التكرار: always, usually, often, sometimes, never.\nتأتي قبل الفعل الأساسي وبعد فعل be.\n\nأمثلة:\nI usually wake up at six o'clock.\nShe always goes to bed early.\nWe don't go to school by bus.\nDoes he play basketball?",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 3 — Daily Routines",
@@ -4774,7 +4774,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 4 — Sense Verbs + Adjectives",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-04.webp",
       "grammarNote": "نستخدم أفعال الحواس: look, sound, smell, taste, feel + صفة.\nThe flowers smell nice.\nThe music sounds loud.\nThe jacket feels soft.\nThe soup tastes delicious.\n\nمع he / she / it نضيف s للفعل:\nThe rose smells nice.\n\nالسؤال:\nHow does it smell / taste / feel / sound / look?",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 4 — The Five Senses",
@@ -4905,7 +4905,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 5 — Present Continuous",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-05.webp",
       "grammarNote": "نستخدم المضارع المستمر للحديث عن فعل يحدث الآن.\nالتكوين: am / is / are + الفعل + ing\n\nأمثلة:\nShe is wearing a pink dress.\nThey are buying shoes.\nHe isn't wearing a scarf.\nAre you buying new jeans?\n\nقواعد الإضافة:\nwear → wearing / put → putting / have → having / swim → swimming",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 5 — Clothes",
@@ -5026,7 +5026,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 6 — should / shouldn't / Why don't you ...?",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-06.webp",
       "grammarNote": "نستخدم should لتقديم نصيحة.\nYou should drink lots of water.\nYou shouldn't eat many sweets.\n\nللسؤال والاقتراح:\nWhy don't you walk for an hour every day?\n\nأمثلة:\nYou should get enough sleep.\nYou shouldn't spend a long time playing computer games.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 6 — Healthy Lifestyle",
@@ -5142,7 +5142,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 7 — can / can't",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-07.webp",
       "grammarNote": "نستخدم can للتعبير عن القدرة، و can't لعدم القدرة.\nI / you / he / she / we / they + can + الفعل الأساسي\n\nأمثلة:\nI can read in my free time.\nShe can't read difficult books.\nCan you ride a bike?\nYes, I can. / No, I can't.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 7 — Hobbies",
@@ -5253,7 +5253,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 8 — Past Simple",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-08.webp",
       "grammarNote": "نستخدم الماضي البسيط للأحداث التي انتهت في الماضي.\nالأفعال المنتظمة: invent → invented / use → used / start → started\nالأفعال الشاذة: make → made / see → saw / know → knew\n\nالنفي: didn't + الفعل الأساسي.\nالسؤال: Did + الفاعل + الفعل الأساسي؟\n\nأمثلة:\nThe Chinese made umbrellas long ago.\nMen didn't use umbrellas at first.\nWhen did people start using umbrellas?",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 8 — Inventions",
@@ -5364,7 +5364,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 9 — be going to",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-09.webp",
       "grammarNote": "نستخدم be going to للحديث عن خطط مستقبلية.\nI am going to play the guitar.\nShe is going to sing.\nThey are going to have a concert.\n\nالنفي: am / is / are + not + going to + الفعل.\nShe isn't going to sing.\n\nالسؤال: Are you going to play the drums?",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 9 — Music",
@@ -5485,7 +5485,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 10 — Imperatives and Technology Verbs",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-10.webp",
       "grammarNote": "نستخدم صيغة الأمر لإعطاء تعليمات.\nTurn on the computer.\nClick on the icon.\nSend the email.\nDon't write quickly.\n\nأفعال التكنولوجيا:\nturn on / turn off / click / type / download / save / connect / send / print / surf",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 10 — Technology",
@@ -5606,7 +5606,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 11 — must / mustn't",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-11.webp",
       "grammarNote": "نستخدم must للتعبير عن شيء يجب فعله.\nWe must keep nature clean.\n\nنستخدم mustn't للتعبير عن شيء ممنوع.\nWe mustn't throw rubbish on the ground.\n\nأمثلة:\nWe must plant trees.\nWe mustn't cut down trees.\nI must water plants.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 11 — Nature",
@@ -5722,7 +5722,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 12 — Question Words and Prepositions",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-12.webp",
       "grammarNote": "أدوات السؤال:\nWhat / Where / When / Who / Why / How / How often\n\nأمثلة:\nWhat is her job?\nWhere does she work?\nWhen does she go on holiday?\nWhy is she happy? Because she likes her job.\nHow does she go to work? By bus.\n\nحروف الجر: in a clinic, on a farm, at school.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 12 — Jobs",
@@ -5853,7 +5853,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 13 — Comparative and Superlative Adjectives",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-13.webp",
       "grammarNote": "المقارنة بين شيئين: صفة + er + than / more + صفة + than\nThis house is higher than that one.\nThe flat is more modern than the house.\n\nالتفضيل: the + صفة + est / the most + صفة\nThe villa is the biggest.\nThe villa is the most expensive.\n\nصفات شاذة: good → better → the best / bad → worse → the worst.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 13 — Houses",
@@ -5974,7 +5974,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 14 — Past Continuous and Past Simple",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-14.webp",
       "grammarNote": "الماضي المستمر: was / were + الفعل + ing\nلوصف فعل كان مستمراً في الماضي.\nI was playing football.\nThey were cheering.\n\nنستخدم when مع الماضي البسيط لحدث قطعه:\nI was trying to score when the referee ended the match.\n\nأمثلة:\nWe were playing well when it started to rain.\nShe was training yesterday morning.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 14 — At the Sports Centre",
@@ -6100,7 +6100,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 15 — Possessive Pronouns and Adverbs of Manner",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-15.webp",
       "grammarNote": "ضمائر الملكية: mine, yours, his, hers, its, ours, theirs\nWhose bat is this? It is hers.\nThese gloves are yours.\n\nأحوال الكيفية: صفة + ly\nquiet → quietly / loud → loudly / quick → quickly / slow → slowly\n\nأمثلة:\nThe teams walked quietly.\nThey ran quickly.\nThey smiled happily.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 15 — Sports Equipment",
@@ -6241,7 +6241,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 16 — some / any, How much / How many",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-16.webp",
       "grammarNote": "some: في الجمل المثبتة مع الجمع أو غير المعدود.\nany: في النفي والسؤال.\n\nHow much + اسم غير معدود (sugar, milk, cheese)\nHow many + اسم جمع معدود (eggs, apples, peppers)\n\nأمثلة:\nThere is some butter in the fridge.\nThere isn't any coffee left.\nHow many apples do you need?\nHow much milk do you drink?",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 16 — Food and Drinks",
@@ -6372,7 +6372,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 17 — in order to / to",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-17.webp",
       "grammarNote": "نستخدم in order to / to للتعبير عن الهدف.\nFarmers plant seeds in order to grow crops.\nBees sip nectar to make honey.\nPeople go to the sea to swim.\n\nأمثلة:\nPlants need water to live.\nAnts work together to collect food.\nFarmers dig holes to put the seeds.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 17 — Farming",
@@ -6503,7 +6503,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 18 — Indefinite Pronouns",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-18.webp",
       "grammarNote": "somebody / someone: شخص ما (في المثبت)\nanybody / anyone: أي شخص (في النفي والسؤال)\nnobody / no one: لا أحد\neverybody / everyone: الجميع\nsomething / anything / nothing / everything للأشياء.\n\nأمثلة:\nSomebody lost his bag.\nDid anybody see the bag?\nNobody took the luggage.\nEverybody was at the airport.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 18 — At the Airport",
@@ -6634,7 +6634,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 19 — Past Simple vs Present Simple (In the past / Nowadays)",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-19.webp",
       "grammarNote": "نتحدث عن الماضي البسيط مع: in the past, yesterday, last week.\nPeople travelled on animals in the past.\nWomen made Eid sweets together.\n\nنتحدث عن الحاضر مع: nowadays, today, every day.\nNowadays, people buy sweets from the shop.\nShe sends emails.\n\nلاحظ الفرق:\nIn the past, she sent letters. / Nowadays, she sends emails.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 19 — Festivals",
@@ -6750,7 +6750,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 20 — will and be going to (Future)",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade5-unit-20.webp",
       "grammarNote": "نستخدم will للحديث عن المستقبل أو قرار لحظي.\nThey will fly to Sydney.\nThey won't spend the whole week there.\n\nنستخدم be going to للخطط المستقبلية.\nThey are going to write a guidebook.\n\nأمثلة:\nTomorrow, we will visit the museum.\nShe is going to start a website.\nWhat will you do tomorrow?",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 20 — Places Around the World",

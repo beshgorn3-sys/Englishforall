@@ -33,7 +33,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 1 — Subject and Object Pronouns",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-01.webp",
       "grammarNote": "ضمائر الفاعل: I, you, he, she, it, we, they\nضمائر المفعول: me, you, him, her, it, us, them\n\nأمثلة:\nMs. Helen said, \"Listen to me!\"\nThey will join us on a live video call.\nWe will tell them about our country.\n\nنستخدم ضمير الفاعل قبل الفعل، وضمير المفعول بعد الفعل أو حرف الجر.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 1 — My Country",
@@ -124,7 +124,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 2 — Possessive Adjectives and Pronouns",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-02.webp",
       "grammarNote": "صفات الملكية: my, your, his, her, its, our, their\nضمائر الملكية: mine, yours, his, hers, ours, theirs\n\nأمثلة:\nThis is my ticket. → The ticket is mine.\nThese are our seats. → They are ours.\nThe students are wearing their costumes. → The costumes are theirs.\n\nصفة الملكية تأتي قبل الاسم، وضمير الملكية يأتي بدل الاسم.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 2 — At the Theatre",
@@ -220,7 +220,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 3 — Present Simple for Facts",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-03.webp",
       "grammarNote": "نستخدم المضارع البسيط للحقائق والمواقف الثابتة.\nI / You / We / They + الفعل الأساسي: They dive in the ocean.\nHe / She / It + s/es: He catches fish.\nالنفي: don't / doesn't + الفعل الأساسي.\nالسؤال: Do / Does + الفاعل + الفعل الأساسي؟\n\nأمثلة:\nWhales live in the ocean.\nThe blue whale is the biggest animal.\nIt doesn't swim well.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 3 — The Big Blue",
@@ -321,7 +321,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 4 — Present Continuous",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-04.webp",
       "grammarNote": "نستخدم المضارع المستمر للحديث عن فعل يحدث الآن أو في هذه الفترة.\nالتكوين: am / is / are + الفعل + ing\nأمثلة:\nI am looking at the paintings now.\nHe is wearing a strange suit today.\nThey aren't learning their words now.\nWhat is she doing? / Are they drawing a portrait?\n\nعلامات مثل: now, today, at the moment.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 4 — Arts",
@@ -422,7 +422,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 5 — Present Simple and Present Continuous",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-05.webp",
       "grammarNote": "المضارع البسيط: للعادات والروتين.\nI usually watch cartoons in the evening.\nShe often goes shopping on Mondays.\n\nالمضارع المستمر: لما يحدث الآن أو اليوم.\nToday, I'm watching a film.\nThis Monday, she's staying at home.\n\nThe mirror says, \"It's Snow White.\" → حقيقة/كلام مباشر.\nThey are working and Snow White is cooking now. → يحدث الآن.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 5 — What's on TV?",
@@ -523,7 +523,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 6 — Past Simple",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-06.webp",
       "grammarNote": "نستخدم الماضي البسيط لأحداث انتهت في الماضي.\nالأفعال المنتظمة: walk → walked / play → played / like → liked\nالأفعال الشاذة: go → went / take → took / eat → ate / cut → cut\nالنفي: didn't + الفعل الأساسي.\nالسؤال: Did + الفاعل + الفعل الأساسي؟\n\nأمثلة:\nI helped sick people.\nI didn't stay in my bed.\nDid you go to the doctor?",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 6 — At the Hospital",
@@ -619,7 +619,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 7 — Apologies, Requests and Suggestions",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-07.webp",
       "grammarNote": "الاعتذار: I'm really sorry. / I'm terribly sorry.\nالطلب: Can / Could you lend me your pen, please?\nالاقتراح: Let's watch a film. / Why don't we go for a walk? / What about reading stories?\n\nأمثلة من الدرس:\nI'm really sorry, I got a traffic jam.\nCould you give me the Wi-Fi password, please?\nWhy don't you go with them next week?",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 7 — Free Time",
@@ -720,7 +720,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 8 — Adjective Order",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-08.webp",
       "grammarNote": "ترتيب الصفات قبل الاسم:\nالرأي + الحجم + الشكل + العمر + اللون + الاسم\n\nأمثلة:\nLaila is a nice tall slim girl.\nLaila is nice, tall and slim.\nI have a lovely fat white cat.\nMy cat is lovely, fat and white.\n\nعند وجود صفتين أو أكثر يمكن استخدام and أو الفاصلة.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 8 — Appearance",
@@ -821,7 +821,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 9 — Articles a / an / the, some and any",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-09.webp",
       "grammarNote": "a / an: للاسم المفرد غير المحدد.\nthe: للاسم المحدد أو المعروف.\nsome: في الجمل المثبتة مع الجمع أو غير المعدود.\nany: في النفي والسؤال مع الجمع أو غير المعدود.\n\nأمثلة:\nHe lives in a large farmhouse.\nThere is an orange goldfish in the pond.\nMy grandpa milks the cows.\nThere are some trees in the garden.\nThere aren't any apple trees on the farm.\n\nجمع شاذ: calf→calves, leaf→leaves, goose→geese, sheep→sheep, fish→fish.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 9 — Farming",
@@ -942,7 +942,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 10 — many / too many / much / too much",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-10.webp",
       "grammarNote": "many / too many + الأسماء المعدودة (الجمع):\nPeople produce many kinds of waste.\nThere are too many cars in the street.\n\nmuch / too much + الأسماء غير المعدودة:\nRecycling doesn't need much energy.\nCars cause too much pollution.\n\nmany = كثير من / much = كثير من (لغير المعدود)\ntoo many / too much = أكثر من اللازم.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 10 — Recycling and Reusing",
@@ -1038,7 +1038,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 11 — Present Perfect with just and yet",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-11.webp",
       "grammarNote": "المضارع التام: have / has + التصريف الثالث للفعل (past participle).\njust: للتو / منذ لحظات قليلة.\nyet: بعد / حتى الآن، وتستخدم غالباً في النفي والسؤال.\n\nأمثلة:\nI've just sliced the pepper.\nI haven't grated the cheese yet.\nHave you kneaded the dough yet?\nMum has mixed the sauce.\nShe hasn't added the salt yet.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 11 — Tasty Food",
@@ -1154,7 +1154,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 12 — Present Perfect: ever, never, for, since",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-12.webp",
       "grammarNote": "المضارع التام: have / has + التصريف الثالث.\never / never: للتجارب.\nHave you ever been to a Sunday market?\nI have never bought an antique.\n\nfor + مدة: for two months / for a week.\nsince + نقطة بداية: since July / since 2020.\nHow long have you had it?\nI have had it for two months.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 12 — Shopping World",
@@ -1255,7 +1255,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 13 — Prefixes and Suffixes",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-13.webp",
       "grammarNote": "السوابق (prefixes) تُضاف قبل الكلمة وتغيّر معناها:\nun- → unhappy, unconfident\n dis- → disappointed, dislike\n\nاللواحق (suffixes) تُضاف بعد الكلمة:\n-ness → happiness, sadness\n-less → careless, helpless\n-ed → relaxed, scared\n\nأمثلة:\nI like reading books. / I dislike watching horror films.\nI feel happy. / Happiness is a nice feeling.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 13 — Feelings",
@@ -1366,7 +1366,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 14 — should / have to / must + infinitive",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-14.webp",
       "grammarNote": "should: ينبغي (نصيحة).\nhave to: يجب (ضرورة).\nmust: يجب (إلزام قوي).\n\nأمثلة:\nWe must protect forests.\nWe have to work hard to reduce air pollution.\nPeople should care about natural resources.\n\nالنفي:\nmustn't = يحظر / لا يجب.\ndon't have to = ليس ضرورياً.\nshouldn't = لا ينبغي.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 14 — Natural Resources",
@@ -1467,7 +1467,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 15 — Conjunctions and / but / so / or",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-15.webp",
       "grammarNote": "and: للربط والإضافة.\nbut: للتعارض.\nso: للنتيجة.\nor: للاختيار.\n\nأمثلة:\nChildren have the right to grow and learn, so they must go to school.\nChildren can help their parents, but they mustn't work.\nAll children have the same rights whether they are boys or girls.\nParents make decisions, but they should respect children's rights.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الوحدة 15 — I Know My Rights",
@@ -1555,7 +1555,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-16.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -1651,7 +1651,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-17.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -1762,7 +1762,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-18.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -1863,7 +1863,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-19.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -1964,7 +1964,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-20.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -2078,7 +2078,7 @@
         }
       ],
       "grammarTitle": "قاعدة الدرس",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/generic-grammar.webp",
       "grammarNote": "",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار الصف السادس",
@@ -2146,7 +2146,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-01.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -2247,7 +2247,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-02.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -2363,7 +2363,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-03.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -2464,7 +2464,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-04.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -2575,7 +2575,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-05.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -2676,7 +2676,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-06.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -2812,7 +2812,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-07.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -2908,7 +2908,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-08.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -3034,7 +3034,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-09.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -3175,7 +3175,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-10.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -3296,7 +3296,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-11.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -3432,7 +3432,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-12.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -3543,7 +3543,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-13.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -3659,7 +3659,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-14.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -3775,7 +3775,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-15.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -3896,7 +3896,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-16.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -4042,7 +4042,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-17.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -4158,7 +4158,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-18.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -4279,7 +4279,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-19.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -4415,7 +4415,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-20.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -4529,7 +4529,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 1 — Subject and Object Pronouns",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-01.webp",
       "grammarNote": "ضمائر الفاعل: I, you, he, she, it, we, they\nضمائر المفعول: me, you, him, her, it, us, them\n\nأمثلة:\nMs. Helen said, \"Listen to me!\"\nThey will join us on a live video call.\nWe will tell them about our country.\n\nنستخدم ضمير الفاعل قبل الفعل، وضمير المفعول بعد الفعل أو حرف الجر.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 1 — My Country",
@@ -4620,7 +4620,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 2 — Possessive Adjectives and Pronouns",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-02.webp",
       "grammarNote": "صفات الملكية: my, your, his, her, its, our, their\nضمائر الملكية: mine, yours, his, hers, ours, theirs\n\nأمثلة:\nThis is my ticket. → The ticket is mine.\nThese are our seats. → They are ours.\nThe students are wearing their costumes. → The costumes are theirs.\n\nصفة الملكية تأتي قبل الاسم، وضمير الملكية يأتي بدل الاسم.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 2 — At the Theatre",
@@ -4716,7 +4716,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 3 — Present Simple for Facts",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-03.webp",
       "grammarNote": "نستخدم المضارع البسيط للحقائق والمواقف الثابتة.\nI / You / We / They + الفعل الأساسي: They dive in the ocean.\nHe / She / It + s/es: He catches fish.\nالنفي: don't / doesn't + الفعل الأساسي.\nالسؤال: Do / Does + الفاعل + الفعل الأساسي؟\n\nأمثلة:\nWhales live in the ocean.\nThe blue whale is the biggest animal.\nIt doesn't swim well.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 3 — The Big Blue",
@@ -4817,7 +4817,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 4 — Present Continuous",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-04.webp",
       "grammarNote": "نستخدم المضارع المستمر للحديث عن فعل يحدث الآن أو في هذه الفترة.\nالتكوين: am / is / are + الفعل + ing\nأمثلة:\nI am looking at the paintings now.\nHe is wearing a strange suit today.\nThey aren't learning their words now.\nWhat is she doing? / Are they drawing a portrait?\n\nعلامات مثل: now, today, at the moment.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 4 — Arts",
@@ -4918,7 +4918,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 5 — Present Simple and Present Continuous",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-05.webp",
       "grammarNote": "المضارع البسيط: للعادات والروتين.\nI usually watch cartoons in the evening.\nShe often goes shopping on Mondays.\n\nالمضارع المستمر: لما يحدث الآن أو اليوم.\nToday, I'm watching a film.\nThis Monday, she's staying at home.\n\nThe mirror says, \"It's Snow White.\" → حقيقة/كلام مباشر.\nThey are working and Snow White is cooking now. → يحدث الآن.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 5 — What's on TV?",
@@ -5019,7 +5019,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 6 — Past Simple",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-06.webp",
       "grammarNote": "نستخدم الماضي البسيط لأحداث انتهت في الماضي.\nالأفعال المنتظمة: walk → walked / play → played / like → liked\nالأفعال الشاذة: go → went / take → took / eat → ate / cut → cut\nالنفي: didn't + الفعل الأساسي.\nالسؤال: Did + الفاعل + الفعل الأساسي؟\n\nأمثلة:\nI helped sick people.\nI didn't stay in my bed.\nDid you go to the doctor?",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 6 — At the Hospital",
@@ -5115,7 +5115,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 7 — Apologies, Requests and Suggestions",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-07.webp",
       "grammarNote": "الاعتذار: I'm really sorry. / I'm terribly sorry.\nالطلب: Can / Could you lend me your pen, please?\nالاقتراح: Let's watch a film. / Why don't we go for a walk? / What about reading stories?\n\nأمثلة من الدرس:\nI'm really sorry, I got a traffic jam.\nCould you give me the Wi-Fi password, please?\nWhy don't you go with them next week?",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 7 — Free Time",
@@ -5216,7 +5216,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 8 — Adjective Order",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-08.webp",
       "grammarNote": "ترتيب الصفات قبل الاسم:\nالرأي + الحجم + الشكل + العمر + اللون + الاسم\n\nأمثلة:\nLaila is a nice tall slim girl.\nLaila is nice, tall and slim.\nI have a lovely fat white cat.\nMy cat is lovely, fat and white.\n\nعند وجود صفتين أو أكثر يمكن استخدام and أو الفاصلة.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 8 — Appearance",
@@ -5317,7 +5317,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 9 — Articles a / an / the, some and any",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-09.webp",
       "grammarNote": "a / an: للاسم المفرد غير المحدد.\nthe: للاسم المحدد أو المعروف.\nsome: في الجمل المثبتة مع الجمع أو غير المعدود.\nany: في النفي والسؤال مع الجمع أو غير المعدود.\n\nأمثلة:\nHe lives in a large farmhouse.\nThere is an orange goldfish in the pond.\nMy grandpa milks the cows.\nThere are some trees in the garden.\nThere aren't any apple trees on the farm.\n\nجمع شاذ: calf→calves, leaf→leaves, goose→geese, sheep→sheep, fish→fish.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 9 — Farming",
@@ -5438,7 +5438,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 10 — many / too many / much / too much",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-10.webp",
       "grammarNote": "many / too many + الأسماء المعدودة (الجمع):\nPeople produce many kinds of waste.\nThere are too many cars in the street.\n\nmuch / too much + الأسماء غير المعدودة:\nRecycling doesn't need much energy.\nCars cause too much pollution.\n\nmany = كثير من / much = كثير من (لغير المعدود)\ntoo many / too much = أكثر من اللازم.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 10 — Recycling and Reusing",
@@ -5534,7 +5534,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 11 — Present Perfect with just and yet",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-11.webp",
       "grammarNote": "المضارع التام: have / has + التصريف الثالث للفعل (past participle).\njust: للتو / منذ لحظات قليلة.\nyet: بعد / حتى الآن، وتستخدم غالباً في النفي والسؤال.\n\nأمثلة:\nI've just sliced the pepper.\nI haven't grated the cheese yet.\nHave you kneaded the dough yet?\nMum has mixed the sauce.\nShe hasn't added the salt yet.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 11 — Tasty Food",
@@ -5650,7 +5650,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 12 — Present Perfect: ever, never, for, since",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-12.webp",
       "grammarNote": "المضارع التام: have / has + التصريف الثالث.\never / never: للتجارب.\nHave you ever been to a Sunday market?\nI have never bought an antique.\n\nfor + مدة: for two months / for a week.\nsince + نقطة بداية: since July / since 2020.\nHow long have you had it?\nI have had it for two months.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 12 — Shopping World",
@@ -5751,7 +5751,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 13 — Prefixes and Suffixes",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-13.webp",
       "grammarNote": "السوابق (prefixes) تُضاف قبل الكلمة وتغيّر معناها:\nun- → unhappy, unconfident\n dis- → disappointed, dislike\n\nاللواحق (suffixes) تُضاف بعد الكلمة:\n-ness → happiness, sadness\n-less → careless, helpless\n-ed → relaxed, scared\n\nأمثلة:\nI like reading books. / I dislike watching horror films.\nI feel happy. / Happiness is a nice feeling.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 13 — Feelings",
@@ -5862,7 +5862,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 14 — should / have to / must + infinitive",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-14.webp",
       "grammarNote": "should: ينبغي (نصيحة).\nhave to: يجب (ضرورة).\nmust: يجب (إلزام قوي).\n\nأمثلة:\nWe must protect forests.\nWe have to work hard to reduce air pollution.\nPeople should care about natural resources.\n\nالنفي:\nmustn't = يحظر / لا يجب.\ndon't have to = ليس ضرورياً.\nshouldn't = لا ينبغي.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 14 — Natural Resources",
@@ -5963,7 +5963,7 @@
         }
       ],
       "grammarTitle": "قاعدة الوحدة 15 — Conjunctions and / but / so / or",
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-15.webp",
       "grammarNote": "and: للربط والإضافة.\nbut: للتعارض.\nso: للنتيجة.\nor: للاختيار.\n\nأمثلة:\nChildren have the right to grow and learn, so they must go to school.\nChildren can help their parents, but they mustn't work.\nAll children have the same rights whether they are boys or girls.\nParents make decisions, but they should respect children's rights.",
       "grammarRequiredSeconds": 15,
       "quizTitle": "اختبار مراجعة الوحدة 15 — I Know My Rights",
@@ -6051,7 +6051,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-16.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -6147,7 +6147,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-17.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -6258,7 +6258,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-18.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -6359,7 +6359,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-19.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
@@ -6460,7 +6460,7 @@
       "quizQuestionCount": 5
     },
     {
-      "grammarImage": "",
+      "grammarImage": "assets/grammar/grade6-unit-20.webp",
       "grammarRequiredSeconds": 15,
       "quizAudioEnabled": true,
       "quizTranslationEnabled": true,
