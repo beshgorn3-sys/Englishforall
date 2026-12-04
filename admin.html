@@ -113,6 +113,42 @@
       color: var(--secondary);
     }
 
+    .voice-current-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 12px 15px;
+      margin: 4px 0 14px;
+    }
+
+    .voice-current-badge {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .voice-help {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: -4px 0 14px;
+      line-height: 1.6;
+    }
+
+    .voice-preset-note {
+      font-size: 0.8rem;
+      color: var(--primary-dark);
+      background: #eff6ff;
+      border-radius: 9px;
+      padding: 7px 10px;
+      margin-top: 6px;
+    }
+
     input[type="text"],
     input[type="password"],
     input[type="number"],
@@ -608,33 +644,54 @@
           <div class="grid-3">
             <div class="form-group">
               <label for="adminVoiceProviderInput">مزود الصوت:</label>
-              <select id="adminVoiceProviderInput">
-                <option value="streamelements">StreamElements (صوت سحابي واضح)</option>
-                <option value="webspeech">أصوات المتصفح (Web Speech)</option>
-                <option value="responsivevoice">ResponsiveVoice</option>
+              <select id="adminVoiceProviderInput" onchange="updateAdminVoicePreview(false)">
+                <option value="streamelements">StreamElements — أصوات جاهزة (موصى به)</option>
+                <option value="webspeech">أصوات المتصفح — حسب جهاز الطالب</option>
+                <option value="responsivevoice">ResponsiveVoice — يحتاج مفتاحاً أحياناً</option>
               </select>
             </div>
             <div class="form-group">
-              <label for="adminVoicePresetInput">الصوت المعتمد:</label>
-              <select id="adminVoicePresetInput">
-                <option value="Brian">Brian (UK Male)</option>
-                <option value="Amy">Amy (UK Female)</option>
-                <option value="Emma">Emma (UK Female)</option>
-                <option value="Matthew">Matthew (US Male)</option>
-                <option value="Joanna">Joanna (US Female)</option>
-                <option value="Russell">Russell (AU Male)</option>
-                <option value="Nicole">Nicole (AU Female)</option>
+              <label for="adminVoicePresetInput">الصوت المعتمد (مرتّب حسب الجنس واللهجة):</label>
+              <select id="adminVoicePresetInput" onchange="updateAdminVoicePreview(true)">
+                <optgroup label="🇬🇧 بريطاني — ذكوري">
+                  <option value="Brian">Brian — ذكر (بريطاني)</option>
+                </optgroup>
+                <optgroup label="🇬🇧 بريطاني — أنثوي">
+                  <option value="Amy">Amy — أنثى (بريطاني)</option>
+                  <option value="Emma">Emma — أنثى (بريطاني)</option>
+                </optgroup>
+                <optgroup label="🇺🇸 أمريكي — ذكوري">
+                  <option value="Matthew">Matthew — ذكر (أمريكي)</option>
+                </optgroup>
+                <optgroup label="🇺🇸 أمريكي — أنثوي">
+                  <option value="Joanna">Joanna — أنثى (أمريكي)</option>
+                </optgroup>
+                <optgroup label="🇦🇺 أسترالي — ذكوري">
+                  <option value="Russell">Russell — ذكر (أسترالي)</option>
+                </optgroup>
+                <optgroup label="🇦🇺 أسترالي — أنثوي">
+                  <option value="Nicole">Nicole — أنثى (أسترالي)</option>
+                </optgroup>
               </select>
+              <div class="voice-preset-note" id="adminVoicePresetNote">سيتم تحديث اللهجة تلقائياً حسب الصوت المختار.</div>
             </div>
             <div class="form-group">
-              <label for="adminVoiceLangInput">لهجة اللغة الإنجليزية:</label>
-              <select id="adminVoiceLangInput">
+              <label for="adminVoiceLangInput">لهجة اللغة الإنجليزية (تُحدد تلقائياً حسب الصوت):</label>
+              <select id="adminVoiceLangInput" disabled style="background:#f1f5f9;color:#64748b;cursor:not-allowed;">
                 <option value="en-GB">إنجليزية بريطانية (en-GB)</option>
                 <option value="en-US">إنجليزية أمريكية (en-US)</option>
                 <option value="en-AU">إنجليزية أسترالية (en-AU)</option>
               </select>
             </div>
           </div>
+          <div class="voice-current-row">
+            <div>
+              <div class="voice-current-badge" id="adminCurrentVoiceBadge">🎙️ صوت الدرس المفتوح: Brian — ذكر (بريطاني)</div>
+              <div id="adminActiveVoiceBadge" style="font-size:.84rem;color:#166534;margin-top:5px;font-weight:700;">✅ الصوت المفعّل حالياً للطلاب: —</div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="previewAdminVoice()">🔊 تجربة الصوت المحدد</button>
+          </div>
+          <div class="voice-help">الأصوات الآن مرتبة حسب <strong>الجنس</strong> و<strong>اللهجة</strong>. الشريط الأزرق يوضح الصوت الذي سيُستخدم فعلياً للطالب بعد الحفظ، ويمكنك تجربته قبل الحفظ.</div>
           <div class="grid-2">
             <div class="form-group">
               <label for="adminRvApiKeyInput">مفتاح ResponsiveVoice API (اختياري):</label>
@@ -932,6 +989,169 @@
       rvApiKey: "", customPassageAudioUrl: ""
     };
 
+    const VOICE_PRESET_META = {
+      Brian: { gender: "male", lang: "en-GB", accent: "بريطاني" },
+      Amy: { gender: "female", lang: "en-GB", accent: "بريطاني" },
+      Emma: { gender: "female", lang: "en-GB", accent: "بريطاني" },
+      Matthew: { gender: "male", lang: "en-US", accent: "أمريكي" },
+      Joanna: { gender: "female", lang: "en-US", accent: "أمريكي" },
+      Russell: { gender: "male", lang: "en-AU", accent: "أسترالي" },
+      Nicole: { gender: "female", lang: "en-AU", accent: "أسترالي" }
+    };
+
+    const VOICE_PROVIDER_LABELS = {
+      streamelements: "StreamElements",
+      webspeech: "أصوات المتصفح",
+      responsivevoice: "ResponsiveVoice"
+    };
+
+    function voiceGenderArabic(gender) {
+      return gender === "female" ? "أنثى" : "ذكر";
+    }
+
+    function voiceAccentArabic(lang) {
+      if (String(lang || "").startsWith("en-US")) return "أمريكي";
+      if (String(lang || "").startsWith("en-AU")) return "أسترالي";
+      return "بريطاني";
+    }
+
+    function normalizeAdminVoicePreset(preset, gender) {
+      const raw = String(preset || "").trim();
+      if (VOICE_PRESET_META[raw]) return raw;
+      const low = raw.toLowerCase();
+      if (/uk|british|us|amer|austral|english|^(male|female)$/.test(low)) {
+        const female = low.includes("female");
+        if (low.includes("us") || low.includes("amer")) return female ? "Joanna" : "Matthew";
+        if (low.includes("austral")) return female ? "Nicole" : "Russell";
+        return female ? "Amy" : "Brian";
+      }
+      return raw || (gender === "female" ? "Amy" : "Brian");
+    }
+
+    function normalizeAdminVoiceConfig(vc) {
+      const preset = normalizeAdminVoicePreset(vc && vc.preset, vc && vc.gender);
+      const meta = VOICE_PRESET_META[preset] || {};
+      return {
+        ...DEFAULT_VOICE_CONFIG,
+        ...(vc || {}),
+        preset,
+        gender: meta.gender || (vc && vc.gender) || "male",
+        lang: meta.lang || (vc && vc.lang) || "en-GB"
+      };
+    }
+
+    function getSelectedAdminVoiceMeta() {
+      const preset = document.getElementById("adminVoicePresetInput")?.value || "Brian";
+      const meta = VOICE_PRESET_META[preset];
+      if (meta) {
+        return {
+          provider: document.getElementById("adminVoiceProviderInput")?.value || "streamelements",
+          preset,
+          gender: meta.gender,
+          lang: meta.lang,
+          accent: meta.accent
+        };
+      }
+      const grade = document.getElementById("adminGradeSelect")?.value || "5";
+      const editingId = editingLessonIdByGrade[grade];
+      const lesson = (adminGradesData[grade]?.lessons || []).find(l => l.id === editingId);
+      const fallback = normalizeAdminVoiceConfig(lesson?.voiceConfig || {});
+      return {
+        provider: document.getElementById("adminVoiceProviderInput")?.value || "streamelements",
+        preset,
+        gender: fallback.gender,
+        lang: fallback.lang,
+        accent: voiceAccentArabic(fallback.lang)
+      };
+    }
+
+    function mapAdminVoiceToResponsive(meta) {
+      if (meta.preset && !VOICE_PRESET_META[meta.preset]) return meta.preset;
+      const female = meta.gender === "female";
+      if (String(meta.lang || "").startsWith("en-US")) return female ? "US English Female" : "US English Male";
+      if (String(meta.lang || "").startsWith("en-AU")) return female ? "Australian Female" : "Australian Male";
+      return female ? "UK English Female" : "UK English Male";
+    }
+
+    function updateAdminVoicePreview(syncLang = false) {
+      const meta = getSelectedAdminVoiceMeta();
+      if (syncLang) {
+        const langSelect = document.getElementById("adminVoiceLangInput");
+        if (langSelect && meta.lang) langSelect.value = meta.lang;
+      }
+      const badge = document.getElementById("adminCurrentVoiceBadge");
+      if (badge) {
+        badge.textContent = `🎙️ صوت الدرس المفتوح: ${meta.preset} — ${voiceGenderArabic(meta.gender)} (${meta.accent}) • ${VOICE_PROVIDER_LABELS[meta.provider] || meta.provider}`;
+      }
+      const grade = document.getElementById("adminGradeSelect")?.value || "5";
+      const gData = adminGradesData[grade];
+      const activeLesson = (gData?.lessons || []).find(l => l.id === gData?.activeLessonId) || (gData?.lessons || [])[0];
+      const activeVoice = normalizeAdminVoiceConfig(activeLesson?.voiceConfig || {});
+      const activeBadge = document.getElementById("adminActiveVoiceBadge");
+      if (activeBadge) {
+        activeBadge.textContent = `✅ الصوت المفعّل حالياً للطلاب: ${activeVoice.preset} — ${voiceGenderArabic(activeVoice.gender)} (${VOICE_PRESET_META[activeVoice.preset]?.accent || voiceAccentArabic(activeVoice.lang)})`;
+      }
+      const note = document.getElementById("adminVoicePresetNote");
+      if (note) {
+        note.textContent = `الصوت المختار: ${meta.preset} — ${voiceGenderArabic(meta.gender)} • اللهجة ${meta.accent} (${meta.lang}).`;
+      }
+    }
+
+    function previewAdminVoice() {
+      const meta = getSelectedAdminVoiceMeta();
+      const sample = "Hello! This is the selected voice for English listening.";
+      try {
+        if (meta.provider === "webspeech") {
+          if (!("speechSynthesis" in window)) {
+            showToast("⚠️ هذا المتصفح لا يدعم أصوات Web Speech");
+            return;
+          }
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(sample);
+          u.lang = meta.lang;
+          u.rate = 0.88;
+          const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+          const hint = meta.gender === "female"
+            ? /(female|woman|zira|samantha|victoria|karen|amy|emma|joanna|aria|jenny|libby|sonia)/i
+            : /(male|man|david|mark|daniel|george|brian|matthew|guy|ryan|christopher|arthur)/i;
+          const exact = voices.find(v => (v.lang || "").toLowerCase().startsWith(meta.lang.toLowerCase().slice(0, 5)) && hint.test(v.name || ""));
+          const fallback = voices.find(v => (v.lang || "").toLowerCase().startsWith("en"));
+          if (exact || fallback) u.voice = exact || fallback;
+          window.speechSynthesis.speak(u);
+          return;
+        }
+        if (meta.provider === "responsivevoice") {
+          const playResponsive = () => {
+            if (!window.responsiveVoice) {
+              showToast("⚠️ تعذر تحميل ResponsiveVoice. تحقق من الاتصال.");
+              return;
+            }
+            window.responsiveVoice.speak(sample, mapAdminVoiceToResponsive(meta), {
+              rate: 0.88,
+              onerror: () => showToast("⚠️ تعذر تشغيل تجربة الصوت. جرّب مزوداً آخر.")
+            });
+          };
+          if (window.responsiveVoice) {
+            playResponsive();
+            return;
+          }
+          const script = document.createElement("script");
+          script.src = "https://code.responsivevoice.org/responsivevoice.js";
+          script.onload = playResponsive;
+          script.onerror = () => showToast("⚠️ تعذر تحميل ResponsiveVoice. تحقق من الاتصال.");
+          document.body.appendChild(script);
+          return;
+        }
+        const audio = new Audio(`https://api.streamelements.com/kappa/v2/speech?voice=${encodeURIComponent(meta.preset)}&text=${encodeURIComponent(sample)}`);
+        audio.play().catch(() => showToast("⚠️ تعذر تشغيل تجربة الصوت. تحقق من الاتصال أو اختر صوتاً آخر."));
+      } catch (error) {
+        showToast("⚠️ تعذر تشغيل تجربة الصوت");
+      }
+    }
+
+    window.updateAdminVoicePreview = updateAdminVoicePreview;
+    window.previewAdminVoice = previewAdminVoice;
+
     const DEFAULT_SPEEDS = { ultraSlow: 0.48, slow: 0.72, normal: 0.95, defaultPreset: "ultraSlow" };
 
     function createLessonObject(id, title, base = {}) {
@@ -1159,6 +1379,7 @@
           bannerEl.textContent = `${activeTitles.length} دروس مفعّلة — ${activeTitles.slice(0, 3).join(" • ")} ...`;
         }
       }
+      updateAdminVoicePreview(false);
     }
 
     function renderLessonsCards(grade) {
@@ -1176,6 +1397,8 @@
         const isEditing = lesson.id === editingId;
         const wordsCount = Array.isArray(lesson.words) ? lesson.words.length : 0;
         const quizCount = parseAdminQuizQuestions(lesson.quizCsv || "").length;
+        const lessonVoice = normalizeAdminVoiceConfig(lesson.voiceConfig || {});
+        const voiceLabel = `${lessonVoice.preset} — ${voiceGenderArabic(lessonVoice.gender)}`;
         const safeId = escapeHtml(lesson.id);
         const safeTitle = escapeHtml(lesson.lessonTitle || "درس بدون عنوان");
         return `
@@ -1185,7 +1408,7 @@
                 <div class="lesson-item-title">${index + 1}. ${safeTitle}</div>
                 <span class="lesson-status-badge ${isLive ? "live" : "draft"}">${isLive ? "✅ مفعّل للطلاب" : "محفوظ"}</span>
               </div>
-              <div class="lesson-item-meta">الكلمات المعتمدة: ${wordsCount} • الأسئلة المتوفرة: ${quizCount} • يظهر: ${Math.min(quizCount, lesson.quizQuestionCount || 5)} • مدة القاعدة: ${escapeHtml(lesson.grammarRequiredSeconds || 15)} ث</div>
+              <div class="lesson-item-meta">الكلمات المعتمدة: ${wordsCount} • الأسئلة المتوفرة: ${quizCount} • يظهر: ${Math.min(quizCount, lesson.quizQuestionCount || 5)} • الصوت: ${escapeHtml(voiceLabel)} • مدة القاعدة: ${escapeHtml(lesson.grammarRequiredSeconds || 15)} ث</div>
             </div>
             <div class="lesson-item-actions">
               <button type="button" class="btn btn-outline btn-sm" data-action="edit" data-lesson-id="${safeId}">✏️ تحرير</button>
@@ -1687,7 +1910,7 @@
       const d = (gData.lessons || []).find(l => l.id === lessonId) || gData.lessons[0] || gData;
       editingLessonIdByGrade[grade] = d.id;
       renderLessonsCards(grade);
-      const vc = { ...DEFAULT_VOICE_CONFIG, ...(d.voiceConfig || {}) };
+      const vc = normalizeAdminVoiceConfig(d.voiceConfig || {});
       const sp = { ...DEFAULT_SPEEDS, ...(d.speeds || {}) };
 
       document.getElementById("adminLessonTitleInput").value = d.lessonTitle || "درس جديد";
@@ -1697,8 +1920,18 @@
       document.getElementById("adminScrambledCountInput").value = d.scrambledWordCount || 5;
       document.getElementById("adminExtraDictInput").value = d.extraDict || "";
       document.getElementById("adminVoiceProviderInput").value = vc.provider || "streamelements";
-      document.getElementById("adminVoicePresetInput").value = vc.preset || "Brian";
+      const presetSelect = document.getElementById("adminVoicePresetInput");
+      [...presetSelect.querySelectorAll('option[data-custom-voice="1"]')].forEach(option => option.remove());
+      if (![...presetSelect.options].some(option => option.value === vc.preset)) {
+        const customOption = document.createElement("option");
+        customOption.value = vc.preset;
+        customOption.textContent = `${vc.preset} — صوت مخصص محفوظ`;
+        customOption.dataset.customVoice = "1";
+        presetSelect.appendChild(customOption);
+      }
+      presetSelect.value = vc.preset || "Brian";
       document.getElementById("adminVoiceLangInput").value = vc.lang || "en-GB";
+      updateAdminVoicePreview(true);
       document.getElementById("adminRvApiKeyInput").value = vc.rvApiKey || "";
       document.getElementById("adminCustomPassageAudioInput").value = vc.customPassageAudioUrl || "";
       document.getElementById("adminSpeedUltraSlowInput").value = sp.ultraSlow ?? 0.48;
@@ -1724,8 +1957,8 @@
       const words = collectApprovedWordsFromEditor();
       const videos = collectVideosFromEditor();
       const primaryUrl = videos[0]?.url || "";
-      const presetVal = document.getElementById("adminVoicePresetInput").value || "Brian";
-      const femalePresets = new Set(["Amy", "Emma", "Joanna", "Nicole"]);
+      const voiceMeta = getSelectedAdminVoiceMeta();
+      const presetVal = voiceMeta.preset;
       const rawTitle = (document.getElementById("adminLessonTitleInput")?.value || "").trim() || "درس بدون عنوان";
       return createLessonObject(currentLessonId || `lesson_${Date.now()}`, rawTitle, {
         note: document.getElementById("adminNoteInput").value || "",
@@ -1735,10 +1968,10 @@
         scrambledWordCount: Math.max(1, Math.min(30, parseInt(document.getElementById("adminScrambledCountInput").value, 10) || 5)),
         extraDict: document.getElementById("adminExtraDictInput").value || "",
         voiceConfig: {
-          provider: document.getElementById("adminVoiceProviderInput").value || "streamelements",
+          provider: voiceMeta.provider,
           preset: presetVal,
-          lang: document.getElementById("adminVoiceLangInput").value || "en-GB",
-          gender: femalePresets.has(presetVal) ? "female" : "male",
+          lang: voiceMeta.lang,
+          gender: voiceMeta.gender,
           rvApiKey: (document.getElementById("adminRvApiKeyInput").value || "").trim(),
           customPassageAudioUrl: (document.getElementById("adminCustomPassageAudioInput").value || "").trim()
         },
