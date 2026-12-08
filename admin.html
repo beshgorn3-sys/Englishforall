@@ -808,9 +808,14 @@
             <div class="form-group"><label for="welcomeBodyInput">نص الترحيب:</label><input type="text" id="welcomeBodyInput" /></div>
           </div>
           <div class="form-group">
-            <label for="welcomeImageInput">رابط صورة الإعلان الترحيبي (تظهر تحت النص):</label>
-            <input type="text" id="welcomeImageInput" dir="ltr" placeholder="https://..." oninput="updateWelcomeImagePreview()" />
-            <small style="display:block;margin-top:6px;color:#64748b;font-size:.82rem;">ارفع الصورة على أي استضافة صور ثم ألصق رابطها هنا. اتركه فارغاً لإخفاء الصورة.</small>
+            <label>صورة الإعلان الترحيبي (تظهر تحت نص الإعلان في صفحة الطالب):</label>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <input type="file" id="welcomeImageFileInput" accept="image/*" style="display:none" onchange="handleWelcomeImageFile(this)" />
+              <button class="btn btn-primary btn-small" type="button" onclick="document.getElementById('welcomeImageFileInput').click()">🖼️ رفع صورة من الجهاز</button>
+              <button class="btn btn-secondary btn-small" type="button" id="clearWelcomeImageBtn" onclick="clearWelcomeImage()">🗑️ إزالة الصورة</button>
+              <span id="welcomeImageStatus" style="font-size:.84rem;color:#64748b;font-weight:700;">لا توجد صورة</span>
+            </div>
+            <small style="display:block;margin-top:8px;color:#64748b;font-size:.82rem;">اختر صورة من جهازك وسيتم ضغطها تلقائياً وحفظها. ستظهر تحت نص الإعلان الترحيبي في صفحة دخول الطالب.</small>
           </div>
           <div id="adminWelcomeImagePreviewBox" class="grammar-preview-box hidden"><img id="adminWelcomeImagePreviewImg" src="" alt="معاينة صورة الإعلان الترحيبي" /></div>
           <div class="switch-row">
@@ -1558,7 +1563,8 @@
       onSnapshot(doc(db, "settings", "welcomeAnnouncement"), (snap) => {
         if (!snap.exists()) return;
         const d = snap.data();
-        const map = { welcomeBadgeInput: d.badge || "", welcomeTitleInput: d.title || "", welcomeBodyInput: d.body || "", welcomeImageInput: d.image || "" };
+        const map = { welcomeBadgeInput: d.badge || "", welcomeTitleInput: d.title || "", welcomeBodyInput: d.body || "" };
+        if (!adminWelcomeImageDirty) adminWelcomeImageValue = String(d.image || "");
         Object.entries(map).forEach(([id, val]) => {
           const el = document.getElementById(id);
           if (el && document.activeElement !== el) el.value = val;
@@ -1856,13 +1862,108 @@
       else { img.src = ""; box.classList.add("hidden"); }
     };
 
+    let adminWelcomeImageValue = "";
+    let adminWelcomeImageDirty = false;
+
+    function setWelcomeImageStatus(text, color) {
+      const el = document.getElementById("welcomeImageStatus");
+      if (!el) return;
+      el.textContent = text;
+      el.style.color = color || "#64748b";
+    }
+
     window.updateWelcomeImagePreview = function () {
-      const url = (document.getElementById("welcomeImageInput")?.value || "").trim();
+      const url = String(adminWelcomeImageValue || "").trim();
       const box = document.getElementById("adminWelcomeImagePreviewBox");
       const img = document.getElementById("adminWelcomeImagePreviewImg");
       if (!box || !img) return;
-      if (url) { img.src = url; box.classList.remove("hidden"); }
-      else { img.src = ""; box.classList.add("hidden"); }
+      if (url) {
+        img.src = url;
+        box.classList.remove("hidden");
+        setWelcomeImageStatus(url.startsWith("data:") ? "✅ تم تحميل صورة (محفوظة داخل الإعلان)" : "✅ تم ضبط صورة", "#166534");
+      } else {
+        img.removeAttribute("src");
+        box.classList.add("hidden");
+        setWelcomeImageStatus("لا توجد صورة", "#64748b");
+      }
+    };
+
+    window.clearWelcomeImage = function () {
+      adminWelcomeImageValue = "";
+      adminWelcomeImageDirty = true;
+      const f = document.getElementById("welcomeImageFileInput");
+      if (f) f.value = "";
+      updateWelcomeImagePreview();
+    };
+
+    async function compressImageFileToDataUrl(file, maxDim, quality) {
+      const dataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => reject(new Error("read-failed"));
+        reader.readAsDataURL(file);
+      });
+      const img = await new Promise((resolve, reject) => {
+        const i = new Image();
+        i.onload = () => resolve(i);
+        i.onerror = () => reject(new Error("image-load-failed"));
+        i.src = dataUrl;
+      });
+      let w = img.width || 1, h = img.height || 1;
+      const scale = Math.min(1, maxDim / Math.max(w, h));
+      w = Math.max(1, Math.round(w * scale));
+      h = Math.max(1, Math.round(h * scale));
+      const canvas = document.createElement("canvas");
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+      let out = canvas.toDataURL("image/jpeg", quality);
+      // if still too large, reduce further
+      let q = quality;
+      let dim = maxDim;
+      while (out.length > 850000 && (q > 0.45 || dim > 700)) {
+        if (q > 0.45) q -= 0.1; else { dim = Math.round(dim * 0.8); }
+        const scale2 = Math.min(1, dim / Math.max(img.width || 1, img.height || 1));
+        const w2 = Math.max(1, Math.round((img.width || 1) * scale2));
+        const h2 = Math.max(1, Math.round((img.height || 1) * scale2));
+        canvas.width = w2; canvas.height = h2;
+        const ctx2 = canvas.getContext("2d");
+        ctx2.fillStyle = "#ffffff"; ctx2.fillRect(0,0,w2,h2); ctx2.drawImage(img,0,0,w2,h2);
+        out = canvas.toDataURL("image/jpeg", q);
+      }
+      return out;
+    }
+
+    window.handleWelcomeImageFile = async function (input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      if (!file.type || !file.type.startsWith("image/")) {
+        showToast("⚠️ يرجى اختيار ملف صورة.");
+        input.value = "";
+        return;
+      }
+      try {
+        setWelcomeImageStatus("⏳ جارٍ ضغط الصورة...", "#92400e");
+        const dataUrl = await compressImageFileToDataUrl(file, 1200, 0.78);
+        if (dataUrl.length > 950000) {
+          showToast("⚠️ الصورة كبيرة حتى بعد الضغط. اختر صورة أصغر.");
+          setWelcomeImageStatus("الصورة كبيرة جداً", "#dc2626");
+          input.value = "";
+          return;
+        }
+        adminWelcomeImageValue = dataUrl;
+        adminWelcomeImageDirty = true;
+        updateWelcomeImagePreview();
+        showToast("✅ تم تحميل الصورة. اضغط حفظ لتطبيقها.");
+      } catch (err) {
+        console.error("welcome image upload error:", err);
+        showToast("❌ تعذر قراءة الصورة.");
+        setWelcomeImageStatus("تعذر قراءة الصورة", "#dc2626");
+      } finally {
+        input.value = "";
+      }
     };
 
     function parseAdminCsvLine(line) {
@@ -2051,7 +2152,7 @@
           badge: document.getElementById("welcomeBadgeInput").value || "",
           title: document.getElementById("welcomeTitleInput").value || "",
           body: document.getElementById("welcomeBodyInput").value || "",
-          image: (document.getElementById("welcomeImageInput").value || "").trim()
+          image: String(adminWelcomeImageValue || "").trim()
         });
         await setDoc(doc(db, "settings", "tickerBanner"), {
           enabled: document.getElementById("tickerEnabledInput").checked,
@@ -2061,6 +2162,8 @@
           bgColor: document.getElementById("tickerBgColorInput").value || "#1e3a8a",
           textColor: document.getElementById("tickerTextColorInput").value || "#ffffff"
         });
+        adminWelcomeImageDirty = false;
+        setWelcomeImageStatus(adminWelcomeImageValue ? "✅ تم حفظ الصورة" : "لا توجد صورة", adminWelcomeImageValue ? "#166534" : "#64748b");
         showToast("✅ تم حفظ إعدادات الإعلان الترحيبي والشريط");
       } catch (err) {
         console.error("saveAnnouncementSettings error:", err);
