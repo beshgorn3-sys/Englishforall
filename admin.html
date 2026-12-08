@@ -807,6 +807,12 @@
             <div class="form-group"><label for="welcomeTitleInput">عنوان الترحيب:</label><input type="text" id="welcomeTitleInput" /></div>
             <div class="form-group"><label for="welcomeBodyInput">نص الترحيب:</label><input type="text" id="welcomeBodyInput" /></div>
           </div>
+          <div class="form-group">
+            <label for="welcomeImageInput">رابط صورة الإعلان الترحيبي (تظهر تحت النص):</label>
+            <input type="text" id="welcomeImageInput" dir="ltr" placeholder="https://..." oninput="updateWelcomeImagePreview()" />
+            <small style="display:block;margin-top:6px;color:#64748b;font-size:.82rem;">ارفع الصورة على أي استضافة صور ثم ألصق رابطها هنا. اتركه فارغاً لإخفاء الصورة.</small>
+          </div>
+          <div id="adminWelcomeImagePreviewBox" class="grammar-preview-box hidden"><img id="adminWelcomeImagePreviewImg" src="" alt="معاينة صورة الإعلان الترحيبي" /></div>
           <div class="switch-row">
             <label for="tickerEnabledInput">تفعيل شريط الإعلانات المتحرك / الثابت أعلى المنصة</label>
             <input type="checkbox" id="tickerEnabledInput" style="width:20px; height:20px;" />
@@ -1552,11 +1558,12 @@
       onSnapshot(doc(db, "settings", "welcomeAnnouncement"), (snap) => {
         if (!snap.exists()) return;
         const d = snap.data();
-        const map = { welcomeBadgeInput: d.badge || "", welcomeTitleInput: d.title || "", welcomeBodyInput: d.body || "" };
+        const map = { welcomeBadgeInput: d.badge || "", welcomeTitleInput: d.title || "", welcomeBodyInput: d.body || "", welcomeImageInput: d.image || "" };
         Object.entries(map).forEach(([id, val]) => {
           const el = document.getElementById(id);
           if (el && document.activeElement !== el) el.value = val;
         });
+        if (typeof updateWelcomeImagePreview === "function") updateWelcomeImagePreview();
       }, (err) => console.error("welcomeAnnouncement listener error:", err));
 
       onSnapshot(doc(db, "settings", "tickerBanner"), (snap) => {
@@ -1849,6 +1856,15 @@
       else { img.src = ""; box.classList.add("hidden"); }
     };
 
+    window.updateWelcomeImagePreview = function () {
+      const url = (document.getElementById("welcomeImageInput")?.value || "").trim();
+      const box = document.getElementById("adminWelcomeImagePreviewBox");
+      const img = document.getElementById("adminWelcomeImagePreviewImg");
+      if (!box || !img) return;
+      if (url) { img.src = url; box.classList.remove("hidden"); }
+      else { img.src = ""; box.classList.add("hidden"); }
+    };
+
     function parseAdminCsvLine(line) {
       const out = [];
       let cur = "", quoted = false;
@@ -2034,7 +2050,8 @@
         await setDoc(doc(db, "settings", "welcomeAnnouncement"), {
           badge: document.getElementById("welcomeBadgeInput").value || "",
           title: document.getElementById("welcomeTitleInput").value || "",
-          body: document.getElementById("welcomeBodyInput").value || ""
+          body: document.getElementById("welcomeBodyInput").value || "",
+          image: (document.getElementById("welcomeImageInput").value || "").trim()
         });
         await setDoc(doc(db, "settings", "tickerBanner"), {
           enabled: document.getElementById("tickerEnabledInput").checked,
