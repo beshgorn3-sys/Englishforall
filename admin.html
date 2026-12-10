@@ -914,12 +914,15 @@
                 <option value="الصف السادس">الصف السادس</option>
               </select>
             </div>
-            <button type="button" class="btn btn-outline btn-sm" onclick="exportLogsToCsv()">📥 تصدير CSV</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="exportLogsToCsv()">📥 تصدير CSV</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteAllStudentLogs()">🗑️ حذف كل السجلات</button>
+            </div>
           </div>
           <div class="logs-table-wrap">
             <table>
-              <thead><tr><th>اسم الطالب</th><th>الصف</th><th>الإنجاز</th><th>الوقت</th></tr></thead>
-              <tbody id="studentLogsTableBody"><tr><td colspan="4" style="text-align:center; color:var(--muted);">جارٍ تحميل السجلات...</td></tr></tbody>
+              <thead><tr><th>اسم الطالب</th><th>الصف</th><th>الإنجاز / التفاصيل</th><th>الوقت</th><th>إجراء</th></tr></thead>
+              <tbody id="studentLogsTableBody"><tr><td colspan="5" style="text-align:center; color:var(--muted);">جارٍ تحميل السجلات...</td></tr></tbody>
             </table>
           </div>
         </div>
@@ -942,6 +945,9 @@
     let orderBy = () => ({});
     let limit = () => ({});
     let setDoc = () => Promise.reject(new Error("firebase-unavailable"));
+    let deleteDoc = () => Promise.reject(new Error("firebase-unavailable"));
+    let getDocs = () => Promise.reject(new Error("firebase-unavailable"));
+    let writeBatch = () => ({ delete() {}, commit: () => Promise.reject(new Error("firebase-unavailable")) });
     let onSnapshot = () => () => {};
     let firebaseAvailable = false;
     let adminLoggedIn = false;
@@ -1624,7 +1630,7 @@
       }, (err) => {
         console.error("student_logs listener error:", err);
         const tbody = document.getElementById("studentLogsTableBody");
-        if (tbody) tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--danger);">${escapeHtml(formatFirestoreError(err))}</td></tr>`;
+        if (tbody) tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--danger);">${escapeHtml(formatFirestoreError(err))}</td></tr>`;
       });
     }
 
@@ -1636,21 +1642,66 @@
       const gradeFilter = document.getElementById("logsGradeFilter")?.value || "all";
       const filtered = allStudentLogs.filter(item => {
         const matchGrade = gradeFilter === "all" || (item.grade || "") === gradeFilter;
-        const hay = `${item.name || ""} ${item.grade || ""} ${item.action || ""} ${item.details || ""}`.toLowerCase();
+        const hay = `${item.name || ""} ${item.grade || ""} ${item.action || ""} ${item.details || ""} ${item.lessonTitle || ""}`.toLowerCase();
         return matchGrade && (!searchQ || hay.includes(searchQ));
       });
       if (badge) badge.textContent = `${filtered.length} سجل`;
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--muted);">لا توجد سجلات مطابقة</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد سجلات مطابقة</td></tr>`;
         return;
       }
-      tbody.innerHTML = filtered.map(item => `
+      tbody.innerHTML = filtered.map(item => {
+        const act = item.action || item.details || "-";
+        const det = (item.details && item.details !== act) ? item.details : "";
+        return `
         <tr>
           <td><strong>${escapeHtml(item.name || "-")}</strong></td>
           <td>${escapeHtml(item.grade || "-")}</td>
-          <td>${escapeHtml(item.action || item.details || "-")}</td>
+          <td>
+            <div style="font-weight:700; color:#1e3a8a;">${escapeHtml(act)}</div>
+            ${det ? `<div style="font-size:.8rem; color:#64748b; margin-top:3px;">${escapeHtml(det)}</div>` : ""}
+          </td>
           <td>${escapeHtml(item.time || "-")}</td>
-        </tr>`).join("");
+          <td><button type="button" class="btn btn-danger btn-sm" data-log-id="${escapeHtml(item.id || "")}" onclick="deleteStudentLog(this.dataset.logId)">حذف</button></td>
+        </tr>`;
+      }).join("");
+    };
+
+    window.deleteStudentLog = async function (id) {
+      if (!id) return;
+      if (!confirm("هل تريد حذف هذا السجل نهائياً؟")) return;
+      try {
+        await deleteDoc(doc(db, "student_logs", id));
+        showToast("✅ تم حذف السجل");
+      } catch (err) {
+        console.error("deleteStudentLog error:", err);
+        showToast(`❌ ${formatFirestoreError(err)}`);
+      }
+    };
+
+    window.deleteAllStudentLogs = async function () {
+      if (!allStudentLogs.length) { showToast("⚠️ لا توجد سجلات لحذفها"); return; }
+      if (!confirm(`هل تريد حذف كل سجلات الطلاب (${allStudentLogs.length}) نهائياً؟ لا يمكن التراجع.`)) return;
+      const btns = Array.from(document.querySelectorAll('#secLogs .btn-danger'));
+      btns.forEach(b => b.disabled = true);
+      try {
+        showToast("⏳ جارٍ حذف جميع السجلات...");
+        const snap = await getDocs(collection(db, "student_logs"));
+        let batch = writeBatch(db);
+        let pending = 0, total = 0;
+        for (const d of snap.docs) {
+          batch.delete(d.ref);
+          pending++; total++;
+          if (pending >= 400) { await batch.commit(); batch = writeBatch(db); pending = 0; }
+        }
+        if (pending > 0) await batch.commit();
+        showToast(`✅ تم حذف ${total} سجل`);
+      } catch (err) {
+        console.error("deleteAllStudentLogs error:", err);
+        showToast(`❌ ${formatFirestoreError(err)}`);
+      } finally {
+        btns.forEach(b => b.disabled = false);
+      }
     };
 
     window.exportLogsToCsv = function () {
@@ -2229,7 +2280,7 @@
           timeout
         ]);
         ({ initializeApp } = appMod);
-        ({ getFirestore, collection, doc, setDoc, query, orderBy, limit, onSnapshot } = fsMod);
+        ({ getFirestore, collection, doc, setDoc, deleteDoc, getDocs, writeBatch, query, orderBy, limit, onSnapshot } = fsMod);
         db = getFirestore(initializeApp(firebaseConfig));
         firebaseAvailable = true;
         if (adminLoggedIn) startAdminListeners();
