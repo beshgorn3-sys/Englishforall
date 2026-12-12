@@ -858,6 +858,17 @@
             <div class="form-group"><label for="appLockEndInput">نهاية الإغلاق (اختياري):</label><input type="datetime-local" id="appLockEndInput" /></div>
             <div class="form-group"><label for="appLockBgColorInput">لون خلفية شاشة الإغلاق:</label><input type="color" id="appLockBgColorInput" value="#0f172a" /></div>
           </div>
+          <div class="form-group">
+            <label>صورة تظهر تحت نص الإغلاق في شاشة الإغلاق:</label>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <input type="file" id="lockImageFileInput" accept="image/*" style="display:none" onchange="handleLockImageFile(this)" />
+              <button class="btn btn-primary btn-small" type="button" onclick="document.getElementById('lockImageFileInput').click()">🖼️ رفع صورة من الجهاز</button>
+              <button class="btn btn-secondary btn-small" type="button" id="clearLockImageBtn" onclick="clearLockImage()">🗑️ إزالة الصورة</button>
+              <span id="lockImageStatus" style="font-size:.84rem;color:#64748b;font-weight:700;">لا توجد صورة</span>
+            </div>
+            <small style="display:block;margin-top:8px;color:#64748b;font-size:.82rem;">اختر صورة من جهازك وسيتم ضغطها تلقائياً وحفظها مع إعدادات الإغلاق. تظهر أسفل رسالة الإغلاق مباشرة.</small>
+          </div>
+          <div id="adminLockImagePreviewBox" class="grammar-preview-box hidden"><img id="adminLockImagePreviewImg" src="" alt="معاينة صورة شاشة الإغلاق" /></div>
           <button class="btn btn-danger" id="saveAppLockBtn" type="button" onclick="saveAppLockSettings()">💾 حفظ إعدادات الإغلاق</button>
         </div>
       </div>
@@ -1606,6 +1617,10 @@
           if (!el || document.activeElement === el) return;
           if (el.type === "checkbox") el.checked = val; else el.value = val;
         });
+        if (!adminLockImageDirty) {
+          adminLockImageValue = String(d.image || "");
+          updateLockImagePreview();
+        }
       }, (err) => console.error("appLock listener error:", err));
 
       onSnapshot(doc(db, "settings", "aboutInfo"), (snap) => {
@@ -2017,6 +2032,70 @@
       }
     };
 
+    let adminLockImageValue = "";
+    let adminLockImageDirty = false;
+
+    function setLockImageStatus(text, color) {
+      const el = document.getElementById("lockImageStatus");
+      if (!el) return;
+      el.textContent = text;
+      el.style.color = color || "#64748b";
+    }
+
+    window.updateLockImagePreview = function () {
+      const url = String(adminLockImageValue || "").trim();
+      const box = document.getElementById("adminLockImagePreviewBox");
+      const img = document.getElementById("adminLockImagePreviewImg");
+      if (!box || !img) return;
+      if (url) {
+        img.src = url;
+        box.classList.remove("hidden");
+        setLockImageStatus(url.startsWith("data:") ? "✅ تم تحميل صورة (محفوظة داخل الإعدادات)" : "✅ تم ضبط صورة", "#166534");
+      } else {
+        img.removeAttribute("src");
+        box.classList.add("hidden");
+        setLockImageStatus("لا توجد صورة", "#64748b");
+      }
+    };
+
+    window.clearLockImage = function () {
+      adminLockImageValue = "";
+      adminLockImageDirty = true;
+      const f = document.getElementById("lockImageFileInput");
+      if (f) f.value = "";
+      updateLockImagePreview();
+    };
+
+    window.handleLockImageFile = async function (input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      if (!file.type || !file.type.startsWith("image/")) {
+        showToast("⚠️ يرجى اختيار ملف صورة.");
+        input.value = "";
+        return;
+      }
+      try {
+        setLockImageStatus("⏳ جارٍ ضغط الصورة...", "#92400e");
+        const dataUrl = await compressImageFileToDataUrl(file, 1200, 0.78);
+        if (dataUrl.length > 950000) {
+          showToast("⚠️ الصورة كبيرة حتى بعد الضغط. اختر صورة أصغر.");
+          setLockImageStatus("الصورة كبيرة جداً", "#dc2626");
+          input.value = "";
+          return;
+        }
+        adminLockImageValue = dataUrl;
+        adminLockImageDirty = true;
+        updateLockImagePreview();
+        showToast("✅ تم تحميل صورة شاشة الإغلاق. اضغط حفظ لتطبيقها.");
+      } catch (err) {
+        console.error("lock image upload error:", err);
+        showToast("❌ تعذر قراءة الصورة.");
+        setLockImageStatus("تعذر قراءة الصورة", "#dc2626");
+      } finally {
+        input.value = "";
+      }
+    };
+
     function parseAdminCsvLine(line) {
       const out = [];
       let cur = "", quoted = false;
@@ -2226,13 +2305,18 @@
 
     window.saveAppLockSettings = async function () {
       const btn = document.getElementById("saveAppLockBtn");
-      await persistDocSafely(doc(db, "settings", "appLock"), {
+      const ok = await persistDocSafely(doc(db, "settings", "appLock"), {
         enabled: document.getElementById("appLockEnabledInput").checked,
         message: document.getElementById("appLockMessageInput").value || "التطبيق مغلق بسبب التحديث",
         startTime: document.getElementById("appLockStartInput").value || "",
         endTime: document.getElementById("appLockEndInput").value || "",
-        bgColor: document.getElementById("appLockBgColorInput").value || "#0f172a"
+        bgColor: document.getElementById("appLockBgColorInput").value || "#0f172a",
+        image: String(adminLockImageValue || "").trim()
       }, "✅ تم حفظ إعدادات إغلاق التطبيق", btn);
+      if (ok) {
+        adminLockImageDirty = false;
+        setLockImageStatus(adminLockImageValue ? "✅ تم حفظ الصورة" : "لا توجد صورة", adminLockImageValue ? "#166534" : "#64748b");
+      }
     };
 
     window.saveAboutSettings = async function () {

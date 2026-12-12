@@ -49,6 +49,34 @@ header{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#2563eb 100%);co
 .about-modal-header{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 60%,#2563eb 100%);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .about-modal-title{font-size:1.1rem;font-weight:800}
 .about-modal-body{padding:22px 20px;font-size:1rem;line-height:1.85;color:#1e293b;white-space:pre-line;text-align:right;max-height:70vh;overflow-y:auto}
+.side-actions{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:1500;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.side-actions .about-edge-btn,.side-actions .achievements-edge-btn{position:static;top:auto;transform:none}
+.side-actions .about-edge-btn:hover,.side-actions .achievements-edge-btn:hover{transform:translateX(3px)}
+.achievements-edge-btn{background:linear-gradient(180deg,#92400e 0%,#d97706 100%);color:#fff;border:1.5px solid rgba(255,255,255,.45);border-left:none;border-radius:0 14px 14px 0;padding:12px 11px;font-weight:900;font-size:.92rem;cursor:pointer;box-shadow:4px 8px 22px rgba(15,23,42,.28);display:inline-flex;flex-direction:column;align-items:center;gap:4px;writing-mode:vertical-rl;text-orientation:mixed;letter-spacing:.5px;transition:.18s}
+.achievements-edge-btn:hover{box-shadow:6px 10px 26px rgba(217,119,6,.38);background:linear-gradient(180deg,#b45309 0%,#f59e0b 100%)}
+.notif-header-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font-weight:800;font-size:.86rem;cursor:pointer;transition:.18s}
+.notif-header-btn:hover{background:rgba(255,255,255,.26)}
+.notif-badge{position:absolute;top:-5px;left:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#dc2626;color:#fff;font-size:.7rem;font-weight:900;display:inline-flex;align-items:center;justify-content:center;border:2px solid #1e3a8a}
+.achievements-modal-card{max-width:660px}
+.achievements-body{white-space:normal}
+.ach-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:.9rem;color:#475569;font-weight:700}
+.ach-grade-section{margin-top:16px;border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;background:#f8fafc}
+.ach-grade-title{font-size:1rem;font-weight:900;color:#1e3a8a;margin-bottom:6px}
+.ach-list{margin:0;padding-right:26px;display:flex;flex-direction:column;gap:6px}
+.ach-list li{padding:6px 8px;border-radius:9px;background:#fff;border:1px solid #e2e8f0;font-weight:800;color:#0f172a}
+.ach-list li .ach-meta{display:block;font-size:.76rem;color:#64748b;font-weight:600;margin-top:2px}
+.ach-empty{font-size:.88rem;color:#64748b;font-weight:700;padding:6px 0}
+.notifications-modal-card{max-width:580px}
+.notifications-body{white-space:normal}
+.notif-item{padding:10px 12px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc;margin-bottom:9px}
+.notif-item.unread{border-color:#f59e0b;background:#fffbeb}
+.notif-item-title{font-weight:900;color:#0f172a;font-size:.94rem}
+.notif-item-body{font-size:.88rem;color:#334155;margin-top:4px;line-height:1.65}
+.notif-item-time{font-size:.74rem;color:#64748b;margin-top:5px;font-weight:700}
+.notif-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.app-lock-image{display:block;max-width:100%;max-height:230px;margin:16px auto 0;border-radius:14px;border:2px solid rgba(255,255,255,.38);object-fit:contain;background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+img.app-lock-image:not(.hidden) + .app-lock-schedule{margin-top:14px}
+@media(max-width:600px){.achievements-edge-btn{padding:10px 8px;font-size:.84rem}.side-actions{gap:8px}.notif-header-btn{padding:5px 10px;font-size:.8rem}}
 .container{max-width:1000px;margin:24px auto;padding:0 16px 64px}
 .card{background:var(--card);border-radius:18px;padding:24px;box-shadow:var(--shadow-md);border:1px solid #e2e8f0;margin-bottom:20px}
 .login-box{max-width:520px;margin:34px auto;text-align:center;padding:30px 26px}
@@ -229,16 +257,35 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
 </style>
 </head>
 <body>
+<div class="side-actions" aria-label="أزرار جانبية">
 <button type="button" id="aboutEdgeBtn" class="about-edge-btn" title="حول المنصة" aria-label="حول المنصة" onclick="openAboutModal()"><span>ℹ️</span><span>حول</span></button>
+<button type="button" id="achievementsEdgeBtn" class="achievements-edge-btn" title="قائمة الإنجازات" aria-label="قائمة الإنجازات" onclick="openAchievementsModal()"><span>🏆</span><span>الإنجازات</span></button>
+</div>
 <div id="aboutModalOverlay" class="about-modal-overlay hidden" onclick="if(event.target===this) closeAboutModal()">
   <div class="about-modal-card" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
     <div class="about-modal-header"><div class="about-modal-title" id="aboutModalTitle">ℹ️ حول المنصة التعليمية</div><button type="button" class="tab-modal-close" onclick="closeAboutModal()">✖ إغلاق</button></div>
     <div class="about-modal-body" id="aboutModalBody">منصة تعلم تفاعلية لدعم قراءة اللغة الإنجليزية والأنشطة والاختبارات.</div>
   </div>
 </div>
-<div id="appLockScreen" class="app-lock-screen hidden"><div class="app-lock-card"><span class="app-lock-icon">🔒</span><div class="app-lock-message" id="appLockMessageDisplay">التطبيق مغلق بسبب التحديث</div><div class="app-lock-schedule hidden" id="appLockScheduleDisplay"></div></div></div>
+<div id="achievementsModalOverlay" class="about-modal-overlay hidden" onclick="if(event.target===this) closeAchievementsModal()">
+  <div class="about-modal-card achievements-modal-card" role="dialog" aria-modal="true" aria-labelledby="achievementsModalTitle">
+    <div class="about-modal-header"><div class="about-modal-title" id="achievementsModalTitle">🏆 قائمة إنجازات المهام السبع</div><button type="button" class="tab-modal-close" onclick="closeAchievementsModal()">✖ إغلاق</button></div>
+    <div class="about-modal-body achievements-body" id="achievementsModalBody">
+      <div class="ach-toolbar"><span id="achievementsSummaryText">جارٍ تحميل الإنجازات...</span><button type="button" class="btn btn-outline btn-sm" onclick="refreshAchievements(true)">🔄 تحديث</button></div>
+      <div class="ach-grade-section"><div class="ach-grade-title">🥇 أبطال الصف الخامس</div><ol id="achievementsGrade5List" class="ach-list"></ol></div>
+      <div class="ach-grade-section"><div class="ach-grade-title">🥇 أبطال الصف السادس</div><ol id="achievementsGrade6List" class="ach-list"></ol></div>
+    </div>
+  </div>
+</div>
+<div id="notificationsModalOverlay" class="about-modal-overlay hidden" onclick="if(event.target===this) closeNotificationsModal()">
+  <div class="about-modal-card notifications-modal-card" role="dialog" aria-modal="true" aria-labelledby="notificationsModalTitle">
+    <div class="about-modal-header"><div class="about-modal-title" id="notificationsModalTitle">🔔 الإشعارات</div><button type="button" class="tab-modal-close" onclick="closeNotificationsModal()">✖ إغلاق</button></div>
+    <div class="about-modal-body notifications-body" id="notificationsModalBody"></div>
+  </div>
+</div>
+<div id="appLockScreen" class="app-lock-screen hidden"><div class="app-lock-card"><span class="app-lock-icon">🔒</span><div class="app-lock-message" id="appLockMessageDisplay">التطبيق مغلق بسبب التحديث</div><img id="appLockImageDisplay" class="app-lock-image hidden" alt="صورة شاشة الإغلاق" loading="lazy" /><div class="app-lock-schedule hidden" id="appLockScheduleDisplay"></div></div></div>
 <div id="tickerBanner" class="ticker-banner hidden" role="region" aria-label="شريط الإعلانات"><div id="tickerInner" class="ticker-viewport"></div></div>
-<header><div class="header-inner"><div class="brand"><span>📘</span><span>منصة الطالب - القراءة والأنشطة والاختبارات</span></div><div class="header-right-group"><div class="header-subtitle">أتمّ المهام السبع جميعها لحفظ إنجازك في قاعدة البيانات</div></div></div></header>
+<header><div class="header-inner"><div class="brand"><span>📘</span><span>منصة الطالب - القراءة والأنشطة والاختبارات</span></div><div class="header-right-group"><div class="header-subtitle">أتمّ المهام السبع جميعها لحفظ إنجازك في قاعدة البيانات</div><button type="button" class="notif-header-btn" id="notificationBellBtn" onclick="openNotificationsModal()" aria-label="الإشعارات">🔔 <span id="notifBadge" class="notif-badge hidden">0</span></button></div></div></header>
 <div class="container">
   <div id="studentLoginCard" class="card login-box">
     <div class="welcome-announcement-banner"><div class="login-badge" id="welcomeBadgeDisplay">📢 إعلان ترحيبي للطلاب</div><h2 id="welcomeTitleDisplay">أهلاً بكم في منصة التعلم التفاعلي! 🌟</h2><p id="welcomeBodyDisplay">أدخل اسمك واختر صفك الدراسي للبدء بالقراءة والأنشطة</p><img id="welcomeImageDisplay" class="welcome-announcement-image hidden" alt="صورة الإعلان الترحيبي" loading="lazy" /></div>
@@ -258,7 +305,7 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
       </div>
       <button class="btn btn-outline btn-sm" type="button" onclick="logoutStudent()">تغيير الطالب / الصف</button>
     </div>
-    <div class="tasks-progress-card"><div class="tasks-progress-top"><strong>📌 متابعة المهام السبع (يُحفظ الإنجاز في قاعدة البيانات بعد إتمامها جميعاً):</strong><span class="tasks-counter-pill" id="tasksCounterPill">المهام المنجزة: 0 / 7</span></div><div class="tasks-checklist">
+    <div class="tasks-progress-card"><div class="tasks-progress-top"><strong>📌 متابعة المهام السبع (يُحفظ إنجاز المهام الستة بدون الفيديو عند إتمامها، ويُحفظ إنجاز الفيديو عند مشاهدته كاملاً، ويُحفظ إنجاز المهام السبع عند اكتمالها):</strong><span class="tasks-counter-pill" id="tasksCounterPill">المهام المنجزة: 0 / 7</span></div><div class="tasks-checklist">
       <div class="task-chip" id="taskChip_listening">⬜ 1. الاستماع للنص كاملاً</div><div class="task-chip" id="taskChip_dnd">⬜ 2. توصيل الكلمات</div><div class="task-chip" id="taskChip_memory">⬜ 3. لعبة الذاكرة</div><div class="task-chip" id="taskChip_scramble">⬜ 4. الكلمات المبعثرة</div><div class="task-chip" id="taskChip_grammar">⬜ 5. استعراض القاعدة للمدة المحددة</div><div class="task-chip" id="taskChip_video">⬜ 6. متابعة الفيديو للنهاية</div><div class="task-chip" id="taskChip_quiz">⬜ 7. إتمام الاختبار</div>
     </div></div>
     <div class="teacher-note-box"><div class="teacher-note-title">📌 ملاحظات وتوجيهات المعلم:</div><div class="teacher-note-content" id="studentTeacherNote"></div></div>
@@ -346,11 +393,11 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
 <script>
 (async function(){
 "use strict";
-let initializeApp=()=>({}),getFirestore=()=>({}),collection=()=>({}),doc=()=>({}),setDoc=()=>Promise.reject(new Error("firebase-unavailable")),addDoc=()=>Promise.reject(new Error("firebase-unavailable")),onSnapshot=()=>()=>{};
+let initializeApp=()=>({}),getFirestore=()=>({}),collection=()=>({}),doc=()=>({}),setDoc=()=>Promise.reject(new Error("firebase-unavailable")),addDoc=()=>Promise.reject(new Error("firebase-unavailable")),getDocs=()=>Promise.reject(new Error("firebase-unavailable")),query=()=>({}),orderBy=()=>({}),limit=()=>({}),onSnapshot=()=>()=>{};
 let firebaseAvailable=false;
 const firebaseConfig={apiKey:"AIzaSyAfGoWPOUvs7S74CMQOyg5Qry6YYpiKN38",authDomain:"formystudents-a10d1.firebaseapp.com",projectId:"formystudents-a10d1",storageBucket:"formystudents-a10d1.firebasestorage.app",messagingSenderId:"987733242192",appId:"1:987733242192:web:720db9966ac1999fc2bc55"};
 const DEFAULT_WELCOME={badge:"📢 إعلان ترحيبي للطلاب",title:"أهلاً بكم في منصة التعلم التفاعلي! 🌟",body:"أدخل اسمك واختر صفك الدراسي للبدء بالقراءة والأنشطة",image:""};
-const DEFAULT_APP_LOCK={enabled:false,bgColor:"#0f172a",message:"التطبيق مغلق بسبب التحديث",startTime:"",endTime:""};
+const DEFAULT_APP_LOCK={enabled:false,bgColor:"#0f172a",message:"التطبيق مغلق بسبب التحديث",startTime:"",endTime:"",image:""};
 const DEFAULT_TICKER={enabled:false,text:"🌟 أهلاً بكم في منصة التعلم التفاعلي — انتبهوا للتوجيهات والمواعيد الدراسية!",direction:"rtl",speed:"medium",bgColor:"#1e3a8a",textColor:"#ffffff"};
 const DEFAULT_ABOUT={title:"ℹ️ حول المنصة التعليمية",message:"منصة تعلم تفاعلية لدعم قراءة اللغة الإنجليزية والأنشطة والاختبارات.",fontFamily:"",fontSize:16,textColor:"#1e293b",bgColor:"#ffffff"};
 const BUILTIN_DICT={"i":"أنا","me":"أنا/لي","my":"لي/خاصتي","mine":"لي","myself":"نفسي","you":"أنت","your":"لك/خاصتك","yours":"لك","yourself":"نفسك","he":"هو","him":"هو/له","his":"له/خاصته","himself":"نفسه","she":"هي","her":"هي/لها","hers":"لها","herself":"نفسها","it":"هو/هي","its":"له/لها","itself":"نفسه","we":"نحن","us":"نحن/لنا","our":"لنا/خاصتنا","ours":"لنا","ourselves":"أنفسنا","they":"هم","them":"هم/لهم","their":"لهم/خاصتهم","theirs":"لهم","themselves":"أنفسهم","this":"هذا/هذه","that":"ذلك/ذلك","these":"هؤلاء/هذه","those":"أولئك/تلك","a":"أداة تنكير","an":"أداة تنكير","the":"ال","am":"أكون","is":"هو/يكون","are":"هم/يكونون","was":"كان","were":"كانوا","be":"يكون","been":"كان","being":"كون","have":"يملك/لديه","has":"لديه","had":"كان لديه","having":"امتلاك","do":"يفعل","does":"يفعل","did":"فعل","done":"تم","doing":"يفعل","will":"سوف","would":"سوف/كان سيفعل","can":"يستطيع","could":"استطاع","may":"أيار/قد","might":"ربما","must":"يجب","should":"ينبغي","shall":"سوف","go":"يذهب","goes":"يذهب","went":"ذهب","gone":"ذهب","going":"ذاهب","come":"يأتي","comes":"يأتي","came":"جاء","coming":"قادم","make":"يصنع","makes":"يصنع","made":"صنع","making":"صنع","get":"يحصل على","gets":"يحصل على","got":"حصل على","getting":"يحصل على","take":"يأخذ","takes":"يأخذ","took":"أخذ","taken":"مأخوذ","taking":"أخذ","see":"يرى","sees":"يرى","saw":"رأى","seen":"مرئي","seeing":"رؤية","look":"ينظر","looks":"ينظر","looked":"نظر","looking":"ينظر","say":"يقول","says":"يقول","said":"قال","saying":"قول","tell":"يخبر","tells":"يخبر","told":"أخبر","know":"يعرف","knows":"يعرف","knew":"عرف","known":"معروف","think":"يفكر","thinks":"يفكر","thought":"فكر","want":"يريد","wants":"يريد","wanted":"أراد","need":"يحتاج","needs":"يحتاج","needed":"احتاج","use":"استخدام","uses":"يستخدم","used":"استخدم","find":"يجد","found":"وجد","give":"يعطي","gives":"يعطي","gave":"أعطى","given":"معطى","work":"يعمل/عمل","works":"يعمل","worked":"عمل","working":"يعمل","call":"يتصل/يسمي","called":"مسمى/اتصل","try":"يحاول","tries":"يحاول","tried":"حاول","ask":"يسأل","asked":"سأل","feel":"يشعر","felt":"شعر","leave":"يغادر","left":"غادر/يسار","put":"يضع","keep":"يحافظ على","kept":"حافظ على","let":"يدع","begin":"يبدأ","began":"بدأ","begun":"بدأ","help":"يساعد","helped":"ساعد","show":"يظهر","showed":"أظهر","shown":"معروض","hear":"يسمع","heard":"سمع","play":"يلعب","plays":"يلعب","played":"لعب","playing":"يلعب","run":"يجري","runs":"يجري","ran":"جرى","running":"يجري","move":"يتحرك","moved":"تحرك","like":"يحب/مثل","likes":"يحب","liked":"أحب","live":"يعيش","lives":"يعيش","lived":"عاش","living":"يعيش/حي","believe":"يصدق","believed":"صدق","hold":"يمسك","held":"أمسك","bring":"يحضر","brought":"أحضر","happen":"يحدث","happened":"حدث","write":"يكتب","writes":"يكتب","wrote":"كتب","written":"مكتوب","writing":"كتابة","sit":"يجلس","sat":"جلس","sitting":"جلوس","stand":"يقف","stood":"وقف","lose":"يخسر","lost":"خسر","pay":"يدفع","paid":"دفع","meet":"يقابل","met":"قابل","include":"يشمل","including":"بما في ذلك","continue":"يستمر","continued":"استمر","set":"يضع/مجموعة","learn":"يتعلم","learned":"تعلم","learning":"تعلم","change":"يتغير/تغيير","changed":"تغير","lead":"يقود","led":"قاد","understand":"يفهم","understood":"فهم","watch":"يشاهد","watched":"شاهد","watching":"مشاهدة","follow":"يتبع","followed":"تبع","stop":"يتوقف","stopped":"توقف","create":"ينشئ","created":"أنشأ","speak":"يتكلم","speaks":"يتكلم","spoke":"تكلم","spoken":"منطوق","speaking":"يتكلم","read":"يقرأ","reads":"يقرأ","reading":"قراءة","spend":"يقضي/ينفق","spent":"قضى","grow":"ينمو","grew":"نما","grown":"نامٍ","open":"يفتح/مفتوح","opened":"فتح","walk":"يمشي","walked":"مشى","walking":"مشي","win":"يفوز","won":"فاز","offer":"يعرض","offered":"عرض","remember":"يتذكر","remembered":"تذكر","love":"يحب","loves":"يحب","loved":"أحب","consider":"يعتبر","considered":"معتبر","appear":"يظهر","appeared":"ظهر","buy":"يشتري","bought":"اشترى","wait":"ينتظر","waited":"انتظر","serve":"يخدم","served":"خدم","die":"يموت","died":"مات","send":"يرسل","sent":"أرسل","expect":"يتوقع","expected":"متوقع","build":"يبني","built":"بنى","stay":"يبقى","stayed":"بقي","fall":"يسقط","fell":"سقط","fallen":"ساقط","cut":"يقطع","reach":"يصل إلى","reached":"وصل","kill":"يقتل","killed":"قتل","remain":"يبقى","remained":"بقي","suggest":"يقترح","suggested":"اقترح","raise":"يرفع","raised":"رفع","pass":"يمر/ينجح","passed":"مر","sell":"يبيع","sold":"باع","require":"يتطلب","required":"مطلوب","report":"تقرير","reported":"أبلغ","decide":"يقرر","decided":"قرر","pull":"يسحب","pulled":"سحب","time":"وقت","year":"سنة","years":"سنوات","people":"ناس","person":"شخص","way":"طريقة","day":"يوم","days":"أيام","man":"رجل","men":"رجال","woman":"امرأة","women":"نساء","child":"طفل","children":"أطفال","world":"عالم","life":"حياة","hand":"يد","part":"جزء","place":"مكان","week":"أسبوع","weeks":"أسابيع","case":"حالة","point":"نقطة","government":"حكومة","company":"شركة","number":"رقم","group":"مجموعة","problem":"مشكلة","fact":"حقيقة","home":"منزل","water":"ماء","room":"غرفة","mother":"أم","father":"أب","area":"منطقة","money":"مال","story":"قصة","month":"شهر","lot":"الكثير","right":"صحيح/يمين","study":"دراسة/يدرس","book":"كتاب","books":"كتب","eye":"عين","eyes":"عيون","job":"وظيفة","word":"كلمة","words":"كلمات","business":"عمل/تجارة","issue":"قضية","side":"جانب","kind":"لطيف/نوع","head":"رأس","house":"بيت","service":"خدمة","friend":"صديق","friends":"أصدقاء","power":"قوة","hour":"ساعة","hours":"ساعات","game":"لعبة","line":"خط","end":"نهاية","member":"عضو","law":"قانون","car":"سيارة","cars":"سيارات","city":"مدينة","community":"مجتمع","president":"رئيس","team":"فريق","minute":"دقيقة","minutes":"دقائق","idea":"فكرة","kid":"طفل","kids":"أطفال","body":"جسم","information":"معلومات","back":"خلف/ظهر","parent":"والد","parents":"والدان","face":"وجه","others":"آخرون","level":"مستوى","office":"مكتب","door":"باب","health":"صحة","art":"فن","war":"حرب","history":"تاريخ","party":"حفلة/حزب","result":"نتيجة","morning":"صباح","reason":"سبب","research":"بحث","girl":"فتاة","boy":"ولد","guy":"شاب","moment":"لحظة","teacher":"معلم","teacher's":"المعلم","student":"طالب","students":"طلاب","food":"طعام","force":"قوة","education":"تعليم","foot":"قدم","feet":"أقدام","policy":"سياسة","process":"عملية","music":"موسيقى","market":"سوق","sense":"إحساس/معنى","nation":"أمة","plan":"خطة","college":"كلية","interest":"اهتمام","death":"موت","experience":"خبرة","effect":"تأثير","class":"صف/فصل","control":"تحكم","care":"عناية","field":"حقل/مجال","development":"تطوير","role":"دور","effort":"جهد","rate":"معدل","heart":"قلب","drug":"دواء","leader":"قائد","light":"ضوء/خفيف","voice":"صوت","wife":"زوجة","husband":"زوج","whole":"كامل","police":"شرطة","mind":"عقل","price":"سعر","decision":"قرار","son":"ابن","daughter":"ابنة","brother":"أخ","sister":"أخت","sisters":"أخوات","brothers":"إخوة","age":"عمر","name":"اسم","names":"أسماء","family":"عائلة","families":"عائلات","country":"بلد","countries":"بلدان","town":"بلدة","village":"قرية","street":"شارع","road":"طريق","park":"حديقة","parks":"حدائق","shop":"متجر","store":"متجر","hospital":"مستشفى","bank":"بنك","restaurant":"مطعم","hotel":"فندق","airport":"مطار","station":"محطة","bus":"حافلة","train":"قطار","plane":"طائرة","phone":"هاتف","computer":"حاسوب","internet":"إنترنت","picture":"صورة","pictures":"صور","photo":"صورة","map":"خريطة","school":"مدرسة","lesson":"درس","lessons":"دروس","unit":"وحدة","exercise":"تمرين","question":"سؤال","questions":"أسئلة","answer":"أجب","answers":"إجابات","test":"اختبار","exam":"امتحان","homework":"واجب منزلي","subject":"مادة دراسية","english":"الإنجليزية","arabic":"العربية","math":"رياضيات","maths":"رياضيات","science":"علوم","geography":"جغرافيا","sport":"رياضة","sports":"رياضات","classroom":"صف دراسي","pupil":"تلميذ","bag":"حقيبة","pen":"قلم حبر","pencil":"قلم رصاص","notebook":"دفتر","board":"سبورة","desk":"مكتب","chair":"كرسي","table":"طاولة","page":"صفحة","good":"جيد","bad":"سيئ","new":"جديد","old":"قديم/كبير السن","great":"عظيم","big":"كبير","small":"صغير","little":"صغير/قليل","large":"كبير","young":"شاب/صغير","long":"طويل","short":"قصير","high":"عالٍ","low":"منخفض","early":"مبكر","late":"متأخر","important":"مهم","few":"قليل","public":"عام","able":"قادر","other":"آخر","another":"آخر","same":"نفس","different":"مختلف","next":"التالي","first":"أول","last":"أخير","second":"ثانٍ","third":"ثالث","fourth":"رابع","fifth":"خامس","local":"محلي","sure":"متأكد","free":"حر/مجاني","better":"أفضل","best":"الأفضل","true":"صحيح","full":"ممتلئ","special":"خاص","easy":"سهل","hard":"صعب/قاسٍ","clear":"واضح","recent":"حديث","certain":"مؤكد","personal":"شخصي","red":"أحمر","blue":"أزرق","green":"أخضر","black":"أسود","white":"أبيض","yellow":"أصفر","brown":"بني","orange":"برتقالي","pink":"وردي","purple":"بنفسجي","happy":"سعيد","sad":"حزين","angry":"غاضب","tired":"متعب","hungry":"جائع","thirsty":"عطشان","afraid":"خائف","nice":"لطيف/جميل","beautiful":"جميل","pretty":"جميل","ugly":"قبيح","clean":"نظيف","dirty":"وسخ","hot":"حار","cold":"بارد","warm":"دافئ","cool":"بارد/رائع","fast":"سريع","slow":"بطيء","strong":"قوي","weak":"ضعيف","rich":"غني","poor":"فقير","healthy":"صحي","sick":"مريض","ill":"مريض","ready":"جاهز","busy":"مشغول","quiet":"هادئ","loud":"صاخب","famous":"مشهور","favorite":"مفضل","favourite":"مفضل","interesting":"مثير للاهتمام","boring":"ممل","funny":"مضحك","smart":"ذكي","clever":"ذكي","brave":"شجاع","safe":"آمن","dangerous":"خطير","real":"حقيقي","possible":"ممكن","impossible":"مستحيل","not":"ليس/لا","no":"لا","yes":"نعم","also":"أيضاً","too":"أيضاً/جداً","very":"جداً","often":"غالباً","always":"دائماً","usually":"عادة","sometimes":"أحياناً","never":"أبداً","ever":"أبداً/يوماً","just":"فقط/للتو","only":"فقط","now":"الآن","then":"ثم/حينها","today":"اليوم","tomorrow":"غداً","yesterday":"أمس","here":"هنا","there":"هناك","where":"أين","when":"متى","why":"لماذا","how":"كيف","what":"ماذا/ما","who":"من","which":"أي","whose":"الذي له","because":"لأن","if":"إذا","so":"لذلك","but":"لكن","or":"أو","than":"من/مقارنة","as":"كـ/بينما","about":"عن/حوالي","after":"بعد","before":"قبل","between":"بين","into":"إلى داخل","through":"عبر","during":"خلال","without":"بدون","under":"تحت","over":"فوق","again":"مرة أخرى","away":"بعيداً","off":"مطفأ/بعيد","out":"خارجاً","down":"أسفل","up":"أعلى","around":"حول","near":"قريب من","far":"بعيد","together":"معاً","well":"جيداً/حسناً","much":"كثير","many":"كثير","more":"أكثر","most":"معظم","some":"بعض","any":"أي","each":"كل","both":"كلا","such":"مثل هذا","own":"خاص","still":"ما زال","even":"حتى","really":"حقاً","almost":"تقريباً","enough":"كافٍ","quite":"تماماً/إلى حد ما","maybe":"ربما","perhaps":"ربما","one":"واحد","two":"اثنان","three":"ثلاثة","four":"أربعة","five":"خمسة","six":"ستة","seven":"سبعة","eight":"ثمانية","nine":"تسعة","ten":"عشرة","eleven":"أحد عشر","twelve":"اثنا عشر","twenty":"عشرون","thirty":"ثلاثون","forty":"أربعون","fifty":"خمسون","hundred":"مئة","thousand":"ألف","o'clock":"بالساعة","clock":"ساعة","half":"نصف","quarter":"ربع","monday":"الاثنين","tuesday":"الثلاثاء","wednesday":"الأربعاء","thursday":"الخميس","friday":"الجمعة","saturday":"السبت","sunday":"الأحد","january":"كانون الثاني","february":"شباط","march":"آذار","april":"نيسان","june":"حزيران","july":"تموز","august":"آب","september":"أيلول","october":"تشرين الأول","november":"تشرين الثاني","december":"كانون الأول","hello":"مرحباً","hi":"مرحباً","thanks":"شكراً","thank":"يشكر","please":"من فضلك","sorry":"آسف","welcome":"أهلاً وسهلاً","ok":"حسناً","okay":"حسناً","dear":"عزيزي","mr":"السيد","mrs":"السيدة","miss":"آنسة","language":"لغة","sentence":"جملة","meaning":"معنى","translate":"يترجم","translation":"ترجمة","listen":"استمع","listening":"استماع","match":"يطابق","complete":"أكمل","choose":"اختر","correct":"صحيح","wrong":"خطأ","example":"مثال","color":"لون","colour":"لون","animal":"حيوان","animals":"حيوانات","drink":"شراب/يشرب","eat":"يأكل","sleep":"ينام","wake":"يستيقظ","wash":"يغسل","wear":"يلبس","clothes":"ملابس","weather":"طقس","sunny":"مشمس","rainy":"ممطر","cloudy":"غائم","windy":"عاصف","snow":"ثلج","rain":"مطر","sun":"شمس","moon":"قمر","river":"نهر","sea":"بحر","mountain":"جبل","tree":"شجرة","flower":"زهرة","garden":"حديقة","doctor":"طبيب","nurse":"ممرض","engineer":"مهندس","farmer":"مزارع","driver":"سائق","pilot":"طيار","cook":"طباخ","ball":"كرة","bike":"دراجة","toy":"لعبة","toys":"ألعاب","television":"تلفاز","tv":"تلفاز","breakfast":"فطور","lunch":"غداء","dinner":"عشاء","meal":"وجبة","afternoon":"بعد الظهر","evening":"مساء","night":"ليل","neighborhood":"حي","cinema":"سينما","museum":"متحف","library":"مكتبة","hobby":"هواية","hobbies":"هوايات","visit":"يزور","visited":"زار","travel":"يسافر","trip":"رحلة","holiday":"عطلة","vacation":"إجازة","capital":"عاصمة","tall":"طويل","thin":"نحيف","fat":"سمين","handsome":"وسيم","canada":"كندا","syria":"سوريا","london":"لندن","paris":"باريس","egypt":"مصر","jordan":"الأردن","lebanon":"لبنان","pm":"مساءً/صباحاً","sami":"سامي","in":"في","with":"مع","every":"كل","and":"و","to":"إلى","by":"بواسطة","stories":"قصص","nature":"الطبيعة","for":"لـ / من أجل","all":"جميع / كل","things":"أشياء / كائنات","on":"على","earth":"كوكب الأرض","trees":"الأشجار","air":"هواء","shade":"ظل","summer":"الصيف","protect":"نحمي","environment":"البيئة","planting":"زراعة / غرس","keeping":"الحفاظ على","opposite":"عكس","from":"من","onto":"على","of":"من/لـ","hair":"شعر","baby":"طفل رضيع","cat":"قطة","cats":"قطط","dog":"كلب","dogs":"كلاب","puppy":"جرو","puppies":"جراء","pet":"حيوان أليف","pets":"حيوانات أليفة","bird":"طائر","birds":"طيور","fish":"سمكة/سمك","mouse":"فأر","rabbit":"أرنب","horse":"حصان","cow":"بقرة","sheep":"خروف","chicken":"دجاجة","duck":"بطة","mum":"أم","mom":"أم","dad":"أب","daddy":"أبي","mummy":"أمي","mommy":"أمي","grandma":"جدة","grandpa":"جد","grandmother":"جدة","grandfather":"جد","aunt":"عمة/خالة","uncle":"عم/خال","cousin":"ابن عم/ابنة عم","cousins":"أبناء العم","goodbye":"وداعاً","bye":"مع السلامة","thirteen":"ثلاثة عشر","fourteen":"أربعة عشر","fifteen":"خمسة عشر","sixteen":"ستة عشر","seventeen":"سبعة عشر","eighteen":"ثمانية عشر","nineteen":"تسعة عشر","at":"في/عند","behind":"خلف","can't":"لا يستطيع","cannot":"لا يستطيع","milk":"حليب","juice":"عصير","playground":"ملعب"};
@@ -366,7 +413,7 @@ const DEFAULT_DATA={
 "6":{activeLessonId:"lesson_6_1",lessonTitle:"الدرس الأول — حماية الطبيعة",note:"أعزائي طلاب الصف السادس: ركزوا على نطق الكلمات الجديدة واستخدموا زر ترجمة النص للتحقق من فهمكم، وأتموا المهام السبع جميعها.",text:"Nature is very important for all living things on Earth. Trees give us clean air and shade during hot summer days. We must protect our environment by planting more trees and keeping our parks clean.",translation:"الطبيعة مهمة جداً لجميع الكائنات الحية على كوكب الأرض. تمنحنا الأشجار الهواء النظيف والظل خلال أيام الصيف الحارة. يجب علينا حماية بيئتنا من خلال زراعة المزيد من الأشجار والحفاظ على نظافة حدائقنا.",youtubeUrl:"https://www.youtube.com/watch?v=dljuHZNOI0I",youtubeVideos:[{title:"Protect Nature - Protect The Environment",url:"https://www.youtube.com/watch?v=dljuHZNOI0I"}],grammarTitle:"قاعدة الدرس",grammarImage:"",grammarNote:"",grammarRequiredSeconds:15,quizTitle:"اختبار الصف السادس",quizAudioEnabled:true,quizTranslationEnabled:true,quizCsv:"السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat do trees give us?,Clean air and shade,Heavy rain,Snow,Noise,1\nHow can we protect our environment?,Planting more trees,Cutting all trees,Wasting water,Ignoring parks,1",extraDict:"trees=الأشجار\nparks=الحدائق",scrambledWordCount:5,voiceConfig:{...DEFAULT_VOICE_CONFIG},speeds:{...DEFAULT_SPEEDS},words:[{en:"Nature",ar:"الطبيعة"},{en:"Important",ar:"مهم"},{en:"Earth",ar:"كوكب الأرض"},{en:"Clean",ar:"نظيف"},{en:"Shade",ar:"ظل"},{en:"Summer",ar:"الصيف"},{en:"Protect",ar:"يحمي"},{en:"Environment",ar:"البيئة"}]}
 };
 const TAB_TITLES={1:"📖 النص وقراءته",2:"🔗 توصيل الكلمات بالمعنى",3:"🧠 لعبة الذاكرة",4:"🔤 نشاط الكلمات المبعثرة",5:"🎬 فيديو الدرس التعليمي",6:"📐 القاعدة الإنجليزية",7:"📝 اختبارات الدرس"};
-const CACHE_KEY="edu_firestore_a10d1_cache_v6",WELCOME_KEY="edu_firestore_a10d1_welcome_v1",LOCK_KEY="edu_firestore_a10d1_lock_v1",TICKER_KEY="edu_firestore_a10d1_ticker_v1",ABOUT_KEY="edu_firestore_a10d1_about_v1",API_KEY="edu_api_word_cache_v1";
+const CACHE_KEY="edu_firestore_a10d1_cache_v6",WELCOME_KEY="edu_firestore_a10d1_welcome_v1",LOCK_KEY="edu_firestore_a10d1_lock_v1",TICKER_KEY="edu_firestore_a10d1_ticker_v1",ABOUT_KEY="edu_firestore_a10d1_about_v1",ACHIEVEMENTS_KEY="edu_firestore_a10d1_achievements_v1",NOTIF_CACHE_KEY="edu_firestore_a10d1_notif_cache_v1",NOTIF_SEEN_KEY="edu_firestore_a10d1_notif_seen_v1",API_KEY="edu_api_word_cache_v1";
 let db={};
 function escapeHtml(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
 function shuffle(a){const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
@@ -397,6 +444,10 @@ function loadCachedData(){try{const raw=localStorage.getItem(CACHE_KEY);if(raw){
 function saveCachedData(d){try{localStorage.setItem(CACHE_KEY,JSON.stringify(d));}catch(e){}}
 function normalizeTickerConfig(c){c=c&&typeof c==="object"?c:{};const text=c.text??c.message??c.content??c.bannerText??c.announcement??DEFAULT_TICKER.text;const bg=String(c.bgColor||DEFAULT_TICKER.bgColor)||DEFAULT_TICKER.bgColor;let col=String(c.textColor||DEFAULT_TICKER.textColor)||DEFAULT_TICKER.textColor;if(col.toLowerCase()===bg.toLowerCase())col=bg.toLowerCase()==="#ffffff"?"#0f172a":"#ffffff";return{enabled:typeof c.enabled==="boolean"?c.enabled:Boolean(String(text||"").trim()),text:String(text||""),direction:["rtl","ltr","static"].includes(c.direction)?c.direction:DEFAULT_TICKER.direction,speed:["slow","medium","fast"].includes(c.speed)?c.speed:DEFAULT_TICKER.speed,bgColor:bg,textColor:col};}
 let appData=loadCachedData(),welcomeData=loadCached(WELCOME_KEY,DEFAULT_WELCOME),appLockData=loadCached(LOCK_KEY,DEFAULT_APP_LOCK),tickerData=loadCached(TICKER_KEY,DEFAULT_TICKER),aboutData=loadCached(ABOUT_KEY,DEFAULT_ABOUT);
+let achievementsData=loadCached(ACHIEVEMENTS_KEY,{grade5:[],grade6:[],updatedAt:0});
+let notificationsData=(()=>{try{const a=JSON.parse(localStorage.getItem(NOTIF_CACHE_KEY)||"[]");return Array.isArray(a)?a:[];}catch(e){return[];}})();
+let lastSeenNotificationTimestamp=Number(localStorage.getItem(NOTIF_SEEN_KEY)||0)||0;
+let notificationsInitialized=false,lastNotificationSnapshotMax=0;
 let currentLoginGrade="5",activeStudent=null,currentStudentTab=null,currentServedLessonId="",selectedVideoIndex=0;
 let rawEnglishText="",rawArabicTranslation="",exploredWordsSet=new Set();
 let listeningRunActive=false,listeningRunToken=0,listeningRunStartedAt=0,listeningRunEstimatedMs=0,listeningProgressTimer=null,listeningPausedAt=0,listeningPausedTotal=0;
@@ -404,7 +455,7 @@ let wordLookupRequestId=0;
 const dictionaryApiCache=(()=>{try{return JSON.parse(sessionStorage.getItem("edu_dict_api_cache_v1")||"{}")||{};}catch(e){return{};}})();
 const apiTranslationCache=(()=>{try{return JSON.parse(sessionStorage.getItem(API_KEY)||"{}")||{};}catch(e){return{};}})(),phraseTranslationCache={};
 const sevenTasksState={listening:false,dnd:false,memory:false,scramble:false,grammar:false,video:false,quiz:false};
-let finalAchievementSaved=false,grammarTimerInterval=null,grammarRemainingSeconds=0,grammarFitContain=true;
+let finalAchievementSaved=false,sixTasksAchievementSaved=false,videoAchievementSaved=false,grammarTimerInterval=null,grammarRemainingSeconds=0,grammarFitContain=true;
 let studentQuizAnswers={},studentQuizSubmitted=false,parsedQuizQuestions=[],quizAllQuestions=[],quizSelectionKey="";
 let activeCloudAudioEl=null,sequencePlaySessionId=0,selectedDndWord=null;
 let scrambleWords=[],scrambleIndex=0,scrambleShapeCircular=true,scrambleSlots=[],scrambleSolved=false;
@@ -495,14 +546,14 @@ function translateWord(word){
 }
 function translatePhrase(text){const clean=String(text||"").trim();if(!clean)return"";if(phraseTranslationCache[clean])return phraseTranslationCache[clean];const out=(clean.match(/[A-Za-z']+/g)||[]).map(w=>translateWord(w)||w).join(" ");phraseTranslationCache[clean]=out;return out;}
 function isAppCurrentlyLocked(c){if(!c)return false;if(c.enabled)return true;const n=Date.now(),s=c.startTime?Date.parse(c.startTime):NaN,e=c.endTime?Date.parse(c.endTime):NaN;if(!isNaN(s)&&!isNaN(e))return n>=s&&n<=e;if(!isNaN(s))return n>=s;if(!isNaN(e))return n<=e;return false;}
-function renderAppLockScreen(){const s=document.getElementById("appLockScreen");if(!s)return;if(!isAppCurrentlyLocked(appLockData)){s.classList.add("hidden");return;}stopAllAudioEngines();destroyYoutubePlayer();stopGrammarTimer();const fs=document.getElementById("grammarFullscreenOverlay");if(fs)fs.classList.add("hidden");s.style.backgroundColor=appLockData.bgColor||DEFAULT_APP_LOCK.bgColor;const m=document.getElementById("appLockMessageDisplay");if(m)m.textContent=appLockData.message||DEFAULT_APP_LOCK.message;const sc=document.getElementById("appLockScheduleDisplay");if(sc){const p=[];if(appLockData.startTime)p.push("من: "+appLockData.startTime.replace("T"," "));if(appLockData.endTime)p.push("إلى: "+appLockData.endTime.replace("T"," "));if(p.length){sc.textContent="⏰ فترة الإغلاق: "+p.join(" — ");sc.classList.remove("hidden");}else sc.classList.add("hidden");}s.classList.remove("hidden");}
+function renderAppLockScreen(){const s=document.getElementById("appLockScreen");if(!s)return;if(!isAppCurrentlyLocked(appLockData)){s.classList.add("hidden");return;}stopAllAudioEngines();destroyYoutubePlayer();stopGrammarTimer();const fs=document.getElementById("grammarFullscreenOverlay");if(fs)fs.classList.add("hidden");s.style.backgroundColor=appLockData.bgColor||DEFAULT_APP_LOCK.bgColor;const m=document.getElementById("appLockMessageDisplay");if(m)m.textContent=appLockData.message||DEFAULT_APP_LOCK.message;const sc=document.getElementById("appLockScheduleDisplay");if(sc){const p=[];if(appLockData.startTime)p.push("من: "+appLockData.startTime.replace("T"," "));if(appLockData.endTime)p.push("إلى: "+appLockData.endTime.replace("T"," "));if(p.length){sc.textContent="⏰ فترة الإغلاق: "+p.join(" — ");sc.classList.remove("hidden");}else sc.classList.add("hidden");}const img=document.getElementById("appLockImageDisplay");if(img){const src=String(appLockData.image||"").trim();if(src){if(img.getAttribute("src")!==src)img.src=src;img.classList.remove("hidden");}else{img.removeAttribute("src");img.classList.add("hidden");}}s.classList.remove("hidden");}
 function renderTickerBanner(){const b=document.getElementById("tickerBanner"),inner=document.getElementById("tickerInner");if(!b||!inner)return;const text=String(tickerData.text||"").replace(/\s+/g," ").trim();if(!tickerData.enabled||!text){b.classList.add("hidden");inner.innerHTML="";return;}b.style.backgroundColor=tickerData.bgColor;b.style.color=tickerData.textColor;if(tickerData.direction==="static"){inner.className="ticker-static";inner.style.animation="none";inner.textContent=text;b.classList.remove("hidden");return;}inner.className="ticker-viewport";const per=text.length<35?3:2;const item=document.createElement("span");item.className="ticker-item";const ts=document.createElement("span");ts.textContent=text;const sep=document.createElement("span");sep.className="ticker-sep";sep.setAttribute("aria-hidden","true");sep.textContent="•••";item.append(ts,sep);const ga=document.createElement("div");ga.className="ticker-group";for(let i=0;i<per;i++)ga.appendChild(item.cloneNode(true));const gb=ga.cloneNode(true);const track=document.createElement("div");track.className="ticker-track";track.append(ga,gb);const sec=({slow:Math.max(22,Math.round(text.length*per*.45)),medium:Math.max(15,Math.round(text.length*per*.28)),fast:Math.max(10,Math.round(text.length*per*.16))})[tickerData.speed]||18;track.style.animation=`${tickerData.direction==="ltr"?"tickerMoveRight":"tickerMoveLeft"} ${sec}s linear infinite`;inner.innerHTML="";inner.appendChild(track);b.classList.remove("hidden");}
 function renderWelcomeBanner(){const b=document.getElementById("welcomeBadgeDisplay"),t=document.getElementById("welcomeTitleDisplay"),p=document.getElementById("welcomeBodyDisplay"),img=document.getElementById("welcomeImageDisplay");if(b)b.textContent=welcomeData.badge||DEFAULT_WELCOME.badge;if(t)t.textContent=welcomeData.title||DEFAULT_WELCOME.title;if(p){p.textContent=welcomeData.body||"";p.classList.toggle("hidden",!welcomeData.body);}if(img){const src=String(welcomeData.image||"").trim();if(src){if(img.getAttribute("src")!==src)img.src=src;img.classList.remove("hidden");}else{img.removeAttribute("src");img.classList.add("hidden");}}}
 function renderAboutModal(){const t=document.getElementById("aboutModalTitle"),b=document.getElementById("aboutModalBody");const raw=(aboutData&&aboutData.title?String(aboutData.title).trim():"")||DEFAULT_ABOUT.title;if(t)t.textContent=raw.indexOf("ℹ️")===0?raw:"ℹ️ "+raw;if(b){b.textContent=(aboutData&&aboutData.message?String(aboutData.message):"")||DEFAULT_ABOUT.message;const a=aboutData||{},s=parseInt(a.fontSize,10);b.style.fontFamily=a.fontFamily||"";b.style.fontSize=(s>=12&&s<=40?s:16)+"px";b.style.color=a.textColor||DEFAULT_ABOUT.textColor;b.style.backgroundColor=a.bgColor||DEFAULT_ABOUT.bgColor;}}
 window.openAboutModal=function(){aboutData=loadCached(ABOUT_KEY,DEFAULT_ABOUT);renderAboutModal();const o=document.getElementById("aboutModalOverlay");if(o){o.classList.remove("hidden");document.body.style.overflow="hidden";}};
-window.closeAboutModal=function(){const o=document.getElementById("aboutModalOverlay");if(o)o.classList.add("hidden");if(currentStudentTab===null)document.body.style.overflow="";};
+window.closeAboutModal=function(){const o=document.getElementById("aboutModalOverlay");if(o)o.classList.add("hidden");syncBodyOverflow();};
 window.addEventListener("storage",e=>{if(e.key===ABOUT_KEY){aboutData=loadCached(ABOUT_KEY,DEFAULT_ABOUT);renderAboutModal();}});
-const __welcomeImgEl=document.getElementById("welcomeImageDisplay");if(__welcomeImgEl)__welcomeImgEl.addEventListener("error",()=>{__welcomeImgEl.classList.add("hidden");});renderAppLockScreen();renderTickerBanner();renderWelcomeBanner();renderAboutModal();setInterval(renderAppLockScreen,15000);
+const __welcomeImgEl=document.getElementById("welcomeImageDisplay");if(__welcomeImgEl)__welcomeImgEl.addEventListener("error",()=>{__welcomeImgEl.classList.add("hidden");});const __lockImgEl=document.getElementById("appLockImageDisplay");if(__lockImgEl)__lockImgEl.addEventListener("error",()=>{__lockImgEl.classList.add("hidden");});renderAppLockScreen();renderTickerBanner();renderWelcomeBanner();renderAboutModal();renderNotificationsBadge();setInterval(renderAppLockScreen,15000);
 
 function setQuizAudioStatus(m){const el=document.getElementById("quizAudioLiveStatus");if(el)el.textContent=m;}
 if("speechSynthesis" in window){window.speechSynthesis.getVoices();window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();}
@@ -536,14 +587,19 @@ async function speakSequenceItems(items,rate=.88){if(!Array.isArray(items)||!ite
 
 function updateSevenTasksUI(){const g=activeStudent?getActiveGradeData():null;const hasVideo=Array.isArray(g?.youtubeVideos)&&g.youtubeVideos.some(v=>v&&v.url);const map=[["listening","taskChip_listening","1. الاستماع للنص كاملاً"],["dnd","taskChip_dnd","2. توصيل الكلمات"],["memory","taskChip_memory","3. لعبة الذاكرة"],["scramble","taskChip_scramble","4. الكلمات المبعثرة"],["grammar","taskChip_grammar","5. استعراض القاعدة للمدة المحددة"],["video","taskChip_video",hasVideo?"6. متابعة الفيديو للنهاية":"6. لا يوجد فيديو مطلوب (مكتمل)"],["quiz","taskChip_quiz","7. إتمام الاختبار"]];let n=0;map.forEach(([key,id,label])=>{const done=Boolean(sevenTasksState[key]);if(done)n++;const el=document.getElementById(id);if(el){el.classList.toggle("completed",done);el.textContent=`${done?"✅":"⬜"} ${label}`;}});const pill=document.getElementById("tasksCounterPill");if(pill){pill.textContent=`المهام المنجزة: ${n} / 7`;pill.classList.toggle("done-all",n===7);}}
 const pendingStudentLogs=[];
+const pendingFirestoreWrites=[];
 async function writeStudentLogEntry(entry){try{await addDoc(collection(db,"student_logs"),entry);return true;}catch(err){console.error("student_log save:",err);return false;}}
+async function persistStudentLogEntry(entry){if(!firebaseAvailable){pendingStudentLogs.push(entry);return true;}return await writeStudentLogEntry(entry);}
+async function queueFirestoreWrite(collectionName,data){if(!firebaseAvailable){pendingFirestoreWrites.push({collectionName,data});return true;}try{await addDoc(collection(db,collectionName),data);return true;}catch(err){console.error(collectionName+" save:",err);return false;}}
 async function flushPendingStudentLogs(){if(!firebaseAvailable||!pendingStudentLogs.length)return;const items=pendingStudentLogs.splice(0,pendingStudentLogs.length);for(const entry of items){await writeStudentLogEntry(entry);}}
+async function flushPendingFirestoreWrites(){if(!firebaseAvailable||!pendingFirestoreWrites.length)return;const items=pendingFirestoreWrites.splice(0,pendingFirestoreWrites.length);for(const item of items){try{await addDoc(collection(db,item.collectionName),item.data);}catch(err){console.error(item.collectionName+" save:",err);}}}
 async function logStudentAchievement(action, details="", extra={}){
   if(!activeStudent) return;
   const g=getActiveGradeData();
   const entry={
     name:String(activeStudent.name||"").trim(),
     grade:activeStudent.grade==="5"?"الصف الخامس":"الصف السادس",
+    gradeNumber:String(activeStudent.grade||"5"),
     lessonId:g.activeLessonId||g.id||"",
     lessonTitle:g.lessonTitle||"",
     action:String(action||"").trim(),
@@ -552,13 +608,133 @@ async function logStudentAchievement(action, details="", extra={}){
     timestamp:Date.now(),
     ...extra
   };
-  if(!firebaseAvailable){ pendingStudentLogs.push(entry); return; }
-  await writeStudentLogEntry(entry);
+  await persistStudentLogEntry(entry);
 }
-async function checkAndSaveAllSevenTasksAchievement(){if(!activeStudent||finalAchievementSaved)return;const all=Object.values(sevenTasksState).every(Boolean);if(!all)return;finalAchievementSaved=true;const g=getActiveGradeData();try{const entry={name:String(activeStudent.name).trim(),grade:activeStudent.grade==="5"?"الصف الخامس":"الصف السادس",lessonId:g.activeLessonId||g.id||"",lessonTitle:g.lessonTitle||"",action:"أتم المهام السبع جميعها",details:`الدرس: ${g.lessonTitle||"-"} — أنهى الاستماع للنص + توصيل الكلمات + لعبة الذاكرة + الكلمات المبعثرة + القاعدة للمدة المحددة + مشاهدة الفيديو للنهاية + الاختبار (7/7)`,completedTasksCount:7,allSevenCompleted:true,tasks:{...sevenTasksState},time:new Date().toLocaleString("ar-EG"),timestamp:Date.now()};if(!firebaseAvailable){pendingStudentLogs.push(entry);}else{await writeStudentLogEntry(entry);}showToast("🎉 مبروك! أتممت المهام السبع جميعها وتم حفظ إنجازك في قاعدة البيانات!");}catch(err){finalAchievementSaved=false;console.error("حفظ الإنجاز:",err);showToast("⚠️ تعذر حفظ الإنجاز في Firestore، تحقق من صلاحيات Rules");}}
+function tasksExceptVideoComplete(){return ["listening","dnd","memory","scramble","grammar","quiz"].every(k=>sevenTasksState[k]);}
+async function saveSixTasksAchievementIfNeeded(){
+  if(!activeStudent||sixTasksAchievementSaved)return;
+  if(!tasksExceptVideoComplete())return;
+  sixTasksAchievementSaved=true;
+  const g=getActiveGradeData();
+  const entry={
+    name:String(activeStudent.name||"").trim(),
+    grade:activeStudent.grade==="5"?"الصف الخامس":"الصف السادس",
+    gradeNumber:String(activeStudent.grade||"5"),
+    lessonId:g.activeLessonId||g.id||"",
+    lessonTitle:g.lessonTitle||"",
+    action:"أتم المهام الستة (بدون الفيديو)",
+    details:`الدرس: ${g.lessonTitle||"-"} — أنهى الاستماع للنص + توصيل الكلمات + لعبة الذاكرة + الكلمات المبعثرة + القاعدة للمدة المحددة + الاختبار (6/6)`,
+    completedTasksCount:6,
+    sixTasksCompleted:true,
+    tasks:{...sevenTasksState},
+    time:new Date().toLocaleString("ar-EG"),
+    timestamp:Date.now()
+  };
+  await persistStudentLogEntry(entry);
+  showToast(sevenTasksState.video?"🎉 أحسنت! أتممت المهام الستة وتم حفظ إنجازها في قاعدة البيانات.":"🎉 أحسنت! أتممت المهام الستة وتم حفظ إنجازها في قاعدة البيانات. بقي إنجاز مشاهدة الفيديو.");
+}
+async function saveVideoAchievementIfNeeded(){
+  if(!activeStudent||videoAchievementSaved)return;
+  if(!sevenTasksState.video)return;
+  const g=getActiveGradeData();
+  const vids=(g.youtubeVideos||[]).filter(v=>v&&v.url);
+  if(!vids.length){videoAchievementSaved=true;return;}
+  videoAchievementSaved=true;
+  const entry={
+    name:String(activeStudent.name||"").trim(),
+    grade:activeStudent.grade==="5"?"الصف الخامس":"الصف السادس",
+    gradeNumber:String(activeStudent.grade||"5"),
+    lessonId:g.activeLessonId||g.id||"",
+    lessonTitle:g.lessonTitle||"",
+    action:"أتم مشاهدة الفيديو كاملاً حتى النهاية",
+    details:`الدرس: ${g.lessonTitle||"-"} — شاهد جميع مقاطع الفيديو المطلوبة حتى النهاية`,
+    completedTasksCount:Object.values(sevenTasksState).filter(Boolean).length,
+    videoCompleted:true,
+    tasks:{...sevenTasksState},
+    time:new Date().toLocaleString("ar-EG"),
+    timestamp:Date.now()
+  };
+  await persistStudentLogEntry(entry);
+  showToast("🎬 تم حفظ إنجاز مشاهدة الفيديو كاملاً في قاعدة البيانات.");
+}
+async function checkAndSaveAllSevenTasksAchievement(){
+  if(!activeStudent||finalAchievementSaved)return;
+  const all=Object.values(sevenTasksState).every(Boolean);
+  if(!all)return;
+  finalAchievementSaved=true;
+  const g=getActiveGradeData();
+  const now=Date.now();
+  const timeText=new Date(now).toLocaleString("ar-EG");
+  const studentName=String(activeStudent.name||"").trim();
+  const gradeNumber=String(activeStudent.grade||"5");
+  const gradeLabel=gradeNumber==="5"?"الصف الخامس":"الصف السادس";
+  try{
+    const entry={
+      name:studentName,
+      grade:gradeLabel,
+      gradeNumber,
+      lessonId:g.activeLessonId||g.id||"",
+      lessonTitle:g.lessonTitle||"",
+      action:"أتم المهام السبع جميعها",
+      details:`الدرس: ${g.lessonTitle||"-"} — أنهى الاستماع للنص + توصيل الكلمات + لعبة الذاكرة + الكلمات المبعثرة + القاعدة للمدة المحددة + مشاهدة الفيديو للنهاية + الاختبار (7/7)`,
+      completedTasksCount:7,
+      allSevenCompleted:true,
+      tasks:{...sevenTasksState},
+      time:timeText,
+      timestamp:now
+    };
+    await persistStudentLogEntry(entry);
+    const achievementEntry={
+      name:studentName,
+      grade:gradeLabel,
+      gradeNumber,
+      lessonId:g.activeLessonId||g.id||"",
+      lessonTitle:g.lessonTitle||"",
+      timestamp:now,
+      time:timeText
+    };
+    const notificationEntry={
+      title:"🎉 إنجاز جديد",
+      body:`الطالب ${studentName} (${gradeLabel}) أتم المهام السبع كاملة!`,
+      type:"all7",
+      studentName,
+      grade:gradeLabel,
+      gradeNumber,
+      timestamp:now,
+      time:timeText
+    };
+    await Promise.all([
+      queueFirestoreWrite("all7_achievements",achievementEntry),
+      queueFirestoreWrite("notifications",notificationEntry)
+    ]);
+    mergeAchievementIntoCache(studentName,gradeNumber,timeText,now,g.lessonTitle||"");
+    renderAchievementsModal();
+    showToast("🎉 مبروك! أتممت المهام السبع جميعها وتم حفظ إنجازك وإرسال إشعار لجميع الطلاب!");
+  }catch(err){
+    finalAchievementSaved=false;
+    console.error("حفظ الإنجاز:",err);
+    showToast("⚠️ تعذر حفظ الإنجاز في Firestore، تحقق من صلاحيات Rules");
+  }
+}
 const TASK_LABELS={listening:"الاستماع للنص كاملاً",dnd:"توصيل الكلمات",memory:"لعبة الذاكرة",scramble:"الكلمات المبعثرة",grammar:"استعراض القاعدة للمدة المحددة",video:"متابعة الفيديو",quiz:"إتمام الاختبار"};
-function markSevenTaskDone(key,msg=""){if(!activeStudent)return;if(!sevenTasksState[key]){sevenTasksState[key]=true;updateSevenTasksUI();const g=getActiveGradeData();const label=TASK_LABELS[key]||key;logStudentAchievement(`أنجز مهمة: ${label}`,`الدرس: ${g.lessonTitle||"-"} — ${label}`,{achievementType:"task",taskKey:key,taskLabel:label,completedTasksCount:Object.values(sevenTasksState).filter(Boolean).length});if(msg)showToast(msg);}checkAndSaveAllSevenTasksAchievement();}
-function resetLessonSessionState(g){cancelListeningRun("restart",false);stopAllAudioEngines();Object.keys(sevenTasksState).forEach(k=>sevenTasksState[k]=false);finalAchievementSaved=false;exploredWordsSet=new Set();completedVideoIndices=new Set();selectedVideoIndex=0;studentQuizAnswers={};studentQuizSubmitted=false;quizAllQuestions=[];quizSelectionKey="";grammarRemainingSeconds=Math.max(1,parseInt(g?.grammarRequiredSeconds||15,10)||15);selectedDndWord=null;scrambleWords=[];scrambleIndex=0;const hasVideo=Array.isArray(g?.youtubeVideos)&&g.youtubeVideos.some(v=>v&&v.url);if(!hasVideo)sevenTasksState.video=true;updateSevenTasksUI();updateListeningPanel(0,"⏹️ لم يبدأ الاستماع بعد","idle");}
+function markSevenTaskDone(key,msg="",opts={}){
+  if(!activeStudent)return;
+  if(!sevenTasksState[key]){
+    sevenTasksState[key]=true;
+    updateSevenTasksUI();
+    if(!opts.silentLog){
+      const g=getActiveGradeData();
+      const label=TASK_LABELS[key]||key;
+      logStudentAchievement(`أنجز مهمة: ${label}`,`الدرس: ${g.lessonTitle||"-"} — ${label}`,{achievementType:"task",taskKey:key,taskLabel:label,completedTasksCount:Object.values(sevenTasksState).filter(Boolean).length});
+    }
+    if(msg)showToast(msg);
+  }
+  saveSixTasksAchievementIfNeeded();
+  if(key==="video")saveVideoAchievementIfNeeded();
+  checkAndSaveAllSevenTasksAchievement();
+}
+
+function resetLessonSessionState(g){cancelListeningRun("restart",false);stopAllAudioEngines();Object.keys(sevenTasksState).forEach(k=>sevenTasksState[k]=false);finalAchievementSaved=false;sixTasksAchievementSaved=false;videoAchievementSaved=false;exploredWordsSet=new Set();completedVideoIndices=new Set();selectedVideoIndex=0;studentQuizAnswers={};studentQuizSubmitted=false;quizAllQuestions=[];quizSelectionKey="";grammarRemainingSeconds=Math.max(1,parseInt(g?.grammarRequiredSeconds||15,10)||15);selectedDndWord=null;scrambleWords=[];scrambleIndex=0;const hasVideo=Array.isArray(g?.youtubeVideos)&&g.youtubeVideos.some(v=>v&&v.url);if(!hasVideo){sevenTasksState.video=true;videoAchievementSaved=true;}updateSevenTasksUI();updateListeningPanel(0,"⏹️ لم يبدأ الاستماع بعد","idle");}
 
 function hideWordPopover(){const p=document.getElementById("wordPopover");if(p)p.classList.add("hidden");document.querySelectorAll(".clickable-word.active-word").forEach(el=>el.classList.remove("active-word"));}
 document.addEventListener("click",e=>{if(!e.target.closest(".clickable-word")&&!e.target.closest("#wordPopover"))hideWordPopover();});
@@ -708,7 +884,7 @@ function destroyYoutubePlayer(){if(videoWatchMonitorInterval){clearInterval(vide
 function createYoutubePlayer(id){const mount=document.getElementById("ytPlayerMount");if(!mount||!window.YT||!window.YT.Player)return;destroyYoutubePlayer();ytPlayerInstance=new window.YT.Player(mount,{videoId:id,playerVars:{rel:0,modestbranding:1,playsinline:1,controls:0,disablekb:1,fs:0},events:{onStateChange:e=>{if(e.data===window.YT.PlayerState.PLAYING){videoWasPlaying=true;watchVideoProgress();}else if(e.data===window.YT.PlayerState.PAUSED||e.data===window.YT.PlayerState.ENDED)videoWasPlaying=false;if(e.data===window.YT.PlayerState.ENDED)markVideoCompleted();}}});}
 window.onYouTubeIframeAPIReady=function(){ytApiReady=true;if(pendingYoutubeVideoId){const id=pendingYoutubeVideoId;pendingYoutubeVideoId=null;createYoutubePlayer(id);}};
 function watchVideoProgress(){if(videoWatchMonitorInterval)clearInterval(videoWatchMonitorInterval);videoWatchMonitorInterval=setInterval(()=>{if(!ytPlayerInstance||typeof ytPlayerInstance.getCurrentTime!=="function")return;try{const t=ytPlayerInstance.getCurrentTime()||0,d=ytPlayerInstance.getDuration()||0,st=document.getElementById("videoWatchStatusText");if(st)st.textContent=`حالة المشاهدة: ${Math.floor(t)} / ${Math.floor(d)} ثانية`;if(d&&t/d>=.92)markVideoCompleted();}catch(e){}},1000);}
-function markVideoCompleted(){const vids=(getActiveGradeData().youtubeVideos||[]).map(v=>parseYoutubeVideoId(v.url)).filter(Boolean);completedVideoIndices.add(selectedVideoIndex);const all=vids.every((_,i)=>completedVideoIndices.has(i));if(all||vids.length<=1)markSevenTaskDone("video","✅ تم إتمام مهمة متابعة الفيديو حتى النهاية");const st=document.getElementById("videoWatchStatusText");if(st)st.textContent="✅ تمت متابعة المقطع حتى النهاية";if(videoWatchMonitorInterval){clearInterval(videoWatchMonitorInterval);videoWatchMonitorInterval=null;}}
+function markVideoCompleted(){const vids=(getActiveGradeData().youtubeVideos||[]).map(v=>parseYoutubeVideoId(v.url)).filter(Boolean);completedVideoIndices.add(selectedVideoIndex);const all=vids.every((_,i)=>completedVideoIndices.has(i));if(all||vids.length<=1)markSevenTaskDone("video","✅ تم إتمام مهمة متابعة الفيديو حتى النهاية",{silentLog:true});const st=document.getElementById("videoWatchStatusText");if(st)st.textContent="✅ تمت متابعة المقطع حتى النهاية";if(videoWatchMonitorInterval){clearInterval(videoWatchMonitorInterval);videoWatchMonitorInterval=null;}}
 function renderYoutubePlayer(){const sel=document.getElementById("youtubeVideosSelector"),wrap=document.getElementById("youtubePlayerWrapper");if(!wrap)return;if(window.YT&&window.YT.Player)ytApiReady=true;const vids=(getActiveGradeData().youtubeVideos||[]).filter(v=>v&&v.url);if(!vids.length){wrap.innerHTML=`<div class="empty-video-state">لا توجد فيديوهات مطلوبة لهذا الدرس — تم احتساب مهمة الفيديو تلقائياً.</div>`;if(sel)sel.classList.add("hidden");return;}if(selectedVideoIndex>=vids.length)selectedVideoIndex=0;if(sel){sel.classList.remove("hidden");sel.innerHTML="";vids.forEach((v,i)=>{const b=document.createElement("button");b.type="button";b.className="video-pill-btn"+(i===selectedVideoIndex?" active":"");b.textContent=v.title||`فيديو ${i+1}`;b.onclick=()=>{selectedVideoIndex=i;renderYoutubePlayer();};sel.appendChild(b);});}const id=parseYoutubeVideoId(vids[selectedVideoIndex].url);if(!id){wrap.innerHTML=`<div class="empty-video-state">رابط الفيديو غير صالح.</div>`;return;}wrap.innerHTML=`<div class="video-stage"><div id="ytPlayerMount"></div><div class="video-lock-shield"></div></div>`;if(ytApiReady)createYoutubePlayer(id);else{pendingYoutubeVideoId=id;if(!window.YT)showToast("⏳ جارٍ تحميل مشغل يوتيوب...");}}
 window.toggleVideoPlayPause=function(){if(!ytPlayerInstance||typeof ytPlayerInstance.playVideo!=="function"){showToast("⚠️ المشغل غير جاهز بعد");return;}try{const s=ytPlayerInstance.getPlayerState();if(s===window.YT.PlayerState.PLAYING)ytPlayerInstance.pauseVideo();else ytPlayerInstance.playVideo();}catch(e){showToast("⚠️ تعذر التحكم بالمشغل");}};
 
@@ -739,17 +915,102 @@ function renderStudentQuiz(){
 function submitStudentQuiz(){if(!parsedQuizQuestions.length)return;const unanswered=parsedQuizQuestions.findIndex((_,i)=>!studentQuizAnswers[i]);if(unanswered>=0){showToast(`⚠️ أجب عن السؤال رقم ${unanswered+1} أولاً`);return;}studentQuizSubmitted=true;renderStudentQuiz();let score=0;parsedQuizQuestions.forEach((q,i)=>{if(studentQuizAnswers[i]===q.correct)score++;});const g=getActiveGradeData();logStudentAchievement("نتيجة الاختبار",`الدرس: ${g.lessonTitle||"-"} — النتيجة: ${score} / ${parsedQuizQuestions.length}`,{achievementType:"quiz_score",score,total:parsedQuizQuestions.length});markSevenTaskDone("quiz","✅ تم إتمام الاختبار بنجاح");}
 window.resetStudentQuiz=function(){studentQuizAnswers={};studentQuizSubmitted=false;renderStudentQuiz();showToast("🔄 تمت إعادة المحاولة");};
 window.testQuizAudioNow=function(){speakUnifiedText("Listen and choose the correct answer.",.88,null,"",{preferBrowserFirst:true});};
+function syncBodyOverflow(){const anyOverlay=["aboutModalOverlay","achievementsModalOverlay","notificationsModalOverlay"].some(id=>{const el=document.getElementById(id);return el&&!el.classList.contains("hidden");});document.body.style.overflow=(anyOverlay||currentStudentTab!==null)?"hidden":"";}
+function normalizedStudentName(name){return String(name||"").trim().replace(/\s+/g," ").toLowerCase();}
+function achievementsListsFromDocs(items){
+ const seen=new Set(),grade5=[],grade6=[];
+ const sorted=(Array.isArray(items)?items:[]).slice().sort((a,b)=>(Number(a.timestamp)||0)-(Number(b.timestamp)||0));
+ sorted.forEach(it=>{
+  const name=String((it&&it.name)||"").trim();if(!name)return;
+  const gradeRaw=String((it&&it.gradeNumber)||"");
+  const g=gradeRaw==="6"||String((it&&it.grade)||"").includes("السادس")?"6":"5";
+  const key=g+"|"+normalizedStudentName(name);
+  if(seen.has(key))return;seen.add(key);
+  const entry={name,time:String((it&&it.time)||""),timestamp:Number(it&&it.timestamp)||0,lessonTitle:String((it&&it.lessonTitle)||"")};
+  (g==="6"?grade6:grade5).push(entry);
+ });
+ return {grade5,grade6,updatedAt:Date.now()};
+}
+function mergeAchievementIntoCache(name,gradeNumber,time,timestamp,lessonTitle){
+ const g=String(gradeNumber||"5")==="6"?"6":"5",key=normalizedStudentName(name);if(!key)return;
+ const listName=g==="6"?"grade6":"grade5";
+ const list=(Array.isArray(achievementsData[listName])?achievementsData[listName]:[]).slice();
+ if(list.some(x=>normalizedStudentName(x.name)===key))return;
+ list.push({name:String(name||"").trim(),time:String(time||""),timestamp:Number(timestamp)||Date.now(),lessonTitle:String(lessonTitle||"")});
+ list.sort((a,b)=>(Number(a.timestamp)||0)-(Number(b.timestamp)||0));
+ achievementsData={...(achievementsData||{}),grade5:g==="5"?list:(achievementsData.grade5||[]),grade6:g==="6"?list:(achievementsData.grade6||[]),updatedAt:Date.now()};
+ saveCached(ACHIEVEMENTS_KEY,achievementsData);
+}
+function renderAchievementsModal(){
+ const g5=Array.isArray(achievementsData.grade5)?achievementsData.grade5:[];
+ const g6=Array.isArray(achievementsData.grade6)?achievementsData.grade6:[];
+ const summary=document.getElementById("achievementsSummaryText");
+ if(summary)summary.textContent=(g5.length+g6.length)?`إجمالي الأبطال: ${g5.length+g6.length} (الخامس: ${g5.length} — السادس: ${g6.length})`:"لا توجد إنجازات مسجلة بعد";
+ const fill=(id,list)=>{
+  const el=document.getElementById(id);if(!el)return;
+  if(!list.length){el.innerHTML='<li class="ach-empty" style="list-style:none;">لا يوجد أبطال مسجلون بعد</li>';return;}
+  el.innerHTML=list.map(item=>`<li>${escapeHtml(item.name)}${item.time?`<span class="ach-meta">${escapeHtml(item.time)}${item.lessonTitle?` — ${escapeHtml(item.lessonTitle)}`:""}</span>`:""}</li>`).join("");
+ };
+ fill("achievementsGrade5List",g5);fill("achievementsGrade6List",g6);
+}
+async function refreshAchievements(showMessage=false){
+ if(!firebaseAvailable){renderAchievementsModal();if(showMessage)showToast("⚠️ سيتم تحديث القائمة عند توفر الاتصال");return;}
+ try{
+  const snap=await getDocs(collection(db,"all7_achievements"));
+  const items=snap.docs.map(d=>({id:d.id,...(d.data()||{})}));
+  achievementsData=achievementsListsFromDocs(items);
+  saveCached(ACHIEVEMENTS_KEY,achievementsData);
+  renderAchievementsModal();
+  if(showMessage)showToast("✅ تم تحديث قائمة الإنجازات");
+ }catch(err){console.error("achievements load:",err);renderAchievementsModal();if(showMessage)showToast("⚠️ تعذر تحميل قائمة الإنجازات");}
+}
+window.openAchievementsModal=function(){renderAchievementsModal();const o=document.getElementById("achievementsModalOverlay");if(o){o.classList.remove("hidden");syncBodyOverflow();}refreshAchievements(false);};
+window.closeAchievementsModal=function(){const o=document.getElementById("achievementsModalOverlay");if(o)o.classList.add("hidden");syncBodyOverflow();};
+function notifTimeText(n){if(n&&n.time)return String(n.time);const ts=Number(n&&n.timestamp)||0;return ts?new Date(ts).toLocaleString("ar-EG"):"";}
+function unreadNotificationsCount(){return (notificationsData||[]).filter(n=>Number(n.timestamp||0)>lastSeenNotificationTimestamp).length;}
+function renderNotificationsBadge(){const badge=document.getElementById("notifBadge");if(!badge)return;const count=unreadNotificationsCount();if(count>0){badge.textContent=count>9?"9+":String(count);badge.classList.remove("hidden");}else{badge.textContent="0";badge.classList.add("hidden");}}
+function renderNotificationsModal(){
+ const body=document.getElementById("notificationsModalBody");if(!body)return;
+ const items=(notificationsData||[]).slice().sort((a,b)=>(Number(b.timestamp)||0)-(Number(a.timestamp)||0));
+ let html="";
+ if(!items.length)html='<div class="ach-empty" style="text-align:center;">لا توجد إشعارات حالياً</div>';
+ else html=items.map(n=>{const unread=Number(n.timestamp||0)>lastSeenNotificationTimestamp;return `<div class="notif-item${unread?" unread":""}"><div class="notif-item-title">${escapeHtml(n.title||"🔔 إشعار")}</div><div class="notif-item-body">${escapeHtml(n.body||"")}</div><div class="notif-item-time">${escapeHtml(notifTimeText(n))}</div></div>`;}).join("");
+ const canNotify="Notification" in window,perm=canNotify?Notification.permission:"denied";
+ const btn=canNotify&&perm!=="granted"?'<button type="button" class="btn btn-primary btn-sm" onclick="requestNotificationPermission()">🔔 تفعيل إشعارات النظام</button>':"";
+ body.innerHTML=html+`<div class="notif-actions">${btn}<button type="button" class="btn btn-outline btn-sm" onclick="markAllNotificationsSeen()">✅ تحديد الكل كمقروء</button></div>`;
+}
+window.markAllNotificationsSeen=function(){const maxTs=(notificationsData||[]).reduce((m,n)=>Math.max(m,Number(n.timestamp)||0),0);if(maxTs>lastSeenNotificationTimestamp){lastSeenNotificationTimestamp=maxTs;try{localStorage.setItem(NOTIF_SEEN_KEY,String(maxTs));}catch(e){}}renderNotificationsBadge();renderNotificationsModal();};
+window.openNotificationsModal=function(){renderNotificationsModal();const o=document.getElementById("notificationsModalOverlay");if(o){o.classList.remove("hidden");syncBodyOverflow();}setTimeout(()=>{window.markAllNotificationsSeen();},1200);};
+window.closeNotificationsModal=function(){const o=document.getElementById("notificationsModalOverlay");if(o)o.classList.add("hidden");syncBodyOverflow();};
+window.requestNotificationPermission=async function(){if(!("Notification" in window)){showToast("⚠️ المتصفح لا يدعم إشعارات النظام");return;}try{const p=await Notification.requestPermission();if(p==="granted"){showToast("✅ تم تفعيل إشعارات النظام");renderNotificationsModal();}else showToast("⚠️ لم يتم السماح بإشعارات النظام");}catch(e){showToast("⚠️ تعذر تفعيل إشعارات النظام");}};
+function showDeviceNotification(n){try{if(!("Notification" in window)||Notification.permission!=="granted")return;new Notification(String(n.title||"🔔 إنجاز جديد"),{body:String(n.body||""),icon:"assets/icons/icon-192.png",badge:"assets/icons/icon-192.png",tag:"all7-"+String(n.timestamp||Date.now()),renotify:false});}catch(e){}}
+function handleNotificationsUpdate(items){
+ const list=Array.isArray(items)?items.filter(n=>n&&(n.title||n.body)).map(n=>({...n,timestamp:Number(n.timestamp)||0})):[];
+ const newMax=list.reduce((m,n)=>Math.max(m,n.timestamp),0);
+ if(notificationsInitialized){
+  const fresh=list.filter(n=>n.timestamp>lastNotificationSnapshotMax).sort((a,b)=>a.timestamp-b.timestamp);
+  if(fresh.length){const latest=fresh[fresh.length-1];showToast(`🔔 ${latest.title||"إنجاز جديد"} — ${latest.body||""}`);showDeviceNotification(latest);}
+ }
+ notificationsInitialized=true;
+ lastNotificationSnapshotMax=Math.max(lastNotificationSnapshotMax,newMax);
+ notificationsData=list;
+ try{localStorage.setItem(NOTIF_CACHE_KEY,JSON.stringify(list.slice(0,30)));}catch(e){}
+ renderNotificationsBadge();
+ const modal=document.getElementById("notificationsModalOverlay");
+ if(modal&&!modal.classList.contains("hidden"))renderNotificationsModal();
+}
 function startFirebaseSync(){
  onSnapshot(doc(db,"settings","appLock"),s=>{if(s.exists()){appLockData={...DEFAULT_APP_LOCK,...s.data()};saveCached(LOCK_KEY,appLockData);renderAppLockScreen();}},e=>console.error("appLock:",e));
  onSnapshot(doc(db,"settings","tickerBanner"),s=>{if(s.exists()){tickerData=normalizeTickerConfig(s.data());saveCached(TICKER_KEY,tickerData);renderTickerBanner();}},e=>console.error("ticker:",e));
  onSnapshot(doc(db,"settings","welcomeAnnouncement"),s=>{if(s.exists()){welcomeData={...DEFAULT_WELCOME,...s.data()};saveCached(WELCOME_KEY,welcomeData);renderWelcomeBanner();}},e=>console.error("welcome:",e));
  onSnapshot(doc(db,"settings","aboutInfo"),s=>{if(s.exists()){aboutData={...DEFAULT_ABOUT,...s.data()};saveCached(ABOUT_KEY,aboutData);renderAboutModal();}},e=>console.error("about:",e));
+ onSnapshot(query(collection(db,"notifications"),orderBy("timestamp","desc"),limit(30)),snap=>{const items=snap.docs.map(d=>({id:d.id,...(d.data()||{})}));handleNotificationsUpdate(items);},e=>console.error("notifications:",e));
  onSnapshot(collection(db,"grades"),snap=>{if(!snap.empty){const next={...appData};snap.forEach(d=>{if(d.id==="5"||d.id==="6")next[d.id]=resolveActiveLessonForGrade(d.id,d.data());});appData=next;saveCachedData(appData);if(activeStudent){const selected=getActiveGradeData(),incoming=selected.activeLessonId||"";if(currentServedLessonId&&incoming&&currentServedLessonId!==incoming){resetLessonSessionState(selected);showToast(`📚 تم تحديث الدرس الحالي: ${selected.lessonTitle||""}`);}currentServedLessonId=incoming;renderStudentContent();if(currentStudentTab===5)renderYoutubePlayer();if(currentStudentTab===6)renderGrammarSection();if(currentStudentTab===7)renderStudentQuiz();}}else{console.warn("grades: snapshot is empty; keeping cached data to avoid overwriting Firestore");}},e=>console.error("grades:",e));
 }
 window.openStudentTabModal=function(n){if(isAppCurrentlyLocked(appLockData)){renderAppLockScreen();return;}if(currentStudentTab===1&&n!==1&&listeningRunActive){cancelListeningRun("left",true);stopAllAudioEngines();}currentStudentTab=n;const o=document.getElementById("tabModalOverlay"),title=document.getElementById("tabModalTitle");if(o)o.classList.remove("hidden");document.body.style.overflow="hidden";if(title)title.textContent=TAB_TITLES[n]||"";for(let i=1;i<=7;i++){const c=document.getElementById("tabContent"+i);if(c)c.classList.toggle("hidden",i!==n);}if(n===1)renderPassage();if(n===2)initDragAndDrop();if(n===3)initMemoryGame();if(n===4)initScrambleGame();if(n===5)renderYoutubePlayer();if(n===6){renderGrammarSection();startGrammarCountdown();}if(n===7)renderStudentQuiz();};
 window.closeStudentTabModal=function(){if(currentStudentTab===1&&listeningRunActive){cancelListeningRun("left",true);stopAllAudioEngines();}if(videoWatchMonitorInterval){clearInterval(videoWatchMonitorInterval);videoWatchMonitorInterval=null;}stopGrammarTimer();if(ytPlayerInstance&&typeof ytPlayerInstance.pauseVideo==="function"){try{ytPlayerInstance.pauseVideo();}catch(e){}}const o=document.getElementById("tabModalOverlay");if(o)o.classList.add("hidden");currentStudentTab=null;document.body.style.overflow="";};
 function renderStudentContent(){if(!activeStudent)return;const g=getActiveGradeData(),name=document.getElementById("displayStudentName"),grade=document.getElementById("displayStudentGrade"),lesson=document.getElementById("displayActiveLessonTitle"),note=document.getElementById("studentTeacherNote"),rateSel=document.getElementById("speechRate");if(name)name.textContent=activeStudent.name;if(grade)grade.textContent=activeStudent.grade==="5"?"الصف الخامس":"الصف السادس";if(lesson)lesson.textContent=g.lessonTitle||"الدرس الحالي";if(activeStudent&&g.activeLessonId)activeStudent.lessonId=g.activeLessonId;renderStudentLessonSelect();if(note)note.textContent=g.note||"لا توجد ملاحظات";const sp=getActiveSpeeds();if(rateSel){rateSel.innerHTML="";[["ultraSlow",sp.ultraSlow,"أبطأ من البطيئة"],["slow",sp.slow,"بطيئة"],["normal",sp.normal,"عادية"]].forEach(([k,v,l])=>{const op=document.createElement("option");op.value=k;op.textContent=`${l} (${v})`;rateSel.appendChild(op);});rateSel.value=sp.defaultPreset||"ultraSlow";}renderPassage();initDragAndDrop();initMemoryGame();initScrambleGame();renderGrammarSection();renderYoutubePlayer();renderStudentQuiz();updateSevenTasksUI();}
-(async function bootFirebase(){try{const timeout=new Promise((_,rej)=>setTimeout(()=>rej(new Error("firebase-load-timeout")),60000));const [appMod,fsMod]=await Promise.race([Promise.all([import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")]),timeout]);({initializeApp}=appMod);({getFirestore,collection,doc,setDoc,addDoc,onSnapshot}=fsMod);db=getFirestore(initializeApp(firebaseConfig));firebaseAvailable=true;startFirebaseSync();flushPendingStudentLogs();}catch(err){console.warn("تعذر تحميل Firebase:",err);}})();
+(async function bootFirebase(){try{const timeout=new Promise((_,rej)=>setTimeout(()=>rej(new Error("firebase-load-timeout")),60000));const [appMod,fsMod]=await Promise.race([Promise.all([import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")]),timeout]);({initializeApp}=appMod);({getFirestore,collection,doc,setDoc,addDoc,getDocs,query,orderBy,limit,onSnapshot}=fsMod);db=getFirestore(initializeApp(firebaseConfig));firebaseAvailable=true;startFirebaseSync();flushPendingStudentLogs();flushPendingFirestoreWrites();}catch(err){console.warn("تعذر تحميل Firebase:",err);}})();
 if(window.YT&&window.YT.Player)ytApiReady=true;
 })();
 </script>
