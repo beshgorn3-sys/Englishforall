@@ -918,6 +918,9 @@
           </div>
           <div class="grid-2">
             <div class="form-group"><label for="interactivePenWidthInput">سمك القلم (بالبكسل):</label><input type="number" id="interactivePenWidthInput" min="1" max="30" value="4" /></div>
+            <div class="form-group"><label for="interactiveMaxSendsInput">عدد مرات الإرسال المسموح بها لنفس الاسم (0 = بدون حد):</label><input type="number" id="interactiveMaxSendsInput" min="0" max="999" value="0" /></div>
+          </div>
+          <div class="grid-2">
             <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;">
               <div class="form-group" style="min-width:140px;"><label for="interactiveColor1Input">اللون الأول للطالب:</label><input type="color" id="interactiveColor1Input" value="#1e3a8a" /></div>
               <div class="form-group" style="min-width:140px;"><label for="interactiveColor2Input">اللون الثاني للطالب:</label><input type="color" id="interactiveColor2Input" value="#dc2626" /></div>
@@ -1670,6 +1673,7 @@
         const d = snap.data() || {};
         const vals = {
           interactivePenWidthInput: d.penWidth ?? 4,
+          interactiveMaxSendsInput: d.maxSendsPerStudent ?? 0,
           interactiveColor1Input: d.color1 || "#1e3a8a",
           interactiveColor2Input: d.color2 || "#dc2626",
           telegramBotTokenInput: d.telegramBotToken || "",
@@ -2471,8 +2475,10 @@
     window.saveInteractiveScreenSettings = async function () {
       const btn = document.getElementById("saveInteractiveScreenBtn");
       const penWidth = Math.max(1, Math.min(30, parseInt(document.getElementById("interactivePenWidthInput")?.value, 10) || 4));
+      const maxSendsPerStudent = Math.max(0, Math.min(999, parseInt(document.getElementById("interactiveMaxSendsInput")?.value, 10) || 0));
       const payload = {
         penWidth,
+        maxSendsPerStudent,
         color1: document.getElementById("interactiveColor1Input")?.value || "#1e3a8a",
         color2: document.getElementById("interactiveColor2Input")?.value || "#dc2626",
         telegramBotToken: (document.getElementById("telegramBotTokenInput")?.value || "").trim(),
