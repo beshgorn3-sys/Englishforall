@@ -910,6 +910,28 @@
         </div>
       </div>
 
+      <div class="card" id="secInteractiveScreen">
+        <div class="admin-section" style="margin-bottom:0;">
+          <div class="admin-section-header">
+            <div class="admin-section-title">🖊️ إعدادات الشاشة التفاعلية وإرسال تيليجرام</div>
+            <span class="section-tag">تظهر للطالب في تبويب "الشاشة التفاعلية"</span>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label for="interactivePenWidthInput">سمك القلم (بالبكسل):</label><input type="number" id="interactivePenWidthInput" min="1" max="30" value="4" /></div>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;">
+              <div class="form-group" style="min-width:140px;"><label for="interactiveColor1Input">اللون الأول للطالب:</label><input type="color" id="interactiveColor1Input" value="#1e3a8a" /></div>
+              <div class="form-group" style="min-width:140px;"><label for="interactiveColor2Input">اللون الثاني للطالب:</label><input type="color" id="interactiveColor2Input" value="#dc2626" /></div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label for="telegramBotTokenInput">توكن بوت تيليجرام (Bot Token):</label><input type="text" id="telegramBotTokenInput" placeholder="123456:ABC..." dir="ltr" style="direction:ltr;text-align:left;" value="8739672160:AAG0yQl2VWHT0SsiTscVlRbmAYgZCQCL8Z8" /></div>
+            <div class="form-group"><label for="telegramChatIdInput">معرف قناة/مجموعة تيليجرام (Chat ID):</label><input type="text" id="telegramChatIdInput" placeholder="-100..." dir="ltr" style="direction:ltr;text-align:left;" value="-1002220528041" /></div>
+          </div>
+          <small style="display:block;margin:-4px 0 12px;color:#64748b;font-size:.82rem;">عند ضغط الطالب على زر "إرسال" في الشاشة التفاعلية سيتم إرسال صورة (تحتوي اسم الطالب وما كتبه/رسمه) إلى قناة تيليجرام باستخدام هذه الإعدادات.</small>
+          <button class="btn btn-primary" id="saveInteractiveScreenBtn" type="button" onclick="saveInteractiveScreenSettings()">💾 حفظ إعدادات الشاشة التفاعلية</button>
+        </div>
+      </div>
+
       <div class="card" id="secLogs">
         <div class="admin-section" style="margin-bottom:0;">
           <div class="admin-section-header">
@@ -934,6 +956,25 @@
             <table>
               <thead><tr><th>اسم الطالب</th><th>الصف</th><th>الإنجاز / التفاصيل</th><th>الوقت</th><th>إجراء</th></tr></thead>
               <tbody id="studentLogsTableBody"><tr><td colspan="5" style="text-align:center; color:var(--muted);">جارٍ تحميل السجلات...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="secAchievementsAdmin">
+        <div class="admin-section" style="margin-bottom:0;">
+          <div class="admin-section-header">
+            <div class="admin-section-title">🏆 قائمة أسماء الأبطال (إنجاز المهام السبع)</div>
+            <span class="section-tag" id="achievementsCountBadge">0 اسم</span>
+          </div>
+          <small style="display:block;margin:-2px 0 12px;color:#64748b;font-size:.82rem;">يمكنك حذف اسم طالب من قائمة الإنجازات. الحذف يزيل كل سجلات إنجاز المهام السبع لهذا الطالب (حسب الصف) من القائمة.</small>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="loadAchievementsAdmin(true)">🔄 تحديث القائمة</button>
+          </div>
+          <div class="logs-table-wrap">
+            <table>
+              <thead><tr><th>الطالب</th><th>الصف</th><th>عدد مرات الإنجاز</th><th>آخر/أول وقت</th><th>إجراء</th></tr></thead>
+              <tbody id="achievementsAdminTableBody"><tr><td colspan="5" style="text-align:center; color:var(--muted);">جارٍ تحميل القائمة...</td></tr></tbody>
             </table>
           </div>
         </div>
@@ -1368,6 +1409,7 @@
       switchAdminGrade(document.getElementById("adminGradeSelect").value || "5");
       adminLoggedIn = true;
       startAdminListeners();
+      loadAchievementsAdmin(false);
     };
 
     window.logoutAdmin = function () {
@@ -1623,6 +1665,22 @@
         }
       }, (err) => console.error("appLock listener error:", err));
 
+      onSnapshot(doc(db, "settings", "interactiveScreen"), (snap) => {
+        if (!snap.exists()) return;
+        const d = snap.data() || {};
+        const vals = {
+          interactivePenWidthInput: d.penWidth ?? 4,
+          interactiveColor1Input: d.color1 || "#1e3a8a",
+          interactiveColor2Input: d.color2 || "#dc2626",
+          telegramBotTokenInput: d.telegramBotToken || "",
+          telegramChatIdInput: d.telegramChatId || ""
+        };
+        Object.entries(vals).forEach(([id, val]) => {
+          const el = document.getElementById(id);
+          if (el && document.activeElement !== el) el.value = val;
+        });
+      }, (err) => console.error("interactiveScreen listener error:", err));
+
       onSnapshot(doc(db, "settings", "aboutInfo"), (snap) => {
         if (!snap.exists()) return;
         const d = snap.data();
@@ -1734,6 +1792,94 @@
       a.click();
       URL.revokeObjectURL(url);
       showToast("✅ تم تصدير سجل الطلاب بنجاح");
+    };
+
+    function normalizeAchievementName(name){ return String(name||"").trim().replace(/\s+/g," ").toLowerCase(); }
+    function groupAchievementsDocs(docs){
+      const map=new Map();
+      docs.forEach(d=>{
+        const data=d.data ? d.data() : d;
+        const name=String((data&&data.name)||"").trim();
+        if(!name) return;
+        const gradeRaw=String((data&&data.gradeNumber)||"");
+        const grade = gradeRaw==="6" || String((data&&data.grade)||"").includes("السادس") ? "6" : "5";
+        const key = grade + "|" + normalizeAchievementName(name);
+        const ts = Number((data&&data.timestamp)||0) || 0;
+        const time = String((data&&data.time)||"");
+        const lessonTitle = String((data&&data.lessonTitle)||"");
+        if(!map.has(key)){
+          map.set(key,{key,grade,name,docs:[d.id],count:1,timestamp:ts,time,lessonTitle});
+        }else{
+          const g=map.get(key);
+          g.docs.push(d.id);
+          g.count += 1;
+          if(ts && (!g.timestamp || ts < g.timestamp)){ g.timestamp = ts; g.time = time; g.lessonTitle = lessonTitle || g.lessonTitle; }
+          // keep most recent display name casing
+          if(name) g.name = name;
+        }
+      });
+      return Array.from(map.values()).sort((a,b)=>{
+        if(a.grade!==b.grade) return a.grade==="5"?-1:1;
+        return (Number(a.timestamp)||0)-(Number(b.timestamp)||0);
+      });
+    }
+
+    window.loadAchievementsAdmin = async function(showMsg=false){
+      if(!firebaseAvailable){ const tbody=document.getElementById("achievementsAdminTableBody"); if(tbody) tbody.innerHTML='<tr><td colspan="5" style="text-align:center; color:var(--muted);">بانتظار الاتصال بقاعدة البيانات...</td></tr>'; return; }
+      const tbody=document.getElementById("achievementsAdminTableBody");
+      const badge=document.getElementById("achievementsCountBadge");
+      if(tbody) tbody.innerHTML='<tr><td colspan="5" style="text-align:center; color:var(--muted);">جارٍ تحميل القائمة...</td></tr>';
+      try{
+        const snap = await getDocs(collection(db,"all7_achievements"));
+        const docs = snap.docs.map(d=>({id:d.id, ...d.data()}));
+        adminAchievementsRows = groupAchievementsDocs(docs);
+        if(badge) badge.textContent = adminAchievementsRows.length + " اسم";
+        if(!adminAchievementsRows.length){
+          if(tbody) tbody.innerHTML='<tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد أسماء في قائمة الإنجازات بعد.</td></tr>';
+        }else if(tbody){
+          tbody.innerHTML = adminAchievementsRows.map(row=>{
+            const gradeLabel=row.grade==="6"?"الصف السادس":"الصف الخامس";
+            const when = escapeHtml(row.time || (row.timestamp? new Date(row.timestamp).toLocaleString('ar-EG') : '-'));
+            const lesson = row.lessonTitle ? `<div style="font-size:.75rem;color:#64748b;margin-top:2px;">${escapeHtml(row.lessonTitle)}</div>` : '';
+            return `<tr>
+              <td style="font-weight:800;">${escapeHtml(row.name)}</td>
+              <td>${gradeLabel}</td>
+              <td style="font-weight:800;color:#92400e;">${row.count}</td>
+              <td>${when}${lesson}</td>
+              <td><button type="button" class="btn btn-danger btn-sm" onclick="deleteAchievementName('${escapeHtml(row.key).replace(/'/g,"&#39;")}')">🗑️ حذف</button></td>
+            </tr>`;
+          }).join('');
+        }
+        if(showMsg) showToast("✅ تم تحديث قائمة الإنجازات");
+      }catch(err){
+        console.error("loadAchievementsAdmin error:", err);
+        if(tbody) tbody.innerHTML='<tr><td colspan="5" style="text-align:center; color:#dc2626;">تعذر تحميل قائمة الإنجازات</td></tr>';
+        if(showMsg) showToast(`❌ ${formatFirestoreError(err)}`);
+      }
+    };
+
+    window.deleteAchievementName = async function(groupKey){
+      const row = adminAchievementsRows.find(r=>r.key===groupKey);
+      if(!row){ showToast("⚠️ العنصر غير موجود"); return; }
+      const gradeLabel=row.grade==="6"?"الصف السادس":"الصف الخامس";
+      if(!confirm(`هل تريد حذف اسم الطالب "${row.name}" (${gradeLabel}) من قائمة الإنجازات؟\nسيتم حذف ${row.count} سجل/سجلات إنجاز لهذا الطالب.`)) return;
+      try{
+        showToast("⏳ جارٍ حذف الاسم من قائمة الإنجازات...");
+        // delete all matching docs for this name+grade (re-query to be safe)
+        const snap = await getDocs(collection(db,"all7_achievements"));
+        const norm = normalizeAchievementName(row.name);
+        const toDelete = snap.docs.filter(d=>{
+          const data=d.data()||{};
+          const g = String(data.gradeNumber||"")==="6" || String(data.grade||"").includes("السادس") ? "6" : "5";
+          return g===row.grade && normalizeAchievementName(data.name)===norm;
+        });
+        for(const d of toDelete){ await deleteDoc(doc(db,"all7_achievements", d.id)); }
+        showToast(`✅ تم حذف اسم الطالب من قائمة الإنجازات (${toDelete.length} سجل)`);
+        await loadAchievementsAdmin(false);
+      }catch(err){
+        console.error("deleteAchievementName error:", err);
+        showToast(`❌ ${formatFirestoreError(err)}`);
+      }
     };
 
     function syncWordRowVisualState(row) {
@@ -2035,6 +2181,9 @@
     let adminLockImageValue = "";
     let adminLockImageDirty = false;
 
+    let adminInteractiveDirty = false;
+    let adminAchievementsRows = [];
+
     function setLockImageStatus(text, color) {
       const el = document.getElementById("lockImageStatus");
       if (!el) return;
@@ -2319,6 +2468,21 @@
       }
     };
 
+    window.saveInteractiveScreenSettings = async function () {
+      const btn = document.getElementById("saveInteractiveScreenBtn");
+      const penWidth = Math.max(1, Math.min(30, parseInt(document.getElementById("interactivePenWidthInput")?.value, 10) || 4));
+      const payload = {
+        penWidth,
+        color1: document.getElementById("interactiveColor1Input")?.value || "#1e3a8a",
+        color2: document.getElementById("interactiveColor2Input")?.value || "#dc2626",
+        telegramBotToken: (document.getElementById("telegramBotTokenInput")?.value || "").trim(),
+        telegramChatId: (document.getElementById("telegramChatIdInput")?.value || "").trim(),
+        updatedAt: Date.now()
+      };
+      const ok = await persistDocSafely(doc(db, "settings", "interactiveScreen"), payload, "✅ تم حفظ إعدادات الشاشة التفاعلية", btn);
+      if (ok) adminInteractiveDirty = false;
+    };
+
     window.saveAboutSettings = async function () {
       const btn = document.getElementById("saveAboutBtn");
       const titleVal = (document.getElementById("aboutTitleInput")?.value || "").trim() || "حول المنصة التعليمية";
@@ -2367,7 +2531,7 @@
         ({ getFirestore, collection, doc, setDoc, deleteDoc, getDocs, writeBatch, query, orderBy, limit, onSnapshot } = fsMod);
         db = getFirestore(initializeApp(firebaseConfig));
         firebaseAvailable = true;
-        if (adminLoggedIn) startAdminListeners();
+        if (adminLoggedIn) { startAdminListeners(); loadAchievementsAdmin(false); }
       } catch (err) {
         console.warn("تعذر تحميل Firebase:", err);
         try { showToast("⚠️ تعذر الاتصال بقاعدة البيانات، لن تصل التعديلات لصفحة الطالب إلا بعد الاتصال"); } catch (e) {}

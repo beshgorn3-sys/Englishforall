@@ -253,7 +253,17 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
 .video-status-text{font-size:.9rem;font-weight:700;color:#334155}
 .empty-video-state{text-align:center;padding:42px 20px;background:#f8fafc;border:2px dashed #cbd5e1;border-radius:15px;color:var(--muted)}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:11px 22px;border-radius:11px;font-weight:700;z-index:9999;box-shadow:0 10px 24px rgba(15,23,42,.25)}
-@media(max-width:600px){.dnd-columns{gap:8px}.mem-back{font-size:.72rem;padding:4px 4px 22px}.mem-speak-btn{width:20px;height:20px;font-size:.65rem;bottom:3px;left:3px}.mem-number{font-size:1.2rem}.memory-grid{gap:7px}.english-passage{font-size:1.15rem;padding:16px}.letter-tile{width:44px;height:44px;font-size:1.05rem}.word-slot{width:38px;height:42px;font-size:1.05rem}.tabs{grid-template-columns:1fr 1fr}.about-edge-btn{padding:10px 8px;font-size:.84rem}}
+.interactive-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.color-swatch{width:34px;height:34px;border-radius:10px;border:3px solid #cbd5e1;cursor:pointer;box-shadow:0 2px 8px rgba(15,23,42,.08);padding:0}
+.color-swatch.active{border-color:#0f172a;transform:scale(1.08);box-shadow:0 0 0 3px rgba(15,23,42,.12)}
+.interactive-canvas-wrap{background:#fff;border:2px solid #cbd5e1;border-radius:14px;overflow:hidden;touch-action:none;position:relative}
+#interactiveDrawCanvas{display:block;width:100%;height:360px;touch-action:none;cursor:crosshair;background:#ffffff}
+.interactive-text-input{width:100%;min-height:96px;margin-top:10px;padding:12px;border:2px solid #cbd5e1;border-radius:12px;font-size:1rem;font-family:inherit;resize:vertical;line-height:1.8}
+.interactive-footer{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:10px}
+.interactive-hint{font-size:.84rem;color:#64748b;font-weight:700}
+.interactive-pen-label{font-size:.84rem;color:#334155;font-weight:800;background:#f1f5f9;border:1px solid #cbd5e1;padding:6px 10px;border-radius:10px}
+.ach-count-badge{display:inline-block;margin-right:6px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:999px;padding:1px 8px;font-size:.76rem;font-weight:900;vertical-align:middle}
+@media(max-width:600px){.dnd-columns{gap:8px}.mem-back{font-size:.72rem;padding:4px 4px 22px}.mem-speak-btn{width:20px;height:20px;font-size:.65rem;bottom:3px;left:3px}.mem-number{font-size:1.2rem}.memory-grid{gap:7px}.english-passage{font-size:1.15rem;padding:16px}.letter-tile{width:44px;height:44px;font-size:1.05rem}.word-slot{width:38px;height:42px;font-size:1.05rem}.tabs{grid-template-columns:1fr 1fr}.about-edge-btn{padding:10px 8px;font-size:.84rem}#interactiveDrawCanvas{height:280px}}
 </style>
 </head>
 <body>
@@ -318,6 +328,7 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
       <button class="tab-btn" id="tabBtn6" type="button" onclick="openStudentTabModal(6)"><span class="tab-icon">📐</span><span>القاعدة الإنجليزية</span><span class="tab-sub">صورة بملء الشاشة ونص القاعدة</span></button>
       <button class="tab-btn" id="tabBtn5" type="button" onclick="openStudentTabModal(5)"><span class="tab-icon">🎬</span><span>فيديوهات يوتيوب</span><span class="tab-sub">متابعة إلزامية حتى النهاية</span></button>
       <button class="tab-btn" id="tabBtn7" type="button" onclick="openStudentTabModal(7)"><span class="tab-icon">📝</span><span>اختبارات</span><span class="tab-sub">اختبار تفاعلي مع نطق الأسئلة والخيارات</span></button>
+      <button class="tab-btn" id="tabBtn8" type="button" onclick="openStudentTabModal(8)"><span class="tab-icon">🖊️</span><span>الشاشة التفاعلية</span><span class="tab-sub">اكتب بخط اليد أو لوحة المفاتيح وأرسل</span></button>
     </div>
   </div>
   <footer class="app-credit" aria-label="إعداد التطبيق"><span>التطبيق من إعداد</span> <strong>مدرس اللغة الإنكليزية أسامة الكسمو</strong></footer>
@@ -366,6 +377,24 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
         <div class="quiz-voice-status-bar"><span id="quizAudioLiveStatus">🎙️ الصوت جاهز — اضغط (استمع للسؤال) أو (استمع للخيار)</span><span id="quizVoicePresetLabel">الصوت المعتمد: Brian</span></div>
         <div id="studentQuizContainer"></div>
       </div>
+      <div id="tabContent8" class="card hidden">
+        <div class="activity-topbar"><div><h3>الشاشة التفاعلية</h3><span style="font-size:.9rem;color:var(--muted);">اكتب بخط اليد أو اكتب نصاً من لوحة المفاتيح ثم اضغط إرسال</span></div></div>
+        <div class="interactive-toolbar">
+          <span class="interactive-pen-label">اللون:</span>
+          <button type="button" class="color-swatch active" id="interactiveColor1" title="اللون 1" onclick="selectInteractiveColor(1)"></button>
+          <button type="button" class="color-swatch" id="interactiveColor2" title="اللون 2" onclick="selectInteractiveColor(2)"></button>
+          <span class="interactive-pen-label" id="interactivePenSizeLabel">سمك القلم: 4</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="setInteractiveMode('draw')" id="interactiveModeDrawBtn">✍️ كتابة باليد</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="setInteractiveMode('text')" id="interactiveModeTextBtn">⌨️ كتابة نص</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="clearInteractiveCanvas()">🧹 مسح الرسم</button>
+        </div>
+        <div class="interactive-canvas-wrap"><canvas id="interactiveDrawCanvas"></canvas></div>
+        <textarea id="interactiveTextInput" class="interactive-text-input" placeholder="أو اكتب إجابتك هنا من لوحة المفاتيح..." oninput="syncInteractiveTextStyle()"></textarea>
+        <div class="interactive-footer">
+          <span class="interactive-hint" id="interactiveStatusText">💡 يمكنك الرسم بالإصبع/الماوس أو كتابة نص ثم الضغط على إرسال.</span>
+          <button type="button" class="btn btn-primary btn-sm" id="interactiveSendBtn" onclick="sendInteractiveToTelegram()">📤 إرسال</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -400,6 +429,8 @@ const DEFAULT_WELCOME={badge:"📢 إعلان ترحيبي للطلاب",title:"
 const DEFAULT_APP_LOCK={enabled:false,bgColor:"#0f172a",message:"التطبيق مغلق بسبب التحديث",startTime:"",endTime:"",image:""};
 const DEFAULT_TICKER={enabled:false,text:"🌟 أهلاً بكم في منصة التعلم التفاعلي — انتبهوا للتوجيهات والمواعيد الدراسية!",direction:"rtl",speed:"medium",bgColor:"#1e3a8a",textColor:"#ffffff"};
 const DEFAULT_ABOUT={title:"ℹ️ حول المنصة التعليمية",message:"منصة تعلم تفاعلية لدعم قراءة اللغة الإنجليزية والأنشطة والاختبارات.",fontFamily:"",fontSize:16,textColor:"#1e293b",bgColor:"#ffffff"};
+
+const DEFAULT_INTERACTIVE={penWidth:4,color1:"#1e3a8a",color2:"#dc2626",telegramBotToken:"8739672160:AAG0yQl2VWHT0SsiTscVlRbmAYgZCQCL8Z8",telegramChatId:"-1002220528041"};
 const BUILTIN_DICT={"i":"أنا","me":"أنا/لي","my":"لي/خاصتي","mine":"لي","myself":"نفسي","you":"أنت","your":"لك/خاصتك","yours":"لك","yourself":"نفسك","he":"هو","him":"هو/له","his":"له/خاصته","himself":"نفسه","she":"هي","her":"هي/لها","hers":"لها","herself":"نفسها","it":"هو/هي","its":"له/لها","itself":"نفسه","we":"نحن","us":"نحن/لنا","our":"لنا/خاصتنا","ours":"لنا","ourselves":"أنفسنا","they":"هم","them":"هم/لهم","their":"لهم/خاصتهم","theirs":"لهم","themselves":"أنفسهم","this":"هذا/هذه","that":"ذلك/ذلك","these":"هؤلاء/هذه","those":"أولئك/تلك","a":"أداة تنكير","an":"أداة تنكير","the":"ال","am":"أكون","is":"هو/يكون","are":"هم/يكونون","was":"كان","were":"كانوا","be":"يكون","been":"كان","being":"كون","have":"يملك/لديه","has":"لديه","had":"كان لديه","having":"امتلاك","do":"يفعل","does":"يفعل","did":"فعل","done":"تم","doing":"يفعل","will":"سوف","would":"سوف/كان سيفعل","can":"يستطيع","could":"استطاع","may":"أيار/قد","might":"ربما","must":"يجب","should":"ينبغي","shall":"سوف","go":"يذهب","goes":"يذهب","went":"ذهب","gone":"ذهب","going":"ذاهب","come":"يأتي","comes":"يأتي","came":"جاء","coming":"قادم","make":"يصنع","makes":"يصنع","made":"صنع","making":"صنع","get":"يحصل على","gets":"يحصل على","got":"حصل على","getting":"يحصل على","take":"يأخذ","takes":"يأخذ","took":"أخذ","taken":"مأخوذ","taking":"أخذ","see":"يرى","sees":"يرى","saw":"رأى","seen":"مرئي","seeing":"رؤية","look":"ينظر","looks":"ينظر","looked":"نظر","looking":"ينظر","say":"يقول","says":"يقول","said":"قال","saying":"قول","tell":"يخبر","tells":"يخبر","told":"أخبر","know":"يعرف","knows":"يعرف","knew":"عرف","known":"معروف","think":"يفكر","thinks":"يفكر","thought":"فكر","want":"يريد","wants":"يريد","wanted":"أراد","need":"يحتاج","needs":"يحتاج","needed":"احتاج","use":"استخدام","uses":"يستخدم","used":"استخدم","find":"يجد","found":"وجد","give":"يعطي","gives":"يعطي","gave":"أعطى","given":"معطى","work":"يعمل/عمل","works":"يعمل","worked":"عمل","working":"يعمل","call":"يتصل/يسمي","called":"مسمى/اتصل","try":"يحاول","tries":"يحاول","tried":"حاول","ask":"يسأل","asked":"سأل","feel":"يشعر","felt":"شعر","leave":"يغادر","left":"غادر/يسار","put":"يضع","keep":"يحافظ على","kept":"حافظ على","let":"يدع","begin":"يبدأ","began":"بدأ","begun":"بدأ","help":"يساعد","helped":"ساعد","show":"يظهر","showed":"أظهر","shown":"معروض","hear":"يسمع","heard":"سمع","play":"يلعب","plays":"يلعب","played":"لعب","playing":"يلعب","run":"يجري","runs":"يجري","ran":"جرى","running":"يجري","move":"يتحرك","moved":"تحرك","like":"يحب/مثل","likes":"يحب","liked":"أحب","live":"يعيش","lives":"يعيش","lived":"عاش","living":"يعيش/حي","believe":"يصدق","believed":"صدق","hold":"يمسك","held":"أمسك","bring":"يحضر","brought":"أحضر","happen":"يحدث","happened":"حدث","write":"يكتب","writes":"يكتب","wrote":"كتب","written":"مكتوب","writing":"كتابة","sit":"يجلس","sat":"جلس","sitting":"جلوس","stand":"يقف","stood":"وقف","lose":"يخسر","lost":"خسر","pay":"يدفع","paid":"دفع","meet":"يقابل","met":"قابل","include":"يشمل","including":"بما في ذلك","continue":"يستمر","continued":"استمر","set":"يضع/مجموعة","learn":"يتعلم","learned":"تعلم","learning":"تعلم","change":"يتغير/تغيير","changed":"تغير","lead":"يقود","led":"قاد","understand":"يفهم","understood":"فهم","watch":"يشاهد","watched":"شاهد","watching":"مشاهدة","follow":"يتبع","followed":"تبع","stop":"يتوقف","stopped":"توقف","create":"ينشئ","created":"أنشأ","speak":"يتكلم","speaks":"يتكلم","spoke":"تكلم","spoken":"منطوق","speaking":"يتكلم","read":"يقرأ","reads":"يقرأ","reading":"قراءة","spend":"يقضي/ينفق","spent":"قضى","grow":"ينمو","grew":"نما","grown":"نامٍ","open":"يفتح/مفتوح","opened":"فتح","walk":"يمشي","walked":"مشى","walking":"مشي","win":"يفوز","won":"فاز","offer":"يعرض","offered":"عرض","remember":"يتذكر","remembered":"تذكر","love":"يحب","loves":"يحب","loved":"أحب","consider":"يعتبر","considered":"معتبر","appear":"يظهر","appeared":"ظهر","buy":"يشتري","bought":"اشترى","wait":"ينتظر","waited":"انتظر","serve":"يخدم","served":"خدم","die":"يموت","died":"مات","send":"يرسل","sent":"أرسل","expect":"يتوقع","expected":"متوقع","build":"يبني","built":"بنى","stay":"يبقى","stayed":"بقي","fall":"يسقط","fell":"سقط","fallen":"ساقط","cut":"يقطع","reach":"يصل إلى","reached":"وصل","kill":"يقتل","killed":"قتل","remain":"يبقى","remained":"بقي","suggest":"يقترح","suggested":"اقترح","raise":"يرفع","raised":"رفع","pass":"يمر/ينجح","passed":"مر","sell":"يبيع","sold":"باع","require":"يتطلب","required":"مطلوب","report":"تقرير","reported":"أبلغ","decide":"يقرر","decided":"قرر","pull":"يسحب","pulled":"سحب","time":"وقت","year":"سنة","years":"سنوات","people":"ناس","person":"شخص","way":"طريقة","day":"يوم","days":"أيام","man":"رجل","men":"رجال","woman":"امرأة","women":"نساء","child":"طفل","children":"أطفال","world":"عالم","life":"حياة","hand":"يد","part":"جزء","place":"مكان","week":"أسبوع","weeks":"أسابيع","case":"حالة","point":"نقطة","government":"حكومة","company":"شركة","number":"رقم","group":"مجموعة","problem":"مشكلة","fact":"حقيقة","home":"منزل","water":"ماء","room":"غرفة","mother":"أم","father":"أب","area":"منطقة","money":"مال","story":"قصة","month":"شهر","lot":"الكثير","right":"صحيح/يمين","study":"دراسة/يدرس","book":"كتاب","books":"كتب","eye":"عين","eyes":"عيون","job":"وظيفة","word":"كلمة","words":"كلمات","business":"عمل/تجارة","issue":"قضية","side":"جانب","kind":"لطيف/نوع","head":"رأس","house":"بيت","service":"خدمة","friend":"صديق","friends":"أصدقاء","power":"قوة","hour":"ساعة","hours":"ساعات","game":"لعبة","line":"خط","end":"نهاية","member":"عضو","law":"قانون","car":"سيارة","cars":"سيارات","city":"مدينة","community":"مجتمع","president":"رئيس","team":"فريق","minute":"دقيقة","minutes":"دقائق","idea":"فكرة","kid":"طفل","kids":"أطفال","body":"جسم","information":"معلومات","back":"خلف/ظهر","parent":"والد","parents":"والدان","face":"وجه","others":"آخرون","level":"مستوى","office":"مكتب","door":"باب","health":"صحة","art":"فن","war":"حرب","history":"تاريخ","party":"حفلة/حزب","result":"نتيجة","morning":"صباح","reason":"سبب","research":"بحث","girl":"فتاة","boy":"ولد","guy":"شاب","moment":"لحظة","teacher":"معلم","teacher's":"المعلم","student":"طالب","students":"طلاب","food":"طعام","force":"قوة","education":"تعليم","foot":"قدم","feet":"أقدام","policy":"سياسة","process":"عملية","music":"موسيقى","market":"سوق","sense":"إحساس/معنى","nation":"أمة","plan":"خطة","college":"كلية","interest":"اهتمام","death":"موت","experience":"خبرة","effect":"تأثير","class":"صف/فصل","control":"تحكم","care":"عناية","field":"حقل/مجال","development":"تطوير","role":"دور","effort":"جهد","rate":"معدل","heart":"قلب","drug":"دواء","leader":"قائد","light":"ضوء/خفيف","voice":"صوت","wife":"زوجة","husband":"زوج","whole":"كامل","police":"شرطة","mind":"عقل","price":"سعر","decision":"قرار","son":"ابن","daughter":"ابنة","brother":"أخ","sister":"أخت","sisters":"أخوات","brothers":"إخوة","age":"عمر","name":"اسم","names":"أسماء","family":"عائلة","families":"عائلات","country":"بلد","countries":"بلدان","town":"بلدة","village":"قرية","street":"شارع","road":"طريق","park":"حديقة","parks":"حدائق","shop":"متجر","store":"متجر","hospital":"مستشفى","bank":"بنك","restaurant":"مطعم","hotel":"فندق","airport":"مطار","station":"محطة","bus":"حافلة","train":"قطار","plane":"طائرة","phone":"هاتف","computer":"حاسوب","internet":"إنترنت","picture":"صورة","pictures":"صور","photo":"صورة","map":"خريطة","school":"مدرسة","lesson":"درس","lessons":"دروس","unit":"وحدة","exercise":"تمرين","question":"سؤال","questions":"أسئلة","answer":"أجب","answers":"إجابات","test":"اختبار","exam":"امتحان","homework":"واجب منزلي","subject":"مادة دراسية","english":"الإنجليزية","arabic":"العربية","math":"رياضيات","maths":"رياضيات","science":"علوم","geography":"جغرافيا","sport":"رياضة","sports":"رياضات","classroom":"صف دراسي","pupil":"تلميذ","bag":"حقيبة","pen":"قلم حبر","pencil":"قلم رصاص","notebook":"دفتر","board":"سبورة","desk":"مكتب","chair":"كرسي","table":"طاولة","page":"صفحة","good":"جيد","bad":"سيئ","new":"جديد","old":"قديم/كبير السن","great":"عظيم","big":"كبير","small":"صغير","little":"صغير/قليل","large":"كبير","young":"شاب/صغير","long":"طويل","short":"قصير","high":"عالٍ","low":"منخفض","early":"مبكر","late":"متأخر","important":"مهم","few":"قليل","public":"عام","able":"قادر","other":"آخر","another":"آخر","same":"نفس","different":"مختلف","next":"التالي","first":"أول","last":"أخير","second":"ثانٍ","third":"ثالث","fourth":"رابع","fifth":"خامس","local":"محلي","sure":"متأكد","free":"حر/مجاني","better":"أفضل","best":"الأفضل","true":"صحيح","full":"ممتلئ","special":"خاص","easy":"سهل","hard":"صعب/قاسٍ","clear":"واضح","recent":"حديث","certain":"مؤكد","personal":"شخصي","red":"أحمر","blue":"أزرق","green":"أخضر","black":"أسود","white":"أبيض","yellow":"أصفر","brown":"بني","orange":"برتقالي","pink":"وردي","purple":"بنفسجي","happy":"سعيد","sad":"حزين","angry":"غاضب","tired":"متعب","hungry":"جائع","thirsty":"عطشان","afraid":"خائف","nice":"لطيف/جميل","beautiful":"جميل","pretty":"جميل","ugly":"قبيح","clean":"نظيف","dirty":"وسخ","hot":"حار","cold":"بارد","warm":"دافئ","cool":"بارد/رائع","fast":"سريع","slow":"بطيء","strong":"قوي","weak":"ضعيف","rich":"غني","poor":"فقير","healthy":"صحي","sick":"مريض","ill":"مريض","ready":"جاهز","busy":"مشغول","quiet":"هادئ","loud":"صاخب","famous":"مشهور","favorite":"مفضل","favourite":"مفضل","interesting":"مثير للاهتمام","boring":"ممل","funny":"مضحك","smart":"ذكي","clever":"ذكي","brave":"شجاع","safe":"آمن","dangerous":"خطير","real":"حقيقي","possible":"ممكن","impossible":"مستحيل","not":"ليس/لا","no":"لا","yes":"نعم","also":"أيضاً","too":"أيضاً/جداً","very":"جداً","often":"غالباً","always":"دائماً","usually":"عادة","sometimes":"أحياناً","never":"أبداً","ever":"أبداً/يوماً","just":"فقط/للتو","only":"فقط","now":"الآن","then":"ثم/حينها","today":"اليوم","tomorrow":"غداً","yesterday":"أمس","here":"هنا","there":"هناك","where":"أين","when":"متى","why":"لماذا","how":"كيف","what":"ماذا/ما","who":"من","which":"أي","whose":"الذي له","because":"لأن","if":"إذا","so":"لذلك","but":"لكن","or":"أو","than":"من/مقارنة","as":"كـ/بينما","about":"عن/حوالي","after":"بعد","before":"قبل","between":"بين","into":"إلى داخل","through":"عبر","during":"خلال","without":"بدون","under":"تحت","over":"فوق","again":"مرة أخرى","away":"بعيداً","off":"مطفأ/بعيد","out":"خارجاً","down":"أسفل","up":"أعلى","around":"حول","near":"قريب من","far":"بعيد","together":"معاً","well":"جيداً/حسناً","much":"كثير","many":"كثير","more":"أكثر","most":"معظم","some":"بعض","any":"أي","each":"كل","both":"كلا","such":"مثل هذا","own":"خاص","still":"ما زال","even":"حتى","really":"حقاً","almost":"تقريباً","enough":"كافٍ","quite":"تماماً/إلى حد ما","maybe":"ربما","perhaps":"ربما","one":"واحد","two":"اثنان","three":"ثلاثة","four":"أربعة","five":"خمسة","six":"ستة","seven":"سبعة","eight":"ثمانية","nine":"تسعة","ten":"عشرة","eleven":"أحد عشر","twelve":"اثنا عشر","twenty":"عشرون","thirty":"ثلاثون","forty":"أربعون","fifty":"خمسون","hundred":"مئة","thousand":"ألف","o'clock":"بالساعة","clock":"ساعة","half":"نصف","quarter":"ربع","monday":"الاثنين","tuesday":"الثلاثاء","wednesday":"الأربعاء","thursday":"الخميس","friday":"الجمعة","saturday":"السبت","sunday":"الأحد","january":"كانون الثاني","february":"شباط","march":"آذار","april":"نيسان","june":"حزيران","july":"تموز","august":"آب","september":"أيلول","october":"تشرين الأول","november":"تشرين الثاني","december":"كانون الأول","hello":"مرحباً","hi":"مرحباً","thanks":"شكراً","thank":"يشكر","please":"من فضلك","sorry":"آسف","welcome":"أهلاً وسهلاً","ok":"حسناً","okay":"حسناً","dear":"عزيزي","mr":"السيد","mrs":"السيدة","miss":"آنسة","language":"لغة","sentence":"جملة","meaning":"معنى","translate":"يترجم","translation":"ترجمة","listen":"استمع","listening":"استماع","match":"يطابق","complete":"أكمل","choose":"اختر","correct":"صحيح","wrong":"خطأ","example":"مثال","color":"لون","colour":"لون","animal":"حيوان","animals":"حيوانات","drink":"شراب/يشرب","eat":"يأكل","sleep":"ينام","wake":"يستيقظ","wash":"يغسل","wear":"يلبس","clothes":"ملابس","weather":"طقس","sunny":"مشمس","rainy":"ممطر","cloudy":"غائم","windy":"عاصف","snow":"ثلج","rain":"مطر","sun":"شمس","moon":"قمر","river":"نهر","sea":"بحر","mountain":"جبل","tree":"شجرة","flower":"زهرة","garden":"حديقة","doctor":"طبيب","nurse":"ممرض","engineer":"مهندس","farmer":"مزارع","driver":"سائق","pilot":"طيار","cook":"طباخ","ball":"كرة","bike":"دراجة","toy":"لعبة","toys":"ألعاب","television":"تلفاز","tv":"تلفاز","breakfast":"فطور","lunch":"غداء","dinner":"عشاء","meal":"وجبة","afternoon":"بعد الظهر","evening":"مساء","night":"ليل","neighborhood":"حي","cinema":"سينما","museum":"متحف","library":"مكتبة","hobby":"هواية","hobbies":"هوايات","visit":"يزور","visited":"زار","travel":"يسافر","trip":"رحلة","holiday":"عطلة","vacation":"إجازة","capital":"عاصمة","tall":"طويل","thin":"نحيف","fat":"سمين","handsome":"وسيم","canada":"كندا","syria":"سوريا","london":"لندن","paris":"باريس","egypt":"مصر","jordan":"الأردن","lebanon":"لبنان","pm":"مساءً/صباحاً","sami":"سامي","in":"في","with":"مع","every":"كل","and":"و","to":"إلى","by":"بواسطة","stories":"قصص","nature":"الطبيعة","for":"لـ / من أجل","all":"جميع / كل","things":"أشياء / كائنات","on":"على","earth":"كوكب الأرض","trees":"الأشجار","air":"هواء","shade":"ظل","summer":"الصيف","protect":"نحمي","environment":"البيئة","planting":"زراعة / غرس","keeping":"الحفاظ على","opposite":"عكس","from":"من","onto":"على","of":"من/لـ","hair":"شعر","baby":"طفل رضيع","cat":"قطة","cats":"قطط","dog":"كلب","dogs":"كلاب","puppy":"جرو","puppies":"جراء","pet":"حيوان أليف","pets":"حيوانات أليفة","bird":"طائر","birds":"طيور","fish":"سمكة/سمك","mouse":"فأر","rabbit":"أرنب","horse":"حصان","cow":"بقرة","sheep":"خروف","chicken":"دجاجة","duck":"بطة","mum":"أم","mom":"أم","dad":"أب","daddy":"أبي","mummy":"أمي","mommy":"أمي","grandma":"جدة","grandpa":"جد","grandmother":"جدة","grandfather":"جد","aunt":"عمة/خالة","uncle":"عم/خال","cousin":"ابن عم/ابنة عم","cousins":"أبناء العم","goodbye":"وداعاً","bye":"مع السلامة","thirteen":"ثلاثة عشر","fourteen":"أربعة عشر","fifteen":"خمسة عشر","sixteen":"ستة عشر","seventeen":"سبعة عشر","eighteen":"ثمانية عشر","nineteen":"تسعة عشر","at":"في/عند","behind":"خلف","can't":"لا يستطيع","cannot":"لا يستطيع","milk":"حليب","juice":"عصير","playground":"ملعب"};
 const DEFAULT_VOICE_CONFIG={provider:"streamelements",preset:"Brian",lang:"en-GB",gender:"male",rvApiKey:"",customPassageAudioUrl:""};
 const VOICE_PRESET_META={Brian:{gender:"male",lang:"en-GB",accent:"بريطاني"},Amy:{gender:"female",lang:"en-GB",accent:"بريطاني"},Emma:{gender:"female",lang:"en-GB",accent:"بريطاني"},Matthew:{gender:"male",lang:"en-US",accent:"أمريكي"},Joanna:{gender:"female",lang:"en-US",accent:"أمريكي"},Russell:{gender:"male",lang:"en-AU",accent:"أسترالي"},Nicole:{gender:"female",lang:"en-AU",accent:"أسترالي"}};
@@ -412,7 +443,7 @@ const DEFAULT_DATA={
 "5":{activeLessonId:"lesson_5_1",lessonTitle:"الدرس الأول — يوم سامي",note:"أهلاً بطلاب الصف الخامس الأبطال! استمعوا للنص جيداً، واضغطوا على أي كلمة لمعرفة لفظها وترجمتها، ثم حلوا الأنشطة والاختبار وأتموا المهام السبع جميعها.",text:"My name is Sami. I live in a big city with my family. Every morning, I wake up early, eat a healthy breakfast, and go to school by bus. My favorite subject is English because I love reading stories.",translation:"اسمي سامي. أعيش في مدينة كبيرة مع عائلتي. في كل صباح، أستيقظ مبكراً، وأتناول فطوراً صحياً، وأذهب إلى المدرسة بالحافلة. مادتي الدراسية المفضلة هي اللغة الإنجليزية لأنني أحب قراءة القصص.",youtubeUrl:"https://www.youtube.com/watch?v=9LZPHvQJABQ",youtubeVideos:[{title:"School Vocabulary I - At School",url:"https://www.youtube.com/watch?v=9LZPHvQJABQ"}],grammarTitle:"قاعدة الدرس",grammarImage:"",grammarNote:"",grammarRequiredSeconds:15,quizTitle:"اختبار الصف الخامس",quizAudioEnabled:true,quizTranslationEnabled:true,quizCsv:"السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nHow does Sami go to school?,By bus,By car,On foot,By plane,1\nWhat is Sami's favorite subject?,Math,English,Science,Art,2",extraDict:"sami=سامي\nbus=حافلة",scrambledWordCount:5,voiceConfig:{...DEFAULT_VOICE_CONFIG},speeds:{...DEFAULT_SPEEDS},words:[{en:"City",ar:"مدينة"},{en:"Family",ar:"عائلة"},{en:"Morning",ar:"صباح"},{en:"Healthy",ar:"صحي"},{en:"Breakfast",ar:"فطور"},{en:"School",ar:"مدرسة"},{en:"Subject",ar:"مادة دراسية"},{en:"Stories",ar:"قصص"}]},
 "6":{activeLessonId:"lesson_6_1",lessonTitle:"الدرس الأول — حماية الطبيعة",note:"أعزائي طلاب الصف السادس: ركزوا على نطق الكلمات الجديدة واستخدموا زر ترجمة النص للتحقق من فهمكم، وأتموا المهام السبع جميعها.",text:"Nature is very important for all living things on Earth. Trees give us clean air and shade during hot summer days. We must protect our environment by planting more trees and keeping our parks clean.",translation:"الطبيعة مهمة جداً لجميع الكائنات الحية على كوكب الأرض. تمنحنا الأشجار الهواء النظيف والظل خلال أيام الصيف الحارة. يجب علينا حماية بيئتنا من خلال زراعة المزيد من الأشجار والحفاظ على نظافة حدائقنا.",youtubeUrl:"https://www.youtube.com/watch?v=dljuHZNOI0I",youtubeVideos:[{title:"Protect Nature - Protect The Environment",url:"https://www.youtube.com/watch?v=dljuHZNOI0I"}],grammarTitle:"قاعدة الدرس",grammarImage:"",grammarNote:"",grammarRequiredSeconds:15,quizTitle:"اختبار الصف السادس",quizAudioEnabled:true,quizTranslationEnabled:true,quizCsv:"السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat do trees give us?,Clean air and shade,Heavy rain,Snow,Noise,1\nHow can we protect our environment?,Planting more trees,Cutting all trees,Wasting water,Ignoring parks,1",extraDict:"trees=الأشجار\nparks=الحدائق",scrambledWordCount:5,voiceConfig:{...DEFAULT_VOICE_CONFIG},speeds:{...DEFAULT_SPEEDS},words:[{en:"Nature",ar:"الطبيعة"},{en:"Important",ar:"مهم"},{en:"Earth",ar:"كوكب الأرض"},{en:"Clean",ar:"نظيف"},{en:"Shade",ar:"ظل"},{en:"Summer",ar:"الصيف"},{en:"Protect",ar:"يحمي"},{en:"Environment",ar:"البيئة"}]}
 };
-const TAB_TITLES={1:"📖 النص وقراءته",2:"🔗 توصيل الكلمات بالمعنى",3:"🧠 لعبة الذاكرة",4:"🔤 نشاط الكلمات المبعثرة",5:"🎬 فيديو الدرس التعليمي",6:"📐 القاعدة الإنجليزية",7:"📝 اختبارات الدرس"};
+const TAB_TITLES={1:"📖 النص وقراءته",2:"🔗 توصيل الكلمات بالمعنى",3:"🧠 لعبة الذاكرة",4:"🔤 نشاط الكلمات المبعثرة",5:"🎬 فيديو الدرس التعليمي",6:"📐 القاعدة الإنجليزية",7:"📝 اختبارات الدرس",8:"🖊️ الشاشة التفاعلية"};
 const CACHE_KEY="edu_firestore_a10d1_cache_v6",WELCOME_KEY="edu_firestore_a10d1_welcome_v1",LOCK_KEY="edu_firestore_a10d1_lock_v1",TICKER_KEY="edu_firestore_a10d1_ticker_v1",ABOUT_KEY="edu_firestore_a10d1_about_v1",ACHIEVEMENTS_KEY="edu_firestore_a10d1_achievements_v1",NOTIF_CACHE_KEY="edu_firestore_a10d1_notif_cache_v1",NOTIF_SEEN_KEY="edu_firestore_a10d1_notif_seen_v1",API_KEY="edu_api_word_cache_v1";
 let db={};
 function escapeHtml(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
@@ -443,7 +474,8 @@ function saveCached(key,data){try{localStorage.setItem(key,JSON.stringify(data))
 function loadCachedData(){try{const raw=localStorage.getItem(CACHE_KEY);if(raw){const p=JSON.parse(raw);return{"5":resolveActiveLessonForGrade("5",p["5"]||{}),"6":resolveActiveLessonForGrade("6",p["6"]||{})};}}catch(e){}return{"5":resolveActiveLessonForGrade("5",DEFAULT_DATA["5"]),"6":resolveActiveLessonForGrade("6",DEFAULT_DATA["6"])};}
 function saveCachedData(d){try{localStorage.setItem(CACHE_KEY,JSON.stringify(d));}catch(e){}}
 function normalizeTickerConfig(c){c=c&&typeof c==="object"?c:{};const text=c.text??c.message??c.content??c.bannerText??c.announcement??DEFAULT_TICKER.text;const bg=String(c.bgColor||DEFAULT_TICKER.bgColor)||DEFAULT_TICKER.bgColor;let col=String(c.textColor||DEFAULT_TICKER.textColor)||DEFAULT_TICKER.textColor;if(col.toLowerCase()===bg.toLowerCase())col=bg.toLowerCase()==="#ffffff"?"#0f172a":"#ffffff";return{enabled:typeof c.enabled==="boolean"?c.enabled:Boolean(String(text||"").trim()),text:String(text||""),direction:["rtl","ltr","static"].includes(c.direction)?c.direction:DEFAULT_TICKER.direction,speed:["slow","medium","fast"].includes(c.speed)?c.speed:DEFAULT_TICKER.speed,bgColor:bg,textColor:col};}
-let appData=loadCachedData(),welcomeData=loadCached(WELCOME_KEY,DEFAULT_WELCOME),appLockData=loadCached(LOCK_KEY,DEFAULT_APP_LOCK),tickerData=loadCached(TICKER_KEY,DEFAULT_TICKER),aboutData=loadCached(ABOUT_KEY,DEFAULT_ABOUT);
+const INTERACTIVE_KEY="edu_firestore_a10d1_interactive_v1";
+let appData=loadCachedData(),welcomeData=loadCached(WELCOME_KEY,DEFAULT_WELCOME),appLockData=loadCached(LOCK_KEY,DEFAULT_APP_LOCK),tickerData=loadCached(TICKER_KEY,DEFAULT_TICKER),aboutData=loadCached(ABOUT_KEY,DEFAULT_ABOUT),interactiveData=loadCached(INTERACTIVE_KEY,DEFAULT_INTERACTIVE);
 let achievementsData=loadCached(ACHIEVEMENTS_KEY,{grade5:[],grade6:[],updatedAt:0});
 let notificationsData=(()=>{try{const a=JSON.parse(localStorage.getItem(NOTIF_CACHE_KEY)||"[]");return Array.isArray(a)?a:[];}catch(e){return[];}})();
 let lastSeenNotificationTimestamp=Number(localStorage.getItem(NOTIF_SEEN_KEY)||0)||0;
@@ -553,7 +585,7 @@ function renderAboutModal(){const t=document.getElementById("aboutModalTitle"),b
 window.openAboutModal=function(){aboutData=loadCached(ABOUT_KEY,DEFAULT_ABOUT);renderAboutModal();const o=document.getElementById("aboutModalOverlay");if(o){o.classList.remove("hidden");document.body.style.overflow="hidden";}};
 window.closeAboutModal=function(){const o=document.getElementById("aboutModalOverlay");if(o)o.classList.add("hidden");syncBodyOverflow();};
 window.addEventListener("storage",e=>{if(e.key===ABOUT_KEY){aboutData=loadCached(ABOUT_KEY,DEFAULT_ABOUT);renderAboutModal();}});
-const __welcomeImgEl=document.getElementById("welcomeImageDisplay");if(__welcomeImgEl)__welcomeImgEl.addEventListener("error",()=>{__welcomeImgEl.classList.add("hidden");});const __lockImgEl=document.getElementById("appLockImageDisplay");if(__lockImgEl)__lockImgEl.addEventListener("error",()=>{__lockImgEl.classList.add("hidden");});renderAppLockScreen();renderTickerBanner();renderWelcomeBanner();renderAboutModal();renderNotificationsBadge();setInterval(renderAppLockScreen,15000);
+const __welcomeImgEl=document.getElementById("welcomeImageDisplay");if(__welcomeImgEl)__welcomeImgEl.addEventListener("error",()=>{__welcomeImgEl.classList.add("hidden");});const __lockImgEl=document.getElementById("appLockImageDisplay");if(__lockImgEl)__lockImgEl.addEventListener("error",()=>{__lockImgEl.classList.add("hidden");});renderAppLockScreen();renderTickerBanner();renderWelcomeBanner();renderAboutModal();renderNotificationsBadge();if(typeof window.applyInteractiveSettingsToUI==='function')window.applyInteractiveSettingsToUI();setInterval(renderAppLockScreen,15000);
 
 function setQuizAudioStatus(m){const el=document.getElementById("quizAudioLiveStatus");if(el)el.textContent=m;}
 if("speechSynthesis" in window){window.speechSynthesis.getVoices();window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();}
@@ -918,25 +950,36 @@ window.testQuizAudioNow=function(){speakUnifiedText("Listen and choose the corre
 function syncBodyOverflow(){const anyOverlay=["aboutModalOverlay","achievementsModalOverlay","notificationsModalOverlay"].some(id=>{const el=document.getElementById(id);return el&&!el.classList.contains("hidden");});document.body.style.overflow=(anyOverlay||currentStudentTab!==null)?"hidden":"";}
 function normalizedStudentName(name){return String(name||"").trim().replace(/\s+/g," ").toLowerCase();}
 function achievementsListsFromDocs(items){
- const seen=new Set(),grade5=[],grade6=[];
+ const byKey=new Map(),grade5=[],grade6=[];
  const sorted=(Array.isArray(items)?items:[]).slice().sort((a,b)=>(Number(a.timestamp)||0)-(Number(b.timestamp)||0));
  sorted.forEach(it=>{
   const name=String((it&&it.name)||"").trim();if(!name)return;
   const gradeRaw=String((it&&it.gradeNumber)||"");
   const g=gradeRaw==="6"||String((it&&it.grade)||"").includes("السادس")?"6":"5";
   const key=g+"|"+normalizedStudentName(name);
-  if(seen.has(key))return;seen.add(key);
-  const entry={name,time:String((it&&it.time)||""),timestamp:Number(it&&it.timestamp)||0,lessonTitle:String((it&&it.lessonTitle)||"")};
-  (g==="6"?grade6:grade5).push(entry);
+  const ts=Number(it&&it.timestamp)||0;
+  const timeText=String((it&&it.time)||"");
+  const lessonTitle=String((it&&it.lessonTitle)||"");
+  if(byKey.has(key)){
+    const ex=byKey.get(key);
+    ex.count=(Number(ex.count)||1)+1;
+    if(ts && (!ex.timestamp || ts<ex.timestamp)){ex.timestamp=ts;ex.time=timeText;ex.lessonTitle=lessonTitle||ex.lessonTitle;}
+  }else{
+    const entry={name,time:timeText,timestamp:ts,lessonTitle,count:1};
+    byKey.set(key,entry);
+    (g==="6"?grade6:grade5).push(entry);
+  }
  });
- return {grade5,grade6,updatedAt:Date.now()};
+ const norm=list=>list.map(x=>({...x,count:Math.max(1,Number(x.count)||1)})).sort((a,b)=>(Number(a.timestamp)||0)-(Number(b.timestamp)||0));
+ return {grade5:norm(grade5),grade6:norm(grade6),updatedAt:Date.now()};
 }
 function mergeAchievementIntoCache(name,gradeNumber,time,timestamp,lessonTitle){
  const g=String(gradeNumber||"5")==="6"?"6":"5",key=normalizedStudentName(name);if(!key)return;
  const listName=g==="6"?"grade6":"grade5";
  const list=(Array.isArray(achievementsData[listName])?achievementsData[listName]:[]).slice();
- if(list.some(x=>normalizedStudentName(x.name)===key))return;
- list.push({name:String(name||"").trim(),time:String(time||""),timestamp:Number(timestamp)||Date.now(),lessonTitle:String(lessonTitle||"")});
+ const existing=list.find(x=>normalizedStudentName(x.name)===key);
+ if(existing){existing.count=(Number(existing.count)||1)+1;}
+ else{list.push({name:String(name||"").trim(),time:String(time||""),timestamp:Number(timestamp)||Date.now(),lessonTitle:String(lessonTitle||""),count:1});}
  list.sort((a,b)=>(Number(a.timestamp)||0)-(Number(b.timestamp)||0));
  achievementsData={...(achievementsData||{}),grade5:g==="5"?list:(achievementsData.grade5||[]),grade6:g==="6"?list:(achievementsData.grade6||[]),updatedAt:Date.now()};
  saveCached(ACHIEVEMENTS_KEY,achievementsData);
@@ -944,12 +987,13 @@ function mergeAchievementIntoCache(name,gradeNumber,time,timestamp,lessonTitle){
 function renderAchievementsModal(){
  const g5=Array.isArray(achievementsData.grade5)?achievementsData.grade5:[];
  const g6=Array.isArray(achievementsData.grade6)?achievementsData.grade6:[];
+ const totalCompletions=[...g5,...g6].reduce((s,x)=>s+(Number(x.count)||1),0);
  const summary=document.getElementById("achievementsSummaryText");
- if(summary)summary.textContent=(g5.length+g6.length)?`إجمالي الأبطال: ${g5.length+g6.length} (الخامس: ${g5.length} — السادس: ${g6.length})`:"لا توجد إنجازات مسجلة بعد";
+ if(summary)summary.textContent=(g5.length+g6.length)?`إجمالي الأبطال: ${g5.length+g6.length} (الخامس: ${g5.length} — السادس: ${g6.length}) — إجمالي مرات الإنجاز: ${totalCompletions}`:"لا توجد إنجازات مسجلة بعد";
  const fill=(id,list)=>{
   const el=document.getElementById(id);if(!el)return;
   if(!list.length){el.innerHTML='<li class="ach-empty" style="list-style:none;">لا يوجد أبطال مسجلون بعد</li>';return;}
-  el.innerHTML=list.map(item=>`<li>${escapeHtml(item.name)}${item.time?`<span class="ach-meta">${escapeHtml(item.time)}${item.lessonTitle?` — ${escapeHtml(item.lessonTitle)}`:""}</span>`:""}</li>`).join("");
+  el.innerHTML=list.map(item=>{const c=Math.max(1,Number(item.count)||1);const badge=c>1?` <span class="ach-count-badge">×${c} مرات</span>`:"";return `<li>${escapeHtml(item.name)}${badge}${item.time?`<span class="ach-meta">${escapeHtml(item.time)}${item.lessonTitle?` — ${escapeHtml(item.lessonTitle)}`:""}</span>`:""}</li>`;}).join("");
  };
  fill("achievementsGrade5List",g5);fill("achievementsGrade6List",g6);
 }
@@ -1004,13 +1048,303 @@ function startFirebaseSync(){
  onSnapshot(doc(db,"settings","tickerBanner"),s=>{if(s.exists()){tickerData=normalizeTickerConfig(s.data());saveCached(TICKER_KEY,tickerData);renderTickerBanner();}},e=>console.error("ticker:",e));
  onSnapshot(doc(db,"settings","welcomeAnnouncement"),s=>{if(s.exists()){welcomeData={...DEFAULT_WELCOME,...s.data()};saveCached(WELCOME_KEY,welcomeData);renderWelcomeBanner();}},e=>console.error("welcome:",e));
  onSnapshot(doc(db,"settings","aboutInfo"),s=>{if(s.exists()){aboutData={...DEFAULT_ABOUT,...s.data()};saveCached(ABOUT_KEY,aboutData);renderAboutModal();}},e=>console.error("about:",e));
+ onSnapshot(doc(db,"settings","interactiveScreen"),s=>{if(s.exists()){interactiveData={...DEFAULT_INTERACTIVE,...s.data()};saveCached(INTERACTIVE_KEY,interactiveData);applyInteractiveSettingsToUI();}},e=>console.error("interactive:",e));
  onSnapshot(query(collection(db,"notifications"),orderBy("timestamp","desc"),limit(30)),snap=>{const items=snap.docs.map(d=>({id:d.id,...(d.data()||{})}));handleNotificationsUpdate(items);},e=>console.error("notifications:",e));
  onSnapshot(collection(db,"grades"),snap=>{if(!snap.empty){const next={...appData};snap.forEach(d=>{if(d.id==="5"||d.id==="6")next[d.id]=resolveActiveLessonForGrade(d.id,d.data());});appData=next;saveCachedData(appData);if(activeStudent){const selected=getActiveGradeData(),incoming=selected.activeLessonId||"";if(currentServedLessonId&&incoming&&currentServedLessonId!==incoming){resetLessonSessionState(selected);showToast(`📚 تم تحديث الدرس الحالي: ${selected.lessonTitle||""}`);}currentServedLessonId=incoming;renderStudentContent();if(currentStudentTab===5)renderYoutubePlayer();if(currentStudentTab===6)renderGrammarSection();if(currentStudentTab===7)renderStudentQuiz();}}else{console.warn("grades: snapshot is empty; keeping cached data to avoid overwriting Firestore");}},e=>console.error("grades:",e));
 }
-window.openStudentTabModal=function(n){if(isAppCurrentlyLocked(appLockData)){renderAppLockScreen();return;}if(currentStudentTab===1&&n!==1&&listeningRunActive){cancelListeningRun("left",true);stopAllAudioEngines();}currentStudentTab=n;const o=document.getElementById("tabModalOverlay"),title=document.getElementById("tabModalTitle");if(o)o.classList.remove("hidden");document.body.style.overflow="hidden";if(title)title.textContent=TAB_TITLES[n]||"";for(let i=1;i<=7;i++){const c=document.getElementById("tabContent"+i);if(c)c.classList.toggle("hidden",i!==n);}if(n===1)renderPassage();if(n===2)initDragAndDrop();if(n===3)initMemoryGame();if(n===4)initScrambleGame();if(n===5)renderYoutubePlayer();if(n===6){renderGrammarSection();startGrammarCountdown();}if(n===7)renderStudentQuiz();};
+window.openStudentTabModal=function(n){if(isAppCurrentlyLocked(appLockData)){renderAppLockScreen();return;}if(currentStudentTab===1&&n!==1&&listeningRunActive){cancelListeningRun("left",true);stopAllAudioEngines();}currentStudentTab=n;const o=document.getElementById("tabModalOverlay"),title=document.getElementById("tabModalTitle");if(o)o.classList.remove("hidden");document.body.style.overflow="hidden";if(title)title.textContent=TAB_TITLES[n]||"";for(let i=1;i<=8;i++){const c=document.getElementById("tabContent"+i);if(c)c.classList.toggle("hidden",i!==n);}if(n===1)renderPassage();if(n===2)initDragAndDrop();if(n===3)initMemoryGame();if(n===4)initScrambleGame();if(n===5)renderYoutubePlayer();if(n===6){renderGrammarSection();startGrammarCountdown();}if(n===7)renderStudentQuiz();if(n===8)initInteractiveScreen();};
 window.closeStudentTabModal=function(){if(currentStudentTab===1&&listeningRunActive){cancelListeningRun("left",true);stopAllAudioEngines();}if(videoWatchMonitorInterval){clearInterval(videoWatchMonitorInterval);videoWatchMonitorInterval=null;}stopGrammarTimer();if(ytPlayerInstance&&typeof ytPlayerInstance.pauseVideo==="function"){try{ytPlayerInstance.pauseVideo();}catch(e){}}const o=document.getElementById("tabModalOverlay");if(o)o.classList.add("hidden");currentStudentTab=null;document.body.style.overflow="";};
 function renderStudentContent(){if(!activeStudent)return;const g=getActiveGradeData(),name=document.getElementById("displayStudentName"),grade=document.getElementById("displayStudentGrade"),lesson=document.getElementById("displayActiveLessonTitle"),note=document.getElementById("studentTeacherNote"),rateSel=document.getElementById("speechRate");if(name)name.textContent=activeStudent.name;if(grade)grade.textContent=activeStudent.grade==="5"?"الصف الخامس":"الصف السادس";if(lesson)lesson.textContent=g.lessonTitle||"الدرس الحالي";if(activeStudent&&g.activeLessonId)activeStudent.lessonId=g.activeLessonId;renderStudentLessonSelect();if(note)note.textContent=g.note||"لا توجد ملاحظات";const sp=getActiveSpeeds();if(rateSel){rateSel.innerHTML="";[["ultraSlow",sp.ultraSlow,"أبطأ من البطيئة"],["slow",sp.slow,"بطيئة"],["normal",sp.normal,"عادية"]].forEach(([k,v,l])=>{const op=document.createElement("option");op.value=k;op.textContent=`${l} (${v})`;rateSel.appendChild(op);});rateSel.value=sp.defaultPreset||"ultraSlow";}renderPassage();initDragAndDrop();initMemoryGame();initScrambleGame();renderGrammarSection();renderYoutubePlayer();renderStudentQuiz();updateSevenTasksUI();}
 (async function bootFirebase(){try{const timeout=new Promise((_,rej)=>setTimeout(()=>rej(new Error("firebase-load-timeout")),60000));const [appMod,fsMod]=await Promise.race([Promise.all([import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")]),timeout]);({initializeApp}=appMod);({getFirestore,collection,doc,setDoc,addDoc,getDocs,query,orderBy,limit,onSnapshot}=fsMod);db=getFirestore(initializeApp(firebaseConfig));firebaseAvailable=true;startFirebaseSync();flushPendingStudentLogs();flushPendingFirestoreWrites();}catch(err){console.warn("تعذر تحميل Firebase:",err);}})();
+/* ================= Interactive Screen ================= */
+let interactiveDrawColor = "";
+let interactiveMode = "draw";
+let interactiveDrawing = false;
+let interactiveHasDrawing = false;
+let interactiveLastX = 0;
+let interactiveLastY = 0;
+let interactiveCanvasInitialized = false;
+
+function getInteractiveColors(){
+  const c1 = String(interactiveData.color1||DEFAULT_INTERACTIVE.color1||"#1e3a8a");
+  const c2 = String(interactiveData.color2||DEFAULT_INTERACTIVE.color2||"#dc2626");
+  return [c1,c2];
+}
+function getInteractivePenWidth(){
+  const w = Number(interactiveData.penWidth);
+  return (Number.isFinite(w) && w>=1 && w<=30) ? w : 4;
+}
+window.applyInteractiveSettingsToUI = function(){
+  const [c1,c2] = getInteractiveColors();
+  const b1=document.getElementById("interactiveColor1");
+  const b2=document.getElementById("interactiveColor2");
+  if(b1){b1.style.background=c1;b1.dataset.color=c1;}
+  if(b2){b2.style.background=c2;b2.dataset.color=c2;}
+  const label=document.getElementById("interactivePenSizeLabel");
+  if(label) label.textContent = "سمك القلم: " + getInteractivePenWidth();
+  if(!interactiveDrawColor) interactiveDrawColor = c1;
+  // if selected color no longer matches either, reset to c1
+  if(interactiveDrawColor!==c1 && interactiveDrawColor!==c2) interactiveDrawColor = c1;
+  syncInteractiveColorButtons();
+  syncInteractiveTextStyle();
+};
+function syncInteractiveColorButtons(){
+  const [c1,c2] = getInteractiveColors();
+  const b1=document.getElementById("interactiveColor1");
+  const b2=document.getElementById("interactiveColor2");
+  if(b1) b1.classList.toggle("active", interactiveDrawColor===c1);
+  if(b2) b2.classList.toggle("active", interactiveDrawColor===c2);
+}
+window.selectInteractiveColor = function(which){
+  const [c1,c2] = getInteractiveColors();
+  interactiveDrawColor = which===2 ? c2 : c1;
+  syncInteractiveColorButtons();
+  syncInteractiveTextStyle();
+};
+window.setInteractiveMode = function(mode){
+  interactiveMode = mode === 'text' ? 'text' : 'draw';
+  const d=document.getElementById("interactiveModeDrawBtn");
+  const t=document.getElementById("interactiveModeTextBtn");
+  if(d){d.classList.toggle("btn-primary", interactiveMode==='draw'); d.classList.toggle("btn-outline", interactiveMode!=='draw');}
+  if(t){t.classList.toggle("btn-primary", interactiveMode==='text'); t.classList.toggle("btn-outline", interactiveMode!=='text');}
+  if(interactiveMode==='text'){ const ta=document.getElementById('interactiveTextInput'); if(ta) ta.focus(); }
+  else { const c=document.getElementById('interactiveDrawCanvas'); if(c) c.focus && c.focus(); }
+};
+window.syncInteractiveTextStyle = function(){
+  const ta=document.getElementById("interactiveTextInput");
+  if(!ta) return;
+  ta.style.color = interactiveDrawColor || getInteractiveColors()[0];
+  ta.style.borderColor = interactiveDrawColor || getInteractiveColors()[0];
+};
+function ensureInteractiveCanvasSize(){
+  const canvas=document.getElementById("interactiveDrawCanvas");
+  if(!canvas) return;
+  const wrap=canvas.parentElement;
+  const cssW = Math.max(280, Math.floor((wrap ? wrap.clientWidth : canvas.clientWidth) || 600));
+  const cssH = Math.max(220, Math.floor(canvas.clientHeight || 360));
+  const dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+  const w = Math.floor(cssW * dpr);
+  const h = Math.floor(cssH * dpr);
+  if(canvas.width === w && canvas.height === h) return;
+  // preserve drawing
+  let prev=null;
+  if(interactiveCanvasInitialized && canvas.width>0 && canvas.height>0){
+    prev=document.createElement('canvas'); prev.width=canvas.width; prev.height=canvas.height;
+    prev.getContext('2d').drawImage(canvas,0,0);
+  }
+  canvas.width=w; canvas.height=h;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#ffffff';
+  ctx.fillRect(0,0,w,h);
+  if(prev){
+    // scale previous into new
+    ctx.drawImage(prev,0,0,prev.width,prev.height,0,0,w,h);
+  }
+  ctx.lineCap='round'; ctx.lineJoin='round';
+  interactiveCanvasInitialized=true;
+}
+function getInteractiveCanvasPos(e){
+  const canvas=document.getElementById("interactiveDrawCanvas");
+  const rect=canvas.getBoundingClientRect();
+  const dprX = canvas.width / Math.max(1, rect.width);
+  const dprY = canvas.height / Math.max(1, rect.height);
+  return {x:(e.clientX-rect.left)*dprX, y:(e.clientY-rect.top)*dprY};
+}
+function startInteractiveDraw(e){
+  const canvas=document.getElementById("interactiveDrawCanvas");
+  if(!canvas) return;
+  ensureInteractiveCanvasSize();
+  interactiveDrawing=true;
+  interactiveHasDrawing=true;
+  const p=getInteractiveCanvasPos(e);
+  interactiveLastX=p.x; interactiveLastY=p.y;
+  const ctx=canvas.getContext('2d');
+  ctx.beginPath();
+  ctx.fillStyle=interactiveDrawColor || getInteractiveColors()[0];
+  ctx.arc(p.x,p.y,(getInteractivePenWidth()*(Math.max(1,window.devicePixelRatio||1)))/2,0,Math.PI*2);
+  ctx.fill();
+  try{canvas.setPointerCapture(e.pointerId);}catch(_){}
+  e.preventDefault();
+}
+function moveInteractiveDraw(e){
+  if(!interactiveDrawing) return;
+  const canvas=document.getElementById("interactiveDrawCanvas");
+  if(!canvas) return;
+  const p=getInteractiveCanvasPos(e);
+  const ctx=canvas.getContext('2d');
+  ctx.strokeStyle=interactiveDrawColor || getInteractiveColors()[0];
+  ctx.lineWidth=getInteractivePenWidth() * Math.max(1, Math.min(2, window.devicePixelRatio||1));
+  ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.beginPath();
+  ctx.moveTo(interactiveLastX,interactiveLastY);
+  ctx.lineTo(p.x,p.y);
+  ctx.stroke();
+  interactiveLastX=p.x; interactiveLastY=p.y;
+  e.preventDefault();
+}
+function endInteractiveDraw(e){
+  if(!interactiveDrawing) return;
+  interactiveDrawing=false;
+  e.preventDefault();
+}
+window.initInteractiveScreen = function(){
+  applyInteractiveSettingsToUI();
+  const canvas=document.getElementById("interactiveDrawCanvas");
+  if(!canvas) return;
+  ensureInteractiveCanvasSize();
+  if(!canvas.dataset.bound){
+    canvas.addEventListener('pointerdown', startInteractiveDraw);
+    canvas.addEventListener('pointermove', moveInteractiveDraw);
+    canvas.addEventListener('pointerup', endInteractiveDraw);
+    canvas.addEventListener('pointerleave', endInteractiveDraw);
+    canvas.addEventListener('pointercancel', endInteractiveDraw);
+    canvas.dataset.bound='1';
+  }
+  // default mode
+  if(!interactiveDrawColor) interactiveDrawColor=getInteractiveColors()[0];
+  syncInteractiveColorButtons();
+  setInteractiveMode(interactiveMode||'draw');
+  syncInteractiveTextStyle();
+};
+window.clearInteractiveCanvas = function(){
+  const canvas=document.getElementById("interactiveDrawCanvas");
+  if(!canvas) return;
+  ensureInteractiveCanvasSize();
+  const ctx=canvas.getContext('2d');
+  ctx.save();
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.fillStyle='#ffffff';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.restore();
+  interactiveHasDrawing=false;
+  showToast('🧹 تم مسح الرسم');
+};
+function wrapTextLines(ctx, text, maxWidth){
+  const lines=[];
+  const paragraphs=String(text||'').replace(/\r/g,'').split('\n');
+  for(const para of paragraphs){
+    const words=para.split(/\s+/).filter(Boolean);
+    if(!words.length){ lines.push(''); continue; }
+    let line='';
+    for(const w of words){
+      const test=line? (line+' '+w) : w;
+      if(ctx.measureText(test).width > maxWidth && line){
+        lines.push(line);
+        line=w;
+      }else{
+        line=test;
+      }
+    }
+    if(line) lines.push(line);
+  }
+  return lines.length?lines:[''];
+}
+async function blobFromCanvas(canvas){
+  return await new Promise((resolve)=>canvas.toBlob(resolve,'image/png'));
+}
+window.sendInteractiveToTelegram = async function(){
+  const token=String(interactiveData.telegramBotToken||DEFAULT_INTERACTIVE.telegramBotToken||"").trim();
+  const chatId=String(interactiveData.telegramChatId||DEFAULT_INTERACTIVE.telegramChatId||"").trim();
+  if(!token || !chatId){ showToast('⚠️ لم يتم ضبط إعدادات تيليجرام (التوكن/المعرف) من لوحة المدير بعد'); return; }
+  if(!activeStudent){ showToast('⚠️ يرجى تسجيل دخول الطالب أولاً'); return; }
+  const text=(document.getElementById('interactiveTextInput')?.value||'').trim();
+  if(!interactiveHasDrawing && !text){ showToast('⚠️ اكتب أو ارسم شيئاً أولاً ثم اضغط إرسال'); return; }
+  const btn=document.getElementById('interactiveSendBtn');
+  if(btn){btn.disabled=true; btn.textContent='⏳ جارٍ الإرسال...';}
+  const status=document.getElementById('interactiveStatusText');
+  if(status) status.textContent='⏳ جارٍ تجهيز الصورة وإرسالها إلى تيليجرام...';
+  try{
+    ensureInteractiveCanvasSize();
+    const drawCanvas=document.getElementById('interactiveDrawCanvas');
+    const name=String(activeStudent.name||'').trim()||'طالب';
+    const grade=activeStudent.grade==="6"?"الصف السادس":"الصف الخامس";
+    const now=new Date();
+    const timeText=now.toLocaleString('ar-EG');
+    const lessonTitle=(getActiveGradeData()?.lessonTitle)||'';
+
+    // compose
+    const W=1200;
+    const pad=36;
+    const headerH=150;
+    const drawH=Math.round((drawCanvas.height/drawCanvas.width)* (W - pad*2));
+    // measure text
+    const tmp=document.createElement('canvas').getContext('2d');
+    const textFontSize=28;
+    tmp.font=`${textFontSize}px Tahoma, Arial, sans-serif`;
+    const maxTextW=W - pad*2;
+    const lines = text ? wrapTextLines(tmp, text, maxTextW) : [];
+    const textLineH=40;
+    const textBlockH = lines.length ? (Math.min(lines.length, 40) * textLineH + 30) : 0;
+    const footerH=30;
+    const H=headerH + drawH + (textBlockH? (20 + textBlockH) : 0) + pad + footerH;
+    const out=document.createElement('canvas');
+    out.width=W; out.height=H;
+    const ctx=out.getContext('2d');
+    // bg
+    ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,W,H);
+    // header
+    ctx.fillStyle='#f0f9ff'; ctx.fillRect(0,0,W,headerH);
+    ctx.fillStyle='#0f172a'; ctx.font='bold 34px Tahoma, Arial, sans-serif'; ctx.textAlign='right';
+    ctx.fillText('الشاشة التفاعلية - منصة الطالب', W-pad, 50);
+    ctx.font='24px Tahoma, Arial, sans-serif'; ctx.fillStyle='#1e3a8a';
+    ctx.fillText('الطالب: ' + name + '   |   ' + grade, W-pad, 92);
+    ctx.fillStyle='#475569'; ctx.font='20px Tahoma, Arial, sans-serif';
+    ctx.fillText('الوقت: ' + timeText + (lessonTitle? ('   |   الدرس: ' + lessonTitle) : ''), W-pad, 128);
+    ctx.strokeStyle='#93c5fd'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(pad, headerH-2); ctx.lineTo(W-pad, headerH-2); ctx.stroke();
+
+    // drawing
+    const drawY=headerH + 10;
+    const drawW=W - pad*2;
+    // border
+    ctx.strokeStyle='#cbd5e1'; ctx.lineWidth=2; ctx.strokeRect(pad-1, drawY-1, drawW+2, drawH+2);
+    ctx.drawImage(drawCanvas, 0, 0, drawCanvas.width, drawCanvas.height, pad, drawY, drawW, drawH);
+
+    // text
+    let y = drawY + drawH + 20;
+    if(lines.length){
+      ctx.fillStyle='#f8fafc'; ctx.fillRect(pad, y, drawW, textBlockH);
+      ctx.strokeStyle='#e2e8f0'; ctx.strokeRect(pad, y, drawW, textBlockH);
+      ctx.font=`${textFontSize}px Tahoma, Arial, sans-serif`;
+      ctx.fillStyle = (interactiveDrawColor || getInteractiveColors()[0]);
+      ctx.textAlign='right';
+      ctx.textBaseline='top';
+      const maxLines=Math.min(lines.length, 40);
+      for(let i=0;i<maxLines;i++){
+        ctx.fillText(lines[i], W-pad-10, y + 10 + i*textLineH);
+      }
+      if(lines.length>maxLines){
+        ctx.fillStyle='#64748b'; ctx.fillText('...', W-pad-10, y + 10 + maxLines*textLineH);
+      }
+    }
+
+    const blob=await blobFromCanvas(out);
+    if(!blob) throw new Error('تعذر تجهيز الصورة');
+
+    const caption = `🖊️ الشاشة التفاعلية\nالطالب: ${name}\nالصف: ${grade}\nالدرس: ${lessonTitle||'-'}\nالوقت: ${timeText}` + (text ? `\n\nالنص:\n${text.slice(0,900)}` : '');
+    const form=new FormData();
+    form.append('chat_id', chatId);
+    form.append('caption', caption);
+    form.append('photo', blob, 'interactive-screen.png');
+
+    const resp=await fetch(`https://api.telegram.org/bot${token}/sendPhoto`, {method:'POST', body:form});
+    const data=await resp.json().catch(()=>({}));
+    if(!resp.ok || !data.ok){
+      const desc=(data && (data.description||data.error_code)) ? String(data.description||data.error_code) : ('HTTP '+resp.status);
+      throw new Error(desc);
+    }
+    showToast('✅ تم إرسال الصورة إلى تيليجرام بنجاح');
+    if(status) status.textContent='✅ تم الإرسال بنجاح. يمكنك مسح الشاشة أو كتابة جديد.';
+  }catch(err){
+    console.error('telegram send error', err);
+    const msg=String(err && err.message || err || 'خطأ غير معروف');
+    showToast('❌ فشل الإرسال: ' + msg.slice(0,120));
+    if(status) status.textContent='❌ فشل الإرسال. تأكد من التوكن ومعرف القناة ومن اتصال الإنترنت.';
+  }finally{
+    if(btn){btn.disabled=false; btn.textContent='📤 إرسال';}
+  }
+};
+
+/* ================= End Interactive Screen ================= */
 if(window.YT&&window.YT.Player)ytApiReady=true;
 })();
 </script>
