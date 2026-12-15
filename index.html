@@ -469,7 +469,7 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
 <script>
 (async function(){
 "use strict";
-let initializeApp=()=>({}),getFirestore=()=>({}),collection=()=>({}),doc=()=>({}),setDoc=()=>Promise.reject(new Error("firebase-unavailable")),addDoc=()=>Promise.reject(new Error("firebase-unavailable")),getDocs=()=>Promise.reject(new Error("firebase-unavailable")),query=()=>({}),orderBy=()=>({}),limit=()=>({}),onSnapshot=()=>()=>{};
+let initializeApp=()=>({}),getFirestore=()=>({}),collection=()=>({}),doc=()=>({}),setDoc=()=>Promise.reject(new Error("firebase-unavailable")),addDoc=()=>Promise.reject(new Error("firebase-unavailable")),getDoc=()=>Promise.reject(new Error("firebase-unavailable")),getDocs=()=>Promise.reject(new Error("firebase-unavailable")),query=()=>({}),orderBy=()=>({}),limit=()=>({}),onSnapshot=()=>()=>{},runTransaction=()=>Promise.reject(new Error("firebase-unavailable")),increment=()=>({});
 let firebaseAvailable=false;
 const firebaseConfig={apiKey:"AIzaSyAfGoWPOUvs7S74CMQOyg5Qry6YYpiKN38",authDomain:"formystudents-a10d1.firebaseapp.com",projectId:"formystudents-a10d1",storageBucket:"formystudents-a10d1.firebasestorage.app",messagingSenderId:"987733242192",appId:"1:987733242192:web:720db9966ac1999fc2bc55"};
 const DEFAULT_WELCOME={badge:"📢 إعلان ترحيبي للطلاب",title:"أهلاً بكم في منصة التعلم التفاعلي! 🌟",body:"أدخل اسمك واختر صفك الدراسي للبدء بالقراءة والأنشطة",image:""};
