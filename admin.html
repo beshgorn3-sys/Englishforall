@@ -838,6 +838,15 @@
                 <option value="slow">بطيئة</option><option value="medium">متوسطة</option><option value="fast">سريعة</option>
               </select>
             </div>
+            <div class="form-group">
+              <label for="tickerAnimationInput">نمط حركة الشريط:</label>
+              <select id="tickerAnimationInput">
+                <option value="scroll">تمرير مستمر</option>
+                <option value="bounce">ارتداد</option>
+                <option value="pulse">نبض</option>
+                <option value="fade">تلاشي وظهور</option>
+              </select>
+            </div>
             <div class="grid-2" style="gap:8px;">
               <div class="form-group"><label for="tickerBgColorInput">لون الخلفية:</label><input type="color" id="tickerBgColorInput" value="#1e3a8a" /></div>
               <div class="form-group"><label for="tickerTextColorInput">لون النص:</label><input type="color" id="tickerTextColorInput" value="#ffffff" /></div>
@@ -1649,7 +1658,8 @@
         const vals = {
           tickerEnabledInput: Boolean(d.enabled), tickerTextInput: d.text || "",
           tickerDirectionInput: d.direction || "rtl", tickerSpeedInput: d.speed || "medium",
-          tickerBgColorInput: d.bgColor || "#1e3a8a", tickerTextColorInput: d.textColor || "#ffffff"
+          tickerBgColorInput: d.bgColor || "#1e3a8a", tickerTextColorInput: d.textColor || "#ffffff",
+          tickerAnimationInput: d.animation || "scroll"
         };
         Object.entries(vals).forEach(([id, val]) => {
           const el = document.getElementById(id);
@@ -2454,7 +2464,8 @@
           direction: document.getElementById("tickerDirectionInput").value || "rtl",
           speed: document.getElementById("tickerSpeedInput").value || "medium",
           bgColor: document.getElementById("tickerBgColorInput").value || "#1e3a8a",
-          textColor: document.getElementById("tickerTextColorInput").value || "#ffffff"
+          textColor: document.getElementById("tickerTextColorInput").value || "#ffffff",
+          animation: document.getElementById("tickerAnimationInput")?.value || "scroll"
         });
         adminWelcomeImageDirty = false;
         setWelcomeImageStatus(adminWelcomeImageValue ? "✅ تم حفظ الصورة" : "لا توجد صورة", adminWelcomeImageValue ? "#166534" : "#64748b");

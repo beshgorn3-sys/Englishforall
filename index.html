@@ -32,11 +32,34 @@ body{background-color:var(--bg);background-image:linear-gradient(180deg,rgba(15,
 .ticker-track{display:flex;align-items:center;width:max-content;will-change:transform}
 .ticker-banner:hover .ticker-track{animation-play-state:paused}
 .ticker-group{display:flex;align-items:center;flex-shrink:0}
-.ticker-item{direction:rtl;white-space:nowrap;display:inline-flex;align-items:center;gap:14px;padding-right:48px;flex-shrink:0}
+.ticker-item{direction:rtl;white-space:nowrap;display:inline-flex;align-items:center;gap:14px;padding-inline-end:48px;flex-shrink:0}
 .ticker-sep{opacity:.85;font-weight:900}
 .ticker-static{width:100%;direction:rtl;text-align:center;white-space:normal;word-break:break-word;line-height:1.6}
 @keyframes tickerMoveLeft{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 @keyframes tickerMoveRight{0%{transform:translateX(-50%)}100%{transform:translateX(0)}}
+@keyframes tickerPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.03);opacity:.82}}
+@keyframes tickerFade{0%,100%{opacity:.25;transform:translateY(4px)}15%,85%{opacity:1;transform:translateY(0)}}
+.wordtrace-shell{background:linear-gradient(180deg,#f8fbff 0%,#eef4ff 100%);border:1px solid #dbe7ff;border-radius:20px;padding:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.wordtrace-top{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch;justify-content:space-between;margin-bottom:14px}
+.wordtrace-wordbox{flex:1 1 260px;background:#fff;border:1px solid #d7e5ff;border-radius:18px;padding:16px 18px;text-align:center;box-shadow:0 8px 20px rgba(37,99,235,.06)}
+.wordtrace-en{font-family:'Outfit',Arial,sans-serif;font-size:clamp(2rem,6vw,3.8rem);font-weight:900;color:#1e3a8a;direction:ltr;line-height:1.1;word-break:break-word}
+.wordtrace-en.speaking{animation:wtPulse .6s ease}
+@keyframes wtPulse{0%{transform:scale(1);color:#1e3a8a}50%{transform:scale(1.06);color:#16a34a}100%{transform:scale(1);color:#1e3a8a}}
+.wordtrace-ar{display:inline-block;margin-top:10px;background:linear-gradient(135deg,#fde68a,#fbbf24);color:#7c4a03;padding:7px 18px;border-radius:999px;font-size:1.1rem;font-weight:900}
+.wordtrace-controls{flex:1 1 260px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-content:start}
+.wordtrace-controls label{display:flex;flex-direction:column;gap:6px;font-weight:800;color:#334155;font-size:.9rem}
+.wordtrace-select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font-size:.92rem}
+.wordtrace-board{background:#fffdf5;border:2px dashed #b8c9e6;border-radius:16px;overflow:hidden;box-shadow:inset 0 4px 12px rgba(0,0,0,.05);margin:10px 0}
+.wordtrace-board svg{width:100%;height:clamp(220px,34vh,340px);display:block}
+.wordtrace-status{text-align:center;font-weight:800;color:#475569;min-height:28px;margin:8px 0}
+.wordtrace-progress{height:10px;background:#dbe7f5;border-radius:999px;overflow:hidden;margin:4px 0 14px}
+.wordtrace-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#2563eb,#16a34a,#f59e0b);transition:width .25s ease}
+.wordtrace-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.wordtrace-checklist{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.wordtrace-chip{padding:8px 12px;border-radius:999px;background:#fff;border:1px solid #cbd5e1;color:#475569;font-weight:800;font-size:.86rem}
+.wordtrace-chip.done{background:#dcfce7;border-color:#86efac;color:#166534}
+.wordtrace-chip.current{border-color:#2563eb;color:#1d4ed8;box-shadow:0 0 0 2px rgba(37,99,235,.12)}
+
 header{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#2563eb 100%);color:#fff;padding:15px 22px;box-shadow:0 4px 16px rgba(15,23,42,.16);position:sticky;top:0;z-index:100}
 .header-inner{max-width:1020px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 .brand{display:flex;align-items:center;gap:10px;font-size:1.18rem;font-weight:800;letter-spacing:-.2px}
@@ -330,8 +353,8 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
       </div>
       <button class="btn btn-outline btn-sm" type="button" onclick="logoutStudent()">تغيير الطالب / الصف</button>
     </div>
-    <div class="tasks-progress-card"><div class="tasks-progress-top"><strong>📌 متابعة المهام السبع (يُحفظ إنجاز المهام الستة بدون الفيديو عند إتمامها، ويُحفظ إنجاز الفيديو عند مشاهدته كاملاً، ويُحفظ إنجاز المهام السبع عند اكتمالها):</strong><span class="tasks-counter-pill" id="tasksCounterPill">المهام المنجزة: 0 / 7</span></div><div class="tasks-checklist">
-      <div class="task-chip" id="taskChip_listening">⬜ 1. الاستماع للنص كاملاً</div><div class="task-chip" id="taskChip_dnd">⬜ 2. توصيل الكلمات</div><div class="task-chip" id="taskChip_memory">⬜ 3. لعبة الذاكرة</div><div class="task-chip" id="taskChip_scramble">⬜ 4. الكلمات المبعثرة</div><div class="task-chip" id="taskChip_grammar">⬜ 5. استعراض القاعدة للمدة المحددة</div><div class="task-chip" id="taskChip_video">⬜ 6. متابعة الفيديو للنهاية</div><div class="task-chip" id="taskChip_quiz">⬜ 7. إتمام الاختبار</div>
+    <div class="tasks-progress-card"><div class="tasks-progress-top"><strong>📌 متابعة مهام الدرس (يُحفظ إنجاز المهام بدون الفيديو عند إتمامها، ويُحفظ إنجاز الفيديو عند مشاهدته كاملاً بمفرده، وعند اكتمال كل المهام يُسجَّل الإنجاز الكامل):</strong><span class="tasks-counter-pill" id="tasksCounterPill">المهام المنجزة: 0 / 8</span></div><div class="tasks-checklist">
+      <div class="task-chip" id="taskChip_listening">⬜ 1. الاستماع للنص كاملاً</div><div class="task-chip" id="taskChip_dnd">⬜ 2. توصيل الكلمات</div><div class="task-chip" id="taskChip_memory">⬜ 3. لعبة الذاكرة</div><div class="task-chip" id="taskChip_scramble">⬜ 4. الكلمات المبعثرة</div><div class="task-chip" id="taskChip_grammar">⬜ 5. استعراض القاعدة للمدة المحددة</div><div class="task-chip" id="taskChip_wordtrace">⬜ 6. مشاهدة كتابة جميع الكلمات</div><div class="task-chip" id="taskChip_video">⬜ 7. متابعة الفيديو للنهاية</div><div class="task-chip" id="taskChip_quiz">⬜ 8. إتمام الاختبار</div>
     </div></div>
     <div class="teacher-note-box"><div class="teacher-note-title">📌 ملاحظات وتوجيهات المعلم:</div><div class="teacher-note-content" id="studentTeacherNote"></div></div>
     <div class="tabs-launcher-title">🎯 اختر النشاط أو القسم لفتحه في نافذة تفاعلية:</div>
@@ -340,6 +363,7 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
       <button class="tab-btn" id="tabBtn2" type="button" onclick="openStudentTabModal(2)"><span class="tab-icon">🔗</span><span>توصيل الكلمات</span><span class="tab-sub">مطابقة الكلمة ومعناها</span></button>
       <button class="tab-btn" id="tabBtn3" type="button" onclick="openStudentTabModal(3)"><span class="tab-icon">🧠</span><span>لعبة الذاكرة</span><span class="tab-sub">بطاقات مرقمة وصوت</span></button>
       <button class="tab-btn" id="tabBtn4" type="button" onclick="openStudentTabModal(4)"><span class="tab-icon">🔤</span><span>الكلمات المبعثرة</span><span class="tab-sub">رتّب حروف الكلمة</span></button>
+      <button class="tab-btn" id="tabBtn9" type="button" onclick="openStudentTabModal(9)"><span class="tab-icon">✍️</span><span>كتابة الكلمات</span><span class="tab-sub">شاهد كتابة كل كلمة لإنجاز المهمة</span></button>
       <button class="tab-btn" id="tabBtn6" type="button" onclick="openStudentTabModal(6)"><span class="tab-icon">📐</span><span>القاعدة الإنجليزية</span><span class="tab-sub">صورة بملء الشاشة ونص القاعدة</span></button>
       <button class="tab-btn" id="tabBtn5" type="button" onclick="openStudentTabModal(5)"><span class="tab-icon">🎬</span><span>فيديوهات يوتيوب</span><span class="tab-sub">متابعة إلزامية حتى النهاية</span></button>
       <button class="tab-btn" id="tabBtn7" type="button" onclick="openStudentTabModal(7)"><span class="tab-icon">📝</span><span>اختبارات</span><span class="tab-sub">اختبار تفاعلي مع نطق الأسئلة والخيارات</span></button>
@@ -391,6 +415,64 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
         <div class="activity-topbar"><div><h3 id="quizDisplayTitle">اختبارات الدرس</h3><span id="quizSubtitle" style="font-size:.9rem;color:var(--muted);">اضغط على أي زر استماع لسماع السؤال أو الخيارات</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-outline btn-sm" type="button" onclick="testQuizAudioNow()">🔊 تجربة الصوت</button><button class="btn btn-danger btn-sm" type="button" onclick="stopSpeech()">⏹️ إيقاف الصوت</button><button class="btn btn-outline btn-sm" type="button" onclick="resetStudentQuiz()">🔄 إعادة المحاولة</button></div></div>
         <div class="quiz-voice-status-bar"><span id="quizAudioLiveStatus">🎙️ الصوت جاهز — اضغط (استمع للسؤال) أو (استمع للخيار)</span><span id="quizVoicePresetLabel">الصوت المعتمد: Brian</span></div>
         <div id="studentQuizContainer"></div>
+      </div>
+      <div id="tabContent9" class="card hidden">
+        <div class="activity-topbar"><div><h3>✍️ كتابة كلمات الدرس</h3><span id="wordTraceProgressLabel" style="font-size:.9rem;color:var(--muted);">الكلمات المشاهدة: <strong id="wordTraceDone">0</strong> / <strong id="wordTraceTotal">0</strong></span></div><button class="btn btn-primary btn-sm" type="button" onclick="wordTraceRestart()">🔄 إعادة من البداية</button></div>
+        <div id="wordTraceInstructions" class="instructions-panel"><strong>طريقة الإنجاز:</strong> اضغط «شاهد الكتابة» لكل كلمة وانتظر حتى تكتمل كتابة الكلمة. يجب مشاهدة كتابة <strong>جميع</strong> كلمات الدرس حتى تُحتسب هذه المهمة.</div>
+        <div class="wordtrace-shell">
+          <div class="wordtrace-top">
+            <div class="wordtrace-wordbox">
+              <div class="wordtrace-en" id="wordTraceEn">word</div>
+              <div class="wordtrace-ar" id="wordTraceAr">معنى</div>
+            </div>
+            <div class="wordtrace-controls">
+              <label>الكلمة:
+                <select id="wordTraceSelect" class="wordtrace-select"></select>
+              </label>
+              <label>الصوت:
+                <select id="wordTraceVoice" class="wordtrace-select">
+                  <option value="us-female">🇺🇸 أمريكي (أنثى)</option>
+                  <option value="us-male">🇺🇸 أمريكي (ذكر)</option>
+                  <option value="uk-female">🇬🇧 بريطاني (أنثى)</option>
+                  <option value="uk-male">🇬🇧 بريطاني (ذكر)</option>
+                </select>
+              </label>
+              <label>السرعة:
+                <select id="wordTraceSpeed" class="wordtrace-select">
+                  <option value="ultraSlow">بطيء جداً جداً</option>
+                  <option value="verySlow">بطيء جداً</option>
+                  <option value="slow">بطيء</option>
+                  <option value="normal" selected>متوسط</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div class="wordtrace-board">
+            <svg id="wordTraceSvg" viewBox="0 0 800 280" preserveAspectRatio="xMidYMid meet">
+              <line x1="20" y1="60"  x2="780" y2="60"  stroke="#93c5fd" stroke-width="2" />
+              <line x1="20" y1="135" x2="780" y2="135" stroke="#fca5a5" stroke-width="2" stroke-dasharray="7 7" />
+              <line x1="20" y1="210" x2="780" y2="210" stroke="#93c5fd" stroke-width="2.5" />
+              <line x1="20" y1="255" x2="780" y2="255" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="7 7" />
+              <g id="wordTraceGhost"></g>
+              <g id="wordTraceInk"></g>
+              <g id="wordTracePen" opacity="0" style="pointer-events:none;">
+                <circle r="14" fill="rgba(79,70,229,0.18)" />
+                <circle r="5" fill="#4f46e5" />
+                <g transform="translate(-4,-40) rotate(12)"><text font-size="34" y="28" x="-4">✍️</text></g>
+              </g>
+            </svg>
+          </div>
+          <div class="wordtrace-status" id="wordTraceStatus">جاهز للكتابة</div>
+          <div class="wordtrace-progress"><div class="wordtrace-progress-fill" id="wordTraceBar"></div></div>
+          <div class="wordtrace-actions">
+            <button class="btn btn-primary" type="button" id="wordTraceWriteBtn" onclick="wordTraceWriteCurrent()">✍️ شاهد الكتابة</button>
+            <button class="btn btn-success" type="button" onclick="wordTraceSpeakCurrent()">🔊 انطق</button>
+            <button class="btn btn-outline" type="button" onclick="wordTraceWriteAndSpeak()">🎬 اكتب + انطق</button>
+            <button class="btn btn-secondary" type="button" onclick="wordTracePrev()">◀ السابقة</button>
+            <button class="btn btn-secondary" type="button" onclick="wordTraceNext()">التالية ▶</button>
+          </div>
+          <div class="wordtrace-checklist" id="wordTraceChecklist"></div>
+        </div>
       </div>
       <div id="tabContent8" class="card hidden">
         <div class="activity-topbar"><div><h3>الشاشة التفاعلية</h3><span style="font-size:.9rem;color:var(--muted);">اختر الكتابة باليد أو كتابة النص — تفتح كل منها بملء الشاشة</span></div></div>
@@ -476,7 +558,7 @@ let firebaseAvailable=false;
 const firebaseConfig={apiKey:"AIzaSyAfGoWPOUvs7S74CMQOyg5Qry6YYpiKN38",authDomain:"formystudents-a10d1.firebaseapp.com",projectId:"formystudents-a10d1",storageBucket:"formystudents-a10d1.firebasestorage.app",messagingSenderId:"987733242192",appId:"1:987733242192:web:720db9966ac1999fc2bc55"};
 const DEFAULT_WELCOME={badge:"📢 إعلان ترحيبي للطلاب",title:"أهلاً بكم في منصة التعلم التفاعلي! 🌟",body:"أدخل اسمك واختر صفك الدراسي للبدء بالقراءة والأنشطة",image:""};
 const DEFAULT_APP_LOCK={enabled:false,bgColor:"#0f172a",message:"التطبيق مغلق بسبب التحديث",startTime:"",endTime:"",image:"",showTicker:true,tickerText:""};
-const DEFAULT_TICKER={enabled:false,text:"🌟 أهلاً بكم في منصة التعلم التفاعلي — انتبهوا للتوجيهات والمواعيد الدراسية!",direction:"rtl",speed:"medium",bgColor:"#1e3a8a",textColor:"#ffffff"};
+const DEFAULT_TICKER={enabled:false,text:"🌟 أهلاً بكم في منصة التعلم التفاعلي — انتبهوا للتوجيهات والمواعيد الدراسية!",direction:"rtl",speed:"medium",bgColor:"#1e3a8a",textColor:"#ffffff",animation:"scroll"};
 const DEFAULT_ABOUT={title:"ℹ️ حول المنصة التعليمية",message:"منصة تعلم تفاعلية لدعم قراءة اللغة الإنجليزية والأنشطة والاختبارات.",fontFamily:"",fontSize:16,textColor:"#1e293b",bgColor:"#ffffff"};
 
 const DEFAULT_INTERACTIVE={penWidth:4,color1:"#1e3a8a",color2:"#dc2626",telegramBotToken:"8739672160:AAG0yQl2VWHT0SsiTscVlRbmAYgZCQCL8Z8",telegramChatId:"-1002220528041",maxSendsPerStudent:0};
@@ -492,7 +574,7 @@ const DEFAULT_DATA={
 "5":{activeLessonId:"lesson_5_1",lessonTitle:"الدرس الأول — يوم سامي",note:"أهلاً بطلاب الصف الخامس الأبطال! استمعوا للنص جيداً، واضغطوا على أي كلمة لمعرفة لفظها وترجمتها، ثم حلوا الأنشطة والاختبار وأتموا المهام السبع جميعها.",text:"My name is Sami. I live in a big city with my family. Every morning, I wake up early, eat a healthy breakfast, and go to school by bus. My favorite subject is English because I love reading stories.",translation:"اسمي سامي. أعيش في مدينة كبيرة مع عائلتي. في كل صباح، أستيقظ مبكراً، وأتناول فطوراً صحياً، وأذهب إلى المدرسة بالحافلة. مادتي الدراسية المفضلة هي اللغة الإنجليزية لأنني أحب قراءة القصص.",youtubeUrl:"https://www.youtube.com/watch?v=9LZPHvQJABQ",youtubeVideos:[{title:"School Vocabulary I - At School",url:"https://www.youtube.com/watch?v=9LZPHvQJABQ"}],grammarTitle:"قاعدة الدرس",grammarImage:"",grammarNote:"",grammarRequiredSeconds:15,quizTitle:"اختبار الصف الخامس",quizAudioEnabled:true,quizTranslationEnabled:true,quizCsv:"السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nHow does Sami go to school?,By bus,By car,On foot,By plane,1\nWhat is Sami's favorite subject?,Math,English,Science,Art,2",extraDict:"sami=سامي\nbus=حافلة",scrambledWordCount:5,voiceConfig:{...DEFAULT_VOICE_CONFIG},speeds:{...DEFAULT_SPEEDS},words:[{en:"City",ar:"مدينة"},{en:"Family",ar:"عائلة"},{en:"Morning",ar:"صباح"},{en:"Healthy",ar:"صحي"},{en:"Breakfast",ar:"فطور"},{en:"School",ar:"مدرسة"},{en:"Subject",ar:"مادة دراسية"},{en:"Stories",ar:"قصص"}]},
 "6":{activeLessonId:"lesson_6_1",lessonTitle:"الدرس الأول — حماية الطبيعة",note:"أعزائي طلاب الصف السادس: ركزوا على نطق الكلمات الجديدة واستخدموا زر ترجمة النص للتحقق من فهمكم، وأتموا المهام السبع جميعها.",text:"Nature is very important for all living things on Earth. Trees give us clean air and shade during hot summer days. We must protect our environment by planting more trees and keeping our parks clean.",translation:"الطبيعة مهمة جداً لجميع الكائنات الحية على كوكب الأرض. تمنحنا الأشجار الهواء النظيف والظل خلال أيام الصيف الحارة. يجب علينا حماية بيئتنا من خلال زراعة المزيد من الأشجار والحفاظ على نظافة حدائقنا.",youtubeUrl:"https://www.youtube.com/watch?v=dljuHZNOI0I",youtubeVideos:[{title:"Protect Nature - Protect The Environment",url:"https://www.youtube.com/watch?v=dljuHZNOI0I"}],grammarTitle:"قاعدة الدرس",grammarImage:"",grammarNote:"",grammarRequiredSeconds:15,quizTitle:"اختبار الصف السادس",quizAudioEnabled:true,quizTranslationEnabled:true,quizCsv:"السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat do trees give us?,Clean air and shade,Heavy rain,Snow,Noise,1\nHow can we protect our environment?,Planting more trees,Cutting all trees,Wasting water,Ignoring parks,1",extraDict:"trees=الأشجار\nparks=الحدائق",scrambledWordCount:5,voiceConfig:{...DEFAULT_VOICE_CONFIG},speeds:{...DEFAULT_SPEEDS},words:[{en:"Nature",ar:"الطبيعة"},{en:"Important",ar:"مهم"},{en:"Earth",ar:"كوكب الأرض"},{en:"Clean",ar:"نظيف"},{en:"Shade",ar:"ظل"},{en:"Summer",ar:"الصيف"},{en:"Protect",ar:"يحمي"},{en:"Environment",ar:"البيئة"}]}
 };
-const TAB_TITLES={1:"📖 النص وقراءته",2:"🔗 توصيل الكلمات بالمعنى",3:"🧠 لعبة الذاكرة",4:"🔤 نشاط الكلمات المبعثرة",5:"🎬 فيديو الدرس التعليمي",6:"📐 القاعدة الإنجليزية",7:"📝 اختبارات الدرس",8:"🖊️ الشاشة التفاعلية"};
+const TAB_TITLES={1:"📖 النص وقراءته",2:"🔗 توصيل الكلمات بالمعنى",3:"🧠 لعبة الذاكرة",4:"🔤 نشاط الكلمات المبعثرة",5:"🎬 فيديو الدرس التعليمي",6:"📐 القاعدة الإنجليزية",7:"📝 اختبارات الدرس",8:"🖊️ الشاشة التفاعلية",9:"✍️ كتابة كلمات الدرس"};
 const CACHE_KEY="edu_firestore_a10d1_cache_v6",WELCOME_KEY="edu_firestore_a10d1_welcome_v1",LOCK_KEY="edu_firestore_a10d1_lock_v1",TICKER_KEY="edu_firestore_a10d1_ticker_v1",ABOUT_KEY="edu_firestore_a10d1_about_v1",ACHIEVEMENTS_KEY="edu_firestore_a10d1_achievements_v1",NOTIF_CACHE_KEY="edu_firestore_a10d1_notif_cache_v1",NOTIF_SEEN_KEY="edu_firestore_a10d1_notif_seen_v1",API_KEY="edu_api_word_cache_v1";
 let db={};
 function escapeHtml(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
@@ -522,7 +604,7 @@ function loadCached(key,fallback){try{const raw=localStorage.getItem(key);if(raw
 function saveCached(key,data){try{localStorage.setItem(key,JSON.stringify(data));}catch(e){}}
 function loadCachedData(){try{const raw=localStorage.getItem(CACHE_KEY);if(raw){const p=JSON.parse(raw);return{"5":resolveActiveLessonForGrade("5",p["5"]||{}),"6":resolveActiveLessonForGrade("6",p["6"]||{})};}}catch(e){}return{"5":resolveActiveLessonForGrade("5",DEFAULT_DATA["5"]),"6":resolveActiveLessonForGrade("6",DEFAULT_DATA["6"])};}
 function saveCachedData(d){try{localStorage.setItem(CACHE_KEY,JSON.stringify(d));}catch(e){}}
-function normalizeTickerConfig(c){c=c&&typeof c==="object"?c:{};const text=c.text??c.message??c.content??c.bannerText??c.announcement??DEFAULT_TICKER.text;const bg=String(c.bgColor||DEFAULT_TICKER.bgColor)||DEFAULT_TICKER.bgColor;let col=String(c.textColor||DEFAULT_TICKER.textColor)||DEFAULT_TICKER.textColor;if(col.toLowerCase()===bg.toLowerCase())col=bg.toLowerCase()==="#ffffff"?"#0f172a":"#ffffff";return{enabled:typeof c.enabled==="boolean"?c.enabled:Boolean(String(text||"").trim()),text:String(text||""),direction:["rtl","ltr","static"].includes(c.direction)?c.direction:DEFAULT_TICKER.direction,speed:["slow","medium","fast"].includes(c.speed)?c.speed:DEFAULT_TICKER.speed,bgColor:bg,textColor:col};}
+function normalizeTickerConfig(c){c=c&&typeof c==="object"?c:{};const text=c.text??c.message??c.content??c.bannerText??c.announcement??DEFAULT_TICKER.text;const bg=String(c.bgColor||DEFAULT_TICKER.bgColor)||DEFAULT_TICKER.bgColor;let col=String(c.textColor||DEFAULT_TICKER.textColor)||DEFAULT_TICKER.textColor;if(col.toLowerCase()===bg.toLowerCase())col=bg.toLowerCase()==="#ffffff"?"#0f172a":"#ffffff";const anim=["scroll","bounce","pulse","fade"].includes(c.animation)?c.animation:DEFAULT_TICKER.animation;return{enabled:typeof c.enabled==="boolean"?c.enabled:Boolean(String(text||"").trim()),text:String(text||""),direction:["rtl","ltr","static"].includes(c.direction)?c.direction:DEFAULT_TICKER.direction,speed:["slow","medium","fast"].includes(c.speed)?c.speed:DEFAULT_TICKER.speed,bgColor:bg,textColor:col,animation:anim};}
 const INTERACTIVE_KEY="edu_firestore_a10d1_interactive_v1";
 let appData=loadCachedData(),welcomeData=loadCached(WELCOME_KEY,DEFAULT_WELCOME),appLockData=loadCached(LOCK_KEY,DEFAULT_APP_LOCK),tickerData=loadCached(TICKER_KEY,DEFAULT_TICKER),aboutData=loadCached(ABOUT_KEY,DEFAULT_ABOUT),interactiveData=loadCached(INTERACTIVE_KEY,DEFAULT_INTERACTIVE);
 let achievementsData=loadCached(ACHIEVEMENTS_KEY,{grade5:[],grade6:[],updatedAt:0});
@@ -535,7 +617,7 @@ let listeningRunActive=false,listeningRunToken=0,listeningRunStartedAt=0,listeni
 let wordLookupRequestId=0;
 const dictionaryApiCache=(()=>{try{return JSON.parse(sessionStorage.getItem("edu_dict_api_cache_v1")||"{}")||{};}catch(e){return{};}})();
 const apiTranslationCache=(()=>{try{return JSON.parse(sessionStorage.getItem(API_KEY)||"{}")||{};}catch(e){return{};}})(),phraseTranslationCache={};
-const sevenTasksState={listening:false,dnd:false,memory:false,scramble:false,grammar:false,video:false,quiz:false};
+const sevenTasksState={listening:false,dnd:false,memory:false,scramble:false,grammar:false,wordtrace:false,video:false,quiz:false};
 let finalAchievementSaved=false,sixTasksAchievementSaved=false,videoAchievementSaved=false,grammarTimerInterval=null,grammarRemainingSeconds=0,grammarFitContain=true;
 let studentQuizAnswers={},studentQuizSubmitted=false,parsedQuizQuestions=[],quizAllQuestions=[],quizSelectionKey="";
 let activeCloudAudioEl=null,sequencePlaySessionId=0,selectedDndWord=null;
@@ -628,7 +710,49 @@ function translateWord(word){
 function translatePhrase(text){const clean=String(text||"").trim();if(!clean)return"";if(phraseTranslationCache[clean])return phraseTranslationCache[clean];const out=(clean.match(/[A-Za-z']+/g)||[]).map(w=>translateWord(w)||w).join(" ");phraseTranslationCache[clean]=out;return out;}
 function isAppCurrentlyLocked(c){if(!c)return false;if(c.enabled)return true;const n=Date.now(),s=c.startTime?Date.parse(c.startTime):NaN,e=c.endTime?Date.parse(c.endTime):NaN;if(!isNaN(s)&&!isNaN(e))return n>=s&&n<=e;if(!isNaN(s))return n>=s;if(!isNaN(e))return n<=e;return false;}
 function renderAppLockScreen(){const s=document.getElementById("appLockScreen");if(!s)return;if(!isAppCurrentlyLocked(appLockData)){s.classList.add("hidden");return;}stopAllAudioEngines();destroyYoutubePlayer();stopGrammarTimer();const fs=document.getElementById("grammarFullscreenOverlay");if(fs)fs.classList.add("hidden");s.style.backgroundColor=appLockData.bgColor||DEFAULT_APP_LOCK.bgColor;const m=document.getElementById("appLockMessageDisplay");if(m)m.textContent=appLockData.message||DEFAULT_APP_LOCK.message;const sc=document.getElementById("appLockScheduleDisplay");if(sc){const p=[];if(appLockData.startTime)p.push("من: "+appLockData.startTime.replace("T"," "));if(appLockData.endTime)p.push("إلى: "+appLockData.endTime.replace("T"," "));if(p.length){sc.textContent="⏰ فترة الإغلاق: "+p.join(" — ");sc.classList.remove("hidden");}else sc.classList.add("hidden");}const img=document.getElementById("appLockImageDisplay");if(img){const src=String(appLockData.image||"").trim();if(src){if(img.getAttribute("src")!==src)img.src=src;img.classList.remove("hidden");}else{img.removeAttribute("src");img.classList.add("hidden");}}s.classList.remove("hidden");renderAppLockTicker();}
-function renderTickerInto(b,inner,cfg){if(!b||!inner)return;cfg=cfg||{};const text=String(cfg.text||"").replace(/\s+/g," ").trim();if(!cfg.enabled||!text){b.classList.add("hidden");inner.innerHTML="";return;}b.style.backgroundColor=cfg.bgColor||DEFAULT_TICKER.bgColor;b.style.color=cfg.textColor||DEFAULT_TICKER.textColor;if(cfg.direction==="static"){inner.className="ticker-static";inner.style.animation="none";inner.textContent=text;b.classList.remove("hidden");return;}inner.className="ticker-viewport";const per=text.length<35?3:2;const item=document.createElement("span");item.className="ticker-item";const ts=document.createElement("span");ts.textContent=text;const sep=document.createElement("span");sep.className="ticker-sep";sep.setAttribute("aria-hidden","true");sep.textContent="•••";item.append(ts,sep);const ga=document.createElement("div");ga.className="ticker-group";for(let i=0;i<per;i++)ga.appendChild(item.cloneNode(true));const gb=ga.cloneNode(true);const track=document.createElement("div");track.className="ticker-track";track.append(ga,gb);const sec=({slow:Math.max(22,Math.round(text.length*per*.45)),medium:Math.max(15,Math.round(text.length*per*.28)),fast:Math.max(10,Math.round(text.length*per*.16))})[cfg.speed]||18;track.style.animation=`${cfg.direction==="ltr"?"tickerMoveRight":"tickerMoveLeft"} ${sec}s linear infinite`;inner.innerHTML="";inner.appendChild(track);b.classList.remove("hidden");}
+function renderTickerInto(b,inner,cfg){if(!b||!inner)return;cfg=cfg||{};const text=String(cfg.text||"").replace(/\s+/g," ").trim();if(!cfg.enabled||!text){b.classList.add("hidden");inner.innerHTML="";return;}b.style.backgroundColor=cfg.bgColor||DEFAULT_TICKER.bgColor;b.style.color=cfg.textColor||DEFAULT_TICKER.textColor;
+  const anim=String(cfg.animation||'scroll').toLowerCase();
+  if(cfg.direction==="static"||anim==='pulse'||anim==='fade'){
+    inner.className="ticker-static";inner.style.animation="none";inner.textContent=text;
+    if(anim==='pulse'){inner.style.animation='tickerPulse 2.2s ease-in-out infinite';}
+    if(anim==='fade'){inner.style.animation='tickerFade 3.2s ease-in-out infinite';}
+    b.classList.remove("hidden");return;
+  }
+  inner.className="ticker-viewport";inner.style.animation="none";
+  const makeGroup=()=>{
+    const g=document.createElement('div');g.className='ticker-group';
+    // repeat enough copies so one group is wider than viewport
+    const copies=text.length<20?6:text.length<40?4:3;
+    for(let i=0;i<copies;i++){
+      const item=document.createElement('span');item.className='ticker-item';
+      const ts=document.createElement('span');ts.textContent=text;
+      const sep=document.createElement('span');sep.className='ticker-sep';sep.setAttribute('aria-hidden','true');sep.textContent='•••';
+      item.append(ts,sep);g.appendChild(item);
+    }
+    return g;
+  };
+  const ga=makeGroup();const gb=ga.cloneNode(true);
+  const track=document.createElement('div');track.className='ticker-track';
+  if(anim==='bounce'){track.classList.add('ticker-bounce');}
+  track.append(ga,gb);
+  // ensure seamless width: if a group is narrower than viewport, add more copies
+  requestAnimationFrame(()=>{ try{
+    const vw = inner.clientWidth || b.clientWidth || 0;
+    if(vw && ga.scrollWidth < vw*1.2){
+      const needed = Math.ceil((vw*1.2)/Math.max(1,ga.scrollWidth))+1;
+      for(let n=0;n<needed;n++){ ga.appendChild(ga.children[0].cloneNode(true)); gb.appendChild(gb.children[0].cloneNode(true)); }
+    }
+  }catch(_){}});
+  const totalChars=text.length*(ga.children.length);
+  const sec=({slow:Math.max(18,Math.round(totalChars*.55)),medium:Math.max(12,Math.round(totalChars*.34)),fast:Math.max(8,Math.round(totalChars*.2))})[cfg.speed]||16;
+  const dir = cfg.direction==='ltr' ? 'tickerMoveRight' : 'tickerMoveLeft';
+  if(anim==='bounce'){
+    track.style.animation=`${dir} ${sec}s ease-in-out infinite alternate`;
+  } else {
+    track.style.animation=`${dir} ${sec}s linear infinite`;
+  }
+  inner.innerHTML='';inner.appendChild(track);b.classList.remove('hidden');
+}
 function renderAppLockTicker(){const b=document.getElementById("appLockTicker"),inner=document.getElementById("appLockTickerInner");if(!b||!inner)return;const custom=String(appLockData.tickerText||"").replace(/\s+/g," ").trim();renderTickerInto(b,inner,{...tickerData,enabled:appLockData.showTicker!==false,text:custom||String(tickerData.text||"").trim()||appLockData.message||DEFAULT_APP_LOCK.message});}
 function renderTickerBanner(){renderTickerInto(document.getElementById("tickerBanner"),document.getElementById("tickerInner"),tickerData);renderAppLockTicker();}
 function renderWelcomeBanner(){const b=document.getElementById("welcomeBadgeDisplay"),t=document.getElementById("welcomeTitleDisplay"),p=document.getElementById("welcomeBodyDisplay"),img=document.getElementById("welcomeImageDisplay");if(b)b.textContent=welcomeData.badge||DEFAULT_WELCOME.badge;if(t)t.textContent=welcomeData.title||DEFAULT_WELCOME.title;if(p){p.textContent=welcomeData.body||"";p.classList.toggle("hidden",!welcomeData.body);}if(img){const src=String(welcomeData.image||"").trim();if(src){if(img.getAttribute("src")!==src)img.src=src;img.classList.remove("hidden");}else{img.removeAttribute("src");img.classList.add("hidden");}}}
@@ -668,7 +792,7 @@ async function speakUnifiedText(text,rate=.88,onComplete=null,customAudioUrl="",
 }
 async function speakSequenceItems(items,rate=.88){if(!Array.isArray(items)||!items.length)return;stopAllAudioEngines();const sid=sequencePlaySessionId,vc=getActiveVoiceConfig();for(let i=0;i<items.length;i++){if(sid!==sequencePlaySessionId)return;const phrase=String(items[i]||"").trim();if(!phrase)continue;setQuizAudioStatus(`🔊 (${i+1}/${items.length}) جارٍ نطق: "${phrase}"`);const ok=await speakBrowserUtterancePromise(phrase,rate,vc,sid);if(sid!==sequencePlaySessionId)return;if(!ok)await playSingleChunkWithCloudTts(phrase,rate,vc,sid);if(i<items.length-1)await new Promise(r=>setTimeout(r,260));}if(sid===sequencePlaySessionId)setQuizAudioStatus("✅ انتهت قراءة السؤال وجميع الخيارات");}
 
-function updateSevenTasksUI(){const g=activeStudent?getActiveGradeData():null;const hasVideo=Array.isArray(g?.youtubeVideos)&&g.youtubeVideos.some(v=>v&&v.url);const map=[["listening","taskChip_listening","1. الاستماع للنص كاملاً"],["dnd","taskChip_dnd","2. توصيل الكلمات"],["memory","taskChip_memory","3. لعبة الذاكرة"],["scramble","taskChip_scramble","4. الكلمات المبعثرة"],["grammar","taskChip_grammar","5. استعراض القاعدة للمدة المحددة"],["video","taskChip_video",hasVideo?"6. متابعة الفيديو للنهاية":"6. لا يوجد فيديو مطلوب (مكتمل)"],["quiz","taskChip_quiz","7. إتمام الاختبار"]];let n=0;map.forEach(([key,id,label])=>{const done=Boolean(sevenTasksState[key]);if(done)n++;const el=document.getElementById(id);if(el){el.classList.toggle("completed",done);el.textContent=`${done?"✅":"⬜"} ${label}`;}});const pill=document.getElementById("tasksCounterPill");if(pill){pill.textContent=`المهام المنجزة: ${n} / 7`;pill.classList.toggle("done-all",n===7);}}
+function updateSevenTasksUI(){const g=activeStudent?getActiveGradeData():null;const hasVideo=Array.isArray(g?.youtubeVideos)&&g.youtubeVideos.some(v=>v&&v.url);const hasTraceWords=approvedWords().length>0;const map=[["listening","taskChip_listening","1. الاستماع للنص كاملاً"],["dnd","taskChip_dnd","2. توصيل الكلمات"],["memory","taskChip_memory","3. لعبة الذاكرة"],["scramble","taskChip_scramble","4. الكلمات المبعثرة"],["grammar","taskChip_grammar","5. استعراض القاعدة للمدة المحددة"],["wordtrace","taskChip_wordtrace",hasTraceWords?"6. مشاهدة كتابة جميع الكلمات":"6. لا توجد كلمات مطلوبة (مكتمل)"],["video","taskChip_video",hasVideo?"7. متابعة الفيديو للنهاية":"7. لا يوجد فيديو مطلوب (مكتمل)"],["quiz","taskChip_quiz","8. إتمام الاختبار"]];let n=0;map.forEach(([key,id,label])=>{const done=Boolean(sevenTasksState[key]);if(done)n++;const el=document.getElementById(id);if(el){el.classList.toggle("completed",done);el.textContent=`${done?"✅":"⬜"} ${label}`;}});const pill=document.getElementById("tasksCounterPill");if(pill){pill.textContent=`المهام المنجزة: ${n} / ${map.length}`;pill.classList.toggle("done-all",n===map.length);}}
 const pendingStudentLogs=[];
 const pendingFirestoreWrites=[];
 async function writeStudentLogEntry(entry){try{await addDoc(collection(db,"student_logs"),entry);return true;}catch(err){console.error("student_log save:",err);return false;}}
@@ -693,7 +817,7 @@ async function logStudentAchievement(action, details="", extra={}){
   };
   await persistStudentLogEntry(entry);
 }
-function tasksExceptVideoComplete(){return ["listening","dnd","memory","scramble","grammar","quiz"].every(k=>sevenTasksState[k]);}
+function tasksExceptVideoComplete(){return ["listening","dnd","memory","scramble","grammar","quiz","wordtrace"].every(k=>sevenTasksState[k]);}
 async function saveSixTasksAchievementIfNeeded(){
   if(!activeStudent||sixTasksAchievementSaved)return;
   if(!tasksExceptVideoComplete())return;
@@ -705,16 +829,17 @@ async function saveSixTasksAchievementIfNeeded(){
     gradeNumber:String(activeStudent.grade||"5"),
     lessonId:g.activeLessonId||g.id||"",
     lessonTitle:g.lessonTitle||"",
-    action:"أتم المهام الستة (بدون الفيديو)",
-    details:`الدرس: ${g.lessonTitle||"-"} — أنهى الاستماع للنص + توصيل الكلمات + لعبة الذاكرة + الكلمات المبعثرة + القاعدة للمدة المحددة + الاختبار (6/6)`,
-    completedTasksCount:6,
+    action:"أتم مهام الدرس المطلوبة بدون الفيديو",
+    details:`الدرس: ${g.lessonTitle||"-"} — أنهى الاستماع للنص + توصيل الكلمات + لعبة الذاكرة + الكلمات المبعثرة + القاعدة للمدة المحددة + مشاهدة كتابة جميع الكلمات + الاختبار (بدون الفيديو)`,
+    completedTasksCount:Object.values(sevenTasksState).filter(Boolean).length,
     sixTasksCompleted:true,
+    allNonVideoTasksCompleted:true,
     tasks:{...sevenTasksState},
     time:new Date().toLocaleString("ar-EG"),
     timestamp:Date.now()
   };
   await persistStudentLogEntry(entry);
-  showToast(sevenTasksState.video?"🎉 أحسنت! أتممت المهام الستة وتم حفظ إنجازها في قاعدة البيانات.":"🎉 أحسنت! أتممت المهام الستة وتم حفظ إنجازها في قاعدة البيانات. بقي إنجاز مشاهدة الفيديو.");
+  showToast(sevenTasksState.video?"🎉 أحسنت! أتممت مهام الدرس (بدون الفيديو) وتم حفظ إنجازها.":"🎉 أحسنت! أتممت مهام الدرس (بدون الفيديو) وتم حفظ إنجازها. بقي إنجاز مشاهدة الفيديو.");
 }
 async function saveVideoAchievementIfNeeded(){
   if(!activeStudent||videoAchievementSaved)return;
@@ -758,9 +883,9 @@ async function checkAndSaveAllSevenTasksAchievement(){
       gradeNumber,
       lessonId:g.activeLessonId||g.id||"",
       lessonTitle:g.lessonTitle||"",
-      action:"أتم المهام السبع جميعها",
-      details:`الدرس: ${g.lessonTitle||"-"} — أنهى الاستماع للنص + توصيل الكلمات + لعبة الذاكرة + الكلمات المبعثرة + القاعدة للمدة المحددة + مشاهدة الفيديو للنهاية + الاختبار (7/7)`,
-      completedTasksCount:7,
+      action:"أتم جميع مهام الدرس كاملة",
+      details:`الدرس: ${g.lessonTitle||"-"} — أنهى الاستماع للنص + توصيل الكلمات + لعبة الذاكرة + الكلمات المبعثرة + القاعدة للمدة المحددة + مشاهدة كتابة جميع الكلمات + مشاهدة الفيديو للنهاية + الاختبار`,
+      completedTasksCount:Object.values(sevenTasksState).filter(Boolean).length,
       allSevenCompleted:true,
       tasks:{...sevenTasksState},
       time:timeText,
@@ -778,7 +903,7 @@ async function checkAndSaveAllSevenTasksAchievement(){
     };
     const notificationEntry={
       title:"🎉 إنجاز جديد",
-      body:`الطالب ${studentName} (${gradeLabel}) أتم المهام السبع كاملة!`,
+      body:`الطالب ${studentName} (${gradeLabel}) أتم جميع مهام الدرس كاملة!`,
       type:"all7",
       studentName,
       grade:gradeLabel,
@@ -792,14 +917,14 @@ async function checkAndSaveAllSevenTasksAchievement(){
     ]);
     mergeAchievementIntoCache(studentName,gradeNumber,timeText,now,g.lessonTitle||"");
     renderAchievementsModal();
-    showToast("🎉 مبروك! أتممت المهام السبع جميعها وتم حفظ إنجازك وإرسال إشعار لجميع الطلاب!");
+    showToast("🎉 مبروك! أتممت جميع مهام الدرس وتم حفظ إنجازك وإرسال إشعار لجميع الطلاب!");
   }catch(err){
     finalAchievementSaved=false;
     console.error("حفظ الإنجاز:",err);
     showToast("⚠️ تعذر حفظ الإنجاز في Firestore، تحقق من صلاحيات Rules");
   }
 }
-const TASK_LABELS={listening:"الاستماع للنص كاملاً",dnd:"توصيل الكلمات",memory:"لعبة الذاكرة",scramble:"الكلمات المبعثرة",grammar:"استعراض القاعدة للمدة المحددة",video:"متابعة الفيديو",quiz:"إتمام الاختبار"};
+const TASK_LABELS={listening:"الاستماع للنص كاملاً",dnd:"توصيل الكلمات",memory:"لعبة الذاكرة",scramble:"الكلمات المبعثرة",grammar:"استعراض القاعدة للمدة المحددة",wordtrace:"مشاهدة كتابة جميع الكلمات",video:"متابعة الفيديو",quiz:"إتمام الاختبار"};
 function markSevenTaskDone(key,msg="",opts={}){
   if(!activeStudent)return;
   if(!sevenTasksState[key]){
@@ -817,7 +942,7 @@ function markSevenTaskDone(key,msg="",opts={}){
   checkAndSaveAllSevenTasksAchievement();
 }
 
-function resetLessonSessionState(g){cancelListeningRun("restart",false);stopAllAudioEngines();Object.keys(sevenTasksState).forEach(k=>sevenTasksState[k]=false);finalAchievementSaved=false;sixTasksAchievementSaved=false;videoAchievementSaved=false;exploredWordsSet=new Set();completedVideoIndices=new Set();selectedVideoIndex=0;studentQuizAnswers={};studentQuizSubmitted=false;quizAllQuestions=[];quizSelectionKey="";grammarRemainingSeconds=Math.max(1,parseInt(g?.grammarRequiredSeconds||15,10)||15);selectedDndWord=null;scrambleWords=[];scrambleIndex=0;const hasVideo=Array.isArray(g?.youtubeVideos)&&g.youtubeVideos.some(v=>v&&v.url);if(!hasVideo){sevenTasksState.video=true;videoAchievementSaved=true;}updateSevenTasksUI();updateListeningPanel(0,"⏹️ لم يبدأ الاستماع بعد","idle");}
+function resetLessonSessionState(g){cancelListeningRun("restart",false);stopAllAudioEngines();Object.keys(sevenTasksState).forEach(k=>sevenTasksState[k]=false);finalAchievementSaved=false;sixTasksAchievementSaved=false;videoAchievementSaved=false;exploredWordsSet=new Set();completedVideoIndices=new Set();selectedVideoIndex=0;studentQuizAnswers={};studentQuizSubmitted=false;quizAllQuestions=[];quizSelectionKey="";grammarRemainingSeconds=Math.max(1,parseInt(g?.grammarRequiredSeconds||15,10)||15);selectedDndWord=null;scrambleWords=[];scrambleIndex=0;if(typeof wordTraceDoneSet!=='undefined'){wordTraceDoneSet=new Set();wordTraceIndex=0;wordTraceWords=[];if(typeof wordTraceStop==='function')wordTraceStop(false);}const hasVideo=Array.isArray(g?.youtubeVideos)&&g.youtubeVideos.some(v=>v&&v.url);if(!hasVideo){sevenTasksState.video=true;videoAchievementSaved=true;}const hasTraceWords=Array.isArray(g?.words)&&g.words.some(w=>w&&w.en&&w.approved!==false);if(!hasTraceWords){sevenTasksState.wordtrace=true;}updateSevenTasksUI();updateListeningPanel(0,"⏹️ لم يبدأ الاستماع بعد","idle");}
 
 function hideWordPopover(){const p=document.getElementById("wordPopover");if(p)p.classList.add("hidden");document.querySelectorAll(".clickable-word.active-word").forEach(el=>el.classList.remove("active-word"));}
 document.addEventListener("click",e=>{if(!e.target.closest(".clickable-word")&&!e.target.closest("#wordPopover"))hideWordPopover();});
@@ -1103,7 +1228,7 @@ function startFirebaseSync(){
  onSnapshot(query(collection(db,"notifications"),orderBy("timestamp","desc"),limit(30)),snap=>{const items=snap.docs.map(d=>({id:d.id,...(d.data()||{})}));handleNotificationsUpdate(items);},e=>console.error("notifications:",e));
  onSnapshot(collection(db,"grades"),snap=>{if(!snap.empty){const next={...appData};snap.forEach(d=>{if(d.id==="5"||d.id==="6")next[d.id]=resolveActiveLessonForGrade(d.id,d.data());});appData=next;saveCachedData(appData);if(activeStudent){const selected=getActiveGradeData(),incoming=selected.activeLessonId||"";if(currentServedLessonId&&incoming&&currentServedLessonId!==incoming){resetLessonSessionState(selected);showToast(`📚 تم تحديث الدرس الحالي: ${selected.lessonTitle||""}`);}currentServedLessonId=incoming;renderStudentContent();if(currentStudentTab===5)renderYoutubePlayer();if(currentStudentTab===6)renderGrammarSection();if(currentStudentTab===7)renderStudentQuiz();}}else{console.warn("grades: snapshot is empty; keeping cached data to avoid overwriting Firestore");}},e=>console.error("grades:",e));
 }
-window.openStudentTabModal=function(n){if(isAppCurrentlyLocked(appLockData)){renderAppLockScreen();return;}if(currentStudentTab===1&&n!==1&&listeningRunActive){cancelListeningRun("left",true);stopAllAudioEngines();}currentStudentTab=n;const o=document.getElementById("tabModalOverlay"),title=document.getElementById("tabModalTitle");if(o)o.classList.remove("hidden");document.body.style.overflow="hidden";if(title)title.textContent=TAB_TITLES[n]||"";for(let i=1;i<=8;i++){const c=document.getElementById("tabContent"+i);if(c)c.classList.toggle("hidden",i!==n);}if(n===1)renderPassage();if(n===2)initDragAndDrop();if(n===3)initMemoryGame();if(n===4)initScrambleGame();if(n===5)renderYoutubePlayer();if(n===6){renderGrammarSection();startGrammarCountdown();}if(n===7)renderStudentQuiz();if(n===8)initInteractiveScreen();};
+window.openStudentTabModal=function(n){if(isAppCurrentlyLocked(appLockData)){renderAppLockScreen();return;}if(currentStudentTab===1&&n!==1&&listeningRunActive){cancelListeningRun("left",true);stopAllAudioEngines();}currentStudentTab=n;const o=document.getElementById("tabModalOverlay"),title=document.getElementById("tabModalTitle");if(o)o.classList.remove("hidden");document.body.style.overflow="hidden";if(title)title.textContent=TAB_TITLES[n]||"";for(let i=1;i<=9;i++){const c=document.getElementById("tabContent"+i);if(c)c.classList.toggle("hidden",i!==n);}if(n===1)renderPassage();if(n===2)initDragAndDrop();if(n===3)initMemoryGame();if(n===4)initScrambleGame();if(n===5)renderYoutubePlayer();if(n===6){renderGrammarSection();startGrammarCountdown();}if(n===7)renderStudentQuiz();if(n===8)initInteractiveScreen();if(n===9){wordTraceRender();}};
 window.closeStudentTabModal=function(){if(currentStudentTab===1&&listeningRunActive){cancelListeningRun("left",true);stopAllAudioEngines();}if(videoWatchMonitorInterval){clearInterval(videoWatchMonitorInterval);videoWatchMonitorInterval=null;}stopGrammarTimer();if(ytPlayerInstance&&typeof ytPlayerInstance.pauseVideo==="function"){try{ytPlayerInstance.pauseVideo();}catch(e){}}const o=document.getElementById("tabModalOverlay");if(o)o.classList.add("hidden");currentStudentTab=null;document.body.style.overflow="";};
 function renderStudentContent(){if(!activeStudent)return;const g=getActiveGradeData(),name=document.getElementById("displayStudentName"),grade=document.getElementById("displayStudentGrade"),lesson=document.getElementById("displayActiveLessonTitle"),note=document.getElementById("studentTeacherNote"),rateSel=document.getElementById("speechRate");if(name)name.textContent=activeStudent.name;if(grade)grade.textContent=activeStudent.grade==="5"?"الصف الخامس":"الصف السادس";if(lesson)lesson.textContent=g.lessonTitle||"الدرس الحالي";if(activeStudent&&g.activeLessonId)activeStudent.lessonId=g.activeLessonId;renderStudentLessonSelect();if(note)note.textContent=g.note||"لا توجد ملاحظات";const sp=getActiveSpeeds();if(rateSel){rateSel.innerHTML="";[["ultraSlow",sp.ultraSlow,"أبطأ من البطيئة"],["slow",sp.slow,"بطيئة"],["normal",sp.normal,"عادية"]].forEach(([k,v,l])=>{const op=document.createElement("option");op.value=k;op.textContent=`${l} (${v})`;rateSel.appendChild(op);});rateSel.value=sp.defaultPreset||"ultraSlow";}renderPassage();initDragAndDrop();initMemoryGame();initScrambleGame();renderGrammarSection();renderYoutubePlayer();renderStudentQuiz();updateSevenTasksUI();}
 (async function bootFirebase(){try{const timeout=new Promise((_,rej)=>setTimeout(()=>rej(new Error("firebase-load-timeout")),60000));const [appMod,fsMod]=await Promise.race([Promise.all([import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")]),timeout]);({initializeApp}=appMod);({getFirestore,collection,doc,setDoc,addDoc,getDoc,getDocs,query,orderBy,limit,onSnapshot,runTransaction,increment}=fsMod);db=getFirestore(initializeApp(firebaseConfig));firebaseAvailable=true;startFirebaseSync();flushPendingStudentLogs();flushPendingFirestoreWrites();}catch(err){console.warn("تعذر تحميل Firebase:",err);}})();
@@ -1563,7 +1688,251 @@ window.sendInteractiveToTelegram = async function(mode='draw'){
   }
 };
 
-/* ================= End Interactive Screen ================= */
+/* ===/* =========== End Interactive Screen ================= */
+
+/* =========== Word Trace Task (Tab 9) ================= */
+const WORDTRACE_PATHS = {
+  a: ['M 442 152 C 425 130, 376 132, 376 172 C 376 212, 425 215, 442 192', 'M 442 135 L 442 210'],
+  b: ['M 380 60 L 380 210', 'M 380 154 C 398 128, 450 132, 450 172 C 450 212, 398 216, 380 190'],
+  c: ['M 442 150 C 422 128, 376 134, 376 172 C 376 210, 422 216, 442 194'],
+  d: ['M 445 60 L 445 210', 'M 445 154 C 426 128, 374 132, 374 172 C 374 212, 426 216, 445 190'],
+  e: ['M 376 172 L 446 172 C 446 132, 376 126, 376 172 C 376 216, 434 216, 446 196'],
+  f: ['M 438 76 C 428 56, 398 58, 398 86 L 398 210', 'M 374 135 L 430 135'],
+  g: ['M 444 152 C 424 128, 376 132, 376 172 C 376 210, 424 214, 444 190', 'M 444 135 L 444 222 C 444 256, 390 258, 378 238'],
+  h: ['M 380 60 L 380 210', 'M 380 162 C 392 130, 444 128, 444 168 L 444 210'],
+  i: ['M 412 135 L 412 210', 'M 412 96 L 412 102'],
+  j: ['M 424 135 L 424 224 C 424 256, 384 256, 374 238', 'M 424 96 L 424 102'],
+  k: ['M 384 60 L 384 210', 'M 442 135 L 386 176', 'M 402 164 L 444 210'],
+  l: ['M 412 60 L 412 210'],
+  m: ['M 358 135 L 358 210', 'M 358 158 C 368 128, 412 128, 412 162 L 412 210', 'M 412 158 C 422 128, 466 128, 466 162 L 466 210'],
+  n: ['M 380 135 L 380 210', 'M 380 160 C 392 128, 444 128, 444 168 L 444 210'],
+  o: ['M 412 135 C 368 135, 368 210, 412 210 C 456 210, 456 135, 412 135 Z'],
+  p: ['M 380 135 L 380 252', 'M 380 154 C 398 128, 450 132, 450 172 C 450 212, 398 216, 380 190'],
+  q: ['M 444 152 C 424 128, 376 132, 376 172 C 376 212, 424 216, 444 190', 'M 444 135 L 444 252'],
+  r: ['M 386 135 L 386 210', 'M 386 164 C 396 134, 426 130, 442 142'],
+  s: ['M 440 150 C 426 128, 380 132, 382 156 C 384 176, 444 172, 444 194 C 444 214, 396 218, 378 198'],
+  t: ['M 412 80 L 412 192 C 412 212, 434 214, 444 202', 'M 384 135 L 438 135'],
+  u: ['M 380 135 L 380 182 C 380 218, 442 218, 442 182', 'M 442 135 L 442 210'],
+  v: ['M 374 135 L 412 210 L 450 135'],
+  w: ['M 358 135 L 382 210 L 412 148 L 442 210 L 466 135'],
+  x: ['M 378 135 L 446 210', 'M 446 135 L 378 210'],
+  y: ['M 378 135 L 412 206', 'M 446 135 L 392 252'],
+  z: ['M 378 135 L 446 135 L 378 210 L 448 210'],
+  A: ['M 140 210 L 195 60', 'M 195 60 L 250 210', 'M 159 158 L 231 158'],
+  B: ['M 155 60 L 155 210', 'M 155 60 L 212 60 C 245 60, 245 130, 210 132 L 155 132', 'M 155 132 L 218 132 C 254 132, 254 210, 215 210 L 155 210'],
+  C: ['M 244 84 C 218 52, 145 58, 145 135 C 145 212, 218 218, 244 186'],
+  D: ['M 155 60 L 155 210', 'M 155 60 L 195 60 C 255 60, 255 210, 195 210 L 155 210'],
+  E: ['M 240 60 L 155 60 L 155 210 L 242 210', 'M 155 135 L 228 135'],
+  F: ['M 240 60 L 155 60 L 155 210', 'M 155 135 L 226 135'],
+  G: ['M 242 82 C 218 52, 145 58, 145 135 C 145 212, 224 220, 246 184 L 246 142 L 200 142'],
+  H: ['M 152 60 L 152 210', 'M 242 60 L 242 210', 'M 152 135 L 242 135'],
+  I: ['M 162 60 L 232 60', 'M 197 60 L 197 210', 'M 162 210 L 232 210'],
+  J: ['M 168 60 L 244 60', 'M 218 60 L 218 174 C 218 218, 152 218, 148 180'],
+  K: ['M 154 60 L 154 210', 'M 242 60 L 156 142', 'M 176 123 L 244 210'],
+  L: ['M 158 60 L 158 210 L 240 210'],
+  M: ['M 138 210 L 148 60 L 197 162 L 246 60 L 256 210'],
+  N: ['M 152 210 L 152 60 L 242 210 L 242 60'],
+  O: ['M 197 60 C 138 60, 138 210, 197 210 C 256 210, 256 60, 197 60 Z'],
+  P: ['M 155 60 L 155 210', 'M 155 60 L 210 60 C 250 60, 250 136, 210 136 L 155 136'],
+  Q: ['M 197 60 C 138 60, 138 210, 197 210 C 256 210, 256 60, 197 60 Z', 'M 208 168 L 250 216'],
+  R: ['M 155 60 L 155 210', 'M 155 60 L 210 60 C 248 60, 248 135, 210 135 L 155 135', 'M 198 135 L 244 210'],
+  S: ['M 238 82 C 218 52, 152 58, 154 98 C 156 134, 242 132, 242 174 C 242 214, 172 220, 148 188'],
+  T: ['M 142 60 L 252 60', 'M 197 60 L 197 210'],
+  U: ['M 150 60 L 150 158 C 150 220, 244 220, 244 158 L 244 60'],
+  V: ['M 142 60 L 197 210 L 252 60'],
+  W: ['M 128 60 L 160 210 L 197 110 L 234 210 L 266 60'],
+  X: ['M 146 60 L 248 210', 'M 248 60 L 146 210'],
+  Y: ['M 144 60 L 197 136', 'M 250 60 L 197 136', 'M 197 136 L 197 210'],
+  Z: ['M 148 60 L 246 60 L 148 210 L 248 210'],
+  ' ': []
+};
+const WORDTRACE_SPEEDS = { ultraSlow:{speedMult:0.4,speakRate:0.35}, verySlow:{speedMult:0.7,speakRate:0.45}, slow:{speedMult:1.2,speakRate:0.65}, normal:{speedMult:2.0,speakRate:0.85} };
+let wordTraceWords=[], wordTraceIndex=0, wordTraceAnimId=null, wordTraceTimers=[], wordTraceWriting=false, wordTraceDoneSet=new Set();
+
+function wordTraceCurrentWords(){ return approvedWords(); }
+function wordTraceResetState(){
+  wordTraceWords = wordTraceCurrentWords();
+  wordTraceIndex = 0;
+  wordTraceDoneSet = new Set();
+  wordTraceStop(false);
+  wordTraceRender();
+  wordTraceUpdateProgress();
+}
+function wordTraceStop(clearStatus){
+  if(wordTraceAnimId){ cancelAnimationFrame(wordTraceAnimId); wordTraceAnimId=null; }
+  wordTraceTimers.forEach(t=>{ clearTimeout(t); clearInterval(t); });
+  wordTraceTimers=[];
+  wordTraceWriting=false;
+  const ghost=document.getElementById('wordTraceGhost'); if(ghost) ghost.innerHTML='';
+  const ink=document.getElementById('wordTraceInk'); if(ink) ink.innerHTML='';
+  const pen=document.getElementById('wordTracePen'); if(pen) pen.setAttribute('opacity','0');
+  const st=document.getElementById('wordTraceStatus'); if(st && clearStatus!==false) st.textContent='جاهز للكتابة';
+}
+function wordTraceBuildPaths(word){
+  const ghost=document.getElementById('wordTraceGhost');
+  const inkG=document.getElementById('wordTraceInk');
+  const pen=document.getElementById('wordTracePen');
+  if(!ghost||!inkG||!pen) return [];
+  ghost.innerHTML=''; inkG.innerHTML=''; pen.setAttribute('opacity','0');
+  const display=String(word||'').toLowerCase();
+  const chars=[...display];
+  const isUpper = false;
+  const charWidth = 90;
+  let finalCharWidth = charWidth;
+  let scaleAdjust = 1;
+  const totalWidth = chars.length * charWidth;
+  if(totalWidth>740){ const ratio=740/totalWidth; finalCharWidth = charWidth*ratio; scaleAdjust=0.85; }
+  const finalTotalWidth = chars.length*finalCharWidth;
+  const startX=(800-finalTotalWidth)/2;
+  const svgNS='http://www.w3.org/2000/svg';
+  const entries=[];
+  let idx=0;
+  for(const ch of chars){
+    const paths = WORDTRACE_PATHS[ch] || (/[A-Z]/.test(ch)?WORDTRACE_PATHS[ch]:null) || [];
+    const up=/[A-Z]/.test(ch);
+    const sourceCenter = up ? 197 : 412;
+    const targetCenter = startX + idx*finalCharWidth + finalCharWidth/2;
+    const scale = (up?0.95:1.05) * scaleAdjust;
+    const tx = targetCenter - sourceCenter*scale;
+    const ty = 0;
+    paths.forEach(d=>{
+      const g=document.createElementNS(svgNS,'path');
+      g.setAttribute('d',d); g.setAttribute('stroke','#e2e8f0'); g.setAttribute('stroke-width','16');
+      g.setAttribute('fill','none'); g.setAttribute('stroke-linecap','round'); g.setAttribute('stroke-linejoin','round');
+      g.setAttribute('transform',`translate(${tx},${ty}) scale(${scale})`);
+      ghost.appendChild(g);
+      const ink=document.createElementNS(svgNS,'path');
+      ink.setAttribute('d',d); ink.setAttribute('stroke', up ? '#4f46e5' : '#7c3aed'); ink.setAttribute('stroke-width','13');
+      ink.setAttribute('fill','none'); ink.setAttribute('stroke-linecap','round'); ink.setAttribute('stroke-linejoin','round');
+      ink.setAttribute('transform',`translate(${tx},${ty}) scale(${scale})`);
+      inkG.appendChild(ink);
+      const len=ink.getTotalLength();
+      ink.style.strokeDasharray=String(len);
+      ink.style.strokeDashoffset=String(len);
+      entries.push({ink,len,tx,ty,scale});
+    });
+    idx++;
+  }
+  return entries;
+}
+function wordTraceRender(){
+  wordTraceWords = wordTraceCurrentWords();
+  const sel=document.getElementById('wordTraceSelect');
+  if(sel){
+    const prev=wordTraceIndex;
+    sel.innerHTML='';
+    if(!wordTraceWords.length){
+      const o=document.createElement('option'); o.value='0'; o.textContent='لا توجد كلمات في هذا الدرس'; sel.appendChild(o);
+    } else {
+      wordTraceWords.forEach((w,i)=>{ const o=document.createElement('option'); o.value=String(i); o.textContent=`${w.en} — ${w.ar}`; sel.appendChild(o); });
+      wordTraceIndex=Math.min(prev, Math.max(0,wordTraceWords.length-1));
+      sel.value=String(wordTraceIndex);
+    }
+  }
+  const w=wordTraceWords[wordTraceIndex];
+  const enEl=document.getElementById('wordTraceEn');
+  const arEl=document.getElementById('wordTraceAr');
+  if(enEl) enEl.textContent = w ? String(w.en||'') : 'لا توجد كلمات';
+  if(arEl) arEl.textContent = w ? String(w.ar||'') : 'أضف كلمات الدرس من لوحة المدير';
+  const st=document.getElementById('wordTraceStatus');
+  if(st) st.textContent = w ? 'جاهز للكتابة' : 'لا توجد كلمات لعرضها لهذا الدرس.';
+  wordTraceBuildPaths(w ? w.en : '');
+  wordTraceRenderChecklist();
+  wordTraceUpdateProgress();
+  if(!wordTraceWords.length && activeStudent){
+    // no words required => consider done
+    if(!sevenTasksState.wordtrace){ sevenTasksState.wordtrace=true; updateSevenTasksUI(); }
+  }
+}
+function wordTraceRenderChecklist(){
+  const box=document.getElementById('wordTraceChecklist'); if(!box) return;
+  box.innerHTML='';
+  wordTraceWords.forEach((w,i)=>{
+    const chip=document.createElement('span');
+    chip.className='wordtrace-chip'+(wordTraceDoneSet.has(i)?' done':'')+(i===wordTraceIndex?' current':'');
+    chip.textContent=(wordTraceDoneSet.has(i)?'✅ ':'⬜ ')+String(w.en||'');
+    chip.style.cursor='pointer';
+    chip.onclick=()=>{ wordTraceIndex=i; wordTraceStop(); wordTraceRender(); };
+    box.appendChild(chip);
+  });
+}
+function wordTraceUpdateProgress(){
+  const total=wordTraceWords.length;
+  const done=wordTraceDoneSet.size;
+  const doneEl=document.getElementById('wordTraceDone'); if(doneEl) doneEl.textContent=String(done);
+  const totalEl=document.getElementById('wordTraceTotal'); if(totalEl) totalEl.textContent=String(total);
+  const bar=document.getElementById('wordTraceBar'); if(bar) bar.style.width = (total? (done/total*100):0)+'%';
+  if(total>0 && done>=total){
+    const st=document.getElementById('wordTraceStatus');
+    if(st && !wordTraceWriting) st.textContent='✅ أحسنت! شاهدت كتابة جميع كلمات الدرس وتم إنجاز المهمة.';
+    if(!sevenTasksState.wordtrace){
+      markSevenTaskDone('wordtrace','✅ تم إنجاز مهمة كتابة الكلمات بعد مشاهدة كتابة جميع كلمات الدرس.');
+    }
+  }
+}
+function wordTraceAnimateCurrent(onDone){
+  const w=wordTraceWords[wordTraceIndex];
+  if(!w) return;
+  const entries=wordTraceBuildPaths(w.en);
+  if(!entries.length){ if(onDone) onDone(); return; }
+  wordTraceWriting=true;
+  const speed = (WORDTRACE_SPEEDS[document.getElementById('wordTraceSpeed')?.value]||WORDTRACE_SPEEDS.normal);
+  const pen=document.getElementById('wordTracePen');
+  const st=document.getElementById('wordTraceStatus');
+  if(st) st.textContent='✍️ جاري كتابة الكلمة...';
+  if(pen) pen.setAttribute('opacity','1');
+  let strokeIdx=0, startTime=null;
+  const step=(ts)=>{
+    if(!startTime) startTime=ts;
+    const e=entries[strokeIdx];
+    const duration=Math.max(500,(e.len*6)/speed.speedMult);
+    const p=Math.min((ts-startTime)/duration,1);
+    e.ink.style.strokeDashoffset=String(e.len - (e.len*p));
+    const pt=e.ink.getPointAtLength(e.len*p);
+    const x=pt.x*e.scale+e.tx; const y=pt.y*e.scale+e.ty;
+    if(pen) pen.setAttribute('transform',`translate(${x},${y})`);
+    if(p<1){ wordTraceAnimId=requestAnimationFrame(step); }
+    else {
+      strokeIdx++;
+      if(strokeIdx < entries.length){
+        startTime=null;
+        const t=setTimeout(()=>{ wordTraceAnimId=requestAnimationFrame(step); }, 220/speed.speedMult);
+        wordTraceTimers.push(t);
+      } else {
+        wordTraceWriting=false;
+        if(pen) pen.setAttribute('opacity','0');
+        wordTraceDoneSet.add(wordTraceIndex);
+        if(st) st.textContent='✅ اكتملت كتابة هذه الكلمة.';
+        wordTraceRenderChecklist();
+        wordTraceUpdateProgress();
+        if(onDone) onDone();
+      }
+    }
+  };
+  wordTraceAnimId=requestAnimationFrame(step);
+}
+window.wordTraceWriteCurrent=function(){
+  if(wordTraceWriting) return;
+  wordTraceStop(false);
+  wordTraceAnimateCurrent();
+};
+window.wordTraceSpeakCurrent=function(){
+  const w=wordTraceWords[wordTraceIndex]; if(!w) return;
+  const en=document.getElementById('wordTraceEn'); if(en){ en.classList.remove('speaking'); void en.offsetWidth; en.classList.add('speaking'); }
+  const rate=(WORDTRACE_SPEEDS[document.getElementById('wordTraceSpeed')?.value]||WORDTRACE_SPEEDS.normal).speakRate;
+  speakText(String(w.en||''), rate);
+};
+window.wordTraceWriteAndSpeak=function(){
+  if(wordTraceWriting) return;
+  wordTraceStop(false);
+  wordTraceAnimateCurrent(()=>window.wordTraceSpeakCurrent());
+};
+window.wordTraceNext=function(){ if(wordTraceIndex < wordTraceWords.length-1){ wordTraceIndex++; wordTraceStop(); wordTraceRender(); } };
+window.wordTracePrev=function(){ if(wordTraceIndex > 0){ wordTraceIndex--; wordTraceStop(); wordTraceRender(); } };
+window.wordTraceRestart=function(){ wordTraceDoneSet=new Set(); wordTraceIndex=0; wordTraceStop(); wordTraceRender(); showToast('🔄 تم إعادة بدء مهمة كتابة الكلمات.'); };
+document.getElementById('wordTraceSelect')?.addEventListener('change',e=>{ wordTraceIndex=parseInt(e.target.value,10)||0; wordTraceStop(); wordTraceRender(); });
+/* =========== End Word Trace Task ================= */
+
 if(window.YT&&window.YT.Player)ytApiReady=true;
 })();
 </script>
