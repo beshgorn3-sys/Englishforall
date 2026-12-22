@@ -951,6 +951,18 @@
           <small style="display:block;margin:-4px 0 12px;color:#64748b;font-size:.82rem;">عند ضغط الطالب على زر "إرسال" في الشاشة التفاعلية سيتم إرسال صورة (تحتوي اسم الطالب وما كتبه/رسمه) إلى قناة تيليجرام باستخدام هذه الإعدادات.</small>
           <button class="btn btn-primary" id="saveInteractiveScreenBtn" type="button" onclick="saveInteractiveScreenSettings()">💾 حفظ إعدادات الشاشة التفاعلية</button>
         </div>
+
+        <div class="admin-section" style="margin-top:18px;">
+          <div class="admin-section-header">
+            <div class="admin-section-title">✍️ إعدادات تبويب كتابة الكلمات</div>
+            <span class="section-tag">مهمة مشاهدة كتابة كلمات الدرس</span>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label for="wordTraceRequiredViewsInput">عدد مرات مشاهدة كتابة كل كلمة المطلوبة للإنجاز:</label><input type="number" id="wordTraceRequiredViewsInput" min="1" max="20" value="1" /></div>
+            <div class="form-group"><small style="display:block;color:#64748b;font-size:.85rem;margin-top:28px;line-height:1.7;">مثال: إذا اخترت 2 يجب على الطالب مشاهدة كتابة كل كلمة مرتين قبل احتساب المهمة.</small></div>
+          </div>
+          <button class="btn btn-primary" id="saveWordTraceBtn" type="button" onclick="saveWordTraceSettings()">💾 حفظ إعدادات كتابة الكلمات</button>
+        </div>
       </div>
 
       <div class="card" id="secLogs">
@@ -1705,6 +1717,13 @@
           if (el && document.activeElement !== el) el.value = val;
         });
       }, (err) => console.error("interactiveScreen listener error:", err));
+
+      onSnapshot(doc(db, "settings", "wordTrace"), (snap) => {
+        if (!snap.exists()) return;
+        const d = snap.data() || {};
+        const el = document.getElementById("wordTraceRequiredViewsInput");
+        if (el && document.activeElement !== el) el.value = Math.max(1, parseInt(d.requiredViewsPerWord,10) || 1);
+      }, (err) => console.error("wordTrace listener error:", err));
 
       onSnapshot(doc(db, "settings", "aboutInfo"), (snap) => {
         if (!snap.exists()) return;
@@ -2511,6 +2530,13 @@
       };
       const ok = await persistDocSafely(doc(db, "settings", "interactiveScreen"), payload, "✅ تم حفظ إعدادات الشاشة التفاعلية", btn);
       if (ok) adminInteractiveDirty = false;
+    };
+
+    window.saveWordTraceSettings = async function () {
+      const btn = document.getElementById("saveWordTraceBtn");
+      const requiredViewsPerWord = Math.max(1, Math.min(20, parseInt(document.getElementById("wordTraceRequiredViewsInput")?.value, 10) || 1));
+      const ok = await persistDocSafely(doc(db, "settings", "wordTrace"), { requiredViewsPerWord }, "✅ تم حفظ إعدادات كتابة الكلمات", btn);
+      if (ok) showToast("✅ تم حفظ إعدادات كتابة الكلمات");
     };
 
     window.saveAboutSettings = async function () {
