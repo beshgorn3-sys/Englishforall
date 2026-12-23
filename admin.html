@@ -959,8 +959,39 @@
           </div>
           <div class="grid-2">
             <div class="form-group"><label for="wordTraceRequiredViewsInput">عدد مرات مشاهدة كتابة كل كلمة المطلوبة للإنجاز:</label><input type="number" id="wordTraceRequiredViewsInput" min="1" max="20" value="1" /></div>
-            <div class="form-group"><small style="display:block;color:#64748b;font-size:.85rem;margin-top:28px;line-height:1.7;">مثال: إذا اخترت 2 يجب على الطالب مشاهدة كتابة كل كلمة مرتين قبل احتساب المهمة.</small></div>
+            <div class="form-group"><label for="wordTracePenColorInput">لون القلم (خط اليد):</label><input type="color" id="wordTracePenColorInput" value="#6d28d9" /></div>
           </div>
+          <div class="grid-3">
+            <div class="form-group"><label for="wordTraceBoardThemeInput">تصميم البطاقة:</label>
+              <select id="wordTraceBoardThemeInput">
+                <option value="paper">ورقي كلاسيكي</option>
+                <option value="mint">نعناعي فاتح</option>
+                <option value="night">ليلي داكن</option>
+                <option value="rose">وردي ناعم</option>
+              </select>
+            </div>
+            <div class="form-group"><label for="wordTraceLineStyleInput">شكل خطوط الكتابة:</label>
+              <select id="wordTraceLineStyleInput">
+                <option value="classic">كلاسيكي (4 خطوط)</option>
+                <option value="dotted">منقّط</option>
+                <option value="bold">سميك واضح</option>
+                <option value="clean">بسيط (سطران)</option>
+              </select>
+            </div>
+            <div class="form-group"><label for="wordTracePenStyleInput">شكل القلم/الكتابة:</label>
+              <select id="wordTracePenStyleInput">
+                <option value="pen">قلم كتابة ✍️</option>
+                <option value="marker">ماركر 🖍️</option>
+                <option value="fountain">قلم حبر 🖋️</option>
+                <option value="dashed">خط متقطع</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label for="wordTraceStrokeWidthInput">سمك خط الكتابة (2-9):</label><input type="number" id="wordTraceStrokeWidthInput" min="2" max="9" value="5" /></div>
+            <div class="form-group"><label for="wordTraceLetterSpacingInput">تباعد الحروف للكلمات الطويلة (0-24):</label><input type="number" id="wordTraceLetterSpacingInput" min="0" max="24" value="10" /></div>
+          </div>
+          <small style="display:block;color:#64748b;font-size:.85rem;margin:-4px 0 10px;line-height:1.7;">زيادة تباعد الحروف تساعد على منع التصاق حروف الكلمات الطويلة. الكلمات ذات المسافة (مقطعين) تُعرض على سطرين تلقائياً.</small>
           <button class="btn btn-primary" id="saveWordTraceBtn" type="button" onclick="saveWordTraceSettings()">💾 حفظ إعدادات كتابة الكلمات</button>
         </div>
       </div>
@@ -1721,8 +1752,16 @@
       onSnapshot(doc(db, "settings", "wordTrace"), (snap) => {
         if (!snap.exists()) return;
         const d = snap.data() || {};
-        const el = document.getElementById("wordTraceRequiredViewsInput");
-        if (el && document.activeElement !== el) el.value = Math.max(1, parseInt(d.requiredViewsPerWord,10) || 1);
+        const vals = {
+          wordTraceRequiredViewsInput: Math.max(1, parseInt(d.requiredViewsPerWord,10) || 1),
+          wordTracePenColorInput: d.penColor || "#6d28d9",
+          wordTraceBoardThemeInput: d.boardTheme || "paper",
+          wordTraceLineStyleInput: d.lineStyle || "classic",
+          wordTracePenStyleInput: d.penStyle || "pen",
+          wordTraceStrokeWidthInput: Math.max(2, Math.min(9, parseInt(d.strokeWidth,10) || 5)),
+          wordTraceLetterSpacingInput: Math.max(0, Math.min(24, parseInt(d.letterSpacing,10) || 10))
+        };
+        Object.entries(vals).forEach(([id,val])=>{ const el=document.getElementById(id); if(el && document.activeElement!==el) el.value=val; });
       }, (err) => console.error("wordTrace listener error:", err));
 
       onSnapshot(doc(db, "settings", "aboutInfo"), (snap) => {
@@ -2534,8 +2573,16 @@
 
     window.saveWordTraceSettings = async function () {
       const btn = document.getElementById("saveWordTraceBtn");
-      const requiredViewsPerWord = Math.max(1, Math.min(20, parseInt(document.getElementById("wordTraceRequiredViewsInput")?.value, 10) || 1));
-      const ok = await persistDocSafely(doc(db, "settings", "wordTrace"), { requiredViewsPerWord }, "✅ تم حفظ إعدادات كتابة الكلمات", btn);
+      const payload = {
+        requiredViewsPerWord: Math.max(1, Math.min(20, parseInt(document.getElementById("wordTraceRequiredViewsInput")?.value, 10) || 1)),
+        penColor: document.getElementById("wordTracePenColorInput")?.value || "#6d28d9",
+        boardTheme: document.getElementById("wordTraceBoardThemeInput")?.value || "paper",
+        lineStyle: document.getElementById("wordTraceLineStyleInput")?.value || "classic",
+        penStyle: document.getElementById("wordTracePenStyleInput")?.value || "pen",
+        strokeWidth: Math.max(2, Math.min(9, parseInt(document.getElementById("wordTraceStrokeWidthInput")?.value, 10) || 5)),
+        letterSpacing: Math.max(0, Math.min(24, parseInt(document.getElementById("wordTraceLetterSpacingInput")?.value, 10) || 10))
+      };
+      const ok = await persistDocSafely(doc(db, "settings", "wordTrace"), payload, "✅ تم حفظ إعدادات كتابة الكلمات", btn);
       if (ok) showToast("✅ تم حفظ إعدادات كتابة الكلمات");
     };
 
