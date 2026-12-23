@@ -42,15 +42,15 @@ body{background-color:var(--bg);background-image:linear-gradient(180deg,rgba(15,
 .wordtrace-shell{background:linear-gradient(180deg,#f8fbff 0%,#eef4ff 100%);border:1px solid #dbe7ff;border-radius:20px;padding:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
 .wordtrace-top{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch;justify-content:space-between;margin-bottom:14px}
 .wordtrace-wordbox{flex:1 1 260px;background:#fff;border:1px solid #d7e5ff;border-radius:18px;padding:16px 18px;text-align:center;box-shadow:0 8px 20px rgba(37,99,235,.06)}
-.wordtrace-en{font-family:'Outfit',Arial,sans-serif;font-size:clamp(2rem,6vw,3.8rem);font-weight:900;color:#1e3a8a;direction:ltr;line-height:1.1;word-break:break-word}
+.wordtrace-en{font-family:'Outfit',Arial,sans-serif;font-size:clamp(1.8rem,5.5vw,3.8rem);font-weight:900;color:#1e3a8a;direction:ltr;line-height:1.1;white-space:nowrap;overflow-x:auto;overflow-y:hidden;padding-bottom:4px;max-width:100%}
 .wordtrace-en.speaking{animation:wtPulse .6s ease}
 @keyframes wtPulse{0%{transform:scale(1);color:#1e3a8a}50%{transform:scale(1.06);color:#16a34a}100%{transform:scale(1);color:#1e3a8a}}
 .wordtrace-ar{display:inline-block;margin-top:10px;background:linear-gradient(135deg,#fde68a,#fbbf24);color:#7c4a03;padding:7px 18px;border-radius:999px;font-size:1.1rem;font-weight:900}
 .wordtrace-controls{flex:1 1 260px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-content:start}
 .wordtrace-controls label{display:flex;flex-direction:column;gap:6px;font-weight:800;color:#334155;font-size:.9rem}
 .wordtrace-select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font-size:.92rem}
-.wordtrace-board{background:#fffdf5;border:2px dashed #b8c9e6;border-radius:16px;overflow:hidden;box-shadow:inset 0 4px 12px rgba(0,0,0,.05);margin:10px 0}
-.wordtrace-board svg{width:100%;height:clamp(220px,34vh,340px);display:block}
+.wordtrace-board{background:#fffdf5;border:2px dashed #b8c9e6;border-radius:16px;overflow-x:auto;overflow-y:hidden;box-shadow:inset 0 4px 12px rgba(0,0,0,.05);margin:10px 0;-webkit-overflow-scrolling:touch}
+.wordtrace-board svg{width:100%;min-width:100%;height:clamp(240px,36vh,380px);display:block}
 .wordtrace-status{text-align:center;font-weight:800;color:#475569;min-height:28px;margin:8px 0}
 .wordtrace-progress{height:10px;background:#dbe7f5;border-radius:999px;overflow:hidden;margin:4px 0 14px}
 .wordtrace-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#2563eb,#16a34a,#f59e0b);transition:width .25s ease}
@@ -1770,37 +1770,57 @@ function wordTraceBuildPaths(word){
   const ghost=document.getElementById('wordTraceGhost');
   const inkG=document.getElementById('wordTraceInk');
   const pen=document.getElementById('wordTracePen');
+  const svg=document.getElementById('wordTraceSvg');
   if(!ghost||!inkG||!pen) return [];
   ghost.innerHTML=''; inkG.innerHTML=''; pen.setAttribute('opacity','0');
-  const display=String(word||'').toLowerCase();
+  const display=String(word||'').trim().toLowerCase();
   const chars=[...display];
-  const isUpper = false;
-  const charWidth = 90;
-  let finalCharWidth = charWidth;
-  let scaleAdjust = 1;
-  const totalWidth = chars.length * charWidth;
-  if(totalWidth>740){ const ratio=740/totalWidth; finalCharWidth = charWidth*ratio; scaleAdjust=0.85; }
-  const finalTotalWidth = chars.length*finalCharWidth;
-  const startX=(800-finalTotalWidth)/2;
+  const n=Math.max(chars.length,1);
+  // Flexible single-line layout: keep letters readable; expand card width for long words.
+  const baseCharW = 92;
+  const minReadableCharW = 58;
+  let charW = baseCharW;
+  let glyphScale = 1.05;
+  if(n * baseCharW > 760){
+    charW = Math.max(minReadableCharW, 760 / n); // shrink a bit first
+    glyphScale = Math.max(0.62, (charW / baseCharW) * 1.05);
+  }
+  const totalW = n * charW;
+  const viewW = Math.max(800, Math.ceil(totalW + 120));
+  const viewH = 280;
+  if(svg){
+    svg.setAttribute('viewBox', `0 0 ${viewW} ${viewH}`);
+    svg.style.width = viewW > 980 ? (viewW + 'px') : '100%';
+    svg.style.minWidth = viewW > 980 ? (viewW + 'px') : '100%';
+    svg.style.height = (viewW > 1200 ? '360px' : viewW > 980 ? '320px' : '');
+  }
+  // move guide lines to match view width
+  if(svg){
+    svg.querySelectorAll('line').forEach((ln,i)=>{
+      ln.setAttribute('x2', String(viewW-20));
+      // keep x1
+    });
+  }
+  const startX=(viewW-totalW)/2;
   const svgNS='http://www.w3.org/2000/svg';
   const entries=[];
   let idx=0;
   for(const ch of chars){
-    const paths = WORDTRACE_PATHS[ch] || (/[A-Z]/.test(ch)?WORDTRACE_PATHS[ch]:null) || [];
+    const paths = WORDTRACE_PATHS[ch] || [];
     const up=/[A-Z]/.test(ch);
     const sourceCenter = up ? 197 : 412;
-    const targetCenter = startX + idx*finalCharWidth + finalCharWidth/2;
-    const scale = (up?0.95:1.05) * scaleAdjust;
+    const targetCenter = startX + idx*charW + charW/2;
+    const scale = (up ? Math.min(0.95, glyphScale) : glyphScale);
     const tx = targetCenter - sourceCenter*scale;
     const ty = 0;
     paths.forEach(d=>{
       const g=document.createElementNS(svgNS,'path');
-      g.setAttribute('d',d); g.setAttribute('stroke','#e2e8f0'); g.setAttribute('stroke-width','16');
+      g.setAttribute('d',d); g.setAttribute('stroke','#e2e8f0'); g.setAttribute('stroke-width', String(Math.max(8, 16*scale/1.05)));
       g.setAttribute('fill','none'); g.setAttribute('stroke-linecap','round'); g.setAttribute('stroke-linejoin','round');
       g.setAttribute('transform',`translate(${tx},${ty}) scale(${scale})`);
       ghost.appendChild(g);
       const ink=document.createElementNS(svgNS,'path');
-      ink.setAttribute('d',d); ink.setAttribute('stroke', up ? '#4f46e5' : '#7c3aed'); ink.setAttribute('stroke-width','13');
+      ink.setAttribute('d',d); ink.setAttribute('stroke', up ? '#4f46e5' : '#7c3aed'); ink.setAttribute('stroke-width', String(Math.max(7, 13*scale/1.05)));
       ink.setAttribute('fill','none'); ink.setAttribute('stroke-linecap','round'); ink.setAttribute('stroke-linejoin','round');
       ink.setAttribute('transform',`translate(${tx},${ty}) scale(${scale})`);
       inkG.appendChild(ink);
