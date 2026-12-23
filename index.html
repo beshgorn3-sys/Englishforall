@@ -1847,15 +1847,16 @@ function wordTraceBuildPaths(word){
         const ink=document.createElementNS(svgNS,'path');
         ink.setAttribute('d',d); ink.setAttribute('stroke', penColor); ink.setAttribute('stroke-width', String(Math.max(3.2, strokeBase*scale)));
         ink.setAttribute('fill','none'); ink.setAttribute('stroke-linecap','round'); ink.setAttribute('stroke-linejoin','round');
+        let finalDash='';
         if(penStyle==='marker'){ ink.setAttribute('opacity','0.78'); ink.setAttribute('stroke-linecap','square'); }
-        else if(penStyle==='dashed'){ ink.setAttribute('stroke-dasharray','1 10'); ink.setAttribute('stroke-linecap','round'); }
+        else if(penStyle==='dashed'){ finalDash = `${Math.max(2, 4*scale)} ${Math.max(3, 7*scale)}`; ink.setAttribute('stroke-linecap','round'); }
         else if(penStyle==='fountain'){ ink.setAttribute('opacity','0.95'); }
         ink.setAttribute('transform',`translate(${tx},${ty}) scale(${scale})`);
         inkG.appendChild(ink);
         const len=ink.getTotalLength();
         ink.style.strokeDasharray=String(len);
         ink.style.strokeDashoffset=String(len);
-        entries.push({ink,len,tx,ty,scale});
+        entries.push({ink,len,tx,ty,scale,finalDash});
       });
       idx++;
     }
@@ -1959,6 +1960,7 @@ function wordTraceAnimateCurrent(onDone){
       } else {
         wordTraceWriting=false;
         if(pen) pen.setAttribute('opacity','0');
+        if(e.finalDash){ e.ink.style.strokeDasharray = e.finalDash; e.ink.style.strokeDashoffset = '0'; }
         wordTraceViewCounts[wordTraceIndex]=(wordTraceViewCounts[wordTraceIndex]||0)+1;
         const req=wordTraceRequiredViews();
         const v=wordTraceViewCounts[wordTraceIndex];
