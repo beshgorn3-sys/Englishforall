@@ -1003,16 +1003,25 @@
             <span class="section-tag" id="logsCountBadge">0 سجل</span>
           </div>
           <div class="logs-toolbar">
-            <div class="logs-filters">
+            <div class="logs-filters" style="align-items:flex-end;">
               <input type="text" id="logsSearchInput" placeholder="بحث باسم الطالب أو الإنجاز..." style="width:220px;" oninput="renderFilteredLogs()" />
               <select id="logsGradeFilter" style="width:auto;" onchange="renderFilteredLogs()">
                 <option value="all">جميع الصفوف</option>
                 <option value="الصف الخامس">الصف الخامس</option>
                 <option value="الصف السادس">الصف السادس</option>
               </select>
+              <div class="form-group" style="margin:0;min-width:160px;">
+                <label for="logsFromDate" style="margin-bottom:4px;font-size:.82rem;">من تاريخ</label>
+                <input type="date" id="logsFromDate" onchange="renderFilteredLogs()" />
+              </div>
+              <div class="form-group" style="margin:0;min-width:160px;">
+                <label for="logsToDate" style="margin-bottom:4px;font-size:.82rem;">إلى تاريخ</label>
+                <input type="date" id="logsToDate" onchange="renderFilteredLogs()" />
+              </div>
             </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;">
               <button type="button" class="btn btn-outline btn-sm" onclick="exportLogsToCsv()">📥 تصدير CSV</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteLogsByPeriod()">🗑️ حذف السجل حسب الفترة</button>
               <button type="button" class="btn btn-danger btn-sm" onclick="deleteAllStudentLogs()">🗑️ حذف كل السجلات</button>
             </div>
           </div>
@@ -1031,9 +1040,36 @@
             <div class="admin-section-title">🏆 قائمة أسماء الأبطال (إنجاز المهام السبع)</div>
             <span class="section-tag" id="achievementsCountBadge">0 اسم</span>
           </div>
-          <small style="display:block;margin:-2px 0 12px;color:#64748b;font-size:.82rem;">يمكنك حذف اسم طالب من قائمة الإنجازات. الحذف يزيل كل سجلات إنجاز المهام السبع لهذا الطالب (حسب الصف) من القائمة.</small>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-            <button type="button" class="btn btn-outline btn-sm" onclick="loadAchievementsAdmin(true)">🔄 تحديث القائمة</button>
+          <small style="display:block;margin:-2px 0 12px;color:#64748b;font-size:.82rem;">يمكنك تصفية الأبطال حسب الصف والفترة، وتصدير القائمة (CSV/PDF)، أو حذف سجلات الإنجاز حسب الفترة. حذف اسم واحد يزيل سجلات إنجاز المهام السبع لهذا الطالب (حسب الصف).</small>
+          <div class="logs-toolbar" style="margin-bottom:10px;">
+            <div class="logs-filters" style="align-items:flex-end;">
+              <div class="form-group" style="margin:0;min-width:160px;">
+                <label for="achievementsGradeFilter" style="margin-bottom:4px;font-size:.82rem;">الصف</label>
+                <select id="achievementsGradeFilter" style="width:auto;min-width:160px;" onchange="renderAchievementsAdmin()">
+                  <option value="all">جميع الصفوف</option>
+                  <option value="5">الصف الخامس</option>
+                  <option value="6">الصف السادس</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin:0;min-width:170px;">
+                <label for="achievementsFromDate" style="margin-bottom:4px;font-size:.82rem;">من تاريخ</label>
+                <input type="date" id="achievementsFromDate" onchange="renderAchievementsAdmin()" />
+              </div>
+              <div class="form-group" style="margin:0;min-width:170px;">
+                <label for="achievementsToDate" style="margin-bottom:4px;font-size:.82rem;">إلى تاريخ</label>
+                <input type="date" id="achievementsToDate" onchange="renderAchievementsAdmin()" />
+              </div>
+              <div class="form-group" style="margin:0;min-width:180px;">
+                <label for="achievementsSearchInput" style="margin-bottom:4px;font-size:.82rem;">بحث بالاسم</label>
+                <input type="text" id="achievementsSearchInput" placeholder="اسم الطالب..." oninput="renderAchievementsAdmin()" />
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="loadAchievementsAdmin(true)">🔄 تحديث</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="exportAchievementsToCsv()">📥 تصدير CSV</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="exportAchievementsToPdf()">🖨️ تصدير PDF</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteAchievementsByPeriod()">🗑️ حذف السجل حسب الفترة</button>
+            </div>
           </div>
           <div class="logs-table-wrap">
             <table>
@@ -1790,17 +1826,40 @@
       });
     }
 
+    function getLogsFilterState(){
+      return {
+        q: (document.getElementById("logsSearchInput")?.value || "").trim().toLowerCase(),
+        grade: document.getElementById("logsGradeFilter")?.value || "all",
+        from: document.getElementById("logsFromDate")?.value || "",
+        to: document.getElementById("logsToDate")?.value || ""
+      };
+    }
+    function logTimestamp(item){
+      const ts = Number(item && item.timestamp || 0);
+      if(ts) return ts;
+      const t = Date.parse(String(item && item.time || ""));
+      return Number.isFinite(t) ? t : 0;
+    }
+    function getFilteredStudentLogs(){
+      const f = getLogsFilterState();
+      const {fromMs,toMs} = achievementsDateBoundsMs(f.from, f.to);
+      return allStudentLogs.filter(item => {
+        const matchGrade = f.grade === "all" || (item.grade || "") === f.grade;
+        const hay = `${item.name || ""} ${item.grade || ""} ${item.action || ""} ${item.details || ""} ${item.lessonTitle || ""}`.toLowerCase();
+        if(!matchGrade) return false;
+        if(f.q && !hay.includes(f.q)) return false;
+        const ts = logTimestamp(item);
+        if(fromMs !== null && (!ts || ts < fromMs)) return false;
+        if(toMs !== null && (!ts || ts > toMs)) return false;
+        return true;
+      });
+    }
+
     window.renderFilteredLogs = function () {
       const tbody = document.getElementById("studentLogsTableBody");
       const badge = document.getElementById("logsCountBadge");
       if (!tbody) return;
-      const searchQ = (document.getElementById("logsSearchInput")?.value || "").trim().toLowerCase();
-      const gradeFilter = document.getElementById("logsGradeFilter")?.value || "all";
-      const filtered = allStudentLogs.filter(item => {
-        const matchGrade = gradeFilter === "all" || (item.grade || "") === gradeFilter;
-        const hay = `${item.name || ""} ${item.grade || ""} ${item.action || ""} ${item.details || ""} ${item.lessonTitle || ""}`.toLowerCase();
-        return matchGrade && (!searchQ || hay.includes(searchQ));
-      });
+      const filtered = getFilteredStudentLogs();
       if (badge) badge.textContent = `${filtered.length} سجل`;
       if (!filtered.length) {
         tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد سجلات مطابقة</td></tr>`;
@@ -1837,7 +1896,8 @@
 
     window.deleteAllStudentLogs = async function () {
       if (!allStudentLogs.length) { showToast("⚠️ لا توجد سجلات لحذفها"); return; }
-      if (!confirm(`هل تريد حذف كل سجلات الطلاب (${allStudentLogs.length}) نهائياً؟ لا يمكن التراجع.`)) return;
+      const msg = `سيتم حذف سجلات الطلاب (student_logs) فقط وعددها (${allStudentLogs.length}) نهائياً.\nلن يتم حذف قائمة أسماء الأبطال (all7_achievements).\n\nهل تريد المتابعة؟`;
+      if (!confirm(msg)) return;
       const btns = Array.from(document.querySelectorAll('#secLogs .btn-danger'));
       btns.forEach(b => b.disabled = true);
       try {
@@ -1861,9 +1921,10 @@
     };
 
     window.exportLogsToCsv = function () {
-      if (!allStudentLogs.length) { showToast("⚠️ لا توجد سجلات لتصديرها"); return; }
+      const rowsData = getFilteredStudentLogs();
+      if (!rowsData.length) { showToast("⚠️ لا توجد سجلات مطابقة للتصدير"); return; }
       const rows = [["اسم الطالب", "الصف", "الإنجاز", "التفاصيل", "الوقت"]];
-      allStudentLogs.forEach(item => rows.push([
+      rowsData.forEach(item => rows.push([
         item.name || "", item.grade || "", item.action || "", item.details || "", item.time || ""
       ]));
       const csvContent = "\uFEFF" + rows.map(r => r.map(val => `"${String(val).replace(/"/g, '""')}"`).join(",")).join("\n");
@@ -1871,41 +1932,144 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `student_logs_${new Date().toISOString().slice(0, 10)}.csv`;
+      const f = getLogsFilterState();
+      const suffix = (f.grade==='الصف السادس'?'grade6':f.grade==='الصف الخامس'?'grade5':'all') + '_' + new Date().toISOString().slice(0, 10);
+      a.download = `student_logs_${suffix}.csv`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast("✅ تم تصدير سجل الطلاب بنجاح");
+      showToast(`✅ تم تصدير ${rowsData.length} سجل (CSV)`);
+    };
+
+    window.deleteLogsByPeriod = async function(){
+      if(!firebaseAvailable){ showToast('⚠️ الاتصال بقاعدة البيانات غير جاهز'); return; }
+      const f = getLogsFilterState();
+      if(!f.from && !f.to && f.grade==='all' && !f.q){
+        showToast('⚠️ حدّد الصف أو الفترة أولاً لتجنب حذف كل السجل بدون قصد.');
+        return;
+      }
+      const matches = getFilteredStudentLogs();
+      if(!matches.length){ showToast('⚠️ لا توجد سجلات مطابقة للفلاتر المحددة'); return; }
+      const parts = [f.grade==='all'?'جميع الصفوف':f.grade];
+      parts.push((f.from||f.to) ? `الفترة: ${f.from||'...'} إلى ${f.to||'...'}` : 'كل الفترات');
+      if(f.q) parts.push(`بحث: ${f.q}`);
+      const label = parts.join(' | ');
+      if(!confirm(`سيتم حذف سجلات الطلاب (student_logs) المطابقة نهائياً من قاعدة البيانات.\n\n${label}\nعدد السجلات: ${matches.length}\n\nلن يتم حذف قائمة أسماء الأبطال. هذا الإجراء لا يمكن التراجع عنه. هل تريد المتابعة؟`)) return;
+      if(!confirm('تأكيد أخير: هل أنت متأكد من حذف هذه السجلات؟')) return;
+      try{
+        showToast('⏳ جارٍ حذف سجلات الطلاب المطابقة...');
+        let batch = writeBatch(db);
+        let pending = 0, total = 0;
+        for(const item of matches){
+          batch.delete(doc(db, 'student_logs', item.id));
+          pending++; total++;
+          if(pending >= 400){ await batch.commit(); batch = writeBatch(db); pending = 0; }
+        }
+        if(pending > 0) await batch.commit();
+        showToast(`✅ تم حذف ${total} سجل طالب مطابق`);
+      }catch(err){
+        console.error('deleteLogsByPeriod error:', err);
+        showToast(`❌ ${formatFirestoreError(err)}`);
+      }
     };
 
     function normalizeAchievementName(name){ return String(name||"").trim().replace(/\s+/g," ").toLowerCase(); }
+    function achievementGradeFromData(data){
+      const gradeRaw=String((data&&data.gradeNumber)||"");
+      return (gradeRaw==="6" || String((data&&data.grade)||"").includes("السادس")) ? "6" : "5";
+    }
+    function achievementTimestamp(data){
+      const ts = Number((data&&data.timestamp)||0);
+      if(ts) return ts;
+      const t = Date.parse(String((data&&data.time)||""));
+      return Number.isFinite(t) ? t : 0;
+    }
+    function getAchievementsFilterState(){
+      return {
+        grade: document.getElementById('achievementsGradeFilter')?.value || 'all',
+        from: document.getElementById('achievementsFromDate')?.value || '',
+        to: document.getElementById('achievementsToDate')?.value || '',
+        q: (document.getElementById('achievementsSearchInput')?.value || '').trim().toLowerCase()
+      };
+    }
+    function achievementsDateBoundsMs(fromStr, toStr){
+      let fromMs = null, toMs = null;
+      if(fromStr){ const d = new Date(fromStr + 'T00:00:00'); if(!Number.isNaN(d.getTime())) fromMs = d.getTime(); }
+      if(toStr){ const d = new Date(toStr + 'T23:59:59.999'); if(!Number.isNaN(d.getTime())) toMs = d.getTime(); }
+      return {fromMs, toMs};
+    }
+    function achievementDocMatchesFilter(doc, filter){
+      const grade = achievementGradeFromData(doc);
+      if(filter.grade !== 'all' && grade !== filter.grade) return false;
+      const ts = achievementTimestamp(doc);
+      const {fromMs,toMs} = achievementsDateBoundsMs(filter.from, filter.to);
+      if(fromMs !== null && (!ts || ts < fromMs)) return false;
+      if(toMs !== null && (!ts || ts > toMs)) return false;
+      const name = String(doc.name||'').toLowerCase();
+      if(filter.q && !name.includes(filter.q)) return false;
+      return true;
+    }
     function groupAchievementsDocs(docs){
       const map=new Map();
       docs.forEach(d=>{
         const data=d.data ? d.data() : d;
         const name=String((data&&data.name)||"").trim();
         if(!name) return;
-        const gradeRaw=String((data&&data.gradeNumber)||"");
-        const grade = gradeRaw==="6" || String((data&&data.grade)||"").includes("السادس") ? "6" : "5";
+        const grade = achievementGradeFromData(data);
         const key = grade + "|" + normalizeAchievementName(name);
-        const ts = Number((data&&data.timestamp)||0) || 0;
+        const ts = achievementTimestamp(data);
         const time = String((data&&data.time)||"");
         const lessonTitle = String((data&&data.lessonTitle)||"");
         if(!map.has(key)){
-          map.set(key,{key,grade,name,docs:[d.id],count:1,timestamp:ts,time,lessonTitle});
+          map.set(key,{key,grade,name,docs:[(data&&data.id)||d.id],count:1,firstTimestamp:ts,lastTimestamp:ts,firstTime:time,lastTime:time,lessonTitle});
         }else{
           const g=map.get(key);
-          g.docs.push(d.id);
+          const docId = (data&&data.id)||d.id;
+          if(docId) g.docs.push(docId);
           g.count += 1;
-          if(ts && (!g.timestamp || ts < g.timestamp)){ g.timestamp = ts; g.time = time; g.lessonTitle = lessonTitle || g.lessonTitle; }
-          // keep most recent display name casing
+          if(ts && (!g.firstTimestamp || ts < g.firstTimestamp)){ g.firstTimestamp = ts; g.firstTime = time; g.lessonTitle = lessonTitle || g.lessonTitle; }
+          if(ts && (!g.lastTimestamp || ts > g.lastTimestamp)){ g.lastTimestamp = ts; g.lastTime = time || g.lastTime; }
           if(name) g.name = name;
         }
       });
       return Array.from(map.values()).sort((a,b)=>{
         if(a.grade!==b.grade) return a.grade==="5"?-1:1;
-        return (Number(a.timestamp)||0)-(Number(b.timestamp)||0);
+        return (Number(a.firstTimestamp)||0)-(Number(b.firstTimestamp)||0);
       });
     }
+    function getFilteredAchievementDocs(){
+      const filter = getAchievementsFilterState();
+      return (adminAchievementDocs||[]).filter(d=>achievementDocMatchesFilter(d, filter));
+    }
+    function getFilteredAchievementRows(){
+      return groupAchievementsDocs(getFilteredAchievementDocs());
+    }
+
+    window.renderAchievementsAdmin = function(){
+      const tbody=document.getElementById("achievementsAdminTableBody");
+      const badge=document.getElementById("achievementsCountBadge");
+      const rows = getFilteredAchievementRows();
+      adminAchievementsRows = rows;
+      if(badge) badge.textContent = rows.length + " اسم";
+      if(!tbody) return;
+      if(!rows.length){
+        tbody.innerHTML='<tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد أسماء مطابقة للفلتر.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map(row=>{
+        const gradeLabel=row.grade==="6"?"الصف السادس":"الصف الخامس";
+        const first = row.firstTime || (row.firstTimestamp? new Date(row.firstTimestamp).toLocaleString('ar-EG') : '-');
+        const last = row.lastTime || (row.lastTimestamp? new Date(row.lastTimestamp).toLocaleString('ar-EG') : '');
+        const when = escapeHtml(first) + (last && last !== first ? `<div style="font-size:.74rem;color:#64748b;margin-top:2px;">آخر: ${escapeHtml(last)}</div>` : '');
+        const lesson = row.lessonTitle ? `<div style="font-size:.75rem;color:#64748b;margin-top:2px;">${escapeHtml(row.lessonTitle)}</div>` : '';
+        return `<tr>
+          <td style="font-weight:800;">${escapeHtml(row.name)}</td>
+          <td>${gradeLabel}</td>
+          <td style="font-weight:800;color:#92400e;">${row.count}</td>
+          <td>${when}${lesson}</td>
+          <td><button type="button" class="btn btn-danger btn-sm" onclick="deleteAchievementName('${escapeHtml(row.key).replace(/'/g,"&#39;")}')">🗑️ حذف</button></td>
+        </tr>`;
+      }).join('');
+    };
 
     window.loadAchievementsAdmin = async function(showMsg=false){
       if(!firebaseAvailable){ const tbody=document.getElementById("achievementsAdminTableBody"); if(tbody) tbody.innerHTML='<tr><td colspan="5" style="text-align:center; color:var(--muted);">بانتظار الاتصال بقاعدة البيانات...</td></tr>'; return; }
@@ -1914,25 +2078,8 @@
       if(tbody) tbody.innerHTML='<tr><td colspan="5" style="text-align:center; color:var(--muted);">جارٍ تحميل القائمة...</td></tr>';
       try{
         const snap = await getDocs(collection(db,"all7_achievements"));
-        const docs = snap.docs.map(d=>({id:d.id, ...d.data()}));
-        adminAchievementsRows = groupAchievementsDocs(docs);
-        if(badge) badge.textContent = adminAchievementsRows.length + " اسم";
-        if(!adminAchievementsRows.length){
-          if(tbody) tbody.innerHTML='<tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد أسماء في قائمة الإنجازات بعد.</td></tr>';
-        }else if(tbody){
-          tbody.innerHTML = adminAchievementsRows.map(row=>{
-            const gradeLabel=row.grade==="6"?"الصف السادس":"الصف الخامس";
-            const when = escapeHtml(row.time || (row.timestamp? new Date(row.timestamp).toLocaleString('ar-EG') : '-'));
-            const lesson = row.lessonTitle ? `<div style="font-size:.75rem;color:#64748b;margin-top:2px;">${escapeHtml(row.lessonTitle)}</div>` : '';
-            return `<tr>
-              <td style="font-weight:800;">${escapeHtml(row.name)}</td>
-              <td>${gradeLabel}</td>
-              <td style="font-weight:800;color:#92400e;">${row.count}</td>
-              <td>${when}${lesson}</td>
-              <td><button type="button" class="btn btn-danger btn-sm" onclick="deleteAchievementName('${escapeHtml(row.key).replace(/'/g,"&#39;")}')">🗑️ حذف</button></td>
-            </tr>`;
-          }).join('');
-        }
+        adminAchievementDocs = snap.docs.map(d=>({id:d.id, ...d.data()}));
+        window.renderAchievementsAdmin();
         if(showMsg) showToast("✅ تم تحديث قائمة الإنجازات");
       }catch(err){
         console.error("loadAchievementsAdmin error:", err);
@@ -1953,7 +2100,7 @@
         const norm = normalizeAchievementName(row.name);
         const toDelete = snap.docs.filter(d=>{
           const data=d.data()||{};
-          const g = String(data.gradeNumber||"")==="6" || String(data.grade||"").includes("السادس") ? "6" : "5";
+          const g = achievementGradeFromData(data);
           return g===row.grade && normalizeAchievementName(data.name)===norm;
         });
         for(const d of toDelete){ await deleteDoc(doc(db,"all7_achievements", d.id)); }
@@ -1961,6 +2108,117 @@
         await loadAchievementsAdmin(false);
       }catch(err){
         console.error("deleteAchievementName error:", err);
+        showToast(`❌ ${formatFirestoreError(err)}`);
+      }
+    };
+
+    function achievementsFilterLabel(filter){
+      const parts = [];
+      parts.push(filter.grade==='6'?'الصف السادس':(filter.grade==='5'?'الصف الخامس':'جميع الصفوف'));
+      if(filter.from || filter.to) parts.push(`الفترة: ${filter.from||'...'} إلى ${filter.to||'...'}`);
+      else parts.push('كل الفترات');
+      if(filter.q) parts.push(`بحث: ${filter.q}`);
+      return parts.join(' | ');
+    }
+
+    window.exportAchievementsToCsv = function(){
+      const rows = getFilteredAchievementRows();
+      if(!rows.length){ showToast('⚠️ لا توجد أسماء أبطال مطابقة للتصدير'); return; }
+      const filter = getAchievementsFilterState();
+      const csvRows = [["اسم الطالب","الصف","عدد مرات الإنجاز","أول وقت إنجاز","آخر وقت إنجاز","عنوان الدرس"]];
+      rows.forEach(r=>{
+        const gradeLabel = r.grade==='6'?'الصف السادس':'الصف الخامس';
+        const first = r.firstTime || (r.firstTimestamp? new Date(r.firstTimestamp).toLocaleString('ar-EG') : '');
+        const last = r.lastTime || (r.lastTimestamp? new Date(r.lastTimestamp).toLocaleString('ar-EG') : '');
+        csvRows.push([r.name||'', gradeLabel, String(r.count||0), first, last, r.lessonTitle||'']);
+      });
+      const csvContent = "\uFEFF" + csvRows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+      const blob = new Blob([csvContent], {type:'text/csv;charset=utf-8;'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const suffix = (filter.grade==='5'?'grade5':filter.grade==='6'?'grade6':'all') + '_' + new Date().toISOString().slice(0,10);
+      a.download = `achievers_${suffix}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`✅ تم تصدير ${rows.length} اسم بطل (CSV)`);
+    };
+
+    window.exportAchievementsToPdf = function(){
+      const rows = getFilteredAchievementRows();
+      if(!rows.length){ showToast('⚠️ لا توجد أسماء أبطال مطابقة للتصدير'); return; }
+      const filter = getAchievementsFilterState();
+      const title = 'قائمة أسماء الأبطال المنجزين';
+      const subtitle = achievementsFilterLabel(filter);
+      const dateStr = new Date().toLocaleString('ar-EG');
+      const bodyRows = rows.map((r,i)=>{
+        const gradeLabel = r.grade==='6'?'الصف السادس':'الصف الخامس';
+        const first = r.firstTime || (r.firstTimestamp? new Date(r.firstTimestamp).toLocaleString('ar-EG') : '-');
+        const last = r.lastTime || (r.lastTimestamp? new Date(r.lastTimestamp).toLocaleString('ar-EG') : '-');
+        return `<tr>
+          <td>${i+1}</td>
+          <td style="font-weight:700;">${escapeHtml(r.name||'-')}</td>
+          <td>${gradeLabel}</td>
+          <td style="text-align:center;font-weight:700;">${r.count||0}</td>
+          <td>${escapeHtml(first)}</td>
+          <td>${escapeHtml(last)}</td>
+          <td>${escapeHtml(r.lessonTitle||'-')}</td>
+        </tr>`;
+      }).join('');
+      const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${escapeHtml(title)}</title>
+      <style>
+        body{font-family:Tahoma,Arial,sans-serif;direction:rtl;padding:20px;color:#111827;}
+        h1{margin:0 0 8px;font-size:24px;color:#92400e;}
+        .meta{margin:4px 0;color:#475569;font-size:13px;}
+        table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px;}
+        th,td{border:1px solid #cbd5e1;padding:8px 6px;vertical-align:top;}
+        th{background:#fef3c7;color:#78350f;}
+        .footer{margin-top:14px;color:#64748b;font-size:12px;}
+        @media print{@page{size:A4 landscape;margin:12mm;}}
+      </style></head><body>
+        <h1>🏆 ${escapeHtml(title)}</h1>
+        <div class="meta">${escapeHtml(subtitle)}</div>
+        <div class="meta">عدد الأسماء: ${rows.length} — تاريخ التصدير: ${escapeHtml(dateStr)}</div>
+        <table><thead><tr><th>#</th><th>اسم الطالب</th><th>الصف</th><th>عدد مرات الإنجاز</th><th>أول وقت</th><th>آخر وقت</th><th>عنوان الدرس</th></tr></thead><tbody>${bodyRows}</tbody></table>
+        <div class="footer">تم التصدير من لوحة إدارة English For All.</div>
+      </body></html>`;
+      const w = window.open('', '_blank');
+      if(!w){ showToast('⚠️ تعذر فتح نافذة التصدير. اسمح بالنوافذ المنبثقة ثم حاول مرة أخرى.'); return; }
+      w.document.open();
+      w.document.write(html);
+      w.document.close();
+      w.focus();
+      setTimeout(()=>{ try{ w.print(); }catch(e){} }, 450);
+      showToast('✅ تم تجهيز ملف PDF (اختر حفظ كـ PDF من نافذة الطباعة)');
+    };
+
+    window.deleteAchievementsByPeriod = async function(){
+      if(!firebaseAvailable){ showToast('⚠️ الاتصال بقاعدة البيانات غير جاهز'); return; }
+      const filter = getAchievementsFilterState();
+      if(!filter.from && !filter.to && filter.grade==='all' && !filter.q){
+        showToast('⚠️ حدّد الصف أو الفترة أولاً لتجنب حذف كل السجل بدون قصد.');
+        return;
+      }
+      const matches = getFilteredAchievementDocs();
+      if(!matches.length){ showToast('⚠️ لا توجد سجلات مطابقة للفلاتر المحددة'); return; }
+      const label = achievementsFilterLabel(filter);
+      const msg = `سيتم حذف سجلات إنجاز المهام السبع المطابقة نهائياً من قاعدة البيانات.\n\n${label}\nعدد السجلات: ${matches.length}\nعدد الأسماء (بعد التجميع): ${groupAchievementsDocs(matches).length}\n\nهذا الإجراء لا يمكن التراجع عنه. هل تريد المتابعة؟`;
+      if(!confirm(msg)) return;
+      if(!confirm('تأكيد أخير: هل أنت متأكد من حذف هذه السجلات؟')) return;
+      try{
+        showToast('⏳ جارٍ حذف سجلات الإنجاز المطابقة...');
+        let batch = writeBatch(db);
+        let pending = 0, total = 0;
+        for(const d of matches){
+          batch.delete(doc(db, 'all7_achievements', d.id));
+          pending++; total++;
+          if(pending >= 400){ await batch.commit(); batch = writeBatch(db); pending = 0; }
+        }
+        if(pending > 0) await batch.commit();
+        showToast(`✅ تم حذف ${total} سجل إنجاز مطابق`);
+        await loadAchievementsAdmin(false);
+      }catch(err){
+        console.error('deleteAchievementsByPeriod error:', err);
         showToast(`❌ ${formatFirestoreError(err)}`);
       }
     };
@@ -2266,6 +2524,7 @@
 
     let adminInteractiveDirty = false;
     let adminAchievementsRows = [];
+    let adminAchievementDocs = [];
 
     function setLockImageStatus(text, color) {
       const el = document.getElementById("lockImageStatus");
