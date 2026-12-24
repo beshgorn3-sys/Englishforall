@@ -648,11 +648,109 @@
 
     .card > .admin-section:first-child { margin-top: 0; }
 
+    /* ===== Professional Settings Layout ===== */
+    .sidebar-scroll {
+      max-height: calc(100vh - 230px);
+      overflow-y: auto;
+      padding-left: 2px;
+    }
+    .sidebar-scroll::-webkit-scrollbar { width: 5px; }
+    .sidebar-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,.22); border-radius: 999px; }
+    .sidebar-label {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-top: 10px; padding: 8px 12px 6px;
+      border-top: 1px solid rgba(255,255,255,.1);
+      font-size: .7rem; font-weight: 900; color: #93c5fd; letter-spacing: .3px;
+    }
+    .sidebar-label:first-child { border-top: none; margin-top: 0; }
+    .sidebar-count {
+      background: rgba(255,255,255,.14); color: #e2e8f0;
+      border-radius: 999px; padding: 1px 7px; font-size: .68rem;
+    }
+    .admin-tab.compact { padding: 8px 11px; font-size: .83rem; margin-bottom: 2px; border-radius: 10px; }
+    .admin-tab.compact .tab-emoji { font-size: .98rem; width: 20px; }
+    .tab-state-dot {
+      margin-right: auto; width: 8px; height: 8px; border-radius: 50%;
+      background: #94a3b8; box-shadow: 0 0 0 3px rgba(148,163,184,.14); flex-shrink: 0;
+    }
+    .tab-state-dot.active { background: #4ade80; box-shadow: 0 0 0 3px rgba(74,222,128,.18); }
+    .admin-tab.active .tab-state-dot.active { background: #bbf7d0; box-shadow: 0 0 0 3px rgba(187,247,208,.28); }
+
+    .view-eyebrow {
+      display: inline-block; font-size: .72rem; font-weight: 900; color: var(--primary-dark);
+      background: var(--primary-light); padding: 2px 9px; border-radius: 999px; margin-bottom: 4px;
+    }
+    .tab-status-pill {
+      font-size: .8rem; font-weight: 900; padding: 6px 13px; border-radius: 999px;
+      background: var(--success-light); color: #166534; border: 1px solid #86efac; white-space: nowrap;
+    }
+    .tab-status-pill.off { background: #f1f5f9; color: #64748b; border-color: #cbd5e1; }
+    .tab-settings-hero {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+      background: linear-gradient(135deg, #f8fbff 0%, #eef4ff 100%);
+      border: 1.5px solid #c7d8fe; border-radius: 18px; padding: 16px 18px;
+      margin-bottom: 16px; box-shadow: var(--shadow-sm); transition: .2s ease;
+    }
+    .tab-settings-hero.disabled { background: #f8fafc; border-style: dashed; border-color: #cbd5e1; opacity: .85; }
+    .hero-main { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .hero-icon {
+      width: 50px; height: 50px; border-radius: 14px; flex-shrink: 0;
+      background: linear-gradient(135deg, #2563eb, #60a5fa); color: #fff;
+      display: grid; place-items: center; font-size: 1.5rem;
+      box-shadow: 0 8px 18px rgba(37,99,235,.22);
+    }
+    .hero-title { font-size: 1.05rem; font-weight: 900; color: var(--secondary); }
+    .hero-desc { font-size: .83rem; color: var(--muted); font-weight: 600; }
+    .hero-switch {
+      display: flex; align-items: center; gap: 10px; cursor: pointer;
+      background: #fff; border: 1.5px solid #cbd5e1; border-radius: 12px;
+      padding: 9px 14px; font-weight: 900; font-size: .88rem; color: var(--secondary);
+    }
+    .hero-switch input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--success); cursor: pointer; }
+    .tab-save-bar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      padding: 14px 18px; box-shadow: var(--shadow-sm); margin-top: 4px;
+    }
+    .tab-save-bar .save-hint { font-size: .82rem; color: var(--muted); font-weight: 700; }
+    .tab-save-bar .save-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+    .settings-link-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .settings-chip-link {
+      background: #f1f5ff; border: 1px solid #bfdbfe; color: #1d4ed8;
+      border-radius: 10px; padding: 6px 12px; font-size: .8rem; font-weight: 900;
+      cursor: pointer; transition: .15s ease;
+    }
+    .settings-chip-link:hover { background: #dbeafe; }
+    .tabs-overview-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 6px 0 16px;
+    }
+    .tab-jump-card {
+      background: #fff; border: 1.5px solid #e2e8f0; border-radius: 13px; padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      cursor: pointer; transition: .18s ease; text-align: right; box-shadow: var(--shadow-sm);
+    }
+    .tab-jump-card:hover { border-color: #93c5fd; transform: translateY(-2px); }
+    .tab-jump-card.off { background: #f8fafc; border-style: dashed; opacity: .8; }
+    .tab-jump-title { font-weight: 900; color: var(--secondary); font-size: .9rem; }
+    .tab-jump-sub { font-size: .75rem; color: var(--muted); font-weight: 600; }
+    .tab-jump-arrow { color: var(--blue); font-weight: 900; white-space: nowrap; }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      outline: none; border-color: var(--primary) !important;
+      box-shadow: 0 0 0 3px rgba(37,99,235,.13);
+    }
+    .overview-group-title {
+      font-size: .9rem; font-weight: 900; color: var(--secondary);
+      margin: 18px 2px 10px; display: flex; align-items: center; gap: 8px;
+    }
+    .overview-group-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
     @media (max-width: 980px) {
       .admin-shell { grid-template-columns: 1fr; }
       .admin-sidebar { position: static; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 12px; }
       .sidebar-brand, .sidebar-label, .sidebar-footer { display: none; }
       .admin-tab { width: auto; margin: 0; padding: 9px 12px; }
+      .sidebar-scroll { max-height: none; display: flex; flex-wrap: wrap; align-items: center; overflow: visible; }
+      .tab-state-dot { display: none; }
     }
     @media (max-width: 720px) {
       .grid-2, .grid-3, .save-actions-row { grid-template-columns: 1fr; }
@@ -710,19 +808,29 @@
       <div class="admin-shell">
         <aside class="admin-sidebar" aria-label="تبويبات لوحة التحكم">
           <div class="sidebar-brand"><span class="sidebar-brand-icon">🛠️</span><span>لوحة المدير<small>إدارة المنصة التعليمية</small></span></div>
-          <div class="sidebar-label">الأقسام الرئيسية</div>
+          <div class="sidebar-scroll">
+            <div class="sidebar-label">الأقسام الرئيسية</div>
           <button type="button" class="admin-tab active" data-admin-tab="overview" onclick="switchAdminTab('overview')"><span class="tab-emoji">🏠</span><span>نظرة عامة</span></button>
           <button type="button" class="admin-tab" data-admin-tab="lessons" onclick="switchAdminTab('lessons')"><span class="tab-emoji">📚</span><span>الدروس وتفعيلها</span></button>
           <button type="button" class="admin-tab" data-admin-tab="content" onclick="switchAdminTab('content')"><span class="tab-emoji">📖</span><span>محتوى الدرس</span></button>
-          <button type="button" class="admin-tab" data-admin-tab="tabs" onclick="switchAdminTab('tabs')"><span class="tab-emoji">🗂️</span><span>تفعيل التبويبات</span></button>
-          <button type="button" class="admin-tab" data-admin-tab="interactive" onclick="switchAdminTab('interactive')"><span class="tab-emoji">🖊️</span><span>الشاشة التفاعلية</span></button>
-          <button type="button" class="admin-tab" data-admin-tab="wordtrace" onclick="switchAdminTab('wordtrace')"><span class="tab-emoji">✍️</span><span>كتابة الكلمات</span></button>
+            <div class="sidebar-label">إعدادات تبويبات الطالب <span class="sidebar-count">9</span></div>
+          <button type="button" class="admin-tab compact" data-admin-tab="tab_listening" onclick="switchAdminTab('tab_listening')"><span class="tab-emoji">📖</span><span>النص وقراءته</span><span class="tab-state-dot active" data-state-dot="listening"></span></button>
+          <button type="button" class="admin-tab compact" data-admin-tab="tab_dnd" onclick="switchAdminTab('tab_dnd')"><span class="tab-emoji">🔗</span><span>توصيل الكلمات</span><span class="tab-state-dot active" data-state-dot="dnd"></span></button>
+          <button type="button" class="admin-tab compact" data-admin-tab="tab_memory" onclick="switchAdminTab('tab_memory')"><span class="tab-emoji">🧠</span><span>لعبة الذاكرة</span><span class="tab-state-dot active" data-state-dot="memory"></span></button>
+          <button type="button" class="admin-tab compact" data-admin-tab="tab_scramble" onclick="switchAdminTab('tab_scramble')"><span class="tab-emoji">🔤</span><span>الكلمات المبعثرة</span><span class="tab-state-dot active" data-state-dot="scramble"></span></button>
+          <button type="button" class="admin-tab compact" data-admin-tab="tab_wordtrace" onclick="switchAdminTab('tab_wordtrace')"><span class="tab-emoji">✍️</span><span>كتابة الكلمات</span><span class="tab-state-dot active" data-state-dot="wordtrace"></span></button>
+          <button type="button" class="admin-tab compact" data-admin-tab="tab_grammar" onclick="switchAdminTab('tab_grammar')"><span class="tab-emoji">📐</span><span>القاعدة الإنجليزية</span><span class="tab-state-dot active" data-state-dot="grammar"></span></button>
+          <button type="button" class="admin-tab compact" data-admin-tab="tab_quiz" onclick="switchAdminTab('tab_quiz')"><span class="tab-emoji">📝</span><span>اختبارات</span><span class="tab-state-dot active" data-state-dot="quiz"></span></button>
+          <button type="button" class="admin-tab compact" data-admin-tab="tab_video" onclick="switchAdminTab('tab_video')"><span class="tab-emoji">🎬</span><span>فيديوهات يوتيوب</span><span class="tab-state-dot active" data-state-dot="video"></span></button>
+          <button type="button" class="admin-tab compact" data-admin-tab="tab_interactive" onclick="switchAdminTab('tab_interactive')"><span class="tab-emoji">🖊️</span><span>الشاشة التفاعلية</span><span class="tab-state-dot active" data-state-dot="interactive"></span></button>
+            <div class="sidebar-label">الإعدادات العامة والسجلات</div>
           <button type="button" class="admin-tab" data-admin-tab="appearance" onclick="switchAdminTab('appearance')"><span class="tab-emoji">🔒</span><span>الإعلانات والإغلاق</span></button>
           <button type="button" class="admin-tab" data-admin-tab="records" onclick="switchAdminTab('records')"><span class="tab-emoji">📊</span><span>السجلات والأبطال</span></button>
-          <div class="sidebar-footer">💡 كل إعداد يحفظ مباشرة في قاعدة البيانات ويظهر فوراً للطلاب. افتح أي بطاقة في نافذة منبثقة من زر «⤢».</div>
+          </div>
+          <div class="sidebar-footer">💡 لكل تبويب في صفحة الطالب إعدادات مستقلة. كل إعداد يُحفظ مباشرة في قاعدة البيانات ويظهر فوراً للطلاب.</div>
         </aside>
         <main class="admin-workspace">
-          <div class="admin-view active" id="adminView_overview">
+<div class="admin-view active" id="adminView_overview">
             <div class="view-heading"><div><h2>🏠 نظرة عامة على لوحة التحكم</h2><p>وصول سريع إلى الإعدادات عبر تبويبات منظمة وبطاقات منبثقة</p></div><span class="section-tag" id="overviewGradeTag">الصف الخامس</span></div>
             <div class="overview-stats">
               <div class="stat-tile"><div class="stat-label">الدرس المفعّل حالياً</div><div class="stat-value" id="overviewActiveLesson" style="font-size:1.02rem;">-</div></div>
@@ -740,8 +848,29 @@
               <button type="button" class="overview-tile tone-danger" onclick="openAdminPopup('secLogs','سجل إنجازات الطلاب')"><span class="tile-icon">📊</span><span class="tile-title">سجل الطلاب</span><span class="tile-desc">متابعة السجلات، البحث والفلترة، والحذف حسب الفترة</span><span class="tile-action">فتح البطاقة ⤢</span></button>
               <button type="button" class="overview-tile tone-success" onclick="openAdminPopup('secAchievementsAdmin','قائمة أسماء الأبطال')"><span class="tile-icon">🏆</span><span class="tile-title">الأبطال والتصدير</span><span class="tile-desc">فلترة حسب الصف والفترة، تصدير CSV/PDF، وحذف السجل حسب الفترة</span><span class="tile-action">فتح البطاقة ⤢</span></button>
             </div>
+            <div class="overview-group-title">🗂️ إعدادات مستقلة لكل تبويب في صفحة الطالب</div>
+            <div class="overview-grid">
+              <button type="button" class="overview-tile" onclick="switchAdminTab('tab_listening')"><span class="tile-icon">📖</span><span class="tile-title">النص وقراءته</span><span class="tile-desc">الصوت المعتمد، سرعات القراءة، والملف الصوتي المخصص</span><span class="tile-action">إعدادات التبويب ←</span></button>
+              <button type="button" class="overview-tile" onclick="switchAdminTab('tab_dnd')"><span class="tile-icon">🔗</span><span class="tile-title">توصيل الكلمات</span><span class="tile-desc">عدد الكلمات المعروضة في نشاط التوصيل</span><span class="tile-action">إعدادات التبويب ←</span></button>
+              <button type="button" class="overview-tile" onclick="switchAdminTab('tab_memory')"><span class="tile-icon">🧠</span><span class="tile-title">لعبة الذاكرة</span><span class="tile-desc">عدد أزواج البطاقات في اللعبة</span><span class="tile-action">إعدادات التبويب ←</span></button>
+              <button type="button" class="overview-tile" onclick="switchAdminTab('tab_scramble')"><span class="tile-icon">🔤</span><span class="tile-title">الكلمات المبعثرة</span><span class="tile-desc">عدد الكلمات المطلوب ترتيبها</span><span class="tile-action">إعدادات التبويب ←</span></button>
+              <button type="button" class="overview-tile" onclick="switchAdminTab('tab_wordtrace')"><span class="tile-icon">✍️</span><span class="tile-title">كتابة الكلمات</span><span class="tile-desc">عدد المشاهدات، السرعة، القلم، وتصميم اللوحة</span><span class="tile-action">إعدادات التبويب ←</span></button>
+              <button type="button" class="overview-tile" onclick="switchAdminTab('tab_grammar')"><span class="tile-icon">📐</span><span class="tile-title">القاعدة الإنجليزية</span><span class="tile-desc">صورة القاعدة، المدة الإلزامية، والنص المرفق</span><span class="tile-action">إعدادات التبويب ←</span></button>
+              <button type="button" class="overview-tile" onclick="switchAdminTab('tab_quiz')"><span class="tile-icon">📝</span><span class="tile-title">اختبارات</span><span class="tile-desc">عنوان الاختبار، النطق، الترجمة، وعدد الأسئلة</span><span class="tile-action">إعدادات التبويب ←</span></button>
+              <button type="button" class="overview-tile" onclick="switchAdminTab('tab_video')"><span class="tile-icon">🎬</span><span class="tile-title">فيديوهات يوتيوب</span><span class="tile-desc">قائمة الفيديوهات التعليمية المطلوبة</span><span class="tile-action">إعدادات التبويب ←</span></button>
+              <button type="button" class="overview-tile" onclick="switchAdminTab('tab_interactive')"><span class="tile-icon">🖊️</span><span class="tile-title">الشاشة التفاعلية</span><span class="tile-desc">القلم، الألوان، حد الإرسال، وتيليجرام</span><span class="tile-action">إعدادات التبويب ←</span></button>
+            </div>
+            <div class="overview-group-title">⚙️ الإدارة العامة</div>
+            <div class="overview-grid">
+              <button type="button" class="overview-tile" onclick="openAdminPopup('secTabsControl','تفعيل تبويبات الطالب')"><span class="tile-icon">🗂️</span><span class="tile-title">تفعيل/إخفاء التبويبات</span><span class="tile-desc">نظرة سريعة على حالة التبويبات التسعة وتفعيلها أو إيقافها دفعة واحدة</span><span class="tile-action">فتح البطاقة ⤢</span></button>
+              <button type="button" class="overview-tile" onclick="switchAdminTab('lessons')"><span class="tile-icon">📚</span><span class="tile-title">الدروس وتفعيلها</span><span class="tile-desc">إضافة الدروس وتفعيل الدرس الحالي للصف الخامس أو السادس</span><span class="tile-action">الانتقال إلى التبويب ←</span></button>
+              <button type="button" class="overview-tile tone-indigo" onclick="switchAdminTab('content')"><span class="tile-icon">📖</span><span class="tile-title">محتوى الدرس</span><span class="tile-desc">النص والترجمة والتوجيهات والكلمات المعتمدة المشتركة</span><span class="tile-action">الانتقال إلى المحرر ←</span></button>
+              <button type="button" class="overview-tile tone-accent" onclick="openAdminPopup('secAnnouncementsLock','الإعلانات والإغلاق')"><span class="tile-icon">🔒</span><span class="tile-title">الإعلانات والإغلاق</span><span class="tile-desc">الشريط المتحرك، رسالة الإغلاق، الصورة، ورسالة «حول»</span><span class="tile-action">فتح البطاقة ⤢</span></button>
+              <button type="button" class="overview-tile tone-danger" onclick="openAdminPopup('secLogs','سجل إنجازات الطلاب')"><span class="tile-icon">📊</span><span class="tile-title">سجل الطلاب</span><span class="tile-desc">متابعة السجلات، البحث والفلترة، والحذف حسب الفترة</span><span class="tile-action">فتح البطاقة ⤢</span></button>
+              <button type="button" class="overview-tile tone-success" onclick="openAdminPopup('secAchievementsAdmin','قائمة أسماء الأبطال')"><span class="tile-icon">🏆</span><span class="tile-title">الأبطال والتصدير</span><span class="tile-desc">فلترة حسب الصف والفترة، تصدير CSV/PDF، وحذف السجل حسب الفترة</span><span class="tile-action">فتح البطاقة ⤢</span></button>
+            </div>
           </div>
-          <div class="admin-view" id="adminView_lessons">
+<div class="admin-view" id="adminView_lessons">
             <div class="view-heading"><div><h2>📚 مكتبة الدروس وتفعيلها</h2><p>أضف دروس الصف واختر الدرس المعروض للطلاب — لتعديل محتوى الدرس افتح تبويب «محتوى الدرس»</p></div><button type="button" class="popup-launch-btn" onclick="openAdminPopup('secLessonsManager','مكتبة الدروس')">⤢ نافذة منبثقة</button></div>
       <div class="card">
         <div class="lessons-manager-box" id="secLessonsManager">
@@ -762,8 +891,8 @@
         </div>
       </div>
           </div>
-          <div class="admin-view" id="adminView_content">
-            <div class="view-heading"><div><h2>📖 محتوى الدرس والأنشطة</h2><p>النص والكلمات، الصوت والسرعات، القاعدة والاختبار، وفيديوهات يوتيوب</p></div><button type="button" class="popup-launch-btn" onclick="openAdminPopup('secLessonContent','محتوى الدرس والأنشطة')">⤢ نافذة منبثقة</button></div>
+<div class="admin-view" id="adminView_content">
+            <div class="view-heading"><div><h2>📖 محتوى الدرس المشترك</h2><p>النص وترجمته، توجيهات المعلم، والكلمات المعتمدة المشتركة بين الأنشطة</p></div><button type="button" class="popup-launch-btn" onclick="openAdminPopup('secLessonContent','محتوى الدرس والأنشطة')">⤢ نافذة منبثقة</button></div>
             <div class="card" id="secLessonContent">
         <div class="admin-section" id="secContentWords">
           <div class="admin-section-header">
@@ -820,18 +949,25 @@
             <div class="words-editor-list" id="wordsEditorList"></div>
           </div>
 
-          <div class="grid-2">
-            <div class="form-group">
-              <label for="adminScrambledCountInput">عدد الكلمات في نشاط الكلمات المبعثرة:</label>
-              <input type="number" id="adminScrambledCountInput" min="1" max="30" value="5" />
-            </div>
-            <div class="form-group">
+          <div class="form-group">
               <label for="adminExtraDictInput">قاموس إضافي للترجمة الفورية (كلمة=ترجمة في كل سطر):</label>
               <textarea id="adminExtraDictInput" dir="ltr" style="text-align:left; min-height:70px;" placeholder="sami=سامي&#10;bus=حافلة"></textarea>
-            </div>
           </div>
         </div>
 
+        <div class="save-actions-row">
+          <button class="btn btn-success btn-block" id="saveGradeBtn" type="button" onclick="saveCurrentGradeData(false)">💾 حفظ الدرس في قاعدة البيانات</button>
+          <button class="btn btn-primary btn-block" id="saveAndActivateLessonBtn" type="button" onclick="saveCurrentGradeData(true)">🚀 حفظ وتفعيل هذا الدرس للطلاب</button>
+        </div>
+      </div>
+          </div>
+          <div class="admin-view" id="adminView_tab_listening">
+            <div class="view-heading"><div><span class="view-eyebrow">إعدادات تبويب الطالب • 1 من 9</span><h2>📖 النص وقراءته</h2><p>الصوت المعتمد، سرعات القراءة، والملف الصوتي المخصص</p></div><span class="tab-status-pill" id="statusPill_listening">مفعّل</span></div>
+            <div class="tab-settings-hero" data-hero-card="listening">
+              <div class="hero-main"><div class="hero-icon">📖</div><div><div class="hero-title">تفعيل تبويب «النص وقراءته» للطلاب</div><div class="hero-desc">عند الإيقاف يختفي التبويب من صفحة الطالب ولا يُحتسب إنجازه في المهام.</div></div></div>
+              <label class="hero-switch" for="tabEnabled_listening"><span>إظهار للطالب</span><input type="checkbox" id="tabEnabled_listening" checked onchange="syncTabToggleCard('listening')" /></label>
+            </div>
+            <div class="card" id="secTabSettings_listening">
         <div class="admin-section" id="secVoiceSpeeds">
           <div class="admin-section-header">
             <div class="admin-section-title">🎙️ إعدادات الصوت وسرعات القراءة</div>
@@ -921,11 +1057,212 @@
             </div>
           </div>
         </div>
+          <div class="settings-link-row">
+              <button type="button" class="settings-chip-link" onclick="openAdminPopup('secContentWords','📖 نص الدرس والترجمة')">📖 نص الدرس والترجمة ⤢</button>
+              <button type="button" class="settings-chip-link" onclick="openAdminPopup('secLessonContent','📝 ملاحظات المعلم')">📝 ملاحظات المعلم ⤢</button>
+          </div>
+            </div>
+            <div class="tab-save-bar">
+              <span class="save-hint">💡 تُحفظ إعدادات هذا التبويب وحالته (تفعيل/إخفاء) معاً بضغطة واحدة.</span>
+              <div class="save-buttons">
+                <button type="button" class="btn btn-outline btn-sm" onclick="switchAdminTab('content')">📖 محتوى الدرس</button>
+                <button type="button" class="btn btn-primary" onclick="saveTabAdminSettings('listening')">💾 حفظ إعدادات «النص وقراءته»</button>
+              </div>
+            </div>
+          </div>
 
-        <div class="admin-section" id="secGrammarQuiz">
+          <div class="admin-view" id="adminView_tab_dnd">
+            <div class="view-heading"><div><span class="view-eyebrow">إعدادات تبويب الطالب • 2 من 9</span><h2>🔗 توصيل الكلمات</h2><p>عدد الكلمات المعروضة في نشاط التوصيل</p></div><span class="tab-status-pill" id="statusPill_dnd">مفعّل</span></div>
+            <div class="tab-settings-hero" data-hero-card="dnd">
+              <div class="hero-main"><div class="hero-icon">🔗</div><div><div class="hero-title">تفعيل تبويب «توصيل الكلمات» للطلاب</div><div class="hero-desc">عند الإيقاف يختفي التبويب من صفحة الطالب ولا يُحتسب إنجازه في المهام.</div></div></div>
+              <label class="hero-switch" for="tabEnabled_dnd"><span>إظهار للطالب</span><input type="checkbox" id="tabEnabled_dnd" checked onchange="syncTabToggleCard('dnd')" /></label>
+            </div>
+            <div class="card" id="secTabSettings_dnd">
+        <div class="admin-section" id="secDndSettings">
           <div class="admin-section-header">
-            <div class="admin-section-title">📐 القاعدة الإنجليزية والاختبارات</div>
-            <span class="section-tag">ملء الشاشة والنص المرفق + اختبار CSV</span>
+            <div class="section-head-row">
+              <div class="admin-section-title">🔗 إعدادات نشاط توصيل الكلمات</div>
+              <span class="section-tag">تبويب التوصيل</span>
+            </div>
+            <button type="button" class="popup-launch-btn" onclick="openAdminPopup('secDndSettings','إعدادات توصيل الكلمات')">⤢ نافذة منبثقة</button>
+          </div>
+          <div class="form-group">
+            <label for="adminDndCountInput">عدد الكلمات المعروضة للطالب في نشاط التوصيل (1-20):</label>
+            <input type="number" id="adminDndCountInput" min="1" max="20" value="10" />
+            <small style="display:block;margin-top:6px;color:#64748b;font-size:.82rem;">تُسحب الكلمات من «الكلمات المعتمدة» في محرر محتوى الدرس، وتُخلط ترجماتها تلقائياً.</small>
+          </div>
+        </div>
+          <div class="settings-link-row">
+              <button type="button" class="settings-chip-link" onclick="openAdminPopup('secContentWords','🔤 الكلمات المعتمدة')">🔤 الكلمات المعتمدة ⤢</button>              
+              <button type="button" class="settings-chip-link" onclick="openAdminPopup('secLessonContent','📖 محرر محتوى الدرس')">📖 محرر المحتوى ⤢</button>
+          </div>
+            </div>
+            <div class="tab-save-bar">
+              <span class="save-hint">💡 تُحفظ إعدادات هذا التبويب وحالته (تفعيل/إخفاء) معاً بضغطة واحدة.</span>
+              <div class="save-buttons">
+                <button type="button" class="btn btn-outline btn-sm" onclick="switchAdminTab('content')">📖 محتوى الدرس</button>
+                <button type="button" class="btn btn-primary" onclick="saveTabAdminSettings('dnd')">💾 حفظ إعدادات «توصيل الكلمات»</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-view" id="adminView_tab_memory">
+            <div class="view-heading"><div><span class="view-eyebrow">إعدادات تبويب الطالب • 3 من 9</span><h2>🧠 لعبة الذاكرة</h2><p>عدد أزواج البطاقات في اللعبة</p></div><span class="tab-status-pill" id="statusPill_memory">مفعّل</span></div>
+            <div class="tab-settings-hero" data-hero-card="memory">
+              <div class="hero-main"><div class="hero-icon">🧠</div><div><div class="hero-title">تفعيل تبويب «لعبة الذاكرة» للطلاب</div><div class="hero-desc">عند الإيقاف يختفي التبويب من صفحة الطالب ولا يُحتسب إنجازه في المهام.</div></div></div>
+              <label class="hero-switch" for="tabEnabled_memory"><span>إظهار للطالب</span><input type="checkbox" id="tabEnabled_memory" checked onchange="syncTabToggleCard('memory')" /></label>
+            </div>
+            <div class="card" id="secTabSettings_memory">
+        <div class="admin-section" id="secMemorySettings">
+          <div class="admin-section-header">
+            <div class="section-head-row">
+              <div class="admin-section-title">🧠 إعدادات لعبة الذاكرة</div>
+              <span class="section-tag">تبويب الذاكرة</span>
+            </div>
+            <button type="button" class="popup-launch-btn" onclick="openAdminPopup('secMemorySettings','إعدادات لعبة الذاكرة')">⤢ نافذة منبثقة</button>
+          </div>
+          <div class="form-group">
+            <label for="adminMemoryPairsInput">عدد أزواج البطاقات المعروضة (2-20):</label>
+            <input type="number" id="adminMemoryPairsInput" min="2" max="20" value="8" />
+            <small style="display:block;margin-top:6px;color:#64748b;font-size:.82rem;">كل زوج يضم بطاقة الكلمة الإنجليزية وبطاقة ترجمتها العربية من الكلمات المعتمدة في الدرس.</small>
+          </div>
+        </div>
+          <div class="settings-link-row">
+              <button type="button" class="settings-chip-link" onclick="openAdminPopup('secContentWords','🔤 الكلمات المعتمدة')">🔤 الكلمات المعتمدة ⤢</button>
+          </div>
+            </div>
+            <div class="tab-save-bar">
+              <span class="save-hint">💡 تُحفظ إعدادات هذا التبويب وحالته (تفعيل/إخفاء) معاً بضغطة واحدة.</span>
+              <div class="save-buttons">
+                <button type="button" class="btn btn-outline btn-sm" onclick="switchAdminTab('content')">📖 محتوى الدرس</button>
+                <button type="button" class="btn btn-primary" onclick="saveTabAdminSettings('memory')">💾 حفظ إعدادات «لعبة الذاكرة»</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-view" id="adminView_tab_scramble">
+            <div class="view-heading"><div><span class="view-eyebrow">إعدادات تبويب الطالب • 4 من 9</span><h2>🔤 الكلمات المبعثرة</h2><p>عدد الكلمات المطلوب ترتيبها</p></div><span class="tab-status-pill" id="statusPill_scramble">مفعّل</span></div>
+            <div class="tab-settings-hero" data-hero-card="scramble">
+              <div class="hero-main"><div class="hero-icon">🔤</div><div><div class="hero-title">تفعيل تبويب «الكلمات المبعثرة» للطلاب</div><div class="hero-desc">عند الإيقاف يختفي التبويب من صفحة الطالب ولا يُحتسب إنجازه في المهام.</div></div></div>
+              <label class="hero-switch" for="tabEnabled_scramble"><span>إظهار للطالب</span><input type="checkbox" id="tabEnabled_scramble" checked onchange="syncTabToggleCard('scramble')" /></label>
+            </div>
+            <div class="card" id="secTabSettings_scramble">
+        <div class="admin-section" id="secScrambleSettings">
+          <div class="admin-section-header">
+            <div class="section-head-row">
+              <div class="admin-section-title">🔤 إعدادات الكلمات المبعثرة</div>
+              <span class="section-tag">تبويب الكلمات المبعثرة</span>
+            </div>
+            <button type="button" class="popup-launch-btn" onclick="openAdminPopup('secScrambleSettings','إعدادات الكلمات المبعثرة')">⤢ نافذة منبثقة</button>
+          </div>
+          <div class="form-group">
+            <label for="adminScrambledCountInput">عدد الكلمات في نشاط الكلمات المبعثرة (1-30):</label>
+            <input type="number" id="adminScrambledCountInput" min="1" max="30" value="5" />
+            <small style="display:block;margin-top:6px;color:#64748b;font-size:.82rem;">تُسحب الكلمات من «الكلمات المعتمدة» في محرر محتوى الدرس.</small>
+          </div>
+        </div>
+          <div class="settings-link-row">
+              <button type="button" class="settings-chip-link" onclick="openAdminPopup('secContentWords','🔤 الكلمات المعتمدة')">🔤 الكلمات المعتمدة ⤢</button>
+          </div>
+            </div>
+            <div class="tab-save-bar">
+              <span class="save-hint">💡 تُحفظ إعدادات هذا التبويب وحالته (تفعيل/إخفاء) معاً بضغطة واحدة.</span>
+              <div class="save-buttons">
+                <button type="button" class="btn btn-outline btn-sm" onclick="switchAdminTab('content')">📖 محتوى الدرس</button>
+                <button type="button" class="btn btn-primary" onclick="saveTabAdminSettings('scramble')">💾 حفظ إعدادات «الكلمات المبعثرة»</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-view" id="adminView_tab_wordtrace">
+            <div class="view-heading"><div><span class="view-eyebrow">إعدادات تبويب الطالب • 9 من 9</span><h2>✍️ كتابة الكلمات</h2><p>عدد المشاهدات، السرعة، القلم، وتصميم اللوحة</p></div><span class="tab-status-pill" id="statusPill_wordtrace">مفعّل</span></div>
+            <div class="tab-settings-hero" data-hero-card="wordtrace">
+              <div class="hero-main"><div class="hero-icon">✍️</div><div><div class="hero-title">تفعيل تبويب «كتابة الكلمات» للطلاب</div><div class="hero-desc">عند الإيقاف يختفي التبويب من صفحة الطالب ولا يُحتسب إنجازه في المهام.</div></div></div>
+              <label class="hero-switch" for="tabEnabled_wordtrace"><span>إظهار للطالب</span><input type="checkbox" id="tabEnabled_wordtrace" checked onchange="syncTabToggleCard('wordtrace')" /></label>
+            </div>
+            <div class="card" id="secTabSettings_wordtrace">
+      <div class="card" id="secWordTrace">
+        <div class="admin-section" style="margin-bottom:0;">
+          <div class="admin-section-header">
+            <div class="section-head-row">
+              <div class="admin-section-title">✍️ إعدادات تبويب كتابة الكلمات</div>
+              <span class="section-tag">مهمة مشاهدة كتابة كلمات الدرس</span>
+            </div>
+            <button type="button" class="popup-launch-btn" onclick="openAdminPopup('secWordTrace','إعدادات كتابة الكلمات')">⤢ فتح في نافذة منبثقة</button>
+          </div>
+          <div class="grid-3">
+            <div class="form-group"><label for="wordTraceRequiredViewsInput">عدد مرات مشاهدة كتابة كل كلمة المطلوبة للإنجاز:</label><input type="number" id="wordTraceRequiredViewsInput" min="1" max="20" value="1" /></div>
+            <div class="form-group"><label for="wordTraceSpeedInput">سرعة الكتابة والنطق (تُضبط من المدير فقط):</label>
+              <select id="wordTraceSpeedInput">
+                <option value="ultraSlow">بطيء جداً جداً</option>
+                <option value="verySlow">بطيء جداً</option>
+                <option value="slow">بطيء</option>
+                <option value="normal" selected>متوسط</option>
+              </select>
+            </div>
+            <div class="form-group"><label for="wordTracePenColorInput">لون القلم (خط اليد):</label><input type="color" id="wordTracePenColorInput" value="#6d28d9" /></div>
+          </div>
+          <div class="grid-3">
+            <div class="form-group"><label for="wordTraceBoardThemeInput">تصميم البطاقة:</label>
+              <select id="wordTraceBoardThemeInput">
+                <option value="paper">ورقي كلاسيكي</option>
+                <option value="mint">نعناعي فاتح</option>
+                <option value="night">ليلي داكن</option>
+                <option value="rose">وردي ناعم</option>
+              </select>
+            </div>
+            <div class="form-group"><label for="wordTraceLineStyleInput">شكل خطوط الكتابة:</label>
+              <select id="wordTraceLineStyleInput">
+                <option value="classic">كلاسيكي (4 خطوط)</option>
+                <option value="dotted">منقّط</option>
+                <option value="bold">سميك واضح</option>
+                <option value="clean">بسيط (سطران)</option>
+              </select>
+            </div>
+            <div class="form-group"><label for="wordTracePenStyleInput">شكل القلم/الكتابة:</label>
+              <select id="wordTracePenStyleInput">
+                <option value="pen">قلم كتابة ✍️</option>
+                <option value="marker">ماركر 🖍️</option>
+                <option value="fountain">قلم حبر 🖋️</option>
+                <option value="dashed">خط متقطع</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label for="wordTraceStrokeWidthInput">سمك خط الكتابة (2-9):</label><input type="number" id="wordTraceStrokeWidthInput" min="2" max="9" value="5" /></div>
+            <div class="form-group"><label for="wordTraceLetterSpacingInput">تباعد الحروف للكلمات الطويلة (0-24):</label><input type="number" id="wordTraceLetterSpacingInput" min="0" max="24" value="12" /></div>
+          </div>
+          <small style="display:block;color:#64748b;font-size:.85rem;margin:-4px 0 10px;line-height:1.7;">زيادة تباعد الحروف تساعد على منع التصاق حروف الكلمات الطويلة. الكلمات ذات المسافة (مقطعين) تُعرض على سطرين تلقائياً.</small>
+          <button class="btn btn-primary" id="saveWordTraceBtn" type="button" onclick="saveWordTraceSettings()">💾 حفظ إعدادات كتابة الكلمات</button>
+        </div>
+      </div>
+          <div class="settings-link-row">
+              <button type="button" class="settings-chip-link" onclick="openAdminPopup('secContentWords','🔤 الكلمات المعتمدة')">🔤 الكلمات المعتمدة ⤢</button>
+          </div>
+            </div>
+            <div class="tab-save-bar">
+              <span class="save-hint">💡 تُحفظ إعدادات هذا التبويب وحالته (تفعيل/إخفاء) معاً بضغطة واحدة.</span>
+              <div class="save-buttons">
+                <button type="button" class="btn btn-outline btn-sm" onclick="switchAdminTab('content')">📖 محتوى الدرس</button>
+                <button type="button" class="btn btn-primary" onclick="saveTabAdminSettings('wordtrace')">💾 حفظ إعدادات «كتابة الكلمات»</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-view" id="adminView_tab_grammar">
+            <div class="view-heading"><div><span class="view-eyebrow">إعدادات تبويب الطالب • 6 من 9</span><h2>📐 القاعدة الإنجليزية</h2><p>صورة القاعدة، المدة الإلزامية، والنص المرفق</p></div><span class="tab-status-pill" id="statusPill_grammar">مفعّل</span></div>
+            <div class="tab-settings-hero" data-hero-card="grammar">
+              <div class="hero-main"><div class="hero-icon">📐</div><div><div class="hero-title">تفعيل تبويب «القاعدة الإنجليزية» للطلاب</div><div class="hero-desc">عند الإيقاف يختفي التبويب من صفحة الطالب ولا يُحتسب إنجازه في المهام.</div></div></div>
+              <label class="hero-switch" for="tabEnabled_grammar"><span>إظهار للطالب</span><input type="checkbox" id="tabEnabled_grammar" checked onchange="syncTabToggleCard('grammar')" /></label>
+            </div>
+            <div class="card" id="secTabSettings_grammar">
+        <div class="admin-section" id="secGrammar">
+          <div class="admin-section-header">
+            <div class="section-head-row">
+              <div class="admin-section-title">📐 القاعدة الإنجليزية — صورة ملء الشاشة والنص المرفق</div>
+              <span class="section-tag">تبويب القاعدة</span>
+            </div>
+            <button type="button" class="popup-launch-btn" onclick="openAdminPopup('secGrammar','إعدادات القاعدة الإنجليزية')">⤢ نافذة منبثقة</button>
           </div>
           <div class="grid-3">
             <div class="form-group">
@@ -946,7 +1283,32 @@
             <label for="adminGrammarNoteInput">النص المرفق مع القاعدة (يظهر في شاشة التبويب الرئيسية):</label>
             <textarea id="adminGrammarNoteInput" placeholder="اكتب شرح القاعدة أو الملاحظات المرفقة مع الصورة..."></textarea>
           </div>
-          <hr style="border:none; border-top:1px dashed #cbd5e1; margin:18px 0;" />
+        </div>
+            </div>
+            <div class="tab-save-bar">
+              <span class="save-hint">💡 تُحفظ إعدادات هذا التبويب وحالته (تفعيل/إخفاء) معاً بضغطة واحدة.</span>
+              <div class="save-buttons">
+                <button type="button" class="btn btn-outline btn-sm" onclick="switchAdminTab('content')">📖 محتوى الدرس</button>
+                <button type="button" class="btn btn-primary" onclick="saveTabAdminSettings('grammar')">💾 حفظ إعدادات «القاعدة الإنجليزية»</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-view" id="adminView_tab_quiz">
+            <div class="view-heading"><div><span class="view-eyebrow">إعدادات تبويب الطالب • 7 من 9</span><h2>📝 اختبارات</h2><p>عنوان الاختبار، النطق، الترجمة، وعدد الأسئلة</p></div><span class="tab-status-pill" id="statusPill_quiz">مفعّل</span></div>
+            <div class="tab-settings-hero" data-hero-card="quiz">
+              <div class="hero-main"><div class="hero-icon">📝</div><div><div class="hero-title">تفعيل تبويب «اختبارات» للطلاب</div><div class="hero-desc">عند الإيقاف يختفي التبويب من صفحة الطالب ولا يُحتسب إنجازه في المهام.</div></div></div>
+              <label class="hero-switch" for="tabEnabled_quiz"><span>إظهار للطالب</span><input type="checkbox" id="tabEnabled_quiz" checked onchange="syncTabToggleCard('quiz')" /></label>
+            </div>
+            <div class="card" id="secTabSettings_quiz">
+        <div class="admin-section" id="secQuiz">
+          <div class="admin-section-header">
+            <div class="section-head-row">
+              <div class="admin-section-title">📝 إعدادات الاختبار والأسئلة</div>
+              <span class="section-tag">تبويب الاختبارات</span>
+            </div>
+            <button type="button" class="popup-launch-btn" onclick="openAdminPopup('secQuiz','إعدادات الاختبارات')">⤢ نافذة منبثقة</button>
+          </div>
           <div class="grid-3">
             <div class="form-group">
               <label for="adminQuizTitleInput">عنوان الاختبار:</label>
@@ -980,7 +1342,23 @@
           </div>
           <div id="adminQuizPreviewBox" class="quiz-preview-box hidden"></div>
         </div>
+            </div>
+            <div class="tab-save-bar">
+              <span class="save-hint">💡 تُحفظ إعدادات هذا التبويب وحالته (تفعيل/إخفاء) معاً بضغطة واحدة.</span>
+              <div class="save-buttons">
+                <button type="button" class="btn btn-outline btn-sm" onclick="switchAdminTab('content')">📖 محتوى الدرس</button>
+                <button type="button" class="btn btn-primary" onclick="saveTabAdminSettings('quiz')">💾 حفظ إعدادات «اختبارات»</button>
+              </div>
+            </div>
+          </div>
 
+          <div class="admin-view" id="adminView_tab_video">
+            <div class="view-heading"><div><span class="view-eyebrow">إعدادات تبويب الطالب • 5 من 9</span><h2>🎬 فيديوهات يوتيوب</h2><p>قائمة الفيديوهات التعليمية المطلوبة</p></div><span class="tab-status-pill" id="statusPill_video">مفعّل</span></div>
+            <div class="tab-settings-hero" data-hero-card="video">
+              <div class="hero-main"><div class="hero-icon">🎬</div><div><div class="hero-title">تفعيل تبويب «فيديوهات يوتيوب» للطلاب</div><div class="hero-desc">عند الإيقاف يختفي التبويب من صفحة الطالب ولا يُحتسب إنجازه في المهام.</div></div></div>
+              <label class="hero-switch" for="tabEnabled_video"><span>إظهار للطالب</span><input type="checkbox" id="tabEnabled_video" checked onchange="syncTabToggleCard('video')" /></label>
+            </div>
+            <div class="card" id="secTabSettings_video">
         <div class="admin-section" id="secVideos">
           <div class="admin-section-header">
             <div class="admin-section-title">🎬 فيديوهات يوتيوب التعليمية</div>
@@ -988,14 +1366,65 @@
           </div>
           <div class="videos-editor-list" id="videosEditorList"></div>
         </div>
+            </div>
+            <div class="tab-save-bar">
+              <span class="save-hint">💡 تُحفظ إعدادات هذا التبويب وحالته (تفعيل/إخفاء) معاً بضغطة واحدة.</span>
+              <div class="save-buttons">
+                <button type="button" class="btn btn-outline btn-sm" onclick="switchAdminTab('content')">📖 محتوى الدرس</button>
+                <button type="button" class="btn btn-primary" onclick="saveTabAdminSettings('video')">💾 حفظ إعدادات «فيديوهات يوتيوب»</button>
+              </div>
+            </div>
+          </div>
 
-        <div class="save-actions-row">
-          <button class="btn btn-success btn-block" id="saveGradeBtn" type="button" onclick="saveCurrentGradeData(false)">💾 حفظ الدرس في قاعدة البيانات</button>
-          <button class="btn btn-primary btn-block" id="saveAndActivateLessonBtn" type="button" onclick="saveCurrentGradeData(true)">🚀 حفظ وتفعيل هذا الدرس للطلاب</button>
+          <div class="admin-view" id="adminView_tab_interactive">
+            <div class="view-heading"><div><span class="view-eyebrow">إعدادات تبويب الطالب • 8 من 9</span><h2>🖊️ الشاشة التفاعلية</h2><p>القلم، الألوان، حد الإرسال، وتيليجرام</p></div><span class="tab-status-pill" id="statusPill_interactive">مفعّل</span></div>
+            <div class="tab-settings-hero" data-hero-card="interactive">
+              <div class="hero-main"><div class="hero-icon">🖊️</div><div><div class="hero-title">تفعيل تبويب «الشاشة التفاعلية» للطلاب</div><div class="hero-desc">عند الإيقاف يختفي التبويب من صفحة الطالب ولا يُحتسب إنجازه في المهام.</div></div></div>
+              <label class="hero-switch" for="tabEnabled_interactive"><span>إظهار للطالب</span><input type="checkbox" id="tabEnabled_interactive" checked onchange="syncTabToggleCard('interactive')" /></label>
+            </div>
+            <div class="card" id="secTabSettings_interactive">
+      <div class="card" id="secInteractiveScreen">
+        <div class="admin-section" style="margin-bottom:0;">
+          <div class="admin-section-header">
+            <div class="section-head-row">
+              <div class="admin-section-title">🖊️ إعدادات الشاشة التفاعلية وإرسال تيليجرام</div>
+              <span class="section-tag">تظهر للطالب في تبويب "الشاشة التفاعلية"</span>
+            </div>
+            <button type="button" class="popup-launch-btn" onclick="openAdminPopup('secInteractiveScreen','إعدادات الشاشة التفاعلية')">⤢ فتح في نافذة منبثقة</button>
+          </div>
+          <div class="switch-row">
+            <label for="interactiveEnabledInput">تفعيل تبويب «الشاشة التفاعلية» للطلاب (عند الإيقاف لا يظهر التبويب للطالب)</label>
+            <input type="checkbox" id="interactiveEnabledInput" checked />
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label for="interactivePenWidthInput">سمك القلم (بالبكسل):</label><input type="number" id="interactivePenWidthInput" min="1" max="30" value="4" /></div>
+            <div class="form-group"><label for="interactiveMaxSendsInput">عدد مرات الإرسال المسموح بها لنفس الاسم (0 = بدون حد):</label><input type="number" id="interactiveMaxSendsInput" min="0" max="999" value="0" /></div>
+          </div>
+          <div class="grid-2">
+            <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;">
+              <div class="form-group" style="min-width:140px;"><label for="interactiveColor1Input">اللون الأول للطالب:</label><input type="color" id="interactiveColor1Input" value="#1e3a8a" /></div>
+              <div class="form-group" style="min-width:140px;"><label for="interactiveColor2Input">اللون الثاني للطالب:</label><input type="color" id="interactiveColor2Input" value="#dc2626" /></div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label for="telegramBotTokenInput">توكن بوت تيليجرام (Bot Token):</label><input type="text" id="telegramBotTokenInput" placeholder="123456:ABC..." dir="ltr" style="direction:ltr;text-align:left;" value="8739672160:AAG0yQl2VWHT0SsiTscVlRbmAYgZCQCL8Z8" /></div>
+            <div class="form-group"><label for="telegramChatIdInput">معرف قناة/مجموعة تيليجرام (Chat ID):</label><input type="text" id="telegramChatIdInput" placeholder="-100..." dir="ltr" style="direction:ltr;text-align:left;" value="-1002220528041" /></div>
+          </div>
+          <small style="display:block;margin:-4px 0 12px;color:#64748b;font-size:.82rem;">عند ضغط الطالب على زر "إرسال" في الشاشة التفاعلية سيتم إرسال صورة (تحتوي اسم الطالب وما كتبه/رسمه) إلى قناة تيليجرام باستخدام هذه الإعدادات.</small>
+          <button class="btn btn-primary" id="saveInteractiveScreenBtn" type="button" onclick="saveInteractiveScreenSettings()">💾 حفظ إعدادات الشاشة التفاعلية</button>
         </div>
       </div>
+            </div>
+            <div class="tab-save-bar">
+              <span class="save-hint">💡 تُحفظ إعدادات هذا التبويب وحالته (تفعيل/إخفاء) معاً بضغطة واحدة.</span>
+              <div class="save-buttons">
+                <button type="button" class="btn btn-outline btn-sm" onclick="switchAdminTab('content')">📖 محتوى الدرس</button>
+                <button type="button" class="btn btn-primary" onclick="saveTabAdminSettings('interactive')">💾 حفظ إعدادات «الشاشة التفاعلية»</button>
+              </div>
+            </div>
           </div>
-          <div class="admin-view" id="adminView_appearance">
+
+<div class="admin-view" id="adminView_appearance">
             <div class="view-heading"><div><h2>🔒 الإعلانات والإغلاق ورسالة «حول»</h2><p>إدارة الرسائل والشريط المتحرك وشاشة الإغلاق</p></div></div>
       <div class="card" id="secAnnouncementsLock">
         <div class="admin-section">
@@ -1129,130 +1558,36 @@
         </div>
       </div>
 
-          </div>
-          <div class="admin-view" id="adminView_tabs">
-            <div class="view-heading"><div><h2>🗂️ تفعيل تبويبات الطالب</h2><p>التحكم بظهور التبويبات واحتساب المهام للطلاب</p></div></div>
       <div class="card" id="secTabsControl">
         <div class="admin-section" style="margin-bottom:0;">
           <div class="admin-section-header">
             <div class="section-head-row">
-              <div class="admin-section-title">🗂️ تفعيل / إخفاء تبويبات الطالب واحتساب المهام</div>
-              <span class="section-tag">يُطبّق فوراً على جميع الطلاب</span>
+              <div class="admin-section-title">🗂️ تفعيل وإعدادات تبويبات الطالب</div>
+              <span class="section-tag">9 تبويبات مستقلة</span>
             </div>
-            <button type="button" class="popup-launch-btn" onclick="openAdminPopup('secTabsControl','تفعيل تبويبات الطالب')">⤢ فتح في نافذة منبثقة</button>
+            <button type="button" class="popup-launch-btn" onclick="openAdminPopup('secTabsControl','تفعيل تبويبات الطالب')">⤢ نافذة منبثقة</button>
           </div>
-          <small style="display:block;margin:-4px 0 12px;color:#64748b;font-size:.84rem;line-height:1.7;">عند إيقاف أي تبويب: لا يظهر للطالب، ولا يُحتسب إنجازه، ويُحسب إنجاز الطالب فقط على أساس التبويبات المفعّلة التي يراها. مقطع الفيديو يُحتسب إنجازه بمفرده عند تفعيله، وعند إيقافه لا يدخل في الإنجازات.</small>
-          <div class="admin-tabs-toggle-grid">
-            <div class="tab-toggle-card" data-toggle-card="listening"><div class="tab-toggle-info"><span class="tab-toggle-title">📖 النص وقراءته</span><span class="tab-toggle-sub">الاستماع للنص كاملاً</span></div><input type="checkbox" id="tabEnabled_listening" checked onchange="syncTabToggleCard('listening')" /></div>
-            <div class="tab-toggle-card" data-toggle-card="dnd"><div class="tab-toggle-info"><span class="tab-toggle-title">🔗 توصيل الكلمات</span><span class="tab-toggle-sub">مطابقة الكلمة ومعناها</span></div><input type="checkbox" id="tabEnabled_dnd" checked onchange="syncTabToggleCard('dnd')" /></div>
-            <div class="tab-toggle-card" data-toggle-card="memory"><div class="tab-toggle-info"><span class="tab-toggle-title">🧠 لعبة الذاكرة</span><span class="tab-toggle-sub">بطاقات مرقمة وصوت</span></div><input type="checkbox" id="tabEnabled_memory" checked onchange="syncTabToggleCard('memory')" /></div>
-            <div class="tab-toggle-card" data-toggle-card="scramble"><div class="tab-toggle-info"><span class="tab-toggle-title">🔤 الكلمات المبعثرة</span><span class="tab-toggle-sub">ترتيب حروف الكلمة</span></div><input type="checkbox" id="tabEnabled_scramble" checked onchange="syncTabToggleCard('scramble')" /></div>
-            <div class="tab-toggle-card" data-toggle-card="wordtrace"><div class="tab-toggle-info"><span class="tab-toggle-title">✍️ كتابة الكلمات</span><span class="tab-toggle-sub">مشاهدة كتابة كلمات الدرس</span></div><input type="checkbox" id="tabEnabled_wordtrace" checked onchange="syncTabToggleCard('wordtrace')" /></div>
-            <div class="tab-toggle-card" data-toggle-card="grammar"><div class="tab-toggle-info"><span class="tab-toggle-title">📐 القاعدة الإنجليزية</span><span class="tab-toggle-sub">استعراض القاعدة للمدة المحددة</span></div><input type="checkbox" id="tabEnabled_grammar" checked onchange="syncTabToggleCard('grammar')" /></div>
-            <div class="tab-toggle-card" data-toggle-card="quiz"><div class="tab-toggle-info"><span class="tab-toggle-title">📝 اختبارات</span><span class="tab-toggle-sub">اختبار تفاعلي مع النطق</span></div><input type="checkbox" id="tabEnabled_quiz" checked onchange="syncTabToggleCard('quiz')" /></div>
-            <div class="tab-toggle-card" data-toggle-card="video"><div class="tab-toggle-info"><span class="tab-toggle-title">🎬 فيديوهات يوتيوب</span><span class="tab-toggle-sub">إنجاز مستقل — يُحتسب عند تفعيله فقط</span></div><input type="checkbox" id="tabEnabled_video" checked onchange="syncTabToggleCard('video')" /></div>
-            <div class="tab-toggle-card" data-toggle-card="interactive"><div class="tab-toggle-info"><span class="tab-toggle-title">🖊️ الشاشة التفاعلية</span><span class="tab-toggle-sub">الكتابة باليد أو النص والإرسال</span></div><input type="checkbox" id="tabEnabled_interactive" checked onchange="syncTabToggleCard('interactive')" /></div>
+          <small style="display:block;margin:-4px 0 12px;color:#64748b;font-size:.84rem;line-height:1.7;">لكل تبويب في صفحة الطالب إعدادات مستقلة وزر تفعيل خاص به. عند إيقاف أي تبويب لا يظهر للطالب ولا يُحتسب إنجازه، ويُحسب الإنجاز على أساس التبويبات المفعّلة فقط (الفيديو يُحتسب بمفرده عند تفعيله).</small>
+          <div class="tabs-overview-grid">
+            <button type="button" class="tab-jump-card" data-jump-card="listening" onclick="switchAdminTab('tab_listening')"><span><span class="tab-jump-title">📖 النص وقراءته</span><br><span class="tab-jump-sub">الصوت المعتمد، سرعات القراءة، والملف الصوتي المخصص</span></span><span class="tab-jump-arrow">تعديل ←</span></button>
+            <button type="button" class="tab-jump-card" data-jump-card="dnd" onclick="switchAdminTab('tab_dnd')"><span><span class="tab-jump-title">🔗 توصيل الكلمات</span><br><span class="tab-jump-sub">عدد الكلمات المعروضة في نشاط التوصيل</span></span><span class="tab-jump-arrow">تعديل ←</span></button>
+            <button type="button" class="tab-jump-card" data-jump-card="memory" onclick="switchAdminTab('tab_memory')"><span><span class="tab-jump-title">🧠 لعبة الذاكرة</span><br><span class="tab-jump-sub">عدد أزواج البطاقات في اللعبة</span></span><span class="tab-jump-arrow">تعديل ←</span></button>
+            <button type="button" class="tab-jump-card" data-jump-card="scramble" onclick="switchAdminTab('tab_scramble')"><span><span class="tab-jump-title">🔤 الكلمات المبعثرة</span><br><span class="tab-jump-sub">عدد الكلمات المطلوب ترتيبها</span></span><span class="tab-jump-arrow">تعديل ←</span></button>
+            <button type="button" class="tab-jump-card" data-jump-card="wordtrace" onclick="switchAdminTab('tab_wordtrace')"><span><span class="tab-jump-title">✍️ كتابة الكلمات</span><br><span class="tab-jump-sub">عدد المشاهدات، السرعة، القلم، وتصميم اللوحة</span></span><span class="tab-jump-arrow">تعديل ←</span></button>
+            <button type="button" class="tab-jump-card" data-jump-card="grammar" onclick="switchAdminTab('tab_grammar')"><span><span class="tab-jump-title">📐 القاعدة الإنجليزية</span><br><span class="tab-jump-sub">صورة القاعدة، المدة الإلزامية، والنص المرفق</span></span><span class="tab-jump-arrow">تعديل ←</span></button>
+            <button type="button" class="tab-jump-card" data-jump-card="quiz" onclick="switchAdminTab('tab_quiz')"><span><span class="tab-jump-title">📝 اختبارات</span><br><span class="tab-jump-sub">عنوان الاختبار، النطق، الترجمة، وعدد الأسئلة</span></span><span class="tab-jump-arrow">تعديل ←</span></button>
+            <button type="button" class="tab-jump-card" data-jump-card="video" onclick="switchAdminTab('tab_video')"><span><span class="tab-jump-title">🎬 فيديوهات يوتيوب</span><br><span class="tab-jump-sub">قائمة الفيديوهات التعليمية المطلوبة</span></span><span class="tab-jump-arrow">تعديل ←</span></button>
+            <button type="button" class="tab-jump-card" data-jump-card="interactive" onclick="switchAdminTab('tab_interactive')"><span><span class="tab-jump-title">🖊️ الشاشة التفاعلية</span><br><span class="tab-jump-sub">القلم، الألوان، حد الإرسال، وتيليجرام</span></span><span class="tab-jump-arrow">تعديل ←</span></button>
           </div>
-          <button class="btn btn-primary" id="saveTabsEnabledBtn" type="button" onclick="saveTabsEnabledSettings()">💾 حفظ تفعيل التبويبات</button>
+          <div class="settings-link-row" style="margin-top:0;">
+            <button type="button" class="settings-chip-link" onclick="setAllTabsEnabled(true)">✅ تفعيل جميع التبويبات</button>
+            <button type="button" class="settings-chip-link" onclick="setAllTabsEnabled(false)">⛔ إيقاف جميع التبويبات</button>
+            <button type="button" class="btn btn-primary" id="saveTabsEnabledBtn" onclick="saveTabsEnabledSettings()">💾 حفظ حالة التبويبات</button>
+          </div>
         </div>
       </div>
-
           </div>
-          <div class="admin-view" id="adminView_interactive">
-            <div class="view-heading"><div><h2>🖊️ الشاشة التفاعلية</h2><p>تفعيل التبويب، أدوات الكتابة، وربط تيليجرام</p></div></div>
-      <div class="card" id="secInteractiveScreen">
-        <div class="admin-section" style="margin-bottom:0;">
-          <div class="admin-section-header">
-            <div class="section-head-row">
-              <div class="admin-section-title">🖊️ إعدادات الشاشة التفاعلية وإرسال تيليجرام</div>
-              <span class="section-tag">تظهر للطالب في تبويب "الشاشة التفاعلية"</span>
-            </div>
-            <button type="button" class="popup-launch-btn" onclick="openAdminPopup('secInteractiveScreen','إعدادات الشاشة التفاعلية')">⤢ فتح في نافذة منبثقة</button>
-          </div>
-          <div class="switch-row">
-            <label for="interactiveEnabledInput">تفعيل تبويب «الشاشة التفاعلية» للطلاب (عند الإيقاف لا يظهر التبويب للطالب)</label>
-            <input type="checkbox" id="interactiveEnabledInput" checked />
-          </div>
-          <div class="grid-2">
-            <div class="form-group"><label for="interactivePenWidthInput">سمك القلم (بالبكسل):</label><input type="number" id="interactivePenWidthInput" min="1" max="30" value="4" /></div>
-            <div class="form-group"><label for="interactiveMaxSendsInput">عدد مرات الإرسال المسموح بها لنفس الاسم (0 = بدون حد):</label><input type="number" id="interactiveMaxSendsInput" min="0" max="999" value="0" /></div>
-          </div>
-          <div class="grid-2">
-            <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;">
-              <div class="form-group" style="min-width:140px;"><label for="interactiveColor1Input">اللون الأول للطالب:</label><input type="color" id="interactiveColor1Input" value="#1e3a8a" /></div>
-              <div class="form-group" style="min-width:140px;"><label for="interactiveColor2Input">اللون الثاني للطالب:</label><input type="color" id="interactiveColor2Input" value="#dc2626" /></div>
-            </div>
-          </div>
-          <div class="grid-2">
-            <div class="form-group"><label for="telegramBotTokenInput">توكن بوت تيليجرام (Bot Token):</label><input type="text" id="telegramBotTokenInput" placeholder="123456:ABC..." dir="ltr" style="direction:ltr;text-align:left;" value="8739672160:AAG0yQl2VWHT0SsiTscVlRbmAYgZCQCL8Z8" /></div>
-            <div class="form-group"><label for="telegramChatIdInput">معرف قناة/مجموعة تيليجرام (Chat ID):</label><input type="text" id="telegramChatIdInput" placeholder="-100..." dir="ltr" style="direction:ltr;text-align:left;" value="-1002220528041" /></div>
-          </div>
-          <small style="display:block;margin:-4px 0 12px;color:#64748b;font-size:.82rem;">عند ضغط الطالب على زر "إرسال" في الشاشة التفاعلية سيتم إرسال صورة (تحتوي اسم الطالب وما كتبه/رسمه) إلى قناة تيليجرام باستخدام هذه الإعدادات.</small>
-          <button class="btn btn-primary" id="saveInteractiveScreenBtn" type="button" onclick="saveInteractiveScreenSettings()">💾 حفظ إعدادات الشاشة التفاعلية</button>
-        </div>
-      </div>
-
-          </div>
-          <div class="admin-view" id="adminView_wordtrace">
-            <div class="view-heading"><div><h2>✍️ إعدادات كتابة الكلمات</h2><p>السرعة والتصميم وعدد مرات المشاهدة (للمدير فقط)</p></div></div>
-      <div class="card" id="secWordTrace">
-        <div class="admin-section" style="margin-bottom:0;">
-          <div class="admin-section-header">
-            <div class="section-head-row">
-              <div class="admin-section-title">✍️ إعدادات تبويب كتابة الكلمات</div>
-              <span class="section-tag">مهمة مشاهدة كتابة كلمات الدرس</span>
-            </div>
-            <button type="button" class="popup-launch-btn" onclick="openAdminPopup('secWordTrace','إعدادات كتابة الكلمات')">⤢ فتح في نافذة منبثقة</button>
-          </div>
-          <div class="grid-3">
-            <div class="form-group"><label for="wordTraceRequiredViewsInput">عدد مرات مشاهدة كتابة كل كلمة المطلوبة للإنجاز:</label><input type="number" id="wordTraceRequiredViewsInput" min="1" max="20" value="1" /></div>
-            <div class="form-group"><label for="wordTraceSpeedInput">سرعة الكتابة والنطق (تُضبط من المدير فقط):</label>
-              <select id="wordTraceSpeedInput">
-                <option value="ultraSlow">بطيء جداً جداً</option>
-                <option value="verySlow">بطيء جداً</option>
-                <option value="slow">بطيء</option>
-                <option value="normal" selected>متوسط</option>
-              </select>
-            </div>
-            <div class="form-group"><label for="wordTracePenColorInput">لون القلم (خط اليد):</label><input type="color" id="wordTracePenColorInput" value="#6d28d9" /></div>
-          </div>
-          <div class="grid-3">
-            <div class="form-group"><label for="wordTraceBoardThemeInput">تصميم البطاقة:</label>
-              <select id="wordTraceBoardThemeInput">
-                <option value="paper">ورقي كلاسيكي</option>
-                <option value="mint">نعناعي فاتح</option>
-                <option value="night">ليلي داكن</option>
-                <option value="rose">وردي ناعم</option>
-              </select>
-            </div>
-            <div class="form-group"><label for="wordTraceLineStyleInput">شكل خطوط الكتابة:</label>
-              <select id="wordTraceLineStyleInput">
-                <option value="classic">كلاسيكي (4 خطوط)</option>
-                <option value="dotted">منقّط</option>
-                <option value="bold">سميك واضح</option>
-                <option value="clean">بسيط (سطران)</option>
-              </select>
-            </div>
-            <div class="form-group"><label for="wordTracePenStyleInput">شكل القلم/الكتابة:</label>
-              <select id="wordTracePenStyleInput">
-                <option value="pen">قلم كتابة ✍️</option>
-                <option value="marker">ماركر 🖍️</option>
-                <option value="fountain">قلم حبر 🖋️</option>
-                <option value="dashed">خط متقطع</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid-2">
-            <div class="form-group"><label for="wordTraceStrokeWidthInput">سمك خط الكتابة (2-9):</label><input type="number" id="wordTraceStrokeWidthInput" min="2" max="9" value="5" /></div>
-            <div class="form-group"><label for="wordTraceLetterSpacingInput">تباعد الحروف للكلمات الطويلة (0-24):</label><input type="number" id="wordTraceLetterSpacingInput" min="0" max="24" value="12" /></div>
-          </div>
-          <small style="display:block;color:#64748b;font-size:.85rem;margin:-4px 0 10px;line-height:1.7;">زيادة تباعد الحروف تساعد على منع التصاق حروف الكلمات الطويلة. الكلمات ذات المسافة (مقطعين) تُعرض على سطرين تلقائياً.</small>
-          <button class="btn btn-primary" id="saveWordTraceBtn" type="button" onclick="saveWordTraceSettings()">💾 حفظ إعدادات كتابة الكلمات</button>
-        </div>
-      </div>
-
-          </div>
-          <div class="admin-view" id="adminView_records">
+<div class="admin-view" id="adminView_records">
             <div class="view-heading"><div><h2>📊 سجلات الطلاب وقائمة الأبطال</h2><p>المتابعة، التصدير، الفلترة، والحذف حسب الفترة</p></div></div>
       <div class="card" id="secLogs">
         <div class="admin-section" style="margin-bottom:0;">
@@ -1617,6 +1952,8 @@
         quizCsv: base.quizCsv ?? "",
         extraDict: base.extraDict ?? "",
         scrambledWordCount: Math.max(1, Math.min(30, parseInt(base.scrambledWordCount ?? 5, 10) || 5)),
+        dndWordCount: Math.max(1, Math.min(20, parseInt(base.dndWordCount ?? 10, 10) || 10)),
+        memoryPairsCount: Math.max(2, Math.min(20, parseInt(base.memoryPairsCount ?? 8, 10) || 8)),
         voiceConfig: { ...DEFAULT_VOICE_CONFIG, ...(base.voiceConfig || {}) },
         speeds: { ...DEFAULT_SPEEDS, ...(base.speeds || {}) },
         words: Array.isArray(base.words) ? base.words.map(w => ({ ...w })) : []
@@ -1788,13 +2125,41 @@
 
     function syncTabToggleCard(key) {
       const cb = document.getElementById("tabEnabled_" + key);
-      const card = document.querySelector('[data-toggle-card="' + key + '"]');
-      if (card && cb) card.classList.toggle("disabled", !cb.checked);
+      const hero = document.querySelector('[data-hero-card="' + key + '"]');
+      const jump = document.querySelector('[data-jump-card="' + key + '"]');
+      const dot = document.querySelector('[data-state-dot="' + key + '"]');
+      const pill = document.getElementById("statusPill_" + key);
+      const on = cb ? cb.checked : true;
+      if (hero) hero.classList.toggle("disabled", !on);
+      if (jump) jump.classList.toggle("off", !on);
+      if (dot) dot.classList.toggle("active", on);
+      if (pill) {
+        pill.textContent = on ? "مفعّل" : "مخفي عن الطالب";
+        pill.classList.toggle("off", !on);
+      }
       if (key === "interactive") {
         const other = document.getElementById("interactiveEnabledInput");
         if (other && cb && other.checked !== cb.checked) other.checked = cb.checked;
       }
+      updateOverviewStats();
     }
+
+    window.setAllTabsEnabled = async function (enabled) {
+      ADMIN_TAB_KEYS.forEach(key => {
+        const cb = document.getElementById("tabEnabled_" + key);
+        if (cb) cb.checked = Boolean(enabled);
+        syncTabToggleCard(key);
+      });
+      await saveTabsEnabledSettings();
+    };
+
+    window.saveTabAdminSettings = async function (key) {
+      const okTabs = await saveTabsEnabledSettings(true);
+      if (!okTabs) return;
+      await saveCurrentGradeData(false, true);
+      const label = document.querySelector('#adminView_tab_' + key + ' .view-heading h2')?.textContent || 'التبويب';
+      showToast('✅ تم حفظ إعدادات «' + label + '» وتطبيقها فوراً على الطلاب');
+    };
 
     function applyAdminTabsEnabled(data) {
       adminTabsEnabled = { ...DEFAULT_ADMIN_TABS_ENABLED, ...(data || {}) };
@@ -1823,7 +2188,7 @@
       if (ach) ach.textContent = String(adminAchievementsRows.length);
     }
 
-    window.saveTabsEnabledSettings = async function () {
+    window.saveTabsEnabledSettings = async function (silent = false) {
       const btn = document.getElementById("saveTabsEnabledBtn");
       const payload = {};
       ADMIN_TAB_KEYS.forEach(key => {
@@ -1831,8 +2196,9 @@
       });
       const inter = document.getElementById("interactiveEnabledInput");
       if (inter) payload.interactive = inter.checked;
-      const ok = await persistDocSafely(doc(db, "settings", "tabsEnabled"), payload, "✅ تم حفظ تفعيل التبويبات وتطبيقها فوراً على الطلاب", btn);
+      const ok = await persistDocSafely(doc(db, "settings", "tabsEnabled"), payload, silent ? "" : "✅ تم حفظ تفعيل التبويبات وتطبيقها فوراً على الطلاب", btn);
       if (ok) applyAdminTabsEnabled(payload);
+      return ok;
     };
 
     function showToast(msg) {
@@ -1857,7 +2223,7 @@
       if (buttonEl) buttonEl.disabled = true;
       try {
         await setDoc(docRef, payload);
-        showToast(successMessage);
+        if (successMessage) showToast(successMessage);
         return true;
       } catch (err) {
         console.error("Firestore setDoc error:", err);
@@ -3039,6 +3405,8 @@
       document.getElementById("adminTextInput").value = d.text || "";
       document.getElementById("adminTranslationInput").value = d.translation || "";
       document.getElementById("adminScrambledCountInput").value = d.scrambledWordCount || 5;
+      document.getElementById("adminDndCountInput").value = d.dndWordCount || 10;
+      document.getElementById("adminMemoryPairsInput").value = d.memoryPairsCount || 8;
       document.getElementById("adminExtraDictInput").value = d.extraDict || "";
       document.getElementById("adminVoiceProviderInput").value = vc.provider || "streamelements";
       const presetSelect = document.getElementById("adminVoicePresetInput");
@@ -3087,6 +3455,8 @@
         translation: document.getElementById("adminTranslationInput").value || "",
         words,
         scrambledWordCount: Math.max(1, Math.min(30, parseInt(document.getElementById("adminScrambledCountInput").value, 10) || 5)),
+        dndWordCount: Math.max(1, Math.min(20, parseInt(document.getElementById("adminDndCountInput").value, 10) || 10)),
+        memoryPairsCount: Math.max(2, Math.min(20, parseInt(document.getElementById("adminMemoryPairsInput").value, 10) || 8)),
         extraDict: document.getElementById("adminExtraDictInput").value || "",
         voiceConfig: {
           provider: voiceMeta.provider,
@@ -3116,7 +3486,7 @@
       });
     }
 
-    window.saveCurrentGradeData = async function (activateForStudents = false) {
+    window.saveCurrentGradeData = async function (activateForStudents = false, silent = false) {
       const btn = activateForStudents ? document.getElementById("saveAndActivateLessonBtn") : document.getElementById("saveGradeBtn");
       const grade = document.getElementById("adminGradeSelect").value || "5";
       const prev = adminGradesData[grade] || DEFAULT_DATA[grade];
@@ -3140,7 +3510,7 @@
       const msg = activateForStudents
         ? `🚀 تم حفظ الدرس «${builtLesson.lessonTitle}» وتفعيله ليظهر الآن في صفحة الطالب`
         : `✅ تم حفظ الدرس «${builtLesson.lessonTitle}» (${builtLesson.words.length} كلمة معتمدة) في قاعدة البيانات`;
-      const ok = await persistDocSafely(doc(db, "grades", grade), updated, msg, btn);
+      const ok = await persistDocSafely(doc(db, "grades", grade), updated, silent ? "" : msg, btn);
       if (ok) {
         adminGradesData[grade] = normalizeGradeRecord(grade, updated);
         editingLessonIdByGrade[grade] = builtLesson.id;
