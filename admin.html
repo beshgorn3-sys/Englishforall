@@ -221,6 +221,7 @@
 
     .grade-switcher {
       display: inline-flex;
+      flex-wrap: wrap;
       background: #f1f5f9;
       padding: 4px;
       border-radius: 12px;
@@ -231,10 +232,10 @@
     .grade-pill {
       border: none;
       background: transparent;
-      padding: 8px 16px;
+      padding: 8px 11px;
       border-radius: 9px;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       color: var(--secondary);
       cursor: pointer;
       transition: all 0.15s ease;
@@ -796,10 +797,16 @@
           <div class="grade-switcher" role="group" aria-label="اختيار الصف">
             <button type="button" class="grade-pill active" id="gradePill5" onclick="switchAdminGrade('5')">الصف الخامس</button>
             <button type="button" class="grade-pill" id="gradePill6" onclick="switchAdminGrade('6')">الصف السادس</button>
+            <button type="button" class="grade-pill" id="gradePill7" onclick="switchAdminGrade('7')">الصف السابع</button>
+            <button type="button" class="grade-pill" id="gradePill8" onclick="switchAdminGrade('8')">الصف الثامن</button>
+            <button type="button" class="grade-pill" id="gradePill9" onclick="switchAdminGrade('9')">الصف التاسع</button>
           </div>
           <select id="adminGradeSelect" class="hidden" onchange="switchAdminGrade(this.value)">
             <option value="5">5</option>
             <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
           </select>
           <button class="btn btn-danger btn-sm" type="button" onclick="logoutAdmin()">تسجيل الخروج</button>
         </div>
@@ -1605,6 +1612,9 @@
                 <option value="all">جميع الصفوف</option>
                 <option value="الصف الخامس">الصف الخامس</option>
                 <option value="الصف السادس">الصف السادس</option>
+                <option value="الصف السابع">الصف السابع</option>
+                <option value="الصف الثامن">الصف الثامن</option>
+                <option value="الصف التاسع">الصف التاسع</option>
               </select>
               <div class="form-group" style="margin:0;min-width:160px;">
                 <label for="logsFromDate" style="margin-bottom:4px;font-size:.82rem;">من تاريخ</label>
@@ -1648,6 +1658,9 @@
                   <option value="all">جميع الصفوف</option>
                   <option value="5">الصف الخامس</option>
                   <option value="6">الصف السادس</option>
+                  <option value="7">الصف السابع</option>
+                  <option value="8">الصف الثامن</option>
+                  <option value="9">الصف التاسع</option>
                 </select>
               </div>
               <div class="form-group" style="margin:0;min-width:170px;">
@@ -2036,7 +2049,7 @@
       } else {
         lessons = [createLessonObject(
           `lesson_${gradeKey}_1`,
-          `الدرس الأول — ${gradeKey === "5" ? "الصف الخامس" : "الصف السادس"}`,
+          `الدرس الأول — ${adminGradeLabel(gradeKey)}`,
           merged
         )];
       }
@@ -2056,20 +2069,25 @@
       return { ...merged, ...activeLesson, activeLessonId, activeLessonIds, lessons };
     }
 
-    const DEFAULT_DATA = {
-      "5": normalizeGradeRecord("5", RAW_DEFAULT_DATA["5"]),
-      "6": normalizeGradeRecord("6", RAW_DEFAULT_DATA["6"])
-    };
+    const ALL_ADMIN_GRADES = ["5","6","7","8","9"];
+    const ADMIN_GRADE_LABELS = {"5":"الصف الخامس","6":"الصف السادس","7":"الصف السابع","8":"الصف الثامن","9":"الصف التاسع"};
+    function adminGradeLabel(g){ return ADMIN_GRADE_LABELS[String(g)] || "الصف الخامس"; }
+    function achievementGradeFromValue(v){ return ALL_ADMIN_GRADES.includes(String(v)) ? String(v) : "5"; }
+
+    const DEFAULT_DATA = ALL_ADMIN_GRADES.reduce((acc, g) => {
+      acc[g] = normalizeGradeRecord(g, RAW_DEFAULT_DATA[g] || RAW_DEFAULT_DATA["5"]);
+      return acc;
+    }, {});
 
     let db = {};
-    let adminGradesData = {
-      "5": normalizeGradeRecord("5", DEFAULT_DATA["5"]),
-      "6": normalizeGradeRecord("6", DEFAULT_DATA["6"])
-    };
-    let editingLessonIdByGrade = {
-      "5": adminGradesData["5"].activeLessonId,
-      "6": adminGradesData["6"].activeLessonId
-    };
+    let adminGradesData = ALL_ADMIN_GRADES.reduce((acc, g) => {
+      acc[g] = normalizeGradeRecord(g, DEFAULT_DATA[g]);
+      return acc;
+    }, {});
+    let editingLessonIdByGrade = ALL_ADMIN_GRADES.reduce((acc, g) => {
+      acc[g] = adminGradesData[g].activeLessonId;
+      return acc;
+    }, {});
     let allStudentLogs = [];
 
     /* ===== Admin Tab Navigation & Popup Cards ===== */
@@ -2179,7 +2197,7 @@
       if (el) el.textContent = enabledCount + " / " + ADMIN_TAB_KEYS.length;
       const badge = document.getElementById("overviewGradeTag");
       const grade = document.getElementById("adminGradeSelect")?.value || "5";
-      if (badge) badge.textContent = grade === "6" ? "الصف السادس" : "الصف الخامس";
+      if (badge) badge.textContent = adminGradeLabel(grade);
       const lesson = document.getElementById("overviewActiveLesson");
       if (lesson) lesson.textContent = document.getElementById("activeLessonBannerTitle")?.textContent || "-";
       const logs = document.getElementById("overviewLogsCount");
@@ -2261,11 +2279,13 @@
     };
 
     window.switchAdminGrade = function (grade) {
-      const target = grade === "6" ? "6" : "5";
+      const target = achievementGradeFromValue(grade);
       document.getElementById("adminGradeSelect").value = target;
-      document.getElementById("gradePill5").classList.toggle("active", target === "5");
-      document.getElementById("gradePill6").classList.toggle("active", target === "6");
-      document.getElementById("activeGradeBannerLabel").textContent = target === "5" ? "الصف الخامس" : "الصف السادس";
+      ALL_ADMIN_GRADES.forEach(g => {
+        const pill = document.getElementById("gradePill" + g);
+        if (pill) pill.classList.toggle("active", g === target);
+      });
+      document.getElementById("activeGradeBannerLabel").textContent = adminGradeLabel(target);
       const gData = adminGradesData[target];
       const currentEditId = editingLessonIdByGrade[target] || gData.activeLessonId;
       editingLessonIdByGrade[target] = currentEditId;
@@ -2443,7 +2463,7 @@
 
       onSnapshot(collection(db, "grades"), (snap) => {
         snap.forEach((docSnap) => {
-          if (docSnap.id === "5" || docSnap.id === "6") {
+          if (ALL_ADMIN_GRADES.includes(docSnap.id)) {
             adminGradesData[docSnap.id] = normalizeGradeRecord(docSnap.id, docSnap.data());
             if (!editingLessonIdByGrade[docSnap.id]) editingLessonIdByGrade[docSnap.id] = adminGradesData[docSnap.id].activeLessonId;
           }
@@ -2680,7 +2700,7 @@
       const a = document.createElement("a");
       a.href = url;
       const f = getLogsFilterState();
-      const suffix = (f.grade==='الصف السادس'?'grade6':f.grade==='الصف الخامس'?'grade5':'all') + '_' + new Date().toISOString().slice(0, 10);
+      const suffix = (ALL_ADMIN_GRADES.map(g=>[adminGradeLabel(g),'grade'+g]).find(([l])=>l===f.grade)||['','all'])[1] + '_' + new Date().toISOString().slice(0, 10);
       a.download = `student_logs_${suffix}.csv`;
       a.click();
       URL.revokeObjectURL(url);
@@ -2721,8 +2741,11 @@
 
     function normalizeAchievementName(name){ return String(name||"").trim().replace(/\s+/g," ").toLowerCase(); }
     function achievementGradeFromData(data){
-      const gradeRaw=String((data&&data.gradeNumber)||"");
-      return (gradeRaw==="6" || String((data&&data.grade)||"").includes("السادس")) ? "6" : "5";
+      const gradeRaw=String((data&&data.gradeNumber)||"").trim();
+      if(ALL_ADMIN_GRADES.includes(gradeRaw)) return gradeRaw;
+      const gradeText=String((data&&data.grade)||"");
+      const found=ALL_ADMIN_GRADES.find(g=>gradeText.includes(adminGradeLabel(g).replace("الصف ","")));
+      return found || "5";
     }
     function achievementTimestamp(data){
       const ts = Number((data&&data.timestamp)||0);
@@ -2779,7 +2802,7 @@
         }
       });
       return Array.from(map.values()).sort((a,b)=>{
-        if(a.grade!==b.grade) return a.grade==="5"?-1:1;
+        if(a.grade!==b.grade) return ALL_ADMIN_GRADES.indexOf(String(a.grade))-ALL_ADMIN_GRADES.indexOf(String(b.grade));
         return (Number(a.firstTimestamp)||0)-(Number(b.firstTimestamp)||0);
       });
     }
@@ -2804,7 +2827,7 @@
         return;
       }
       tbody.innerHTML = rows.map(row=>{
-        const gradeLabel=row.grade==="6"?"الصف السادس":"الصف الخامس";
+        const gradeLabel=adminGradeLabel(row.grade);
         const first = row.firstTime || (row.firstTimestamp? new Date(row.firstTimestamp).toLocaleString('ar-EG') : '-');
         const last = row.lastTime || (row.lastTimestamp? new Date(row.lastTimestamp).toLocaleString('ar-EG') : '');
         const when = escapeHtml(first) + (last && last !== first ? `<div style="font-size:.74rem;color:#64748b;margin-top:2px;">آخر: ${escapeHtml(last)}</div>` : '');
@@ -2840,7 +2863,7 @@
     window.deleteAchievementName = async function(groupKey){
       const row = adminAchievementsRows.find(r=>r.key===groupKey);
       if(!row){ showToast("⚠️ العنصر غير موجود"); return; }
-      const gradeLabel=row.grade==="6"?"الصف السادس":"الصف الخامس";
+      const gradeLabel=adminGradeLabel(row.grade);
       if(!confirm(`هل تريد حذف اسم الطالب "${row.name}" (${gradeLabel}) من قائمة الإنجازات؟\nسيتم حذف ${row.count} سجل/سجلات إنجاز لهذا الطالب.`)) return;
       try{
         showToast("⏳ جارٍ حذف الاسم من قائمة الإنجازات...");
@@ -2863,7 +2886,7 @@
 
     function achievementsFilterLabel(filter){
       const parts = [];
-      parts.push(filter.grade==='6'?'الصف السادس':(filter.grade==='5'?'الصف الخامس':'جميع الصفوف'));
+      parts.push(ALL_ADMIN_GRADES.includes(filter.grade)?adminGradeLabel(filter.grade):'جميع الصفوف');
       if(filter.from || filter.to) parts.push(`الفترة: ${filter.from||'...'} إلى ${filter.to||'...'}`);
       else parts.push('كل الفترات');
       if(filter.q) parts.push(`بحث: ${filter.q}`);
@@ -2876,7 +2899,7 @@
       const filter = getAchievementsFilterState();
       const csvRows = [["اسم الطالب","الصف","عدد مرات الإنجاز","أول وقت إنجاز","آخر وقت إنجاز","عنوان الدرس"]];
       rows.forEach(r=>{
-        const gradeLabel = r.grade==='6'?'الصف السادس':'الصف الخامس';
+        const gradeLabel = adminGradeLabel(r.grade);
         const first = r.firstTime || (r.firstTimestamp? new Date(r.firstTimestamp).toLocaleString('ar-EG') : '');
         const last = r.lastTime || (r.lastTimestamp? new Date(r.lastTimestamp).toLocaleString('ar-EG') : '');
         csvRows.push([r.name||'', gradeLabel, String(r.count||0), first, last, r.lessonTitle||'']);
@@ -2886,7 +2909,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      const suffix = (filter.grade==='5'?'grade5':filter.grade==='6'?'grade6':'all') + '_' + new Date().toISOString().slice(0,10);
+      const suffix = (ALL_ADMIN_GRADES.includes(filter.grade)?'grade'+filter.grade:'all') + '_' + new Date().toISOString().slice(0,10);
       a.download = `achievers_${suffix}.csv`;
       a.click();
       URL.revokeObjectURL(url);
@@ -2901,7 +2924,7 @@
       const subtitle = achievementsFilterLabel(filter);
       const dateStr = new Date().toLocaleString('ar-EG');
       const bodyRows = rows.map((r,i)=>{
-        const gradeLabel = r.grade==='6'?'الصف السادس':'الصف الخامس';
+        const gradeLabel = adminGradeLabel(r.grade);
         const first = r.firstTime || (r.firstTimestamp? new Date(r.firstTimestamp).toLocaleString('ar-EG') : '-');
         const last = r.lastTime || (r.lastTimestamp? new Date(r.lastTimestamp).toLocaleString('ar-EG') : '-');
         return `<tr>

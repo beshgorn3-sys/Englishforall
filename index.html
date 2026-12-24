@@ -121,8 +121,8 @@ img.app-lock-image:not(.hidden) + .app-lock-schedule{margin-top:14px}
 .form-group label{display:block;font-weight:700;margin-bottom:7px;font-size:.95rem;color:var(--secondary)}
 input[type=text],select{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:12px;font-size:1rem;background:#fff;color:var(--text);transition:.2s}
 input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.14)}
-.grade-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.grade-option{border:2px solid var(--border);border-radius:12px;padding:14px;text-align:center;cursor:pointer;font-weight:800;background:#f8fafc;transition:.2s}
+.grade-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:9px}
+.grade-option{border:2px solid var(--border);border-radius:12px;padding:12px 6px;font-size:.93rem;text-align:center;cursor:pointer;font-weight:800;background:#f8fafc;transition:.2s}
 .grade-option:hover{border-color:#93c5fd}
 .grade-option.active{border-color:var(--primary);background:var(--primary-light);color:var(--primary-dark);box-shadow:0 4px 12px rgba(37,99,235,.12)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:11px;border:none;font-size:.95rem;font-weight:700;cursor:pointer;transition:.18s}
@@ -329,6 +329,9 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
       <div class="ach-toolbar"><span id="achievementsSummaryText">جارٍ تحميل الإنجازات...</span><button type="button" class="btn btn-outline btn-sm" onclick="refreshAchievements(true)">🔄 تحديث</button></div>
       <div class="ach-grade-section"><div class="ach-grade-title">🥇 أبطال الصف الخامس</div><ol id="achievementsGrade5List" class="ach-list"></ol></div>
       <div class="ach-grade-section"><div class="ach-grade-title">🥇 أبطال الصف السادس</div><ol id="achievementsGrade6List" class="ach-list"></ol></div>
+      <div class="ach-grade-section"><div class="ach-grade-title">🥇 أبطال الصف السابع</div><ol id="achievementsGrade7List" class="ach-list"></ol></div>
+      <div class="ach-grade-section"><div class="ach-grade-title">🥇 أبطال الصف الثامن</div><ol id="achievementsGrade8List" class="ach-list"></ol></div>
+      <div class="ach-grade-section"><div class="ach-grade-title">🥇 أبطال الصف التاسع</div><ol id="achievementsGrade9List" class="ach-list"></ol></div>
     </div>
   </div>
 </div>
@@ -345,7 +348,7 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
   <div id="studentLoginCard" class="card login-box">
     <div class="welcome-announcement-banner"><div class="login-badge" id="welcomeBadgeDisplay">📢 إعلان ترحيبي للطلاب</div><h2 id="welcomeTitleDisplay">أهلاً بكم في منصة التعلم التفاعلي! 🌟</h2><p id="welcomeBodyDisplay">أدخل اسمك واختر صفك الدراسي للبدء بالقراءة والأنشطة</p><img id="welcomeImageDisplay" class="welcome-announcement-image hidden" alt="صورة الإعلان الترحيبي" loading="lazy" /></div>
     <div class="form-group"><label for="studentNameInput">اسم الطالب:</label><input type="text" id="studentNameInput" placeholder="اكتب اسمك هنا..." onkeyup="if(event.key==='Enter') enterStudentDashboard()" /></div>
-    <div class="form-group"><label>اختر الصف الدراسي:</label><div class="grade-options"><div class="grade-option active" id="gradeOpt5" onclick="selectLoginGrade('5')">الصف الخامس</div><div class="grade-option" id="gradeOpt6" onclick="selectLoginGrade('6')">الصف السادس</div></div></div>
+    <div class="form-group"><label>اختر الصف الدراسي:</label><div class="grade-options"><div class="grade-option active" id="gradeOpt5" onclick="selectLoginGrade('5')">الصف الخامس</div><div class="grade-option" id="gradeOpt6" onclick="selectLoginGrade('6')">الصف السادس</div><div class="grade-option" id="gradeOpt7" onclick="selectLoginGrade('7')">الصف السابع</div><div class="grade-option" id="gradeOpt8" onclick="selectLoginGrade('8')">الصف الثامن</div><div class="grade-option" id="gradeOpt9" onclick="selectLoginGrade('9')">الصف التاسع</div></div></div>
     <button class="btn btn-primary btn-block" id="studentEnterBtn" type="button" onclick="enterStudentDashboard()">دخول إلى الصفحة الرئيسية 🚀</button>
     <button class="btn btn-accent btn-block" id="pwaInstallBtn" type="button" onclick="installPwa()" style="margin-top:12px;">📲 تثبيت التطبيق على الجهاز</button>
   </div>
@@ -569,9 +572,17 @@ function normalizeVoicePreset(preset,gender){const raw=String(preset||"").trim()
 function normalizeVoiceConfig(vc){const preset=normalizeVoicePreset(vc&&vc.preset,vc&&vc.gender);const meta=VOICE_PRESET_META[preset]||{};const gender=(vc&&vc.gender)||meta.gender||"male";return{...DEFAULT_VOICE_CONFIG,...(vc||{}),preset,gender,lang:meta.lang||(vc&&vc.lang)||"en-GB"};}
 function voiceDisplayLabel(vc){const v=normalizeVoiceConfig(vc);return`${v.preset||"Brian"} — ${voiceGenderArabic(v.gender)} (${(VOICE_PRESET_META[v.preset]||{}).accent||"إنجليزي"})`;}
 const DEFAULT_SPEEDS={ultraSlow:.48,slow:.72,normal:.95,defaultPreset:"ultraSlow"};
+const ALL_GRADES=["5","6","7","8","9"];
+const GRADE_LABELS={"5":"الصف الخامس","6":"الصف السادس","7":"الصف السابع","8":"الصف الثامن","9":"الصف التاسع"};
+function gradeLabel(g){return GRADE_LABELS[String(g)]||"الصف الخامس";}
+function gradeLabelForStudent(g){return gradeLabel(g);}
+function gradeListKey(g){return "grade"+String(g);}
 const DEFAULT_DATA={
 "5":{activeLessonId:"lesson_5_1",lessonTitle:"الدرس الأول — يوم سامي",note:"أهلاً بطلاب الصف الخامس الأبطال! استمعوا للنص جيداً، واضغطوا على أي كلمة لمعرفة لفظها وترجمتها، ثم حلوا الأنشطة والاختبار وأتموا المهام السبع جميعها.",text:"My name is Sami. I live in a big city with my family. Every morning, I wake up early, eat a healthy breakfast, and go to school by bus. My favorite subject is English because I love reading stories.",translation:"اسمي سامي. أعيش في مدينة كبيرة مع عائلتي. في كل صباح، أستيقظ مبكراً، وأتناول فطوراً صحياً، وأذهب إلى المدرسة بالحافلة. مادتي الدراسية المفضلة هي اللغة الإنجليزية لأنني أحب قراءة القصص.",youtubeUrl:"https://www.youtube.com/watch?v=9LZPHvQJABQ",youtubeVideos:[{title:"School Vocabulary I - At School",url:"https://www.youtube.com/watch?v=9LZPHvQJABQ"}],grammarTitle:"قاعدة الدرس",grammarImage:"",grammarNote:"",grammarRequiredSeconds:15,quizTitle:"اختبار الصف الخامس",quizAudioEnabled:true,quizTranslationEnabled:true,quizCsv:"السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nHow does Sami go to school?,By bus,By car,On foot,By plane,1\nWhat is Sami's favorite subject?,Math,English,Science,Art,2",extraDict:"sami=سامي\nbus=حافلة",scrambledWordCount:5,voiceConfig:{...DEFAULT_VOICE_CONFIG},speeds:{...DEFAULT_SPEEDS},words:[{en:"City",ar:"مدينة"},{en:"Family",ar:"عائلة"},{en:"Morning",ar:"صباح"},{en:"Healthy",ar:"صحي"},{en:"Breakfast",ar:"فطور"},{en:"School",ar:"مدرسة"},{en:"Subject",ar:"مادة دراسية"},{en:"Stories",ar:"قصص"}]},
-"6":{activeLessonId:"lesson_6_1",lessonTitle:"الدرس الأول — حماية الطبيعة",note:"أعزائي طلاب الصف السادس: ركزوا على نطق الكلمات الجديدة واستخدموا زر ترجمة النص للتحقق من فهمكم، وأتموا المهام السبع جميعها.",text:"Nature is very important for all living things on Earth. Trees give us clean air and shade during hot summer days. We must protect our environment by planting more trees and keeping our parks clean.",translation:"الطبيعة مهمة جداً لجميع الكائنات الحية على كوكب الأرض. تمنحنا الأشجار الهواء النظيف والظل خلال أيام الصيف الحارة. يجب علينا حماية بيئتنا من خلال زراعة المزيد من الأشجار والحفاظ على نظافة حدائقنا.",youtubeUrl:"https://www.youtube.com/watch?v=dljuHZNOI0I",youtubeVideos:[{title:"Protect Nature - Protect The Environment",url:"https://www.youtube.com/watch?v=dljuHZNOI0I"}],grammarTitle:"قاعدة الدرس",grammarImage:"",grammarNote:"",grammarRequiredSeconds:15,quizTitle:"اختبار الصف السادس",quizAudioEnabled:true,quizTranslationEnabled:true,quizCsv:"السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat do trees give us?,Clean air and shade,Heavy rain,Snow,Noise,1\nHow can we protect our environment?,Planting more trees,Cutting all trees,Wasting water,Ignoring parks,1",extraDict:"trees=الأشجار\nparks=الحدائق",scrambledWordCount:5,voiceConfig:{...DEFAULT_VOICE_CONFIG},speeds:{...DEFAULT_SPEEDS},words:[{en:"Nature",ar:"الطبيعة"},{en:"Important",ar:"مهم"},{en:"Earth",ar:"كوكب الأرض"},{en:"Clean",ar:"نظيف"},{en:"Shade",ar:"ظل"},{en:"Summer",ar:"الصيف"},{en:"Protect",ar:"يحمي"},{en:"Environment",ar:"البيئة"}]}
+"6":{activeLessonId:"lesson_6_1",lessonTitle:"الدرس الأول — حماية الطبيعة",note:"أعزائي طلاب الصف السادس: ركزوا على نطق الكلمات الجديدة واستخدموا زر ترجمة النص للتحقق من فهمكم، وأتموا المهام السبع جميعها.",text:"Nature is very important for all living things on Earth. Trees give us clean air and shade during hot summer days. We must protect our environment by planting more trees and keeping our parks clean.",translation:"الطبيعة مهمة جداً لجميع الكائنات الحية على كوكب الأرض. تمنحنا الأشجار الهواء النظيف والظل خلال أيام الصيف الحارة. يجب علينا حماية بيئتنا من خلال زراعة المزيد من الأشجار والحفاظ على نظافة حدائقنا.",youtubeUrl:"https://www.youtube.com/watch?v=dljuHZNOI0I",youtubeVideos:[{title:"Protect Nature - Protect The Environment",url:"https://www.youtube.com/watch?v=dljuHZNOI0I"}],grammarTitle:"قاعدة الدرس",grammarImage:"",grammarNote:"",grammarRequiredSeconds:15,quizTitle:"اختبار الصف السادس",quizAudioEnabled:true,quizTranslationEnabled:true,quizCsv:"السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat do trees give us?,Clean air and shade,Heavy rain,Snow,Noise,1\nHow can we protect our environment?,Planting more trees,Cutting all trees,Wasting water,Ignoring parks,1",extraDict:"trees=الأشجار\nparks=الحدائق",scrambledWordCount:5,voiceConfig:{...DEFAULT_VOICE_CONFIG},speeds:{...DEFAULT_SPEEDS},words:[{en:"Nature",ar:"الطبيعة"},{en:"Important",ar:"مهم"},{en:"Earth",ar:"كوكب الأرض"},{en:"Clean",ar:"نظيف"},{en:"Shade",ar:"ظل"},{en:"Summer",ar:"الصيف"},{en:"Protect",ar:"يحمي"},{en:"Environment",ar:"البيئة"}]},
+"7":{activeLessonId:"lesson_7_unit_01",lessonTitle:"الصف السابع — الوحدة 1",note:"أهلاً بطلاب الصف السابع! استمعوا للنص وأتمّوا الأنشطة والاختبار.",text:"Welcome to Grade Seven English. Read, listen and practise every day to make progress.",translation:"مرحباً بكم في اللغة الإنجليزية للصف السابع. اقرأوا واستمعوا وتدرّبوا كل يوم لتحقيق التقدّم.",youtubeUrl:"",youtubeVideos:[],grammarTitle:"قاعدة الدرس",grammarImage:"",grammarNote:"",grammarRequiredSeconds:15,quizTitle:"اختبار الصف السابع",quizAudioEnabled:true,quizTranslationEnabled:true,quizCsv:"السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat grade is this lesson for?,Grade 5,Grade 6,Grade 7,Grade 9,3",extraDict:"",scrambledWordCount:5,voiceConfig:{...DEFAULT_VOICE_CONFIG},speeds:{...DEFAULT_SPEEDS},words:[{en:"Welcome",ar:"أهلاً"},{en:"Listen",ar:"استمع"},{en:"Read",ar:"اقرأ"}]},
+"8":{activeLessonId:"lesson_8_unit_01",lessonTitle:"الصف الثامن — الوحدة 1",note:"أهلاً بطلاب الصف الثامن! استمعوا للنص وأتمّوا الأنشطة والاختبار.",text:"Welcome to Grade Eight English. Read, listen and practise every day to make progress.",translation:"مرحباً بكم في اللغة الإنجليزية للصف الثامن. اقرأوا واستمعوا وتدرّبوا كل يوم لتحقيق التقدّم.",youtubeUrl:"",youtubeVideos:[],grammarTitle:"قاعدة الدرس",grammarImage:"",grammarNote:"",grammarRequiredSeconds:15,quizTitle:"اختبار الصف الثامن",quizAudioEnabled:true,quizTranslationEnabled:true,quizCsv:"السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat grade is this lesson for?,Grade 5,Grade 6,Grade 8,Grade 9,3",extraDict:"",scrambledWordCount:5,voiceConfig:{...DEFAULT_VOICE_CONFIG},speeds:{...DEFAULT_SPEEDS},words:[{en:"Welcome",ar:"أهلاً"},{en:"Listen",ar:"استمع"},{en:"Read",ar:"اقرأ"}]},
+"9":{activeLessonId:"lesson_9_unit_01",lessonTitle:"الصف التاسع — الوحدة 1",note:"أهلاً بطلاب الصف التاسع! استمعوا للنص وأتمّوا الأنشطة والاختبار.",text:"Welcome to Grade Nine English. Read, listen and practise every day to make progress.",translation:"مرحباً بكم في اللغة الإنجليزية للصف التاسع. اقرأوا واستمعوا وتدرّبوا كل يوم لتحقيق التقدّم.",youtubeUrl:"",youtubeVideos:[],grammarTitle:"قاعدة الدرس",grammarImage:"",grammarNote:"",grammarRequiredSeconds:15,quizTitle:"اختبار الصف التاسع",quizAudioEnabled:true,quizTranslationEnabled:true,quizCsv:"السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat grade is this lesson for?,Grade 5,Grade 6,Grade 8,Grade 9,4",extraDict:"",scrambledWordCount:5,voiceConfig:{...DEFAULT_VOICE_CONFIG},speeds:{...DEFAULT_SPEEDS},words:[{en:"Welcome",ar:"أهلاً"},{en:"Listen",ar:"استمع"},{en:"Read",ar:"اقرأ"}]}
 };
 const TAB_TITLES={1:"📖 النص وقراءته",2:"🔗 توصيل الكلمات بالمعنى",3:"🧠 لعبة الذاكرة",4:"🔤 نشاط الكلمات المبعثرة",5:"🎬 فيديو الدرس التعليمي",6:"📐 القاعدة الإنجليزية",7:"📝 اختبارات الدرس",8:"🖊️ الشاشة التفاعلية",9:"✍️ كتابة كلمات الدرس"};
 const CACHE_KEY="edu_firestore_a10d1_cache_v6",WELCOME_KEY="edu_firestore_a10d1_welcome_v1",LOCK_KEY="edu_firestore_a10d1_lock_v1",TICKER_KEY="edu_firestore_a10d1_ticker_v1",ABOUT_KEY="edu_firestore_a10d1_about_v1",ACHIEVEMENTS_KEY="edu_firestore_a10d1_achievements_v1",NOTIF_CACHE_KEY="edu_firestore_a10d1_notif_cache_v1",NOTIF_SEEN_KEY="edu_firestore_a10d1_notif_seen_v1",API_KEY="edu_api_word_cache_v1";
@@ -601,14 +612,14 @@ function getActiveLessonListForGrade(grade){
 }
 function loadCached(key,fallback){try{const raw=localStorage.getItem(key);if(raw)return{...fallback,...JSON.parse(raw)};}catch(e){}return{...fallback};}
 function saveCached(key,data){try{localStorage.setItem(key,JSON.stringify(data));}catch(e){}}
-function loadCachedData(){try{const raw=localStorage.getItem(CACHE_KEY);if(raw){const p=JSON.parse(raw);return{"5":resolveActiveLessonForGrade("5",p["5"]||{}),"6":resolveActiveLessonForGrade("6",p["6"]||{})};}}catch(e){}return{"5":resolveActiveLessonForGrade("5",DEFAULT_DATA["5"]),"6":resolveActiveLessonForGrade("6",DEFAULT_DATA["6"])};}
+function loadCachedData(){let p={};try{const raw=localStorage.getItem(CACHE_KEY);if(raw)p=JSON.parse(raw)||{};}catch(e){}const out={};ALL_GRADES.forEach(g=>{out[g]=resolveActiveLessonForGrade(g,p[g]||{});});return out;}
 function saveCachedData(d){try{localStorage.setItem(CACHE_KEY,JSON.stringify(d));}catch(e){}}
 function normalizeTickerConfig(c){c=c&&typeof c==="object"?c:{};const text=c.text??c.message??c.content??c.bannerText??c.announcement??DEFAULT_TICKER.text;const bg=String(c.bgColor||DEFAULT_TICKER.bgColor)||DEFAULT_TICKER.bgColor;let col=String(c.textColor||DEFAULT_TICKER.textColor)||DEFAULT_TICKER.textColor;if(col.toLowerCase()===bg.toLowerCase())col=bg.toLowerCase()==="#ffffff"?"#0f172a":"#ffffff";const anim=["scroll","bounce","pulse","fade"].includes(c.animation)?c.animation:DEFAULT_TICKER.animation;return{enabled:typeof c.enabled==="boolean"?c.enabled:Boolean(String(text||"").trim()),text:String(text||""),direction:["rtl","ltr","static"].includes(c.direction)?c.direction:DEFAULT_TICKER.direction,speed:["slow","medium","fast"].includes(c.speed)?c.speed:DEFAULT_TICKER.speed,bgColor:bg,textColor:col,animation:anim};}
 const INTERACTIVE_KEY="edu_firestore_a10d1_interactive_v1";
 const WORDTRACE_KEY="edu_firestore_a10d1_wordtrace_v1";
 const TABS_ENABLED_KEY="edu_firestore_a10d1_tabs_enabled_v1";
 let appData=loadCachedData(),welcomeData=loadCached(WELCOME_KEY,DEFAULT_WELCOME),appLockData=loadCached(LOCK_KEY,DEFAULT_APP_LOCK),tickerData=loadCached(TICKER_KEY,DEFAULT_TICKER),aboutData=loadCached(ABOUT_KEY,DEFAULT_ABOUT),interactiveData=loadCached(INTERACTIVE_KEY,DEFAULT_INTERACTIVE),wordTraceSettings=loadCached(WORDTRACE_KEY,DEFAULT_WORDTRACE),tabsEnabledData=loadCached(TABS_ENABLED_KEY,DEFAULT_TABS_ENABLED);
-let achievementsData=loadCached(ACHIEVEMENTS_KEY,{grade5:[],grade6:[],updatedAt:0});
+let achievementsData=loadCached(ACHIEVEMENTS_KEY,{grade5:[],grade6:[],grade7:[],grade8:[],grade9:[],updatedAt:0});
 let notificationsData=(()=>{try{const a=JSON.parse(localStorage.getItem(NOTIF_CACHE_KEY)||"[]");return Array.isArray(a)?a:[];}catch(e){return[];}})();
 let lastSeenNotificationTimestamp=Number(localStorage.getItem(NOTIF_SEEN_KEY)||0)||0;
 let notificationsInitialized=false,lastNotificationSnapshotMax=0;
@@ -806,7 +817,7 @@ async function logStudentAchievement(action, details="", extra={}){
   const g=getActiveGradeData();
   const entry={
     name:String(activeStudent.name||"").trim(),
-    grade:activeStudent.grade==="5"?"الصف الخامس":"الصف السادس",
+    grade:gradeLabelForStudent(activeStudent.grade),
     gradeNumber:String(activeStudent.grade||"5"),
     lessonId:g.activeLessonId||g.id||"",
     lessonTitle:g.lessonTitle||"",
@@ -826,7 +837,7 @@ async function saveSixTasksAchievementIfNeeded(){
   const g=getActiveGradeData();
   const entry={
     name:String(activeStudent.name||"").trim(),
-    grade:activeStudent.grade==="5"?"الصف الخامس":"الصف السادس",
+    grade:gradeLabelForStudent(activeStudent.grade),
     gradeNumber:String(activeStudent.grade||"5"),
     lessonId:g.activeLessonId||g.id||"",
     lessonTitle:g.lessonTitle||"",
@@ -853,7 +864,7 @@ async function saveVideoAchievementIfNeeded(){
   videoAchievementSaved=true;
   const entry={
     name:String(activeStudent.name||"").trim(),
-    grade:activeStudent.grade==="5"?"الصف الخامس":"الصف السادس",
+    grade:gradeLabelForStudent(activeStudent.grade),
     gradeNumber:String(activeStudent.grade||"5"),
     lessonId:g.activeLessonId||g.id||"",
     lessonTitle:g.lessonTitle||"",
@@ -879,7 +890,7 @@ async function checkAndSaveAllSevenTasksAchievement(){
   const timeText=new Date(now).toLocaleString("ar-EG");
   const studentName=String(activeStudent.name||"").trim();
   const gradeNumber=String(activeStudent.grade||"5");
-  const gradeLabel=gradeNumber==="5"?"الصف الخامس":"الصف السادس";
+  const gradeLabel=gradeLabelForStudent(gradeNumber);
   try{
     const entry={
       name:studentName,
@@ -956,7 +967,7 @@ document.addEventListener("click",e=>{if(!e.target.closest(".clickable-word")&&!
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const a=document.getElementById("aboutModalOverlay");if(a&&!a.classList.contains("hidden")){closeAboutModal();return;}const f=document.getElementById("grammarFullscreenOverlay");if(f&&!f.classList.contains("hidden")){closeGrammarFullscreen();return;}if(currentStudentTab!==null)closeStudentTabModal();});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&listeningRunActive){cancelListeningRun("hidden",true);stopAllAudioEngines();}});
 window.addEventListener("pagehide",()=>{if(listeningRunActive){cancelListeningRun("hidden",false);stopAllAudioEngines();}});
-window.selectLoginGrade=function(g){currentLoginGrade=g;document.getElementById("gradeOpt5").classList.toggle("active",g==="5");document.getElementById("gradeOpt6").classList.toggle("active",g==="6");};
+window.selectLoginGrade=function(g){currentLoginGrade=g;ALL_GRADES.forEach(x=>{const el=document.getElementById("gradeOpt"+x);if(el)el.classList.toggle("active",x===g);});};
 window.enterStudentDashboard=function(){if(isAppCurrentlyLocked(appLockData)){renderAppLockScreen();return;}const n=(document.getElementById("studentNameInput")?.value||"").trim();if(!n){showToast("⚠️ يرجى كتابة اسم الطالب أولاً");return;}activeStudent={name:n,grade:currentLoginGrade,lessonId:null};const start=()=>{const g=getActiveGradeData();activeStudent.lessonId=g.activeLessonId||null;currentServedLessonId=g.activeLessonId||"";resetLessonSessionState(g);const vc=getActiveVoiceConfig();if(vc.provider==="responsivevoice")ensureResponsiveVoiceLoaded(vc.rvApiKey||"");document.getElementById("studentLoginCard").classList.add("hidden");document.getElementById("studentDashboard").classList.remove("hidden");renderStudentContent();logStudentAchievement("دخل إلى المنصة",`بدأ الدرس: ${g.lessonTitle||"-"}`,{achievementType:"login"});};try{start();}catch(err){console.error(err);appData={...appData,[activeStudent.grade]:DEFAULT_DATA[activeStudent.grade]};start();showToast("⚠️ تعذر قراءة بيانات الدرس المحفوظة، تم استخدام البيانات الافتراضية");}};
 window.logoutStudent=function(){closeStudentTabModal();stopAllAudioEngines();destroyYoutubePlayer();activeStudent=null;currentServedLessonId="";document.getElementById("studentDashboard").classList.add("hidden");document.getElementById("studentLoginCard").classList.remove("hidden");};
 
@@ -1133,12 +1144,18 @@ window.testQuizAudioNow=function(){speakUnifiedText("Listen and choose the corre
 function syncBodyOverflow(){const anyOverlay=["aboutModalOverlay","achievementsModalOverlay","notificationsModalOverlay"].some(id=>{const el=document.getElementById(id);return el&&!el.classList.contains("hidden");});document.body.style.overflow=(anyOverlay||currentStudentTab!==null)?"hidden":"";}
 function normalizedStudentName(name){return String(name||"").trim().replace(/\s+/g," ").toLowerCase();}
 function achievementsListsFromDocs(items){
- const byKey=new Map(),grade5=[],grade6=[];
+ const byKey=new Map(),buckets={};ALL_GRADES.forEach(g=>buckets[g]=[]);
+ const GRADE_WORDS={"5":"الخامس","6":"السادس","7":"السابع","8":"الثامن","9":"التاسع"};
  const sorted=(Array.isArray(items)?items:[]).slice().sort((a,b)=>(Number(a.timestamp)||0)-(Number(b.timestamp)||0));
  sorted.forEach(it=>{
   const name=String((it&&it.name)||"").trim();if(!name)return;
-  const gradeRaw=String((it&&it.gradeNumber)||"");
-  const g=gradeRaw==="6"||String((it&&it.grade)||"").includes("السادس")?"6":"5";
+  const gradeRaw=String((it&&it.gradeNumber)||"").trim();
+  const gradeText=String((it&&it.grade)||"");
+  let g=ALL_GRADES.includes(gradeRaw)?gradeRaw:"5";
+  if(!ALL_GRADES.includes(gradeRaw)){
+    const found=Object.entries(GRADE_WORDS).find(([,word])=>gradeText.includes(word));
+    if(found)g=found[0];
+  }
   const key=g+"|"+normalizedStudentName(name);
   const ts=Number(it&&it.timestamp)||0;
   const timeText=String((it&&it.time)||"");
@@ -1150,35 +1167,35 @@ function achievementsListsFromDocs(items){
   }else{
     const entry={name,time:timeText,timestamp:ts,lessonTitle,count:1};
     byKey.set(key,entry);
-    (g==="6"?grade6:grade5).push(entry);
+    buckets[g].push(entry);
   }
  });
  const norm=list=>list.map(x=>({...x,count:Math.max(1,Number(x.count)||1)})).sort((a,b)=>(Number(a.timestamp)||0)-(Number(b.timestamp)||0));
- return {grade5:norm(grade5),grade6:norm(grade6),updatedAt:Date.now()};
+ const out={updatedAt:Date.now()};ALL_GRADES.forEach(g=>out[gradeListKey(g)]=norm(buckets[g]));return out;
 }
 function mergeAchievementIntoCache(name,gradeNumber,time,timestamp,lessonTitle){
- const g=String(gradeNumber||"5")==="6"?"6":"5",key=normalizedStudentName(name);if(!key)return;
- const listName=g==="6"?"grade6":"grade5";
+ const g=ALL_GRADES.includes(String(gradeNumber||""))?String(gradeNumber):"5",key=normalizedStudentName(name);if(!key)return;
+ const listName=gradeListKey(g);
  const list=(Array.isArray(achievementsData[listName])?achievementsData[listName]:[]).slice();
  const existing=list.find(x=>normalizedStudentName(x.name)===key);
  if(existing){existing.count=(Number(existing.count)||1)+1;}
  else{list.push({name:String(name||"").trim(),time:String(time||""),timestamp:Number(timestamp)||Date.now(),lessonTitle:String(lessonTitle||""),count:1});}
  list.sort((a,b)=>(Number(a.timestamp)||0)-(Number(b.timestamp)||0));
- achievementsData={...(achievementsData||{}),grade5:g==="5"?list:(achievementsData.grade5||[]),grade6:g==="6"?list:(achievementsData.grade6||[]),updatedAt:Date.now()};
+ achievementsData={...(achievementsData||{}),[listName]:list,updatedAt:Date.now()};
  saveCached(ACHIEVEMENTS_KEY,achievementsData);
 }
 function renderAchievementsModal(){
- const g5=Array.isArray(achievementsData.grade5)?achievementsData.grade5:[];
- const g6=Array.isArray(achievementsData.grade6)?achievementsData.grade6:[];
- const totalCompletions=[...g5,...g6].reduce((s,x)=>s+(Number(x.count)||1),0);
+ const allLists=ALL_GRADES.map(g=>({g,list:Array.isArray(achievementsData[gradeListKey(g)])?achievementsData[gradeListKey(g)]:[]}));
+ const totalHeroes=allLists.reduce((s,x)=>s+x.list.length,0);
+ const totalCompletions=allLists.reduce((s,x)=>s+x.list.reduce((n,y)=>n+(Number(y.count)||1),0),0);
  const summary=document.getElementById("achievementsSummaryText");
- if(summary)summary.textContent=(g5.length+g6.length)?`إجمالي الأبطال: ${g5.length+g6.length} (الخامس: ${g5.length} — السادس: ${g6.length}) — إجمالي مرات الإنجاز: ${totalCompletions}`:"لا توجد إنجازات مسجلة بعد";
+ if(summary)summary.textContent=totalHeroes?`إجمالي الأبطال: ${totalHeroes} (${allLists.map(x=>`${gradeLabel(x.g).replace("الصف ","")}: ${x.list.length}`).join(" — ")}) — إجمالي مرات الإنجاز: ${totalCompletions}`:"لا توجد إنجازات مسجلة بعد";
  const fill=(id,list)=>{
   const el=document.getElementById(id);if(!el)return;
   if(!list.length){el.innerHTML='<li class="ach-empty" style="list-style:none;">لا يوجد أبطال مسجلون بعد</li>';return;}
   el.innerHTML=list.map(item=>{const c=Math.max(1,Number(item.count)||1);const badge=c>1?` <span class="ach-count-badge">×${c} مرات</span>`:"";return `<li>${escapeHtml(item.name)}${badge}${item.time?`<span class="ach-meta">${escapeHtml(item.time)}${item.lessonTitle?` — ${escapeHtml(item.lessonTitle)}`:""}</span>`:""}</li>`;}).join("");
  };
- fill("achievementsGrade5List",g5);fill("achievementsGrade6List",g6);
+ allLists.forEach(x=>fill("achievementsGrade"+x.g+"List",x.list));
 }
 async function refreshAchievements(showMessage=false){
  if(!firebaseAvailable){renderAchievementsModal();if(showMessage)showToast("⚠️ سيتم تحديث القائمة عند توفر الاتصال");return;}
@@ -1235,7 +1252,7 @@ function startFirebaseSync(){
  onSnapshot(doc(db,"settings","wordTrace"),s=>{if(s.exists()){wordTraceSettings={...DEFAULT_WORDTRACE,...s.data()};saveCached(WORDTRACE_KEY,wordTraceSettings);wordTraceRender();}},e=>console.error("wordTrace settings:",e));
  onSnapshot(doc(db,"settings","tabsEnabled"),s=>{tabsEnabledData={...DEFAULT_TABS_ENABLED,...(s.exists()?s.data():{})};saveCached(TABS_ENABLED_KEY,tabsEnabledData);applyTabsEnabledToUI();},e=>console.error("tabsEnabled:",e));
  onSnapshot(query(collection(db,"notifications"),orderBy("timestamp","desc"),limit(30)),snap=>{const items=snap.docs.map(d=>({id:d.id,...(d.data()||{})}));handleNotificationsUpdate(items);},e=>console.error("notifications:",e));
- onSnapshot(collection(db,"grades"),snap=>{if(!snap.empty){const next={...appData};snap.forEach(d=>{if(d.id==="5"||d.id==="6")next[d.id]=resolveActiveLessonForGrade(d.id,d.data());});appData=next;saveCachedData(appData);if(activeStudent){const selected=getActiveGradeData(),incoming=selected.activeLessonId||"";if(currentServedLessonId&&incoming&&currentServedLessonId!==incoming){resetLessonSessionState(selected);showToast(`📚 تم تحديث الدرس الحالي: ${selected.lessonTitle||""}`);}currentServedLessonId=incoming;renderStudentContent();if(currentStudentTab===5)renderYoutubePlayer();if(currentStudentTab===6)renderGrammarSection();if(currentStudentTab===7)renderStudentQuiz();}}else{console.warn("grades: snapshot is empty; keeping cached data to avoid overwriting Firestore");}},e=>console.error("grades:",e));
+ onSnapshot(collection(db,"grades"),snap=>{if(!snap.empty){const next={...appData};snap.forEach(d=>{if(ALL_GRADES.includes(d.id))next[d.id]=resolveActiveLessonForGrade(d.id,d.data());});appData=next;saveCachedData(appData);if(activeStudent){const selected=getActiveGradeData(),incoming=selected.activeLessonId||"";if(currentServedLessonId&&incoming&&currentServedLessonId!==incoming){resetLessonSessionState(selected);showToast(`📚 تم تحديث الدرس الحالي: ${selected.lessonTitle||""}`);}currentServedLessonId=incoming;renderStudentContent();if(currentStudentTab===5)renderYoutubePlayer();if(currentStudentTab===6)renderGrammarSection();if(currentStudentTab===7)renderStudentQuiz();}}else{console.warn("grades: snapshot is empty; keeping cached data to avoid overwriting Firestore");}},e=>console.error("grades:",e));
 }
 window.openStudentTabModal=function(n){if(isAppCurrentlyLocked(appLockData)){renderAppLockScreen();return;}if(!isTabNumberEnabled(n)){showToast("🔒 هذا التبويب غير مفعّل حالياً من لوحة المدير.");return;}if(currentStudentTab===1&&n!==1&&listeningRunActive){cancelListeningRun("left",true);stopAllAudioEngines();}currentStudentTab=n;const o=document.getElementById("tabModalOverlay"),title=document.getElementById("tabModalTitle");if(o)o.classList.remove("hidden");document.body.style.overflow="hidden";if(title)title.textContent=TAB_TITLES[n]||"";for(let i=1;i<=9;i++){const c=document.getElementById("tabContent"+i);if(c)c.classList.toggle("hidden",i!==n);}if(n===1)renderPassage();if(n===2)initDragAndDrop();if(n===3)initMemoryGame();if(n===4)initScrambleGame();if(n===5)renderYoutubePlayer();if(n===6){renderGrammarSection();startGrammarCountdown();}if(n===7)renderStudentQuiz();if(n===8)initInteractiveScreen();if(n===9){wordTraceRender();}};
 window.closeStudentTabModal=function(){if(currentStudentTab===1&&listeningRunActive){cancelListeningRun("left",true);stopAllAudioEngines();}if(videoWatchMonitorInterval){clearInterval(videoWatchMonitorInterval);videoWatchMonitorInterval=null;}stopGrammarTimer();if(ytPlayerInstance&&typeof ytPlayerInstance.pauseVideo==="function"){try{ytPlayerInstance.pauseVideo();}catch(e){}}const o=document.getElementById("tabModalOverlay");if(o)o.classList.add("hidden");currentStudentTab=null;document.body.style.overflow="";};
@@ -1350,7 +1367,7 @@ async function incrementInteractiveSendCount(){
         tx.set(ref,{
           name:String(activeStudent?.name||'').trim(),
           grade:String(activeStudent?.grade||'5'),
-          gradeLabel: activeStudent?.grade==="6"?"الصف السادس":"الصف الخامس",
+          gradeLabel: gradeLabelForStudent(activeStudent?.grade),
           count: prev + 1,
           lastSentAt: Date.now(),
           updatedAt: Date.now()
@@ -1367,7 +1384,7 @@ async function incrementInteractiveSendCount(){
       await setDoc(ref,{
         name:String(activeStudent?.name||'').trim(),
         grade:String(activeStudent?.grade||'5'),
-        gradeLabel: activeStudent?.grade==="6"?"الصف السادس":"الصف الخامس",
+        gradeLabel: gradeLabelForStudent(activeStudent?.grade),
         count: prev + 1,
         lastSentAt: Date.now(),
         updatedAt: Date.now()
@@ -1619,7 +1636,7 @@ window.sendInteractiveToTelegram = async function(mode='draw'){
     ensureInteractiveCanvasSize();
     const drawCanvas=document.getElementById('interactiveDrawCanvas');
     const name=String(activeStudent.name||'').trim()||'طالب';
-    const grade=activeStudent.grade==="6"?"الصف السادس":"الصف الخامس";
+    const grade=gradeLabelForStudent(activeStudent.grade);
     const now=new Date();
     const timeText=now.toLocaleString('ar-EG');
     const lessonTitle=(getActiveGradeData()?.lessonTitle)||'';

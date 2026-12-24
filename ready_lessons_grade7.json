@@ -1,0 +1,2218 @@
+{
+  "id": "lesson_7_unit_01",
+  "activeLessonId": "lesson_7_unit_01",
+  "activeLessonIds": [
+    "lesson_7_unit_01"
+  ],
+  "lessonTitle": "الوحدة 01 — A Window on the World | نافذة على العالم",
+  "text": "The Japanese school system consists of six-year elementary schools, three-year junior high schools and three-year high schools. The level of Japanese education is high, even by world standards. Public schools in Japan have classes five days a week from Monday to Friday. The school year begins in April and ends in March of the following year. Most schools adopt a three-semester system with three breaks. English is a compulsory subject in junior high and high schools. Students show respect to their teachers by bowing when they greet them. They wear a uniform, and most schools do not allow students to dye their hair or get any tattoos. Students in Japan wash their hands before entering the classroom and take part in cleaning their schools to keep them free of litter.",
+  "translation": "تتعرّف الوحدة على النظام المدرسي في اليابان: مدارس ابتدائية لست سنوات، ومتوسطة لثلاث، وثانوية لثلاث، وتبدأ السنة الدراسية في أبريل وتنتهي في مارس. الدراسة خمسة أيام أسبوعياً، والإنجليزية مادة إلزامية، ويلتزم الطلاب بالزيّ الموحّد والمحافظة على نظافة المدرسة واحترام المعلمين.",
+  "note": "أهلاً بطلاب الصف السابع! في هذه الوحدة نتحدّث عن «نافذة على العالم». استمع للنص من كتاب الطالب، ثم تدرّب على الكلمات والأنشطة والاختبار.",
+  "extraDict": "compulsory=إلزامي / مفروض بالقانون\nadopt=يتبنّى / يستخدم طريقة\nuniform=زيّ موحّد\nbow=ينحني احتراماً\nlitter=قمامة صغيرة",
+  "grammarRequiredSeconds": 15,
+  "youtubeUrl": "",
+  "youtubeVideos": [],
+  "scrambledWordCount": 5,
+  "grammarImage": "",
+  "quizAudioEnabled": true,
+  "quizTranslationEnabled": true,
+  "voiceConfig": {
+    "provider": "streamelements",
+    "gender": "male",
+    "lang": "en-GB",
+    "customPassageAudioUrl": "",
+    "preset": "Matthew",
+    "rvApiKey": ""
+  },
+  "speeds": {
+    "normal": 0.95,
+    "defaultPreset": "ultraSlow",
+    "ultraSlow": 0.48,
+    "slow": 0.72
+  },
+  "grammarTitle": "قاعدة الوحدة 1 — المضارع البسيط (Simple Present)",
+  "grammarNote": "نستخدم المضارع البسيط للحقائق والعادات والروتين اليومي:\\nJapanese schools begin in April. / Students wear a uniform.\\n\\nالنفي لا يحتاج إلا إلى don't / doesn't، والسؤال يبدأ بـ Do / Does.",
+  "quizTitle": "اختبار الوحدة 01 — A Window on the World | نافذة على العالم",
+  "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nHow long is elementary school in Japan? / كم سنة تستمر المدرسة الابتدائية في اليابان؟,Six years / ست سنوات,Three years / ثلاث سنوات,Five years / خمس سنوات,Twelve years / اثنتا عشرة سنة,1\nWhen does the school year begin in Japan? / متى تبدأ السنة الدراسية في اليابان؟,In April / في أبريل,In September / في سبتمبر,In January / في يناير,In June / في يونيو,1\nWhich subject is compulsory in junior high school? / أي مادة إلزامية في المدرسة المتوسطة؟,English / الإنجليزية,Art only / الفن فقط,None / لا شيء,Cooking / الطبخ,1\n\"What does \"\"compulsory\"\" mean in Arabic?\",إلزامي / مفروض بالقانون,يتبنّى / يستخدم طريقة,زيّ موحّد,ينحني احتراماً,1\n\"What does \"\"adopt\"\" mean in Arabic?\",إلزامي / مفروض بالقانون,يتبنّى / يستخدم طريقة,زيّ موحّد,ينحني احتراماً,2\n\"What does \"\"uniform\"\" mean in Arabic?\",إلزامي / مفروض بالقانون,يتبنّى / يستخدم طريقة,زيّ موحّد,ينحني احتراماً,3\n\"What is the English word for \"\"قمامة صغيرة\"\"?\",compulsory,adopt,litter,uniform,3",
+  "words": [
+    {
+      "en": "compulsory",
+      "ar": "إلزامي / مفروض بالقانون",
+      "approved": true
+    },
+    {
+      "en": "adopt",
+      "ar": "يتبنّى / يستخدم طريقة",
+      "approved": true
+    },
+    {
+      "en": "uniform",
+      "ar": "زيّ موحّد",
+      "approved": true
+    },
+    {
+      "en": "bow",
+      "ar": "ينحني احتراماً",
+      "approved": true
+    },
+    {
+      "en": "litter",
+      "ar": "قمامة صغيرة",
+      "approved": true
+    }
+  ],
+  "quizQuestionCount": 0,
+  "dndWordCount": 10,
+  "memoryPairsCount": 8,
+  "lessons": [
+    {
+      "id": "lesson_7_unit_01",
+      "lessonTitle": "الوحدة 01 — A Window on the World | نافذة على العالم",
+      "note": "أهلاً بطلاب الصف السابع! في هذه الوحدة نتحدّث عن «نافذة على العالم». استمع للنص من كتاب الطالب، ثم تدرّب على الكلمات والأنشطة والاختبار.",
+      "text": "The Japanese school system consists of six-year elementary schools, three-year junior high schools and three-year high schools. The level of Japanese education is high, even by world standards. Public schools in Japan have classes five days a week from Monday to Friday. The school year begins in April and ends in March of the following year. Most schools adopt a three-semester system with three breaks. English is a compulsory subject in junior high and high schools. Students show respect to their teachers by bowing when they greet them. They wear a uniform, and most schools do not allow students to dye their hair or get any tattoos. Students in Japan wash their hands before entering the classroom and take part in cleaning their schools to keep them free of litter.",
+      "translation": "تتعرّف الوحدة على النظام المدرسي في اليابان: مدارس ابتدائية لست سنوات، ومتوسطة لثلاث، وثانوية لثلاث، وتبدأ السنة الدراسية في أبريل وتنتهي في مارس. الدراسة خمسة أيام أسبوعياً، والإنجليزية مادة إلزامية، ويلتزم الطلاب بالزيّ الموحّد والمحافظة على نظافة المدرسة واحترام المعلمين.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 1 — المضارع البسيط (Simple Present)",
+      "grammarImage": "",
+      "grammarNote": "نستخدم المضارع البسيط للحقائق والعادات والروتين اليومي:\\nJapanese schools begin in April. / Students wear a uniform.\\n\\nالنفي لا يحتاج إلا إلى don't / doesn't، والسؤال يبدأ بـ Do / Does.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 01 — A Window on the World | نافذة على العالم",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nHow long is elementary school in Japan? / كم سنة تستمر المدرسة الابتدائية في اليابان؟,Six years / ست سنوات,Three years / ثلاث سنوات,Five years / خمس سنوات,Twelve years / اثنتا عشرة سنة,1\nWhen does the school year begin in Japan? / متى تبدأ السنة الدراسية في اليابان؟,In April / في أبريل,In September / في سبتمبر,In January / في يناير,In June / في يونيو,1\nWhich subject is compulsory in junior high school? / أي مادة إلزامية في المدرسة المتوسطة؟,English / الإنجليزية,Art only / الفن فقط,None / لا شيء,Cooking / الطبخ,1\n\"What does \"\"compulsory\"\" mean in Arabic?\",إلزامي / مفروض بالقانون,يتبنّى / يستخدم طريقة,زيّ موحّد,ينحني احتراماً,1\n\"What does \"\"adopt\"\" mean in Arabic?\",إلزامي / مفروض بالقانون,يتبنّى / يستخدم طريقة,زيّ موحّد,ينحني احتراماً,2\n\"What does \"\"uniform\"\" mean in Arabic?\",إلزامي / مفروض بالقانون,يتبنّى / يستخدم طريقة,زيّ موحّد,ينحني احتراماً,3\n\"What is the English word for \"\"قمامة صغيرة\"\"?\",compulsory,adopt,litter,uniform,3",
+      "extraDict": "compulsory=إلزامي / مفروض بالقانون\nadopt=يتبنّى / يستخدم طريقة\nuniform=زيّ موحّد\nbow=ينحني احتراماً\nlitter=قمامة صغيرة",
+      "scrambledWordCount": 5,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "compulsory",
+          "ar": "إلزامي / مفروض بالقانون",
+          "approved": true
+        },
+        {
+          "en": "adopt",
+          "ar": "يتبنّى / يستخدم طريقة",
+          "approved": true
+        },
+        {
+          "en": "uniform",
+          "ar": "زيّ موحّد",
+          "approved": true
+        },
+        {
+          "en": "bow",
+          "ar": "ينحني احتراماً",
+          "approved": true
+        },
+        {
+          "en": "litter",
+          "ar": "قمامة صغيرة",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_unit_02",
+      "lessonTitle": "الوحدة 02 — Even a Giant Needs Friends | حتى العملاق يحتاج أصدقاء",
+      "note": "أهلاً بطلاب الصف السابع! في هذه الوحدة نتحدّث عن «حتى العملاق يحتاج أصدقاء». استمع للنص من كتاب الطالب، ثم تدرّب على الكلمات والأنشطة والاختبار.",
+      "text": "Soppo was an enormous giant. His favourite food was the clouds in the sky. Every time Soppo visited a country, there was nothing but problems with him. He ate so many clouds that the rain for the crops disappeared. Moreover, eating clouds always caused Soppo a stomachache which made him cry, and with his tears floods happened. Wherever he went, people became angry and refused to talk to him. Soppo felt lonely and sad. But one night, the stars asked him why he was so sad. On hearing his story they commented: 'Poor giant. He didn't know how to make friends.' 'But where can I find friends? How do I do that?' replied the giant. 'By giving people a hand or doing something for them. That is what makes friendship,' said the stars. 'Well, we show people the way at night and serve as guides to many sailors.' From that day on, Soppo decided to help people. Whenever there were storms and floods, he started eating the clouds, and if there was a shortage of water, he began crying. Before long, farmers and many other people wanted to be Soppo's friends.",
+      "translation": "تحكي القصة عن العملاق سوبو الذي كان يأكل الغيوم، فيختفي المطر عن المحاصيل وتسبب له آلاماً في المعدة تبكي فيُحدّث فيضانات، فنبذه الناس وشعر بالوحدة. سألته النجوم كيف يصنع صديقاً، فأجابته: «بمساعدة الناس والعمل من أجلهم».",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 2 — الماضي البسيط (Simple Past)",
+      "grammarImage": "",
+      "grammarNote": "نستخدم الماضي البسيط لحدث انتهى في زمن ماضٍ:\\nSoppo ate many clouds. / The stars asked him a question.\\n\\nالفعل الشاذ يحفظ تصريفه: eat → ate, feel → felt, go → went.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 02 — Even a Giant Needs Friends | حتى العملاق يحتاج أصدقاء",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat was Soppo's favourite food? / ما كان طعام سوبو المفضّل؟,The clouds in the sky / الغيوم في السماء,Cakes / الكعك,Fish / السمك,Apples / التفاح,1\nWhy did people become angry with Soppo? / لماذا غضب الناس من سوبو؟,Eating the clouds stopped the rain / أكل الغيوم أوقف المطر,He was too small / كان صغيراً جداً,He stole food / سرق الطعام,He never slept / لم يكن ينام,1\nWhat did the stars tell Soppo about friendship? / ماذا أخبرت النجوم سوبو عن الصداقة؟,By helping people and doing something for them / بمساعدة الناس والعمل لهم,By eating more clouds / بأكل مزيد من الغيوم,By staying alone / بالبقاء وحده,By crying loudly / بالبكاء بصوت عالٍ,1\n\"What does \"\"enormous\"\" mean in Arabic?\",ضخم جداً,يختفي,يحدث,نقص / عجز,1\n\"What does \"\"disappear\"\" mean in Arabic?\",ضخم جداً,يختفي,يحدث,نقص / عجز,2\n\"What does \"\"occur\"\" mean in Arabic?\",ضخم جداً,يختفي,يحدث,نقص / عجز,3\n\"What is the English word for \"\"نقص / عجز\"\"?\",enormous,disappear,shortage,occur,3",
+      "extraDict": "enormous=ضخم جداً\ndisappear=يختفي\noccur=يحدث\nshortage=نقص / عجز",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "enormous",
+          "ar": "ضخم جداً",
+          "approved": true
+        },
+        {
+          "en": "disappear",
+          "ar": "يختفي",
+          "approved": true
+        },
+        {
+          "en": "occur",
+          "ar": "يحدث",
+          "approved": true
+        },
+        {
+          "en": "shortage",
+          "ar": "نقص / عجز",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_unit_03",
+      "lessonTitle": "الوحدة 03 — Let's Practice Origami | لنتدرّب على الأوريغامي",
+      "note": "أهلاً بطلاب الصف السابع! في هذه الوحدة نتحدّث عن «لنتدرّب على الأوريغامي». استمع للنص من كتاب الطالب، ثم تدرّب على الكلمات والأنشطة والاختبار.",
+      "text": "We all used to fold a paper and turn it into a fan, but nobody ever told us that this was an art with a name (origami)! Look at this girl! She is folding a paper and forming it into three dimensional shapes without cutting or gluing it. Origami is an ancient art which was created by the Japanese. The word (oru) means (to fold) and the word (kami) means (paper). This art has recently come alive and become popular in Europe with different names. Of course, many cultures reuse paper. However, the Japanese were the first to reuse paper in the form of art. Origami can also be made of tissue paper, silk and foil. You may think of a pizza box or a paper bag too. Origami was fun then it proved to have other advantages as it has an impact in education. Nowadays, teachers are using origami to explain many concepts related to physics, problem solving and mathematics. For example, it is very useful in making fractions clear when a mathematics teacher folds a paper for three or four times asking students about the number of the parts....etc Normally, origami paper is square, thin, of 6 inches size, white on one side and coloured on the other side. Origami is considered a hobby for some people and an art for others who may spend months creating new origami models.. - a f",
+      "translation": "تشرح الوحدة فنّ الأوريغامي الياباني القديم: كلمة oru تعني «يطوي» وkami تعني «ورق». يُستخدم الورق المربّع الرقيق لصنع أشكال ثلاثية الأبعاد دون قصّ أو لصق، وصار أداة تعليمية مفيدة في شرح الفيزياء والرياضيات والكسور.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 3 — المضارع المستمر (Present Progressive)",
+      "grammarImage": "",
+      "grammarNote": "نكوّنه بـ am/is/are + الفعل + ing لحدث يجري الآن أو لترتيب مؤقت:\\nShe is folding a paper. / They are learning fractions with origami.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 03 — Let's Practice Origami | لنتدرّب على الأوريغامي",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat do the Japanese words 'oru' and 'kami' mean? / ماذا تعني الكلمتان اليابانيتان oru و kami؟,To fold and paper / يطوي وورق,To cut and glue / يقصّ ويلصق,To draw and colour / يرسم ويلوّن,To buy and sell / يشتري ويبيع,1\nHow is origami made? / كيف يُصنع الأوريغامي؟,By folding paper without cutting or gluing / بطيّ الورق دون قصّ أو لصق,By cutting paper into pieces / بقصّ الورق,By using glue and tape / بالغراء واللاصق,By painting on wood / بالرسم على الخشب,1\nHow do teachers use origami in maths? / كيف يستخدم المعلّمون الأوريغامي في الرياضيات؟,To explain fractions by folding paper / لشرح الكسور بطيّ الورق,To measure temperature / لقياس الحرارة,To write reports / لكتابة التقارير,To play music / لعزف الموسيقى,1\n\"What does \"\"origami\"\" mean in Arabic?\",فنّ طيّ الورق,قديم,أثر / تأثير,فكرة / مفهوم,1\n\"What does \"\"ancient\"\" mean in Arabic?\",فنّ طيّ الورق,قديم,أثر / تأثير,فكرة / مفهوم,2\n\"What does \"\"impact\"\" mean in Arabic?\",فنّ طيّ الورق,قديم,أثر / تأثير,فكرة / مفهوم,3\n\"What is the English word for \"\"كسور\"\"?\",origami,ancient,fractions,impact,3",
+      "extraDict": "origami=فنّ طيّ الورق\nancient=قديم\nimpact=أثر / تأثير\nconcept=فكرة / مفهوم\nfractions=كسور",
+      "scrambledWordCount": 5,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "origami",
+          "ar": "فنّ طيّ الورق",
+          "approved": true
+        },
+        {
+          "en": "ancient",
+          "ar": "قديم",
+          "approved": true
+        },
+        {
+          "en": "impact",
+          "ar": "أثر / تأثير",
+          "approved": true
+        },
+        {
+          "en": "concept",
+          "ar": "فكرة / مفهوم",
+          "approved": true
+        },
+        {
+          "en": "fractions",
+          "ar": "كسور",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_unit_04",
+      "lessonTitle": "الوحدة 04 — An Unforgettable Experience | تجربة لا تُنسى",
+      "note": "أهلاً بطلاب الصف السابع! في هذه الوحدة نتحدّث عن «تجربة لا تُنسى». استمع للنص من كتاب الطالب، ثم تدرّب على الكلمات والأنشطة والاختبار.",
+      "text": "Daniel and his family were on holiday. It was dinner time, the sun was setting and everything looked scary. They felt a little bit afraid because nobody looked normal. But because they were very hungry, they decided to go into the restaurant, which they did with slow steps and eyes looking around. They chose a table and waited for the waiter to take their order. The people in the restaurant were wearing clothes from the year 1850. He came with a big smile on his face saying that they couldn't have their meal because the restaurant was booked for a costume party! It seemed that because they were hungry, they couldn't distinguish the normal from the abnormal.",
+      "translation": "تحكي الوحدة قصة عائلة دانيال في عطلة غريبة: دخلوا مطعماً عند الغروب وكان كل ما فيه يبدو مخيفاً وغير اعتيادي، وفوجئوا بأن الناس يرتدون أزياء من زمن قديم، ثم أخبرهم النادل أن المطعم محجوز لحفلة تنكريّة فلم يستطيعوا تناول وجبتهم.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 4 — الماضي المستمر (Past Progressive)",
+      "grammarImage": "",
+      "grammarNote": "نكوّنه بـ was/were + ing لحدث كان جارياً في لحظة ماضية، وغالباً يقطعه حدث قصير بالماضي البسيط:\\nThe sun was setting when they entered the restaurant.\\nPeople were wearing strange clothes.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 04 — An Unforgettable Experience | تجربة لا تُنسى",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhy couldn't Daniel's family have their meal? / لماذا لم تستطع عائلة دانيال تناول وجبتها؟,The restaurant was booked for a costume party / المطعم كان محجوزاً لحفلة تنكرية,It was closed / كان مغلقاً,They had no money / لم يكن معهم نقود,The food was cold / الطعام كان بارداً,1\nWhat was strange about the people in the restaurant? / ما الغريب في الأشخاص داخل المطعم؟,They wore clothes from another time / كانوا يرتدون أزياء من زمن آخر,They were all silent / كانوا جميعاً صامتين,They ran away / هربوا,They were cooks / كانوا طهاة,1\nHow did Daniel feel when he entered the restaurant? / كيف شعر دانيال حين دخل المطعم؟,A little afraid / قليلاً خائفاً,Very happy / سعيداً جداً,Excited / متحمساً,Bored / مملاً,1",
+      "extraDict": "costume=زيّ تنكري\ndistinguish=يميّز بين\nabnormal=غير اعتيادي",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "costume",
+          "ar": "زيّ تنكري",
+          "approved": true
+        },
+        {
+          "en": "distinguish",
+          "ar": "يميّز بين",
+          "approved": true
+        },
+        {
+          "en": "abnormal",
+          "ar": "غير اعتيادي",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_unit_05",
+      "lessonTitle": "الوحدة 05 — Social Media | وسائل التواصل الاجتماعي",
+      "note": "أهلاً بطلاب الصف السابع! في هذه الوحدة نتحدّث عن «وسائل التواصل الاجتماعي». استمع للنص من كتاب الطالب، ثم تدرّب على الكلمات والأنشطة والاختبار.",
+      "text": "We live in a time and age where information is just a button press away.Social media is one of the biggest elements that we live with and cannot ignore. Social media means any human communication or sharing information on the Internet or mobile. It enables us to stay in contact with our friends and families. There are numerous websites that make it possible. The well-known social media applications are Twitter, Face Book, Snap Chat, Instagram, etc. Social media is now becoming one of the largest means of communication. It's a fact that social media has affected human relationships. For example,when some people use its applications to trick others through fake accounts, it becomes tiring and dangerous. Others feel that it is exciting and consider it as a blessing which has connected us to every part of the world so that we can meet people who are far away. The presence of social media has made our lives easier and much faster. Although social media has many disadvantages, no one denies its importance as it has increased people's education and developed students’ learning skills. ‘",
+      "translation": "تناقش الوحدة أثر وسائل التواصل الاجتماعي: فهي تتيح البقاء على اتصال مع الأصدقاء والعائلة وتقريب البعيدين، لكن الحسابات الوهمية والاحتيال قد تجعلها مزعجة وخطرة. ورغم مساوئها لا أحد ينكر دورها في زيادة المعرفة وتطوير مهارات التعلّم.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 5 — المضارع التام (Present Perfect)",
+      "grammarImage": "",
+      "grammarNote": "نكوّنه بـ have/has + V3 للحدث بدأ في الماضي وله أثر في الحاضر:\\nSocial media has changed our lives. / It has increased people's education.\\n\\nالكلمات المفتاحية: already, just, ever, never, since, for, yet.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 05 — Social Media | وسائل التواصل الاجتماعي",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat is social media according to the text? / ما وسائل التواصل الاجتماعي حسب النص؟,Communication and sharing information on the Internet or mobile / التواصل ومشاركة المعلومات عبر الإنترنت أو الهاتف,A kind of school book / نوع من الكتب المدرسية,A TV programme / برنامج تلفزيوني,A travelling company / شركة سفر,1\nWhat makes social media tiring and dangerous? / ما الذي يجعلها مزعجة وخطرة؟,Some people use fake accounts to trick others / استخدام حسابات وهمية لخداع الآخرين,Sharing photos with family / مشاركة الصور مع العائلة,Sending messages / إرسال الرسائل,Watching videos / مشاهدة الفيديو,1\nWhat positive effect of social media is mentioned? / ما الأثر الإيجابي المذكور؟,It has increased education and developed learning skills / زادت المعرفة وطوّرت مهارات التعلّم,It has stopped all communication / أوقفت كل تواصل,It has made travel cheaper / جعلت السفر أرخص,It has replaced schools / حلّت محل المدارس,1\n\"What does \"\"numerous\"\" mean in Arabic?\",عديد / كثير,مزيّف / وهمي,ينكر,معروف جيداً,1\n\"What does \"\"fake\"\" mean in Arabic?\",عديد / كثير,مزيّف / وهمي,ينكر,معروف جيداً,2\n\"What does \"\"deny\"\" mean in Arabic?\",عديد / كثير,مزيّف / وهمي,ينكر,معروف جيداً,3\n\"What is the English word for \"\"معروف جيداً\"\"?\",numerous,fake,well-known,deny,3",
+      "extraDict": "numerous=عديد / كثير\nfake=مزيّف / وهمي\ndeny=ينكر\nwell-known=معروف جيداً",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "numerous",
+          "ar": "عديد / كثير",
+          "approved": true
+        },
+        {
+          "en": "fake",
+          "ar": "مزيّف / وهمي",
+          "approved": true
+        },
+        {
+          "en": "deny",
+          "ar": "ينكر",
+          "approved": true
+        },
+        {
+          "en": "well-known",
+          "ar": "معروف جيداً",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_unit_06",
+      "lessonTitle": "الوحدة 06 — A Little Inventor | مخترع صغير",
+      "note": "أهلاً بطلاب الصف السابع! في هذه الوحدة نتحدّث عن «مخترع صغير». استمع للنص من كتاب الطالب، ثم تدرّب على الكلمات والأنشطة والاختبار.",
+      "text": "Chris Haas, a 9-year-old kid, is an American basketball player who saw his friends missing easy shots during a school basketball practice. He was the son of a basketball coach and knew the right way to aim and shoot. He had tried to show his friends how it should be done. Then he gave them helpful hints on the right way to hold a ball. He came up with his invention, 'The Hands-on Basketball.' 'The Hands-on Basketball' is a basketball training tool for kids and has hands painted on it, indicating the correct positions to hold the ball while trying to shoot baskets. Chris had patented his invention and sold it to a sports equipment company, which sold hundreds of thousands of 'The Hands-on Basketball' around the world a year after he brought it to the market.",
+      "translation": "تحكي القصة كريس هاس، الصبي الأمريكي البالغ تسع سنوات الذي لاحظ صعوبة تصويب أصدقائه لكرة السلة، فابتكر «كرة السلة باليدين» التي تُرسم عليها يدان توضّحان وضعية الإمساك الصحيحة، وحصل على براءة اختراع وباع مئات الآلاف منها حول العالم.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 6 — الماضي التام (Past Perfect)",
+      "grammarImage": "",
+      "grammarNote": "نكوّنه بـ had + V3 للحدث الذي وقع قبل حدث آخر في الماضي:\\nChris had patented his invention before it was sold worldwide.\\n\\nلترتيب الأحداث في السرد: When he came, the company had already signed the contract.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 06 — A Little Inventor | مخترع صغير",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nHow old was Chris Haas when he invented the hands-on basketball? / كم كان عمر كريس حين اخترع الكرة؟,Nine years old / تسع سنوات,Thirty years old / ثلاثون سنة,Fourteen years old / أربع عشرة سنة,Twenty years old / عشرون سنة,1\nWhat does the hands-on basketball show? / ماذا تُظهر كرة السلة باليدين؟,The correct positions to hold the ball / الوضعيات الصحيحة لإمساك الكرة,The score of the game / نتيجة المباراة,The name of the player / اسم اللاعب,The price of the ball / سعر الكرة,1\nWho helped Chris bring his invention to the market? / مَن ساعد كريس في طرح اختراعه في السوق؟,His dad / والده,His teacher / معلّمه,His sister / أخته,A journalist / صحفي,1",
+      "extraDict": "impact=أثر / تأثير\nconcept=فكرة / مفهوم",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "impact",
+          "ar": "أثر / تأثير",
+          "approved": true
+        },
+        {
+          "en": "concept",
+          "ar": "فكرة / مفهوم",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_unit_07",
+      "lessonTitle": "الوحدة 07 — A Safe Life | حياة آمنة",
+      "note": "أهلاً بطلاب الصف السابع! في هذه الوحدة نتحدّث عن «حياة آمنة». استمع للنص من كتاب الطالب، ثم تدرّب على الكلمات والأنشطة والاختبار.",
+      "text": "Keeping the environment clean is important for being healthy. Many diseases can be prevented if we practice good personal hygiene and keep the environment clean. A healthy environment means safe food and water, clean surroundings and clean fresh water. If sick people don't follow hygiene rules, they spread diseases in their surroundings. Diseases causing germs enter the body through different routes. Through the mouth; if we eat with dirty fingers, germs enter the body which is the most common “way. Th rough the skin; some germs cause diseases if there is direct skin contact. = Through the lungs; cold and cough are caused by viruses if they are inhaled and stuck in the js Acle r ie on « begins with you. Always practise good personal hygiene habits To stay we should: 4 wash vegetables before cooking. wash hands before preparing food. + cover food and water supplies so that flies and other insects do not contaminate ~ them. # avoid being in closed places. 4 keep social distance especially in crowded places to protect ourselves and others as well. People should develop respect for the environment as well as an appreciation for keeping it clean and healthy. Keeping the environment clean is everybody's responsibility. a",
+      "translation": "توضّح الوحدة أن البيئة النظيفة أساس الصحة، فالغذاء والماء النظيفان يمنعان الأمراض، وتدخل الجراثيم الجسم عبر الفم أو الجلد أو الرئتين. وتوصي بغسل الخضار واليدين، وتغطية الطعام والماء، وتجنّب الأماكن المغلقة والحفاظ على التباعد الاجتماعي.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 7 — الشرط الصفرى (Zero Conditional)",
+      "grammarImage": "",
+      "grammarNote": "نستخدمه للحقائق والنتائج الحتمية: If + المضارع البسيط , المضارع البسيط\\nIf sick people don't follow hygiene rules, they spread diseases.\\nIf we eat with dirty fingers, germs enter the body.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 07 — A Safe Life | حياة آمنة",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nHow do germs enter the body through the mouth? / كيف تدخل الجراثيم الجسم عبر الفم؟,By eating with dirty fingers / بأكل الطعام بأيدٍ متّسخة,By washing hands / بغسل اليدين,By drinking clean water / بشرب ماء نظيف,By sleeping enough / بالنوم الكافي,1\nWhat does a healthy environment mean? / ماذا تعني البيئة الصحية؟,Safe food and water and clean surroundings / غذاء وماء آمنان ومحيط نظيف,Crowded places / أماكن مزدحمة,Dirty water / ماء متّسخ,No hygiene rules / بلا قواعد نظافة,1\nWhich habit is recommended in the text? / أي عادة أوصى بها النص؟,Washing vegetables before cooking / غسل الخضار قبل الطبخ,Leaving food uncovered / ترك الطعام مكشوفاً,Sharing dirty cloths / مشاركة المناشف المتّسخة,Visiting crowded closed places / زيارة الأماكن المغلقة المزدحمة,1",
+      "extraDict": "hygiene=النظافة الشخصية\ncontaminate=يُلوّث / يفسد\nprevent=يمنع / يقي",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "hygiene",
+          "ar": "النظافة الشخصية",
+          "approved": true
+        },
+        {
+          "en": "contaminate",
+          "ar": "يُلوّث / يفسد",
+          "approved": true
+        },
+        {
+          "en": "prevent",
+          "ar": "يمنع / يقي",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_unit_08",
+      "lessonTitle": "الوحدة 08 — Natural Remedies | العلاجات الطبيعية",
+      "note": "أهلاً بطلاب الصف السابع! في هذه الوحدة نتحدّث عن «العلاجات الطبيعية». استمع للنص من كتاب الطالب، ثم تدرّب على الكلمات والأنشطة والاختبار.",
+      "text": "Thousands of years ago, people used plants and herbs to cure their pain. Many of the most effective natural remedies can be found in the environment around us: in our homes, gardens and backyards. Here is a tour with some of the evergreen magical plants that help to cure health problems. Cinnamon helps to lose weight. It reduces cholesterol in the blood, relieves pain, treats cold and flu, helps with digestion and reduces the risk of heart attacks. Cloves help to protect against cancer. They contain anti-bacterial substances and help to regulate blood sugar. Pomegranate is rich in vitamins and minerals that are good for health. It is an important source of vitamins, especially vitamin C. Pomegranate reduces muscle pain and increases the ability of muscles to restore their activity. The healing power of garlic can't be denied. It cleans the blood. It's also good for coughs, and it's a natural antiseptic. So, next time you have stomach problems or a cold, try a mixture of garlic, lemon and honey. It's magic.",
+      "translation": "تستعرض الوحدة أعشاباً ونباتات طبيعية لعلاج الأمراض: القرفة تساعد على الهضم وتخفيف البرد والإنفلونزا، والقرنفل مضاد للبكتيريا، والرمان غنيّ بفيتامين ج، والثوم ينقّي الدم ويعالج السعال، وخلطته مع الليمون والعسل مفيدة للمعدة والبرد.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 8 — كميات الكمّ (Quantifiers)",
+      "grammarImage": "",
+      "grammarNote": "نستخدم much مع غير المعدود (much water)، وmany مع المعدود (many plants)، وsome للإثبات، وany للنفي والسؤال، وa few / a little للكمية القليلة.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 08 — Natural Remedies | العلاجات الطبيعية",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhich plant is rich in vitamin C? / أي نبات غنيّ بفيتامين ج؟,Pomegranate / الرمان,Cinnamon / القرفة,Cloves / القرنفل,Garlic / الثوم,1\n\"What is a mixture of garlic, lemon and honey good for? / لما تُفيد خلطة الثوم والليمون والعسل؟\",Stomach problems and colds / مشاكل المعدة والبرد,Broken bones / كسور العظام,Bad eyesight / ضعف البصر,Toothache only / ألم الأسنان فقط,1\nWhat does 'remedy' mean? / ماذا تعني كلمة remedy؟,A medicine that cures a disease / دواء يشفي مرضاً,A kind of fruit / نوع من الفاكهة,A kitchen tool / أداة مطبخ,A school subject / مادة دراسية,1\n\"What does \"\"remedy\"\" mean in Arabic?\",دواء / علاج,ينظّم / يضبط,يُعيد / يستعيد,يُخفّف,1\n\"What does \"\"regulate\"\" mean in Arabic?\",دواء / علاج,ينظّم / يضبط,يُعيد / يستعيد,يُخفّف,2\n\"What does \"\"restore\"\" mean in Arabic?\",دواء / علاج,ينظّم / يضبط,يُعيد / يستعيد,يُخفّف,3\n\"What is the English word for \"\"يُخفّف\"\"?\",remedy,regulate,relieve,restore,3",
+      "extraDict": "remedy=دواء / علاج\nregulate=ينظّم / يضبط\nrestore=يُعيد / يستعيد\nrelieve=يُخفّف",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "remedy",
+          "ar": "دواء / علاج",
+          "approved": true
+        },
+        {
+          "en": "regulate",
+          "ar": "ينظّم / يضبط",
+          "approved": true
+        },
+        {
+          "en": "restore",
+          "ar": "يُعيد / يستعيد",
+          "approved": true
+        },
+        {
+          "en": "relieve",
+          "ar": "يُخفّف",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_unit_09",
+      "lessonTitle": "الوحدة 09 — Where There Is a Will There Is a Way | حيث توجد الإرادة يوجد الطريق",
+      "note": "أهلاً بطلاب الصف السابع! في هذه الوحدة نتحدّث عن «حيث توجد الإرادة يوجد الطريق». استمع للنص من كتاب الطالب، ثم تدرّب على الكلمات والأنشطة والاختبار.",
+      "text": "Nora Badour is a Syrian disabled weight-lifting heroine. She was born in 1984. She left school at a very early age. She followed a training course in hand-made wool knitting and participated in several handicraft exhibitions. Because of her friends' encouragement, Nora joined the weight-lifting sport. 'My friends said that I could do it,' Nora said. She received special training in the field of weight-lifting. Nora won the bronze medal in Egypt in 2007, and it was the start of her exceptional career. She broke many world records for many years. But the most remarkable prize was the golden medal in Jordan in 2011. She was honoured by the government for her achievements. Fatimah Al Hasan is another Syrian disabled heroine. She was born in 1977. She left school in order to help her mother in raising her siblings. With her great determination she could continue her study and had her place at Damascus University. Fatimah had a dream: to become a famous person and to overcome her disability. Her dream came true when she won many medals, including the golden one in Jordan in 2009 for weight-lifting.",
+      "translation": "تُعرّف الوحدة ببطولتين سوريتين من ذوات الإعاقة: نورة بدور التي تركت المدرسة مبكراً وتدرّبت على رفع الأثقال ففازت بالميدالية البرونزية في مصر 2007 والذهبية في الأردن 2011 وحطّمت أرقاماً عالمية، وفاطمة الحسن التي واصلت دراستها حتى جامعة دمشق وفازت بميداليات في رفع الأثقال.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 9 — الأفعال الناقصة والمبني للمجهول البسيط",
+      "grammarImage": "",
+      "grammarNote": "She was honoured by the government. / She was born in 1984.\\nالمبني للمجهول في الماضي: was/were + V3، ويُستخدم عندما نركّز على الحدث لا على فاعله.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 09 — Where There Is a Will There Is a Way | حيث توجد الإرادة يوجد الطريق",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhere did Nora Badour win the golden medal? / أين فازت نورة بدور بالميدالية الذهبية؟,In Jordan in 2011 / في الأردن عام 2011,In Egypt in 2007 / في مصر عام 2007,In Syria in 1990 / في سوريا عام 1990,In Japan / في اليابان,1\nWhat helped Fatimah continue her studies? / ما الذي ساعد فاطمة على مواصلة دراستها؟,Her great determination / عزيمتها الكبيرة,Luck only / الحظ فقط,A sports club / نادٍ رياضي,Travelling abroad / السفر للخارج,1\nWhat does 'overcome' mean? / ماذا تعني كلمة overcome؟,To defeat or successfully deal with a difficulty / التغلّب على صعوبة,To forget / ينسى,To avoid / يتجنّب,To repeat / يكرّر,1\n\"What does \"\"disabled\"\" mean in Arabic?\",من ذوي الإعاقة,عزيمة / إصرار,يتغلّب على,إنجاز,1\n\"What does \"\"determination\"\" mean in Arabic?\",من ذوي الإعاقة,عزيمة / إصرار,يتغلّب على,إنجاز,2\n\"What does \"\"overcome\"\" mean in Arabic?\",من ذوي الإعاقة,عزيمة / إصرار,يتغلّب على,إنجاز,3\n\"What is the English word for \"\"إنجاز\"\"?\",disabled,determination,achievement,overcome,3",
+      "extraDict": "disabled=من ذوي الإعاقة\ndetermination=عزيمة / إصرار\novercome=يتغلّب على\nachievement=إنجاز",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "disabled",
+          "ar": "من ذوي الإعاقة",
+          "approved": true
+        },
+        {
+          "en": "determination",
+          "ar": "عزيمة / إصرار",
+          "approved": true
+        },
+        {
+          "en": "overcome",
+          "ar": "يتغلّب على",
+          "approved": true
+        },
+        {
+          "en": "achievement",
+          "ar": "إنجاز",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_unit_10",
+      "lessonTitle": "الوحدة 10 — Penguin's New Suit | بدلة البطريق الجديدة",
+      "note": "أهلاً بطلاب الصف السابع! في هذه الوحدة نتحدّث عن «بدلة البطريق الجديدة». استمع للنص من كتاب الطالب، ثم تدرّب على الكلمات والأنشطة والاختبار.",
+      "text": "Oscar Penguin loved to eat candy, cookies, and jelly beans. 'Oscar, you must stop eating only candy, cookies, and jelly beans,' said his mom one afternoon. 'Okay, Mom,' said Oscar Penguin. Oscar thought he could eat a large bag of jelly beans in his room. 'I really love jelly beans,' smiled Oscar. At dinner that night Oscar was not hungry. He was not able to eat so much. He ate two beans and one olive only. As Oscar left the table, he thought, 'It's okay not to eat Mom's food. I have lots of jelly beans I can eat.' Then one day Oscar got a big surprise. He needed a new penguin suit. When Oscar went with his mom to get a new penguin suit, all the suits were too small. None of the suits fit Oscar. Oscar was very upset. He called out, 'Mom, what am I going to do? None of the penguin suits fit me.' Oscar's mom smiled saying, 'Oscar, let's go home and talk. I know what you can do to fit into a new penguin suit.' When they got home, Oscar's mom said in a gentle voice, 'Oscar, there are three things you should do to solve your problem: You should stop eating junk food and sweets. You should start eating healthy food like fruits, vegetables, cereal, chicken, and fish. You must begin doing a bit of Jiggle, Jiggle, Jogging each day.' 'Sure, Mom, I can do those three things,' smiled Oscar. And he did. Oscar ate healthy food, jogged each day, became healthy and strong, and got a beautiful new penguin suit!",
+      "translation": "كان البطريق أوسكار يأكل الحلوى والبسكويت وحبوب الجيلي فقط، فأصبح لا يأكل وجبة العشاء ولم تعد بدلاته تناسبه من كثرة الوزن. نصحته أمّه بالتوقف عن الأكل غير الصحي والانتقال إلى الفاكهة والخضار والدجاج والسمك ليستعيد صحة جسمه.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 10 — الأفعال الناقصة (Modal Verbs: must / should / have to)",
+      "grammarImage": "",
+      "grammarNote": "must / have to للضرورة: You must stop eating junk food.\\nshould للنصيحة: You should eat healthy food.\\nmustn't للمنع، و don't have to لعدم الضرورة.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 10 — Penguin's New Suit | بدلة البطريق الجديدة",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhy didn't Oscar want to eat his dinner? / لماذا لم يرد أوسكار أكل عشائه؟,He had eaten lots of jelly beans / أكل كثيراً من حبوب الجيلي,He was ill / كان مريضاً,He didn't like his mother / لم يحب أمه,The food was missing / لم يكن هناك طعام,1\nWhat problem did Oscar have at the shop? / ما المشكلة التي واجهها في المحل؟,None of the penguin suits fit him / لم تناسبه أي بدلة,The shop was closed / المحل كان مغلقاً,He lost his money / أضاع نقوده,The suits were too expensive / البدلات كانت غالية,1\nWhat should Oscar do according to his mom? / بماذا نصحته أمّه؟,Stop junk food and eat healthy food / يتوقف عن الأكل غير الصحي ويأكل طعاماً صحياً,Eat more sweets / يأكل مزيداً من الحلوى,Stop going to school / يتوقف عن المدرسة,Buy a bigger suit only / يشتري بدلة أكبر فقط,1",
+      "extraDict": "junk food=طعام غير صحي\nupset=مُزعج / حزين\nsolve=يحلّ",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "junk food",
+          "ar": "طعام غير صحي",
+          "approved": true
+        },
+        {
+          "en": "upset",
+          "ar": "مُزعج / حزين",
+          "approved": true
+        },
+        {
+          "en": "solve",
+          "ar": "يحلّ",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_unit_11",
+      "lessonTitle": "الوحدة 11 — Here and There | هنا وهناك",
+      "note": "أهلاً بطلاب الصف السابع! في هذه الوحدة نتحدّث عن «هنا وهناك». استمع للنص من كتاب الطالب، ثم تدرّب على الكلمات والأنشطة والاختبار.",
+      "text": "Habits and manners vary from one country to another. Some of these habits seem strange and surprising in other countries. What is acceptable in one culture may be unacceptable in another. In the USA, it is a good manner to open a gift in front of the people who gave it to you to show joy and thanks. While in China and India, opening gifts in public is considered private, so people prefer to open them later. In Nicaragua, people may point using their lips to indicate something that is happening in conversation. It seems strange to others, but it is familiar there. It is familiar in the USA to tip workers such as those at a car wash or a taxi driver. While in Japan, giving tips is unusual because it is considered insulting. Learning about these differences helps us respect other cultures.",
+      "translation": "تبيّن الوحدة أن العادات والسلوكيات تختلف من بلد لآخر: فتح الهدايا أمام الناس يُعدّ حسناً في أمريكا بينما يُفضّل أن يكون خاصاً في الصين والهند، والإشارة بالشفاه معروفة في نيكاراغوا، والإكرامية (tip) مألوفة في أمريكا لكنها تُعدّ إهانة في اليابان.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 11 — المستقبل البسيط (will)",
+      "grammarImage": "",
+      "grammarNote": "نستخدم will للتنبؤات والقرارات اللحظية والوعود:\\nI will travel to Egypt next summer. / We will visit the Pyramids.\\nالنفي: won't، والسؤال: Will you ...?",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 11 — Here and There | هنا وهناك",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhere is opening gifts in public considered good manners? / في أي بلد يُعدّ فتح الهدايا أمام الناس سلوكاً حسناً؟,In the USA / في أمريكا,In Japan / في اليابان,In China / في الصين,In India / في الهند,1\nWhy is tipping unusual in Japan? / لماذا يُعدّ تقديم الإكرامية غريباً في اليابان؟,Because it is considered insulting / لأنها تُعدّ إهانة,Because coins are rare / لأن العملات نادرة,Because hotels are free / لأن الفنادق مجانية,Because people don't travel / لأن الناس لا يسافرون,1\nWhat is the main idea of the text? / ما الفكرة الرئيسة للنص؟,Customs and habits vary from one culture to another / تختلف العادات من ثقافة لأخرى,All countries have the same manners / كل البلدان لها الآداب نفسها,Gifts are always opened in private / تُفتح الهدايا دائماً على انفراد,Travelling is expensive / السفر مكلف,1\n\"What does \"\"manner\"\" mean in Arabic?\",طريقة / سلوك,غير مقبول,بقشيش / إكرامية,مُهين,1\n\"What does \"\"unacceptable\"\" mean in Arabic?\",طريقة / سلوك,غير مقبول,بقشيش / إكرامية,مُهين,2\n\"What does \"\"tip\"\" mean in Arabic?\",طريقة / سلوك,غير مقبول,بقشيش / إكرامية,مُهين,3\n\"What is the English word for \"\"مُهين\"\"?\",manner,unacceptable,insulting,tip,3",
+      "extraDict": "manner=طريقة / سلوك\nunacceptable=غير مقبول\ntip=بقشيش / إكرامية\ninsulting=مُهين",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "manner",
+          "ar": "طريقة / سلوك",
+          "approved": true
+        },
+        {
+          "en": "unacceptable",
+          "ar": "غير مقبول",
+          "approved": true
+        },
+        {
+          "en": "tip",
+          "ar": "بقشيش / إكرامية",
+          "approved": true
+        },
+        {
+          "en": "insulting",
+          "ar": "مُهين",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_unit_12",
+      "lessonTitle": "الوحدة 12 — Cultural Diversity | التنوّع الثقافي",
+      "note": "أهلاً بطلاب الصف السابع! في هذه الوحدة نتحدّث عن «التنوّع الثقافي». استمع للنص من كتاب الطالب، ثم تدرّب على الكلمات والأنشطة والاختبار.",
+      "text": "Helen, an English young lady, used to believe that \"Good manners are always good manners everywhere\" until she met Alexander, a Russian gentleman. The first meeting was strange. When they first met, he said in Russian: \"naley mne kofe\" - which means \"Pour me some coffee\". She got angry. His words sounded “unfamiliar; that's why she answered him:\"Pour it yourself.” He didn't use any polite words such as \"please\", \"would you\".In Russian his sentence was fine because people are more direct. After they got married, they went to the UK. There, he was astonished to watch people eating disgusting, tasteless food and saying, \"Mmm..delicious\". They argued a lot about it, but her husband, Alexander, could convince her by his question: \"Do you like your guests to lie?\" Helen put a plan: If they are both in the UK, she will give him a course in \"Thank you” and \"please\" which he thinks that they are completely unnecessary.She will teach him to say \"sorry\" and smile even if someone steps on his toe. Alexander complained, in England, he felt like an idiot because in Russia if you smile all the time, people will think you are mad. At home they reached an accord now: if he speaks Russian, he can say \"Pour me some coffee,\"but if he speaks English, he has to add \"Please\", \" thank you\", and smile.",
+      "translation": "تتحدّث القصة عن هيلين الإنجليزية التي كانت تؤمن أن الآداب الجيدة واحدة في كل مكان، حتى تزوّجت من ألكسندر الروسي. اختلفا حول استخدام «من فضلك» والابتسامة والصدق في المجاملة، ثم توصّلا إلى اتفاق: يتكلّم كلٌّ منهما بآداب لغته وثقافته.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 12 — الجملة الشرطية الأولى (First Conditional)",
+      "grammarImage": "",
+      "grammarNote": "If + المضارع البسيط , will + الفعل الأساسي لاحتمال حقيقي في المستقبل:\\nIf they are in the UK, she will give him a course in 'please' and 'thank you'.\\nIf he speaks Russian, he can say 'Pour me some coffee'.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار الوحدة 12 — Cultural Diversity | التنوّع الثقافي",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhy did Helen get angry at their first meeting? / لماذا غضبت هيلين في لقائهما الأول؟,His request sounded impolite to her without 'please' / بدا طلبه غير مهذّب دون «من فضلك»,He spoke French / تكلّم الفرنسية,He arrived late / تأخّر,He refused coffee / رفض القهوة,1\nWhat did Alexander think about smiling all the time in England? / ماذا رأى ألكسندر في الابتسام الدائم بإنجلترا؟,He felt like an idiot because in Russia it seems strange / شعر بالحماقة لأنه في روسيا يبدو غريباً,He thought it was polite everywhere / رآه مهذّباً في كل مكان,He loved it / أحبّه,He thought it was a law / ظنّه قانوناً,1\nHow did they reach an accord at home? / كيف توصّلا إلى اتفاق في المنزل؟,Each uses the manners of his/her own language / يستخدم كل منهما آداب لغته,They stopped speaking / توقفا عن الكلام,They moved to Russia / انتقلا إلى روسيا,They never said 'please' / لم يقولا «من فضلك» أبداً,1\n\"What does \"\"diversity\"\" mean in Arabic?\",تنوّع,مذهول,غير ضروري,اتفاق,1\n\"What does \"\"astonished\"\" mean in Arabic?\",تنوّع,مذهول,غير ضروري,اتفاق,2\n\"What does \"\"unnecessary\"\" mean in Arabic?\",تنوّع,مذهول,غير ضروري,اتفاق,3\n\"What is the English word for \"\"اتفاق\"\"?\",diversity,astonished,accord,unnecessary,3",
+      "extraDict": "diversity=تنوّع\nastonished=مذهول\nunnecessary=غير ضروري\naccord=اتفاق",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "diversity",
+          "ar": "تنوّع",
+          "approved": true
+        },
+        {
+          "en": "astonished",
+          "ar": "مذهول",
+          "approved": true
+        },
+        {
+          "en": "unnecessary",
+          "ar": "غير ضروري",
+          "approved": true
+        },
+        {
+          "en": "accord",
+          "ar": "اتفاق",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_wb_01",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 01: Imagine If... | تخيّل لو...",
+      "note": "نشاط كتاب الأنشطة للوحدة 01: «تخيّل لو...». اقرأ النص واستمع إليه، ثم أجب عن أسئلة الفهم والمفردات.",
+      "text": "Learning is one of the most important needs of every individual. Can you imagine what happens if we do not learn? Without learning, we will be ignorant and undeveloped. Science and technology develop people's minds. A high-educated society is a great one. Grandfathers say that learning in the past was not as easy as it is today. They had few opportunities to continue their education to higher levels. To get to school or university, sometimes they had to go on foot because of the lack of transportation. Therefore, many people of their age couldn't read and they are called illiterate. At that time, the teacher was the most respected person and the only one who provided information and knowledge to the public. So, students relied heavily on their teachers. However, it becomes a fact that learning is easier today. Times have changed and everything gets easier. Now most students, teachers and parents have mobile phones. through which they can get information. On the other hand, schools today still have the same structure as that of the previous decades; students follow a standard schedule; they start in the morning at half past seven or at eight o'clock, end in the afternoon at two or four o'clock.",
+      "translation": "تؤكد الوحدة أهمية التعلّم لبناء مجتمع متقدم: بغير التعلّم يصبح الإنسان جاهلاً وغير نمائيّ، وقد اضطر الأجداد للمشي إلى المدرسة لقلة المواصلات فكان كثيرون أمّيين، أما اليوم فالتعليم أسهل وأوسع بفضل وسائل النقل والتكنولوجيا.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة نشاط الوحدة 1 — المضارع البسيط (Simple Present)",
+      "grammarImage": "",
+      "grammarNote": "للحقائق والعادات: Learning develops people's minds. / They go to school every day.\\nمع he/she/it نضيف s للفعل، ومع النفي نستخدم doesn't.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار كتاب الأنشطة — الوحدة 01: Imagine If... | تخيّل لو...",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat happens if we do not learn? / ماذا يحدث إذا لم نتعلّم؟,We will be ignorant and undeveloped / نصبح جاهلين وغير متطورين,We become rich / نصبح أثرياء,Technology stops / تتوقف التكنولوجيا,We travel more / نسافر أكثر,1\nWhy were many old people illiterate? / لماذا كان كثير من كبار السن أمّيين؟,They had few opportunities and little transportation / قلّت الفرص ووسائل النقل,They disliked books / لم يحبوا الكتب,Schools were free / المدارس كانت مجانية,They lived in cities / كانوا يسكنون المدن,1\nWhat does 'illiterate' mean? / ماذا تعني كلمة illiterate؟,Unable to read or write / لا يستطيع القراءة أو الكتابة,Very educated / متعلّم جداً,A teacher / معلّم,A traveller / مسافر,1",
+      "extraDict": "illiterate=أمّي (لا يقرأ ولا يكتب)\nignorant=جاهل\ntransportation=وسائل النقل",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "illiterate",
+          "ar": "أمّي (لا يقرأ ولا يكتب)",
+          "approved": true
+        },
+        {
+          "en": "ignorant",
+          "ar": "جاهل",
+          "approved": true
+        },
+        {
+          "en": "transportation",
+          "ar": "وسائل النقل",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_wb_02",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 02: True Friends | الأصدقاء الحقيقيون",
+      "note": "نشاط كتاب الأنشطة للوحدة 02: «الأصدقاء الحقيقيون». اقرأ النص واستمع إليه، ثم أجب عن أسئلة الفهم والمفردات.",
+      "text": "Judi is a very popular girl at school.She is clever, fun and gets on well with everyone. From an early age she had made an effort to be kind and friendly to others. She was such a busy girl, with so many friends, that she hardly got a chance to spend time with individual friends. However, she felt very lucky; no other girl had so many friends at school and in the neighborhood. But everything changed on National Friendship Day.On that day,at school,everyone was having a great time and had to make three presents to give to their three best friends. However,Judi was the only one who did not receive a present! She felt terrible,and Spent hours crying.So much effort was made to get many friends,and in the end no one Saw her as their best friend! Everyone came and tried to console her for a while.But each one only stayed for a short time before leaving. This was exactly what Judi had done so many times to others. When she got home that night, she asked her mother how she could find true friends. ‘Judi, my dear,\" answered her mother,\"you cannot buy friends with a smile or a few good words. If you really want true friends, you will have to give them real time and affection. For a true friend you must always be available,in good and bad times.”",
+      "translation": "كانت جودي فتاة محبوبة ولطيفة مع الجميع، لكنها كانت مشغولة جداً بكثرة أصدقائها فلم تمنح أحداً وقتاً فردياً. في يوم الصداقة الوطني لم تتلقَّ أي هدية، فنصحتها أمّها بأن الصداقة الحقيقية تحتاج إلى وقت وجهد ومودّة لشخص واحد لا إلى معرفة الكثيرين.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة نشاط الوحدة 2 — الماضي البسيط (Simple Past)",
+      "grammarImage": "",
+      "grammarNote": "She was such a busy girl. / She hardly got a chance to spend time with individual friends.\\nالفعل to be في الماضي: was / weren't، وبقية الأفعال: didn't + المصدر.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار كتاب الأنشطة — الوحدة 02: True Friends | الأصدقاء الحقيقيون",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhy didn't Judi get any presents on National Friendship Day? / لماذا لم تحصل جودي على أي هدايا في يوم الصداقة؟,She had never spent real individual time with her friends / لم تمنح أصدقاءها وقتاً فردياً حقيقياً,She forgot the day / نسيت اليوم,Her friends were ill / أصدقاؤها كانوا مرضى,The school was closed / المدرسة كانت مغلقة,1\nWhat was her mother's advice? / ما نصيحة أمّها؟,To give time and effort to true friends / أن تمنح الوقت والجهد للأصدقاء الحقيقيين,To make more friends / أن تُكوّن أصدقاء أكثر,To stop going to school / أن تترك المدرسة,To buy expensive gifts / أن تشتري هدايا غالية,1\nWhat does 'console' mean? / ماذا تعني كلمة console؟,To comfort / يواسي,To ignore / يتجاهل,To argue / يتجادل,To leave / يغادر,1\n\"What does \"\"affection\"\" mean in Arabic?\",مودّة / عاطفة,جهد,يواسي / يخفّف,فرد / واحد,1\n\"What does \"\"effort\"\" mean in Arabic?\",مودّة / عاطفة,جهد,يواسي / يخفّف,فرد / واحد,2\n\"What does \"\"console\"\" mean in Arabic?\",مودّة / عاطفة,جهد,يواسي / يخفّف,فرد / واحد,3\n\"What is the English word for \"\"فرد / واحد\"\"?\",affection,effort,individual,console,3",
+      "extraDict": "affection=مودّة / عاطفة\neffort=جهد\nconsole=يواسي / يخفّف\nindividual=فرد / واحد",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "affection",
+          "ar": "مودّة / عاطفة",
+          "approved": true
+        },
+        {
+          "en": "effort",
+          "ar": "جهد",
+          "approved": true
+        },
+        {
+          "en": "console",
+          "ar": "يواسي / يخفّف",
+          "approved": true
+        },
+        {
+          "en": "individual",
+          "ar": "فرد / واحد",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_wb_03",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 03: Hobbies Around the World | هوايات حول العالم",
+      "note": "نشاط كتاب الأنشطة للوحدة 03: «هوايات حول العالم». اقرأ النص واستمع إليه، ثم أجب عن أسئلة الفهم والمفردات.",
+      "text": "My name’s Kelly and I’m from the UK. My friends have got lots of hobbies. They like playing computer games and watching DVDs. My best friend Janet and I like doing sports, too. Janet loves playing volleyball, but she doesn't like playing basketball.! love reading stories, too. Hi.!'m Karmen and I’m from Spain. My friends like playing computer games and doing sports, too. I don’t like sports, but I love music. I like playing the guitar and the piano. My friend Sandra and I like traditional dancing, too! We have dancing lessons every Monday! I'm Ali and I’m from Egypt. My friends like watching TV and listening to music. I like watching football on TV, and listening to pop music. My sisters love painting pictures and they like shopping with my mum. Hello! I’m Robert. I'm a thirteen- year- old Portuguese boy. I live in a small town with my parents and my sister. I am very active. I’m the school football team leader. My favourite hobby is playing football. I like watching TV too and I love playing video games. My best friend is Miguel. We have football training sessions on Monday, Wednesday and Friday. At the weekend we usually have football matches with other teams. My hero is Christiano Ronaldo. He’s a great footballer. My name is Karam. I'm from Syria. My favourite hobby is photography. When I have time I carry my camera and take lots of pictures. I take photographs of the world around me especially when I’m at my grandparents’. They live in the country, near the forest and have a big garden It's an ideal place for the animals. I try to take pictures of them. At home, my dad helps me to choose the best photos. I send them to magazines. I won a photo competition once. I’ve got @ beautiful album called “Wonders of the World”.",
+      "translation": "يتعرّف الطلاب عبر النص على هوايات أصدقاء من دول مختلفة: كيلي من بريطانيا تحب القراءة والرياضة، وكارمن من إسبانيا تحب الموسيقى والغيتار، وآلي وروبرت وكARAM يشاركون هواياتهم من الرسم والسباحة والقراءة مع عائلاتهم وأجدادهم.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة نشاط الوحدة 3 — المضارع المستمر (Present Progressive)",
+      "grammarImage": "",
+      "grammarNote": "S + am/is/are + V-ing لما يجري الآن أو للخطط:\\nThey are sitting at their desks right now. / He is meeting his friends on Friday.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار كتاب الأنشطة — الوحدة 03: Hobbies Around the World | هوايات حول العالم",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhere is Kelly from? / من أين كيلي؟,The UK / بريطانيا,Spain / إسبانيا,Egypt / مصر,Canada / كندا,1\nWhat does Karmen love? / ماذا تحب كارمن؟,Music and playing the guitar / الموسيقى وعزف الغيتار,Volleyball / الكرة الطائرة,Reading stories / قراءة القصص,Cooking / الطبخ,1\nWhich word means 'perfect'? / أي كلمة تعني «مثالي»؟,Ideal,Active,Traditional,Wonders,1\n\"What does \"\"hobby\"\" mean in Arabic?\",هواية,تقليدي,نشيط,مثالي,1\n\"What does \"\"traditional\"\" mean in Arabic?\",هواية,تقليدي,نشيط,مثالي,2\n\"What does \"\"active\"\" mean in Arabic?\",هواية,تقليدي,نشيط,مثالي,3\n\"What is the English word for \"\"عجائب\"\"?\",hobby,traditional,wonders,active,3",
+      "extraDict": "hobby=هواية\ntraditional=تقليدي\nactive=نشيط\nideal=مثالي\nwonders=عجائب",
+      "scrambledWordCount": 5,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "hobby",
+          "ar": "هواية",
+          "approved": true
+        },
+        {
+          "en": "traditional",
+          "ar": "تقليدي",
+          "approved": true
+        },
+        {
+          "en": "active",
+          "ar": "نشيط",
+          "approved": true
+        },
+        {
+          "en": "ideal",
+          "ar": "مثالي",
+          "approved": true
+        },
+        {
+          "en": "wonders",
+          "ar": "عجائب",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_wb_04",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 04: Lost in the Forest | التائه في الغابة",
+      "note": "نشاط كتاب الأنشطة للوحدة 04: «التائه في الغابة». اقرأ النص واستمع إليه، ثم أجب عن أسئلة الفهم والمفردات.",
+      "text": "Mike was a university student who needed to collect his college fees. This year, he decided to go for a run in the forest. He took his backpack, but he didn't have a map, and he didn't know the way. When he finished his water and realized he was lost, it was too late. In the end he had to spend the night in the forest. His employers checked his room, found his mobile phone and shoes, and called the police who led Mike's family. Meanwhile, Mike was trying to make a fire and didn't succeed because of the thick trees. He saw a shed and made an SOS emergency signal on the ground with stones. Finally, the pilot spotted the signal from the plane and found him, so the rescue services saved his life.",
+      "translation": "خرج مايك للجري ليجمع رسوم كليته دون خريطة أو هاتف أو ماء، فتاه في الغابة واضطر لقضاء الليل فيها. اتصلت عائلته بالشرطة، وصنع مايك إشارة استغاثة SOS، حتى لمحته طيّارة الإنقاذ بين الأشجار وأنقذته.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة نشاط الوحدة 4 — الماضي المستمر والماضي البسيط",
+      "grammarImage": "",
+      "grammarNote": "حدث طويل جارٍ + حدث قصير قاطع:\\nMike was running when he realized he was lost.\\nThe pilot spotted the SOS signal and rescued him.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار كتاب الأنشطة — الوحدة 04: Lost in the Forest | التائه في الغابة",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhy did Mike get lost? / لماذا تاه مايك؟,He had no map and didn't know the way / لم يكن لديه خريطة ولا عرف الطريق,It was raining heavily / كانت الأمطار غزيرة,He fell asleep / نام,His phone rang / رنّ هاتفه,1\nHow did the rescue team find Mike? / كيف وجد فريق الإنقاذ مايك؟,By spotting his SOS signal from a plane / برصد إشارة الاستغاثة من طائرة,By calling his employer / بالاتصال بربّ عمله,By following his shoes / بتتبّع حذائه,By asking his friends / بسؤال أصدقائه,1\nWhat does 'rescue' mean? / ماذا تعني كلمة rescue؟,Saving from danger / الإنقاذ من الخطر,Losing a way / ضياع الطريق,Running fast / الجري السريع,Working at night / العمل ليلاً,1",
+      "extraDict": "employer=صاحب عمل / ربّ عمل\nrescue=إنقاذ\nspot=يلاحظ / يرى",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "employer",
+          "ar": "صاحب عمل / ربّ عمل",
+          "approved": true
+        },
+        {
+          "en": "rescue",
+          "ar": "إنقاذ",
+          "approved": true
+        },
+        {
+          "en": "spot",
+          "ar": "يلاحظ / يرى",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_wb_05",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 05: Stop Wilfing | توقّف عن التصفّح بلا هدف",
+      "note": "نشاط كتاب الأنشطة للوحدة 05: «توقّف عن التصفّح بلا هدف». اقرأ النص واستمع إليه، ثم أجب عن أسئلة الفهم والمفردات.",
+      "text": "Have you ever heard of 'wilfing'? It describes what happens when you surf the Internet without doing anything in particular. A new report has shown that teenagers spend many hours a month on the Internet. Most of them are distracted all or most of the time when they use it. Being on the Internet can be bad for relationships because teenagers who spend too much time in front of their computers lose communication with their families. This situation causes arguments. On the other hand, some teenagers use the Internet after finishing their studies. Although the Internet has many advantages, we have to be aware of its bad effects. The answer to this problem is: set a time limit, get off the computer and get on with your life.",
+      "translation": "يُعرّف النص «wilfing» على أنه تصفّح الإنترنت بلا هدف محدد لساعات، وهو ما يجعل الشخص مشتت الانتباه معظم الوقت، ويُضعف علاقاته الأسرية ويسبّب الجدال، بل قد يُستخدم للهروب من الواجبات. والحلّ هو وضع حدّ زمني والانتباه لآثار الإنترنت.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة نشاط الوحدة 5 — المضارع التام (Present Perfect)",
+      "grammarImage": "",
+      "grammarNote": "have/has + V3 لحدث له أثر في الحاضر:\\nThe Internet has affected human relationships.\\nالظروف: already, ever, never, just, for, since, yet.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار كتاب الأنشطة — الوحدة 05: Stop Wilfing | توقّف عن التصفّح بلا هدف",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat does 'wilfing' mean? / ماذا تعني كلمة wilfing؟,Browsing the Internet without any particular purpose / تصفّح الإنترنت بلا هدف معيّن,Writing a blog / كتابة مدونة,Playing sports / ممارسة الرياضة,Sending emails / إرسال البريد,1\nWhat problem can too much time online cause? / أي مشكلة قد يسببها الوقت الطويل على الإنترنت؟,Arguments and weak family relationships / جدالات وضعف العلاقات الأسرية,Better concentration / تركيز أفضل,More sleep / نوم أكثر,Higher marks automatically / درجات أعلى تلقائياً,1\nWhat solution does the text suggest? / ما الحلّ الذي يقترحه النص؟,Setting a time limit and being aware of the bad effects / وضع حدّ زمني والوعي بالآثار السلبية,Using the Internet all day / استخدام الإنترنت طوال اليوم,Ignoring the family / تجاهل العائلة,Stopping all studies / التوقف عن الدراسة,1\n\"What does \"\"distracted\"\" mean in Arabic?\",مششت الانتباه,يتجادل / يتنازع,واعٍ / مُدرك,ينظّم / يرتّب,1\n\"What does \"\"argue\"\" mean in Arabic?\",مششت الانتباه,يتجادل / يتنازع,واعٍ / مُدرك,ينظّم / يرتّب,2\n\"What does \"\"aware\"\" mean in Arabic?\",مششت الانتباه,يتجادل / يتنازع,واعٍ / مُدرك,ينظّم / يرتّب,3\n\"What is the English word for \"\"ينظّم / يرتّب\"\"?\",distracted,argue,arrange,aware,3",
+      "extraDict": "distracted=مششت الانتباه\nargue=يتجادل / يتنازع\naware=واعٍ / مُدرك\narrange=ينظّم / يرتّب",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "distracted",
+          "ar": "مششت الانتباه",
+          "approved": true
+        },
+        {
+          "en": "argue",
+          "ar": "يتجادل / يتنازع",
+          "approved": true
+        },
+        {
+          "en": "aware",
+          "ar": "واعٍ / مُدرك",
+          "approved": true
+        },
+        {
+          "en": "arrange",
+          "ar": "ينظّم / يرتّب",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_wb_06",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 06: The Latest Innovation | أحدث ابتكار",
+      "note": "نشاط كتاب الأنشطة للوحدة 06: «أحدث ابتكار». اقرأ النص واستمع إليه، ثم أجب عن أسئلة الفهم والمفردات.",
+      "text": "According to the World Health Organization, air pollution causes the greatest environmental threat to our health. Therefore, innovators began to think of new technological innovations which could help in protecting the environment by reducing air pollution. One of these innovator is the Dutch innovator, Daan Roosegaarde who has developed large towers that remove pollution emitted into the air. So we can say that the latest technological invention is a tower that cleans outdoor air. The Tower is a seven-meter high structure that removes bacteria from dust particles in the air. Roosegaarde's tower cleans 30,000 cubic meters of air per hour. Air from the area surrounding the tower is drawn into the structure. All airborne particles receive an electric charge. The charged particles are caught on large collector plates that have an opposite electric charge. The clean air is then blown from the tower back into the environment. Basically, it's like when you have a plastic balloon, and you polish it with your hand “it becomes static, electrically charged, and it attracts your hair,\" explains Roosegaarde. SSS 5 - - ‘",
+      "translation": "تقدّم الوحدة ابتكار المهندس الهولندي دان روزيغارد: برج يبلغ ارتفاعه سبعة أمتار ينظّف الهواء الخارجي من التلوث، إذ يُسحب الهواء الملوّث إلى البرج فتُلتقط الجسيمات المشحونة على ألواح كبيرة، وينطلق هواء نقيّ يكفي لتنظيف 30 ألف متر مكعب كل نصف ساعة.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة نشاط الوحدة 6 — الماضي التام (Past Perfect)",
+      "grammarImage": "",
+      "grammarNote": "had + V3 للحدث الأقدم:\\nThe company had developed the tower before it was tested.\\nنستخدمه مع when / after / before لترتيب الأحداث.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار كتاب الأنشطة — الوحدة 06: The Latest Innovation | أحدث ابتكار",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat environmental problem does the tower address? / أي مشكلة بيئية يعالجها البرج؟,Air pollution / تلوّث الهواء,Water shortage / نقص الماء,Noise / الضجيج,Soil erosion / تآكل التربة,1\nWho developed the air-cleaning tower? / مَن طوّر برج تنظيف الهواء؟,\"Daan Roosegaarde, a Dutch innovator / دان روزيغارد، مبتكر هولندي\",Thomas Edison / توماس إديسون,Chris Haas / كريس هاس,Nora Badour / نورة بدور,1\nHow high is the tower? / كم يبلغ ارتفاع البرج؟,Seven metres / سبعة أمتار,Thirty metres / ثلاثون متراً,Three hundred feet / ثلاث مئة قدم,One kilometre / كيلومتر واحد,1",
+      "extraDict": "pollution=تلوّث\nemitted=منبعث / طارد\ninnovator=مبتكر / مُجدّد",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "pollution",
+          "ar": "تلوّث",
+          "approved": true
+        },
+        {
+          "en": "emitted",
+          "ar": "منبعث / طارد",
+          "approved": true
+        },
+        {
+          "en": "innovator",
+          "ar": "مبتكر / مُجدّد",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_wb_07",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 07: Cool Green Solutions | حلول خضراء لكوكب دافئ",
+      "note": "نشاط كتاب الأنشطة للوحدة 07: «حلول خضراء لكوكب دافئ». اقرأ النص واستمع إليه، ثم أجب عن أسئلة الفهم والمفردات.",
+      "text": "Being eco-friendly means living in a way that is not harmful to the environment. This way of life is becoming increasingly important, as we need to protect our planet from man-made damage. There are various ways that an individual can make sustainable changes in order to lessen the negative effect on our daily lives. It is possible to be eco-friendly in different areas of our lives. It can start from a small change like using a recyclable water bottle in your daily life,to a bigger one,such as installing solar panels to make the switch to renewable energy for your home.Here are two pieces of equipment that can help. A- Green Machine: Washing machines require a lot of energy, as well as huge amounts of water. Now a new company has developed the world’s first “almost waterless” washing machine. This machine uses 90% less water and 40% less electricity than normal washing and drying machines. If people use this machine. the world will change and CO2 will fall by 28 million tons a year. B- Magnetic Fridge: Refrigerators and air conditioners (AC) eat up more electricity than any other machine.Now there is a new cooling method that works using a system of magnet. This system is used in new fridges which can reduce the use of electrical power up to 40%.. ed i",
+      "translation": "تشرح الوحدة معنى أن يكون المرء صديقاً للبيئة: تقليل الضرر عبر استخدام زجاجة ماء قابلة لإعادة الاستخدام أو تركيب ألواح شمسية، وتعرّف غسّالة جديدة توفّر الماء والطاقة، وأجهزة ذكية تقلّل استهلاك الكهرباء وانبعاثات ثاني أكسيد الكربون.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة نشاط الوحدة 7 — الشرط الصفرى (Zero Conditional)",
+      "grammarImage": "",
+      "grammarNote": "If + المضارع البسيط , المضارع البسيط للحقائق العلمية:\\nIf you leave butter in the sun, it melts.\\nIf we save electricity, we reduce CO2.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار كتاب الأنشطة — الوحدة 07: Cool Green Solutions | حلول خضراء لكوكب دافئ",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat does 'eco-friendly' mean? / ماذا يعني مصطلح eco-friendly؟,Living in a way that is not harmful to the environment / العيش بطريقة لا تضرّ بالبيئة,Using more plastic / استخدام مزيد من البلاستيك,Wasting water / إهدار الماء,Driving old cars / قيادة سيارات قديمة,1\nWhich small change is mentioned as a start? / أي تغيير صغير ذُكر كبداية؟,Using a recyclable water bottle / استخدام زجاجة ماء قابلة لإعادة التدوير,Buying a new car / شراء سيارة جديدة,Leaving lights on / ترك الأضواء مضاءة,Cutting down trees / قطع الأشجار,1\nWhat can solar panels help us switch to? / إلى أي شيء تساعد الألواح الشمسية على التحوّل؟,Renewable energy / الطاقة المتجدّدة,Coal / الفحم,Plastic / البلاستيك,Petrol / البنزين,1\n\"What does \"\"eco-friendly\"\" mean in Arabic?\",صديق للبيئة,مستدام,قابل لإعادة التدوير,متجدّد,1\n\"What does \"\"sustainable\"\" mean in Arabic?\",صديق للبيئة,مستدام,قابل لإعادة التدوير,متجدّد,2\n\"What does \"\"recyclable\"\" mean in Arabic?\",صديق للبيئة,مستدام,قابل لإعادة التدوير,متجدّد,3\n\"What is the English word for \"\"ألواح شمسية\"\"?\",eco-friendly,sustainable,solar panels,recyclable,3",
+      "extraDict": "eco-friendly=صديق للبيئة\nsustainable=مستدام\nrecyclable=قابل لإعادة التدوير\nrenewable=متجدّد\nsolar panels=ألواح شمسية",
+      "scrambledWordCount": 5,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "eco-friendly",
+          "ar": "صديق للبيئة",
+          "approved": true
+        },
+        {
+          "en": "sustainable",
+          "ar": "مستدام",
+          "approved": true
+        },
+        {
+          "en": "recyclable",
+          "ar": "قابل لإعادة التدوير",
+          "approved": true
+        },
+        {
+          "en": "renewable",
+          "ar": "متجدّد",
+          "approved": true
+        },
+        {
+          "en": "solar panels",
+          "ar": "ألواح شمسية",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_wb_08",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 08: The Brave Little Tortoise | السلحفاة الصغيرة الشجاعة",
+      "note": "نشاط كتاب الأنشطة للوحدة 08: «السلحفاة الصغيرة الشجاعة». اقرأ النص واستمع إليه، ثم أجب عن أسئلة الفهم والمفردات.",
+      "text": "Once upon a time, a tortoise was on a ship but the ship sank. The tortoise reached a desert land surrounded by water on all sides except for one that led up to a high, steep mountain. The tortoise was in danger of starving to death and decided to climb to the top of the mountain. When he got to the snow-covered summit he was freezing cold, yet he managed to make out a small pathway leading down the other side of the mountain. But the path was guarded by a big monster that wouldn't stop shouting, 'Uuhuuhuuh!' The tortoise was terrified and tried to hide his head inside his shell. But, looking around him, he saw many other animals lying frozen to death with looks of horror on their faces. The tortoise called upon his courage and moved down towards the monster. The closer he got, the more the monster changed its shape. When he was almost upon it, the tortoise realised that it was only a great pile of rocks shaped just like a monster, while the 'Uuhuuhuuh' was just the sound of the wind blowing through a small cave. The tortoise carried on and descended into a beautiful valley, filled with plenty of food. He lived very happily there and became known everywhere as the Brave Little Tortoise.",
+      "translation": "وقعت سلحفاة من سفينة غارقة على أرض صحراوية تحيط بها المياه من كل جانب إلا طريقاً يؤدي إلى جبل شاهق. تتبّعت المسار المحميّ بالأشجار وصعدت إلى القمة، ثم استقرّت في مكان آمن، في قصة عن الشجاعة والمثابرة.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة نشاط الوحدة 8 — كميات الكمّ (Quantifiers)",
+      "grammarImage": "",
+      "grammarNote": "many + معدود، much + غير معدود، some / any / a few / a little:\\nThe tortoise had little water. / She climbed many steps.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار كتاب الأنشطة — الوحدة 08: The Brave Little Tortoise | السلحفاة الصغيرة الشجاعة",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nHow did the tortoise reach the desert land? / كيف وصلت السلحفاة إلى الأرض الصحراوية؟,Her ship sank and she reached it / غرقت سفينتها فوصلت إليها,She flew there / طارت إليها,She walked across the sea / مشت عبر البحر,A fish carried her / حملها سمك,1\nWhat was kept safe by trees? / ما الذي كانت الأشجار تحميه؟,The path up the mountain / المسار المؤدي إلى الجبل,The ship / السفينة,The water / الماء,The desert / الصحراء,1\nWhat does 'steep' mean? / ماذا تعني كلمة steep؟,Very high and suddenly sloping / شديد الانحدار,Wide and flat / واسع ومسطّح,Soft and wet / ناعم ورطب,Short and dark / قصير ومظلم,1",
+      "extraDict": "steep=شديد الانحدار\nsucceed=ينجح\nat risk=في خطر",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "steep",
+          "ar": "شديد الانحدار",
+          "approved": true
+        },
+        {
+          "en": "succeed",
+          "ar": "ينجح",
+          "approved": true
+        },
+        {
+          "en": "at risk",
+          "ar": "في خطر",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_wb_09",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 09: Chance Interview | مقابلة مع بطل أولمبي",
+      "note": "نشاط كتاب الأنشطة للوحدة 09: «مقابلة مع بطل أولمبي». اقرأ النص واستمع إليه، ثم أجب عن أسئلة الفهم والمفردات.",
+      "text": "Interviewer: Most Olympic skiing athletes start training at 12. You started at 21, but you've competed in three Olympics. Ruben: Yes, I started in 1984. I went to the Winter Olympics in Calgary in 1988 and in Albertville in 1992. Then at the age of 39, I competed in the 2002 Salt Lake City Winter Olympics. Interviewer: What's it like to ski down a mountain at 90 miles an hour? Ruben: Well, at that speed, you don't have time to think. The skating board is very sensitive. If you fall you may crash. And when you finish, you have to sit up and stop the skating board by putting your feet on the ice. It takes a couple of hundred metres to stop because you finish the run at about 80 miles an hour. Although I still practise for skiing, I'm still frightened of every run I've been on. Interviewer: And what are you doing these days? Ruben: I'm a motivational speaker. I talk about my experiences and how to be successful. I'm making a film about success at the moment. We're interviewing a lot of business people. It's very interesting.",
+      "translation": "تجري الوحدة مقابلة مع روبن الذي بدأ التزلّج في سن الحادية والعشرين متأخراً عن معظم الرياضيين، ومع ذلك شارك في ثلاث دورات أولمبية: كالغاري 1988 وألبرتفيل 1992 ثم في سن التاسعة والثلاثين، ويُبرز الإصرار والممارسة اليومية رغم المخاطر.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة نشاط الوحدة 9 — الأفعال الناقصة 1 (can / could / be able to)",
+      "grammarImage": "",
+      "grammarNote": "can للقدرة والحاضر، could للقدرة في الماضي أو الطلب المهذّب، be able to بديل عن can:\\nHe could compete in three Olympics. / Can you ski?",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار كتاب الأنشطة — الوحدة 09: Chance Interview | مقابلة مع بطل أولمبي",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nAt what age did Ruben start skiing? / في أي سن بدأ روبن التزلّج؟,21 / الحادية والعشرون,12 / الثانية عشرة,39 / التاسعة والثلاثون,8 / الثامنة,1\nHow many Olympics did Ruben compete in? / في كم دورة أولمبية شارك روبن؟,Three / ثلاث,One / واحدة,Two / اثنتان,Five / خمس,1\nWhat does 'compete' mean? / ماذا تعني كلمة compete؟,To take part in a contest against others / يشارك في منافسة مع الآخرين,To sleep / ينام,To teach / يدرّس,To travel / يسافر,1",
+      "extraDict": "compete=يتنافس\nchampion=بطل",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "compete",
+          "ar": "يتنافس",
+          "approved": true
+        },
+        {
+          "en": "champion",
+          "ar": "بطل",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_wb_10",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 10: The Story of The Burger | قصة البرجر",
+      "note": "نشاط كتاب الأنشطة للوحدة 10: «قصة البرجر». اقرأ النص واستمع إليه، ثم أجب عن أسئلة الفهم والمفردات.",
+      "text": "Once upon a time there was a burger who had many lives. Each day she would wake up on the burger table, and patiently wait her turn to be cooked by the chefs, then served to the customers. When they start eating, she would do everything possible to make herself really delicious, and with the customer's final bite she would feel simply fallen asleep. The next day the burger will start again. One day, while she was waiting for her turn at the cooking range, she heard one boy calling her “junk food”. And this made her angry! From then on she realised that many people used that term about her and her sisters. After listening closely to many radio or television programs about junk or healthy food, she arrived at a horrible ending: it was true, she was “junk food”. Now she understood why most of her favourite customers were much fatter than they had been when she first met them. The burger felt terrible; all this was her fault! So she tried to find some solutions; some way they could change that terrible name. That was the plan. The burger convinced all her sisters not to have any taste whenever they were with a customer that visited too often, and to be even more tasty with the customer who came only rarely. In this way they began to see fewer people who eat unhealthy food in the restaurant. FR ee H",
+      "translation": "تحكي قصة خيالية عن برجر كان يُعدّ كل يوم ويُقدَّم للزبائن، يحاول أن يكون لذيذاً كي لا يُرفض، حتى جاء صبي أطلق عليه اسماً جديداً فأصبح مكتئباً، ثم أقنع أخواته بتغيير طريقة تحضيره لتفادي النهاية السيئة، في درس عن الأكل الصحي.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة نشاط الوحدة 10 — الأفعال الناقصة 2 (must / have to / should)",
+      "grammarImage": "",
+      "grammarNote": "must / have to للضرورة، mustn't للمنع، don't have to لعدم الضرورة، should للنصيحة:\\nWe should eat healthy food. / You mustn't eat too much junk food.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار كتاب الأنشطة — الوحدة 10: The Story of The Burger | قصة البرجر",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWho cooked the burger every day? / مَن كان يُعدّ البرجر كل يوم؟,The chefs / الطهاة,The children / الأطفال,The waiter / النادل,The farmer / المزارع,1\nWhy did the burger feel unhappy? / لماذا شعر البرجر بالحزن؟,A boy gave it a new unpleasant name / أطلق عليه صبي اسماً جديداً غير محبّب,It was too hot / كان ساخناً جداً,No one came / لم يأتِ أحد,It rained / أمطرت,1\nWhat is the lesson of the story? / ما درس القصة؟,Junk food is unhealthy and we should eat better / الأكل غير الصحي ضارّ وعلينا تحسين غذائنا,Burgers are always healthy / البرجر صحي دائماً,Chefs never work / الطهاة لا يعملون,Names do not matter / الأسماء لا تهمّ,1",
+      "extraDict": "customer=زبون\njunk food=طعام غير صحي",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "customer",
+          "ar": "زبون",
+          "approved": true
+        },
+        {
+          "en": "junk food",
+          "ar": "طعام غير صحي",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_wb_11",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 11: Beliefs | معتقدات شعبية",
+      "note": "نشاط كتاب الأنشطة للوحدة 11: «معتقدات شعبية». اقرأ النص واستمع إليه، ثم أجب عن أسئلة الفهم والمفردات.",
+      "text": "In the Czech Republic, some people believe if they place fish scales under the dinner dishes on the table cloth at the Christmas dinner table, it will bring wealth to the family. Some Indian shop owners will not allow the first window shopper of the day to leave without selling him/her something even if it is a pin or a needle because they believe it is unlucky for the rest of the day. Finding a penny on the ground, is considered a sign of good luck in the USA. People often use the saying \"find a penny, pick it up, and all day long you'll have good luck” In Egypt, it is considered unlucky to open and close scissors if you're not actually cutting anything. Similarly, leaving scissors open is also said to bring bad luck. Giving flowers as a gift is a popular tradition all over the world. However, many people in Russia believe that yellow flowers symbolize separation, or death, so Russians avoid giving them to other people. Serbians believe that if you spill water behind someone, it will bring them good luck. People will often spill some water behind a loved one who is about to go on a trip in order to wish them luck.",
+      "translation": "تستعرض الوحدة عادات وتقاليد شعبية من حول العالم: وضع حراشف السمك على مائدة عيد الميلاد في التشيك يجلب الثروة، وعدم السماح لأول زبون بالخروج دون شراء في الهند، والعثور على بنس في أمريكا يجلب الحظ، وتجنّب الزهور الصفراء في روسيا، ورشّ الماء خلف المسافر في صربيا.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة نشاط الوحدة 11 — المستقبل البسيط (will)",
+      "grammarImage": "",
+      "grammarNote": "للتنبؤات والنتائج المتوقّعة:\\nIt will bring wealth to the family. / It will be unlucky for the rest of the day.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار كتاب الأنشطة — الوحدة 11: Beliefs | معتقدات شعبية",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat do some people in the Czech Republic place under dinner dishes? / ماذا يضع بعض الناس في التشيك تحت أطباق العشاء؟,Fish scales / حراشف السمك,Yellow flowers / زهور صفراء,Scissors / مقصاً,Pennies / بنسات,1\nWhy do Russians avoid giving yellow flowers? / لماذا يتجنّب الروس إهداء الزهور الصفراء؟,They symbolize separation or death / ترمز إلى الانفصال أو الموت,They are expensive / غالية الثمن,They are hard to find / يصعب إيجادها,They smell bad / رائحتها كريهة,1\nIn which country is spilling water behind a traveller a sign of good luck? / في أي بلد يُعدّ رشّ الماء خلف المسافر فأل خير؟,Serbia / صربيا,Egypt / مصر,India / الهند,Japan / اليابان,1",
+      "extraDict": "wealth=ثروة\nsymbolize=يرمز إلى\nseparation=انفصال",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "wealth",
+          "ar": "ثروة",
+          "approved": true
+        },
+        {
+          "en": "symbolize",
+          "ar": "يرمز إلى",
+          "approved": true
+        },
+        {
+          "en": "separation",
+          "ar": "انفصال",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_wb_12",
+      "lessonTitle": "كتاب الأنشطة — الوحدة 12: The Lighthouse of Alexandria | منارة الإسكندرية",
+      "note": "نشاط كتاب الأنشطة للوحدة 12: «منارة الإسكندرية». اقرأ النص واستمع إليه، ثم أجب عن أسئلة الفهم والمفردات.",
+      "text": "The Lighthouse of Alexandria was known as one of the Seven Wonders of the Ancient World. It is located in the city of Alexandria on the north coast of Egypt. It was considered as the tallest building in the world with 300 feet until the Eiffel Tower was built in 1889. The lighthouse of Alexandria looked a giant. Twelve years were needed for the completion of its whole building and a total of 800 talents of silver were used. The lighthouse was built from large blocks of light-colored stone.The tower was made of three sections. The first was a lower square section, the middle octagonal section, and, at the top, a circular section.It was built by the architect Sostratus of Cnidus in the time of King Ptolemy I. The construction of the lighthouse was necessary at that time. It was considered as a guide. It guided thousands of ships safely into the harbor. The Lighthouse was used, like the sun by day and fire by night. It could be seen from 100 miles. The lighthouse stood until 1323 AD when a powerful earthquake destroyed it. Then came Sultan Qayetbay and fortified the place as a part of his coastal defenses and built his castle on its site.",
+      "translation": "تُعدّ منارة الإسكندرية إحدى عجائب الدنيا السبع القديمة، بُنيت على الساحل الشمالي لمصر بارتفاع 300 قدم حتى تجاوزها برج إيفل عام 1889، واستغرق بناؤها اثني عشر عاماً باستخدام 800 وزنة من الفضة، وتكوّنت من ثلاثة أقسام: مربّع فثماني فدائري، صمّمه المهندس سوستراتوس.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة نشاط الوحدة 12 — الجملة الشرطية الأولى (First Conditional)",
+      "grammarImage": "",
+      "grammarNote": "If + المضارع البسيط , will + الفعل:\\nIf you travel abroad, you will see amazing places.\\nIf he drives too fast, he will cause an accident.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار كتاب الأنشطة — الوحدة 12: The Lighthouse of Alexandria | منارة الإسكندرية",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhere was the Lighthouse of Alexandria located? / أين كانت منارة الإسكندرية؟,On the north coast of Egypt / على الساحل الشمالي لمصر,On a mountain in Syria / على جبل في سوريا,In Rome / في روما,In Greece / في اليونان,1\nHow many sections did the tower have? / كم قسماً كان للبرج؟,Three / ثلاثة,Two / اثنان,Five / خمسة,Seven / سبعة,1\nWhat does 'octagonal' mean? / ماذا تعني كلمة octagonal؟,Having eight angles and eight sides / ثماني الزوايا والأضلاع,Having three sides / ثلاثي الأضلاع,Round / دائري,Square / مربّع,1\n\"What does \"\"lighthouse\"\" mean in Arabic?\",منارة,ثماني الأضلاع,بناء / إنشاء,ميناء,1\n\"What does \"\"octagonal\"\" mean in Arabic?\",منارة,ثماني الأضلاع,بناء / إنشاء,ميناء,2\n\"What does \"\"construction\"\" mean in Arabic?\",منارة,ثماني الأضلاع,بناء / إنشاء,ميناء,3\n\"What is the English word for \"\"وزن/عملة قديمة\"\"?\",lighthouse,octagonal,talent,construction,3",
+      "extraDict": "lighthouse=منارة\noctagonal=ثماني الأضلاع\nconstruction=بناء / إنشاء\nharbor=ميناء\nfortify=يُحصّن\ntalent=وزن/عملة قديمة",
+      "scrambledWordCount": 6,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "lighthouse",
+          "ar": "منارة",
+          "approved": true
+        },
+        {
+          "en": "octagonal",
+          "ar": "ثماني الأضلاع",
+          "approved": true
+        },
+        {
+          "en": "construction",
+          "ar": "بناء / إنشاء",
+          "approved": true
+        },
+        {
+          "en": "harbor",
+          "ar": "ميناء",
+          "approved": true
+        },
+        {
+          "en": "fortify",
+          "ar": "يُحصّن",
+          "approved": true
+        },
+        {
+          "en": "talent",
+          "ar": "وزن/عملة قديمة",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_review_01",
+      "lessonTitle": "مراجعة الوحدة 01 — A Window on the World | نافذة على العالم",
+      "note": "مراجعة سريعة للوحدة 01: «نافذة على العالم». استمع إلى أهم أفكار النص وأعد حلّ الاختبار.",
+      "text": "The Japanese school system consists of six-year elementary schools, three-year junior high schools and three-year high schools. The level of Japanese education is high, even by world standards. Public schools in Japan have classes five days a week from Monday to Friday.",
+      "translation": "تتعرّف الوحدة على النظام المدرسي في اليابان: مدارس ابتدائية لست سنوات، ومتوسطة لثلاث، وثانوية لثلاث، وتبدأ السنة الدراسية في أبريل وتنتهي في مارس. الدراسة خمسة أيام أسبوعياً، والإنجليزية مادة إلزامية، ويلتزم الطلاب بالزيّ الموحّد والمحافظة على نظافة المدرسة واحترام المعلمين.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 1 — المضارع البسيط (Simple Present)",
+      "grammarImage": "",
+      "grammarNote": "نستخدم المضارع البسيط للحقائق والعادات والروتين اليومي:\\nJapanese schools begin in April. / Students wear a uniform.\\n\\nالنفي لا يحتاج إلا إلى don't / doesn't، والسؤال يبدأ بـ Do / Does.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار مراجعة الوحدة 01 — A Window on the World | نافذة على العالم",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nHow long is elementary school in Japan? / كم سنة تستمر المدرسة الابتدائية في اليابان؟,Six years / ست سنوات,Three years / ثلاث سنوات,Five years / خمس سنوات,Twelve years / اثنتا عشرة سنة,1\nWhen does the school year begin in Japan? / متى تبدأ السنة الدراسية في اليابان؟,In April / في أبريل,In September / في سبتمبر,In January / في يناير,In June / في يونيو,1\nWhich subject is compulsory in junior high school? / أي مادة إلزامية في المدرسة المتوسطة؟,English / الإنجليزية,Art only / الفن فقط,None / لا شيء,Cooking / الطبخ,1\n\"What does \"\"compulsory\"\" mean in Arabic?\",إلزامي / مفروض بالقانون,يتبنّى / يستخدم طريقة,زيّ موحّد,ينحني احتراماً,1\n\"What does \"\"adopt\"\" mean in Arabic?\",إلزامي / مفروض بالقانون,يتبنّى / يستخدم طريقة,زيّ موحّد,ينحني احتراماً,2\n\"What does \"\"uniform\"\" mean in Arabic?\",إلزامي / مفروض بالقانون,يتبنّى / يستخدم طريقة,زيّ موحّد,ينحني احتراماً,3\n\"What is the English word for \"\"قمامة صغيرة\"\"?\",compulsory,adopt,litter,uniform,3",
+      "extraDict": "compulsory=إلزامي / مفروض بالقانون\nadopt=يتبنّى / يستخدم طريقة\nuniform=زيّ موحّد\nbow=ينحني احتراماً\nlitter=قمامة صغيرة",
+      "scrambledWordCount": 5,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "compulsory",
+          "ar": "إلزامي / مفروض بالقانون",
+          "approved": true
+        },
+        {
+          "en": "adopt",
+          "ar": "يتبنّى / يستخدم طريقة",
+          "approved": true
+        },
+        {
+          "en": "uniform",
+          "ar": "زيّ موحّد",
+          "approved": true
+        },
+        {
+          "en": "bow",
+          "ar": "ينحني احتراماً",
+          "approved": true
+        },
+        {
+          "en": "litter",
+          "ar": "قمامة صغيرة",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_review_02",
+      "lessonTitle": "مراجعة الوحدة 02 — Even a Giant Needs Friends | حتى العملاق يحتاج أصدقاء",
+      "note": "مراجعة سريعة للوحدة 02: «حتى العملاق يحتاج أصدقاء». استمع إلى أهم أفكار النص وأعد حلّ الاختبار.",
+      "text": "Soppo was an enormous giant. His favourite food was the clouds in the sky. Every time Soppo visited a country, there was nothing but problems with him. He ate so many clouds that the rain for the crops disappeared. Moreover, eating clouds always caused Soppo a stomachache which made him cry, and with his tears floods happened.",
+      "translation": "تحكي القصة عن العملاق سوبو الذي كان يأكل الغيوم، فيختفي المطر عن المحاصيل وتسبب له آلاماً في المعدة تبكي فيُحدّث فيضانات، فنبذه الناس وشعر بالوحدة. سألته النجوم كيف يصنع صديقاً، فأجابته: «بمساعدة الناس والعمل من أجلهم».",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 2 — الماضي البسيط (Simple Past)",
+      "grammarImage": "",
+      "grammarNote": "نستخدم الماضي البسيط لحدث انتهى في زمن ماضٍ:\\nSoppo ate many clouds. / The stars asked him a question.\\n\\nالفعل الشاذ يحفظ تصريفه: eat → ate, feel → felt, go → went.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار مراجعة الوحدة 02 — Even a Giant Needs Friends | حتى العملاق يحتاج أصدقاء",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat was Soppo's favourite food? / ما كان طعام سوبو المفضّل؟,The clouds in the sky / الغيوم في السماء,Cakes / الكعك,Fish / السمك,Apples / التفاح,1\nWhy did people become angry with Soppo? / لماذا غضب الناس من سوبو؟,Eating the clouds stopped the rain / أكل الغيوم أوقف المطر,He was too small / كان صغيراً جداً,He stole food / سرق الطعام,He never slept / لم يكن ينام,1\nWhat did the stars tell Soppo about friendship? / ماذا أخبرت النجوم سوبو عن الصداقة؟,By helping people and doing something for them / بمساعدة الناس والعمل لهم,By eating more clouds / بأكل مزيد من الغيوم,By staying alone / بالبقاء وحده,By crying loudly / بالبكاء بصوت عالٍ,1\n\"What does \"\"enormous\"\" mean in Arabic?\",ضخم جداً,يختفي,يحدث,نقص / عجز,1\n\"What does \"\"disappear\"\" mean in Arabic?\",ضخم جداً,يختفي,يحدث,نقص / عجز,2\n\"What does \"\"occur\"\" mean in Arabic?\",ضخم جداً,يختفي,يحدث,نقص / عجز,3\n\"What is the English word for \"\"نقص / عجز\"\"?\",enormous,disappear,shortage,occur,3",
+      "extraDict": "enormous=ضخم جداً\ndisappear=يختفي\noccur=يحدث\nshortage=نقص / عجز",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "enormous",
+          "ar": "ضخم جداً",
+          "approved": true
+        },
+        {
+          "en": "disappear",
+          "ar": "يختفي",
+          "approved": true
+        },
+        {
+          "en": "occur",
+          "ar": "يحدث",
+          "approved": true
+        },
+        {
+          "en": "shortage",
+          "ar": "نقص / عجز",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_review_03",
+      "lessonTitle": "مراجعة الوحدة 03 — Let's Practice Origami | لنتدرّب على الأوريغامي",
+      "note": "مراجعة سريعة للوحدة 03: «لنتدرّب على الأوريغامي». استمع إلى أهم أفكار النص وأعد حلّ الاختبار.",
+      "text": "We all used to fold a paper and turn it into a fan, but nobody ever told us that this was an art with a name (origami)! Look at this girl! She is folding a paper and forming it into three dimensional shapes without cutting or gluing it. Origami is an ancient art which was created by the Japanese.",
+      "translation": "تشرح الوحدة فنّ الأوريغامي الياباني القديم: كلمة oru تعني «يطوي» وkami تعني «ورق». يُستخدم الورق المربّع الرقيق لصنع أشكال ثلاثية الأبعاد دون قصّ أو لصق، وصار أداة تعليمية مفيدة في شرح الفيزياء والرياضيات والكسور.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 3 — المضارع المستمر (Present Progressive)",
+      "grammarImage": "",
+      "grammarNote": "نكوّنه بـ am/is/are + الفعل + ing لحدث يجري الآن أو لترتيب مؤقت:\\nShe is folding a paper. / They are learning fractions with origami.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار مراجعة الوحدة 03 — Let's Practice Origami | لنتدرّب على الأوريغامي",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat do the Japanese words 'oru' and 'kami' mean? / ماذا تعني الكلمتان اليابانيتان oru و kami؟,To fold and paper / يطوي وورق,To cut and glue / يقصّ ويلصق,To draw and colour / يرسم ويلوّن,To buy and sell / يشتري ويبيع,1\nHow is origami made? / كيف يُصنع الأوريغامي؟,By folding paper without cutting or gluing / بطيّ الورق دون قصّ أو لصق,By cutting paper into pieces / بقصّ الورق,By using glue and tape / بالغراء واللاصق,By painting on wood / بالرسم على الخشب,1\nHow do teachers use origami in maths? / كيف يستخدم المعلّمون الأوريغامي في الرياضيات؟,To explain fractions by folding paper / لشرح الكسور بطيّ الورق,To measure temperature / لقياس الحرارة,To write reports / لكتابة التقارير,To play music / لعزف الموسيقى,1\n\"What does \"\"origami\"\" mean in Arabic?\",فنّ طيّ الورق,قديم,أثر / تأثير,فكرة / مفهوم,1\n\"What does \"\"ancient\"\" mean in Arabic?\",فنّ طيّ الورق,قديم,أثر / تأثير,فكرة / مفهوم,2\n\"What does \"\"impact\"\" mean in Arabic?\",فنّ طيّ الورق,قديم,أثر / تأثير,فكرة / مفهوم,3\n\"What is the English word for \"\"كسور\"\"?\",origami,ancient,fractions,impact,3",
+      "extraDict": "origami=فنّ طيّ الورق\nancient=قديم\nimpact=أثر / تأثير\nconcept=فكرة / مفهوم\nfractions=كسور",
+      "scrambledWordCount": 5,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "origami",
+          "ar": "فنّ طيّ الورق",
+          "approved": true
+        },
+        {
+          "en": "ancient",
+          "ar": "قديم",
+          "approved": true
+        },
+        {
+          "en": "impact",
+          "ar": "أثر / تأثير",
+          "approved": true
+        },
+        {
+          "en": "concept",
+          "ar": "فكرة / مفهوم",
+          "approved": true
+        },
+        {
+          "en": "fractions",
+          "ar": "كسور",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_review_04",
+      "lessonTitle": "مراجعة الوحدة 04 — An Unforgettable Experience | تجربة لا تُنسى",
+      "note": "مراجعة سريعة للوحدة 04: «تجربة لا تُنسى». استمع إلى أهم أفكار النص وأعد حلّ الاختبار.",
+      "text": "Daniel and his family were on holiday. It was dinner time, the sun was setting and everything looked scary. They felt a little bit afraid because nobody looked normal. But because they were very hungry, they decided to go into the restaurant, which they did with slow steps and eyes looking around.",
+      "translation": "تحكي الوحدة قصة عائلة دانيال في عطلة غريبة: دخلوا مطعماً عند الغروب وكان كل ما فيه يبدو مخيفاً وغير اعتيادي، وفوجئوا بأن الناس يرتدون أزياء من زمن قديم، ثم أخبرهم النادل أن المطعم محجوز لحفلة تنكريّة فلم يستطيعوا تناول وجبتهم.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 4 — الماضي المستمر (Past Progressive)",
+      "grammarImage": "",
+      "grammarNote": "نكوّنه بـ was/were + ing لحدث كان جارياً في لحظة ماضية، وغالباً يقطعه حدث قصير بالماضي البسيط:\\nThe sun was setting when they entered the restaurant.\\nPeople were wearing strange clothes.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار مراجعة الوحدة 04 — An Unforgettable Experience | تجربة لا تُنسى",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhy couldn't Daniel's family have their meal? / لماذا لم تستطع عائلة دانيال تناول وجبتها؟,The restaurant was booked for a costume party / المطعم كان محجوزاً لحفلة تنكرية,It was closed / كان مغلقاً,They had no money / لم يكن معهم نقود,The food was cold / الطعام كان بارداً,1\nWhat was strange about the people in the restaurant? / ما الغريب في الأشخاص داخل المطعم؟,They wore clothes from another time / كانوا يرتدون أزياء من زمن آخر,They were all silent / كانوا جميعاً صامتين,They ran away / هربوا,They were cooks / كانوا طهاة,1\nHow did Daniel feel when he entered the restaurant? / كيف شعر دانيال حين دخل المطعم؟,A little afraid / قليلاً خائفاً,Very happy / سعيداً جداً,Excited / متحمساً,Bored / مملاً,1",
+      "extraDict": "costume=زيّ تنكري\ndistinguish=يميّز بين\nabnormal=غير اعتيادي",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "costume",
+          "ar": "زيّ تنكري",
+          "approved": true
+        },
+        {
+          "en": "distinguish",
+          "ar": "يميّز بين",
+          "approved": true
+        },
+        {
+          "en": "abnormal",
+          "ar": "غير اعتيادي",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_review_05",
+      "lessonTitle": "مراجعة الوحدة 05 — Social Media | وسائل التواصل الاجتماعي",
+      "note": "مراجعة سريعة للوحدة 05: «وسائل التواصل الاجتماعي». استمع إلى أهم أفكار النص وأعد حلّ الاختبار.",
+      "text": "We live in a time and age where information is just a button press away.Social media is one of the biggest elements that we live with and cannot ignore. Social media means any human communication or sharing information on the Internet or mobile.",
+      "translation": "تناقش الوحدة أثر وسائل التواصل الاجتماعي: فهي تتيح البقاء على اتصال مع الأصدقاء والعائلة وتقريب البعيدين، لكن الحسابات الوهمية والاحتيال قد تجعلها مزعجة وخطرة. ورغم مساوئها لا أحد ينكر دورها في زيادة المعرفة وتطوير مهارات التعلّم.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 5 — المضارع التام (Present Perfect)",
+      "grammarImage": "",
+      "grammarNote": "نكوّنه بـ have/has + V3 للحدث بدأ في الماضي وله أثر في الحاضر:\\nSocial media has changed our lives. / It has increased people's education.\\n\\nالكلمات المفتاحية: already, just, ever, never, since, for, yet.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار مراجعة الوحدة 05 — Social Media | وسائل التواصل الاجتماعي",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat is social media according to the text? / ما وسائل التواصل الاجتماعي حسب النص؟,Communication and sharing information on the Internet or mobile / التواصل ومشاركة المعلومات عبر الإنترنت أو الهاتف,A kind of school book / نوع من الكتب المدرسية,A TV programme / برنامج تلفزيوني,A travelling company / شركة سفر,1\nWhat makes social media tiring and dangerous? / ما الذي يجعلها مزعجة وخطرة؟,Some people use fake accounts to trick others / استخدام حسابات وهمية لخداع الآخرين,Sharing photos with family / مشاركة الصور مع العائلة,Sending messages / إرسال الرسائل,Watching videos / مشاهدة الفيديو,1\nWhat positive effect of social media is mentioned? / ما الأثر الإيجابي المذكور؟,It has increased education and developed learning skills / زادت المعرفة وطوّرت مهارات التعلّم,It has stopped all communication / أوقفت كل تواصل,It has made travel cheaper / جعلت السفر أرخص,It has replaced schools / حلّت محل المدارس,1\n\"What does \"\"numerous\"\" mean in Arabic?\",عديد / كثير,مزيّف / وهمي,ينكر,معروف جيداً,1\n\"What does \"\"fake\"\" mean in Arabic?\",عديد / كثير,مزيّف / وهمي,ينكر,معروف جيداً,2\n\"What does \"\"deny\"\" mean in Arabic?\",عديد / كثير,مزيّف / وهمي,ينكر,معروف جيداً,3\n\"What is the English word for \"\"معروف جيداً\"\"?\",numerous,fake,well-known,deny,3",
+      "extraDict": "numerous=عديد / كثير\nfake=مزيّف / وهمي\ndeny=ينكر\nwell-known=معروف جيداً",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "numerous",
+          "ar": "عديد / كثير",
+          "approved": true
+        },
+        {
+          "en": "fake",
+          "ar": "مزيّف / وهمي",
+          "approved": true
+        },
+        {
+          "en": "deny",
+          "ar": "ينكر",
+          "approved": true
+        },
+        {
+          "en": "well-known",
+          "ar": "معروف جيداً",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_review_06",
+      "lessonTitle": "مراجعة الوحدة 06 — A Little Inventor | مخترع صغير",
+      "note": "مراجعة سريعة للوحدة 06: «مخترع صغير». استمع إلى أهم أفكار النص وأعد حلّ الاختبار.",
+      "text": "Chris Haas, a 9-year-old kid, is an American basketball player who saw his friends missing easy shots during a school basketball practice. He was the son of a basketball coach and knew the right way to aim and shoot. He had tried to show his friends how it should be done.",
+      "translation": "تحكي القصة كريس هاس، الصبي الأمريكي البالغ تسع سنوات الذي لاحظ صعوبة تصويب أصدقائه لكرة السلة، فابتكر «كرة السلة باليدين» التي تُرسم عليها يدان توضّحان وضعية الإمساك الصحيحة، وحصل على براءة اختراع وباع مئات الآلاف منها حول العالم.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 6 — الماضي التام (Past Perfect)",
+      "grammarImage": "",
+      "grammarNote": "نكوّنه بـ had + V3 للحدث الذي وقع قبل حدث آخر في الماضي:\\nChris had patented his invention before it was sold worldwide.\\n\\nلترتيب الأحداث في السرد: When he came, the company had already signed the contract.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار مراجعة الوحدة 06 — A Little Inventor | مخترع صغير",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nHow old was Chris Haas when he invented the hands-on basketball? / كم كان عمر كريس حين اخترع الكرة؟,Nine years old / تسع سنوات,Thirty years old / ثلاثون سنة,Fourteen years old / أربع عشرة سنة,Twenty years old / عشرون سنة,1\nWhat does the hands-on basketball show? / ماذا تُظهر كرة السلة باليدين؟,The correct positions to hold the ball / الوضعيات الصحيحة لإمساك الكرة,The score of the game / نتيجة المباراة,The name of the player / اسم اللاعب,The price of the ball / سعر الكرة,1\nWho helped Chris bring his invention to the market? / مَن ساعد كريس في طرح اختراعه في السوق؟,His dad / والده,His teacher / معلّمه,His sister / أخته,A journalist / صحفي,1",
+      "extraDict": "impact=أثر / تأثير\nconcept=فكرة / مفهوم",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "impact",
+          "ar": "أثر / تأثير",
+          "approved": true
+        },
+        {
+          "en": "concept",
+          "ar": "فكرة / مفهوم",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_review_07",
+      "lessonTitle": "مراجعة الوحدة 07 — A Safe Life | حياة آمنة",
+      "note": "مراجعة سريعة للوحدة 07: «حياة آمنة». استمع إلى أهم أفكار النص وأعد حلّ الاختبار.",
+      "text": "Keeping the environment clean is important for being healthy. Many diseases can be prevented if we practice good personal hygiene and keep the environment clean. A healthy environment means safe food and water, clean surroundings and clean fresh water.",
+      "translation": "توضّح الوحدة أن البيئة النظيفة أساس الصحة، فالغذاء والماء النظيفان يمنعان الأمراض، وتدخل الجراثيم الجسم عبر الفم أو الجلد أو الرئتين. وتوصي بغسل الخضار واليدين، وتغطية الطعام والماء، وتجنّب الأماكن المغلقة والحفاظ على التباعد الاجتماعي.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 7 — الشرط الصفرى (Zero Conditional)",
+      "grammarImage": "",
+      "grammarNote": "نستخدمه للحقائق والنتائج الحتمية: If + المضارع البسيط , المضارع البسيط\\nIf sick people don't follow hygiene rules, they spread diseases.\\nIf we eat with dirty fingers, germs enter the body.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار مراجعة الوحدة 07 — A Safe Life | حياة آمنة",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nHow do germs enter the body through the mouth? / كيف تدخل الجراثيم الجسم عبر الفم؟,By eating with dirty fingers / بأكل الطعام بأيدٍ متّسخة,By washing hands / بغسل اليدين,By drinking clean water / بشرب ماء نظيف,By sleeping enough / بالنوم الكافي,1\nWhat does a healthy environment mean? / ماذا تعني البيئة الصحية؟,Safe food and water and clean surroundings / غذاء وماء آمنان ومحيط نظيف,Crowded places / أماكن مزدحمة,Dirty water / ماء متّسخ,No hygiene rules / بلا قواعد نظافة,1\nWhich habit is recommended in the text? / أي عادة أوصى بها النص؟,Washing vegetables before cooking / غسل الخضار قبل الطبخ,Leaving food uncovered / ترك الطعام مكشوفاً,Sharing dirty cloths / مشاركة المناشف المتّسخة,Visiting crowded closed places / زيارة الأماكن المغلقة المزدحمة,1",
+      "extraDict": "hygiene=النظافة الشخصية\ncontaminate=يُلوّث / يفسد\nprevent=يمنع / يقي",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "hygiene",
+          "ar": "النظافة الشخصية",
+          "approved": true
+        },
+        {
+          "en": "contaminate",
+          "ar": "يُلوّث / يفسد",
+          "approved": true
+        },
+        {
+          "en": "prevent",
+          "ar": "يمنع / يقي",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_review_08",
+      "lessonTitle": "مراجعة الوحدة 08 — Natural Remedies | العلاجات الطبيعية",
+      "note": "مراجعة سريعة للوحدة 08: «العلاجات الطبيعية». استمع إلى أهم أفكار النص وأعد حلّ الاختبار.",
+      "text": "Thousands of years ago, people used plants and herbs to cure their pain. Many of the most effective natural remedies can be found in the environment around us: in our homes, gardens and backyards. Here is a tour with some of the evergreen magical plants that help to cure health problems.",
+      "translation": "تستعرض الوحدة أعشاباً ونباتات طبيعية لعلاج الأمراض: القرفة تساعد على الهضم وتخفيف البرد والإنفلونزا، والقرنفل مضاد للبكتيريا، والرمان غنيّ بفيتامين ج، والثوم ينقّي الدم ويعالج السعال، وخلطته مع الليمون والعسل مفيدة للمعدة والبرد.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 8 — كميات الكمّ (Quantifiers)",
+      "grammarImage": "",
+      "grammarNote": "نستخدم much مع غير المعدود (much water)، وmany مع المعدود (many plants)، وsome للإثبات، وany للنفي والسؤال، وa few / a little للكمية القليلة.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار مراجعة الوحدة 08 — Natural Remedies | العلاجات الطبيعية",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhich plant is rich in vitamin C? / أي نبات غنيّ بفيتامين ج؟,Pomegranate / الرمان,Cinnamon / القرفة,Cloves / القرنفل,Garlic / الثوم,1\n\"What is a mixture of garlic, lemon and honey good for? / لما تُفيد خلطة الثوم والليمون والعسل؟\",Stomach problems and colds / مشاكل المعدة والبرد,Broken bones / كسور العظام,Bad eyesight / ضعف البصر,Toothache only / ألم الأسنان فقط,1\nWhat does 'remedy' mean? / ماذا تعني كلمة remedy؟,A medicine that cures a disease / دواء يشفي مرضاً,A kind of fruit / نوع من الفاكهة,A kitchen tool / أداة مطبخ,A school subject / مادة دراسية,1\n\"What does \"\"remedy\"\" mean in Arabic?\",دواء / علاج,ينظّم / يضبط,يُعيد / يستعيد,يُخفّف,1\n\"What does \"\"regulate\"\" mean in Arabic?\",دواء / علاج,ينظّم / يضبط,يُعيد / يستعيد,يُخفّف,2\n\"What does \"\"restore\"\" mean in Arabic?\",دواء / علاج,ينظّم / يضبط,يُعيد / يستعيد,يُخفّف,3\n\"What is the English word for \"\"يُخفّف\"\"?\",remedy,regulate,relieve,restore,3",
+      "extraDict": "remedy=دواء / علاج\nregulate=ينظّم / يضبط\nrestore=يُعيد / يستعيد\nrelieve=يُخفّف",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "remedy",
+          "ar": "دواء / علاج",
+          "approved": true
+        },
+        {
+          "en": "regulate",
+          "ar": "ينظّم / يضبط",
+          "approved": true
+        },
+        {
+          "en": "restore",
+          "ar": "يُعيد / يستعيد",
+          "approved": true
+        },
+        {
+          "en": "relieve",
+          "ar": "يُخفّف",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_review_09",
+      "lessonTitle": "مراجعة الوحدة 09 — Where There Is a Will There Is a Way | حيث توجد الإرادة يوجد الطريق",
+      "note": "مراجعة سريعة للوحدة 09: «حيث توجد الإرادة يوجد الطريق». استمع إلى أهم أفكار النص وأعد حلّ الاختبار.",
+      "text": "Nora Badour is a Syrian disabled weight-lifting heroine. She was born in 1984. She left school at a very early age. She followed a training course in hand-made wool knitting and participated in several handicraft exhibitions. Because of her friends' encouragement, Nora joined the weight-lifting sport.",
+      "translation": "تُعرّف الوحدة ببطولتين سوريتين من ذوات الإعاقة: نورة بدور التي تركت المدرسة مبكراً وتدرّبت على رفع الأثقال ففازت بالميدالية البرونزية في مصر 2007 والذهبية في الأردن 2011 وحطّمت أرقاماً عالمية، وفاطمة الحسن التي واصلت دراستها حتى جامعة دمشق وفازت بميداليات في رفع الأثقال.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 9 — الأفعال الناقصة والمبني للمجهول البسيط",
+      "grammarImage": "",
+      "grammarNote": "She was honoured by the government. / She was born in 1984.\\nالمبني للمجهول في الماضي: was/were + V3، ويُستخدم عندما نركّز على الحدث لا على فاعله.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار مراجعة الوحدة 09 — Where There Is a Will There Is a Way | حيث توجد الإرادة يوجد الطريق",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhere did Nora Badour win the golden medal? / أين فازت نورة بدور بالميدالية الذهبية؟,In Jordan in 2011 / في الأردن عام 2011,In Egypt in 2007 / في مصر عام 2007,In Syria in 1990 / في سوريا عام 1990,In Japan / في اليابان,1\nWhat helped Fatimah continue her studies? / ما الذي ساعد فاطمة على مواصلة دراستها؟,Her great determination / عزيمتها الكبيرة,Luck only / الحظ فقط,A sports club / نادٍ رياضي,Travelling abroad / السفر للخارج,1\nWhat does 'overcome' mean? / ماذا تعني كلمة overcome؟,To defeat or successfully deal with a difficulty / التغلّب على صعوبة,To forget / ينسى,To avoid / يتجنّب,To repeat / يكرّر,1\n\"What does \"\"disabled\"\" mean in Arabic?\",من ذوي الإعاقة,عزيمة / إصرار,يتغلّب على,إنجاز,1\n\"What does \"\"determination\"\" mean in Arabic?\",من ذوي الإعاقة,عزيمة / إصرار,يتغلّب على,إنجاز,2\n\"What does \"\"overcome\"\" mean in Arabic?\",من ذوي الإعاقة,عزيمة / إصرار,يتغلّب على,إنجاز,3\n\"What is the English word for \"\"إنجاز\"\"?\",disabled,determination,achievement,overcome,3",
+      "extraDict": "disabled=من ذوي الإعاقة\ndetermination=عزيمة / إصرار\novercome=يتغلّب على\nachievement=إنجاز",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "disabled",
+          "ar": "من ذوي الإعاقة",
+          "approved": true
+        },
+        {
+          "en": "determination",
+          "ar": "عزيمة / إصرار",
+          "approved": true
+        },
+        {
+          "en": "overcome",
+          "ar": "يتغلّب على",
+          "approved": true
+        },
+        {
+          "en": "achievement",
+          "ar": "إنجاز",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_review_10",
+      "lessonTitle": "مراجعة الوحدة 10 — Penguin's New Suit | بدلة البطريق الجديدة",
+      "note": "مراجعة سريعة للوحدة 10: «بدلة البطريق الجديدة». استمع إلى أهم أفكار النص وأعد حلّ الاختبار.",
+      "text": "Oscar Penguin loved to eat candy, cookies, and jelly beans. 'Oscar, you must stop eating only candy, cookies, and jelly beans,' said his mom one afternoon. 'Okay, Mom,' said Oscar Penguin. Oscar thought he could eat a large bag of jelly beans in his room.",
+      "translation": "كان البطريق أوسكار يأكل الحلوى والبسكويت وحبوب الجيلي فقط، فأصبح لا يأكل وجبة العشاء ولم تعد بدلاته تناسبه من كثرة الوزن. نصحته أمّه بالتوقف عن الأكل غير الصحي والانتقال إلى الفاكهة والخضار والدجاج والسمك ليستعيد صحة جسمه.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 10 — الأفعال الناقصة (Modal Verbs: must / should / have to)",
+      "grammarImage": "",
+      "grammarNote": "must / have to للضرورة: You must stop eating junk food.\\nshould للنصيحة: You should eat healthy food.\\nmustn't للمنع، و don't have to لعدم الضرورة.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار مراجعة الوحدة 10 — Penguin's New Suit | بدلة البطريق الجديدة",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhy didn't Oscar want to eat his dinner? / لماذا لم يرد أوسكار أكل عشائه؟,He had eaten lots of jelly beans / أكل كثيراً من حبوب الجيلي,He was ill / كان مريضاً,He didn't like his mother / لم يحب أمه,The food was missing / لم يكن هناك طعام,1\nWhat problem did Oscar have at the shop? / ما المشكلة التي واجهها في المحل؟,None of the penguin suits fit him / لم تناسبه أي بدلة,The shop was closed / المحل كان مغلقاً,He lost his money / أضاع نقوده,The suits were too expensive / البدلات كانت غالية,1\nWhat should Oscar do according to his mom? / بماذا نصحته أمّه؟,Stop junk food and eat healthy food / يتوقف عن الأكل غير الصحي ويأكل طعاماً صحياً,Eat more sweets / يأكل مزيداً من الحلوى,Stop going to school / يتوقف عن المدرسة,Buy a bigger suit only / يشتري بدلة أكبر فقط,1",
+      "extraDict": "junk food=طعام غير صحي\nupset=مُزعج / حزين\nsolve=يحلّ",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "junk food",
+          "ar": "طعام غير صحي",
+          "approved": true
+        },
+        {
+          "en": "upset",
+          "ar": "مُزعج / حزين",
+          "approved": true
+        },
+        {
+          "en": "solve",
+          "ar": "يحلّ",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_review_11",
+      "lessonTitle": "مراجعة الوحدة 11 — Here and There | هنا وهناك",
+      "note": "مراجعة سريعة للوحدة 11: «هنا وهناك». استمع إلى أهم أفكار النص وأعد حلّ الاختبار.",
+      "text": "Habits and manners vary from one country to another. Some of these habits seem strange and surprising in other countries. What is acceptable in one culture may be unacceptable in another. In the USA, it is a good manner to open a gift in front of the people who gave it to you to show joy and thanks.",
+      "translation": "تبيّن الوحدة أن العادات والسلوكيات تختلف من بلد لآخر: فتح الهدايا أمام الناس يُعدّ حسناً في أمريكا بينما يُفضّل أن يكون خاصاً في الصين والهند، والإشارة بالشفاه معروفة في نيكاراغوا، والإكرامية (tip) مألوفة في أمريكا لكنها تُعدّ إهانة في اليابان.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 11 — المستقبل البسيط (will)",
+      "grammarImage": "",
+      "grammarNote": "نستخدم will للتنبؤات والقرارات اللحظية والوعود:\\nI will travel to Egypt next summer. / We will visit the Pyramids.\\nالنفي: won't، والسؤال: Will you ...?",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار مراجعة الوحدة 11 — Here and There | هنا وهناك",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhere is opening gifts in public considered good manners? / في أي بلد يُعدّ فتح الهدايا أمام الناس سلوكاً حسناً؟,In the USA / في أمريكا,In Japan / في اليابان,In China / في الصين,In India / في الهند,1\nWhy is tipping unusual in Japan? / لماذا يُعدّ تقديم الإكرامية غريباً في اليابان؟,Because it is considered insulting / لأنها تُعدّ إهانة,Because coins are rare / لأن العملات نادرة,Because hotels are free / لأن الفنادق مجانية,Because people don't travel / لأن الناس لا يسافرون,1\nWhat is the main idea of the text? / ما الفكرة الرئيسة للنص؟,Customs and habits vary from one culture to another / تختلف العادات من ثقافة لأخرى,All countries have the same manners / كل البلدان لها الآداب نفسها,Gifts are always opened in private / تُفتح الهدايا دائماً على انفراد,Travelling is expensive / السفر مكلف,1\n\"What does \"\"manner\"\" mean in Arabic?\",طريقة / سلوك,غير مقبول,بقشيش / إكرامية,مُهين,1\n\"What does \"\"unacceptable\"\" mean in Arabic?\",طريقة / سلوك,غير مقبول,بقشيش / إكرامية,مُهين,2\n\"What does \"\"tip\"\" mean in Arabic?\",طريقة / سلوك,غير مقبول,بقشيش / إكرامية,مُهين,3\n\"What is the English word for \"\"مُهين\"\"?\",manner,unacceptable,insulting,tip,3",
+      "extraDict": "manner=طريقة / سلوك\nunacceptable=غير مقبول\ntip=بقشيش / إكرامية\ninsulting=مُهين",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "manner",
+          "ar": "طريقة / سلوك",
+          "approved": true
+        },
+        {
+          "en": "unacceptable",
+          "ar": "غير مقبول",
+          "approved": true
+        },
+        {
+          "en": "tip",
+          "ar": "بقشيش / إكرامية",
+          "approved": true
+        },
+        {
+          "en": "insulting",
+          "ar": "مُهين",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_review_12",
+      "lessonTitle": "مراجعة الوحدة 12 — Cultural Diversity | التنوّع الثقافي",
+      "note": "مراجعة سريعة للوحدة 12: «التنوّع الثقافي». استمع إلى أهم أفكار النص وأعد حلّ الاختبار.",
+      "text": "Helen, an English young lady, used to believe that \"Good manners are always good manners everywhere\" until she met Alexander, a Russian gentleman. The first meeting was strange. When they first met, he said in Russian: \"naley mne kofe\" - which means \"Pour me some coffee\".",
+      "translation": "تتحدّث القصة عن هيلين الإنجليزية التي كانت تؤمن أن الآداب الجيدة واحدة في كل مكان، حتى تزوّجت من ألكسندر الروسي. اختلفا حول استخدام «من فضلك» والابتسامة والصدق في المجاملة، ثم توصّلا إلى اتفاق: يتكلّم كلٌّ منهما بآداب لغته وثقافته.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "قاعدة الوحدة 12 — الجملة الشرطية الأولى (First Conditional)",
+      "grammarImage": "",
+      "grammarNote": "If + المضارع البسيط , will + الفعل الأساسي لاحتمال حقيقي في المستقبل:\\nIf they are in the UK, she will give him a course in 'please' and 'thank you'.\\nIf he speaks Russian, he can say 'Pour me some coffee'.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار مراجعة الوحدة 12 — Cultural Diversity | التنوّع الثقافي",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhy did Helen get angry at their first meeting? / لماذا غضبت هيلين في لقائهما الأول؟,His request sounded impolite to her without 'please' / بدا طلبه غير مهذّب دون «من فضلك»,He spoke French / تكلّم الفرنسية,He arrived late / تأخّر,He refused coffee / رفض القهوة,1\nWhat did Alexander think about smiling all the time in England? / ماذا رأى ألكسندر في الابتسام الدائم بإنجلترا؟,He felt like an idiot because in Russia it seems strange / شعر بالحماقة لأنه في روسيا يبدو غريباً,He thought it was polite everywhere / رآه مهذّباً في كل مكان,He loved it / أحبّه,He thought it was a law / ظنّه قانوناً,1\nHow did they reach an accord at home? / كيف توصّلا إلى اتفاق في المنزل؟,Each uses the manners of his/her own language / يستخدم كل منهما آداب لغته,They stopped speaking / توقفا عن الكلام,They moved to Russia / انتقلا إلى روسيا,They never said 'please' / لم يقولا «من فضلك» أبداً,1\n\"What does \"\"diversity\"\" mean in Arabic?\",تنوّع,مذهول,غير ضروري,اتفاق,1\n\"What does \"\"astonished\"\" mean in Arabic?\",تنوّع,مذهول,غير ضروري,اتفاق,2\n\"What does \"\"unnecessary\"\" mean in Arabic?\",تنوّع,مذهول,غير ضروري,اتفاق,3\n\"What is the English word for \"\"اتفاق\"\"?\",diversity,astonished,accord,unnecessary,3",
+      "extraDict": "diversity=تنوّع\nastonished=مذهول\nunnecessary=غير ضروري\naccord=اتفاق",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "diversity",
+          "ar": "تنوّع",
+          "approved": true
+        },
+        {
+          "en": "astonished",
+          "ar": "مذهول",
+          "approved": true
+        },
+        {
+          "en": "unnecessary",
+          "ar": "غير ضروري",
+          "approved": true
+        },
+        {
+          "en": "accord",
+          "ar": "اتفاق",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_progress_01",
+      "lessonTitle": "اختبار تقدّم — Progress Test (I) — Hospitals | اختبار تقدّم (1) — المستشفيات",
+      "note": "اختبار تقدّم شامل: «اختبار تقدّم (1) — المستشفيات». اقرأ النص ثم أجب عن الأسئلة.",
+      "text": "Hospitals are often large and clean buildings where people who are sick or injured are given medical treatment and care. Nowadays, hospitals are more advanced in medical technology. Technological equipment helps doctors in their work. Not only patients come to hospitals to be treated, but also those who want to check if they are in good health. When we think of hospitals, perhaps we only think of doctors and nurses there, but there are other people who work there too. They all do important jobs such as secretaries, cooks and engineers. Some people go to hospital only for one day, but other people need to stay there for several days or a longer time. If you go to hospital, sometimes you have to wait for a long time before you see the doctor. Doctors have a lot of work to do. If you are in hospital for a long time, you need to take clothes and some books to read. Often your friends and family bring you cards and flowers when they visit you. Hospitals are full of people who want to help you, but most of us still want to go home quickly.",
+      "translation": "تقرأ الوحدة وصفاً للمستشفيات الحديثة: مبانٍ كبيرة ونظيفة تقدّم العلاج والرعاية، وتساعد المعدّات الطبية المتطوّرة الأطباء، ولا يعمل فيها الأطباء والممرضون فقط بل السكرتيرون والطهاة والمهندسون، ويحتاج المريض أحياناً للانتظار أو إحضار بعض الأغراض عند الإقامة الطويلة.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "مراجعة الوحدات 1–6",
+      "grammarImage": "",
+      "grammarNote": "مراجعة المضارع البسيط والمستمر، الماضي البسيط والمستمر، المضارع التام، الماضي التام، والشرط الصفرى.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار اختبار تقدّم — Progress Test (I) — Hospitals | اختبار تقدّم (1) — المستشفيات",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWho works in hospitals besides doctors and nurses? / مَن يعمل في المستشفيات غير الأطباء والممرضين؟,\"Secretaries, cooks and engineers / سكرتيرون وطهاة ومهندسون\",Only drivers / السائقون فقط,Teachers / المعلمون,Farmers / المزارعون,1\nWhy are hospitals more advanced nowadays? / لماذا صارت المستشفيات أكثر تقدّماً اليوم؟,Technological equipment helps doctors / المعدّات التكنولوجية تساعد الأطباء,They have no patients / لا يوجد مرضى فيها,They are smaller / صارت أصغر,They do not treat people / لا تعالج الناس,1\nWhat are hospitals for? / ما وظيفة المستشفيات؟,Giving medical treatment and care to sick or injured people / تقديم العلاج والرعاية للمرضى والمصابين,Selling food / بيع الطعام,Teaching languages / تدريس اللغات,Repairing cars / إصلاح السيارات,1",
+      "extraDict": "patient=مريض\ntreatment=علاج طبي\nequipment=معدّات / أدوات",
+      "scrambledWordCount": 4,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "patient",
+          "ar": "مريض",
+          "approved": true
+        },
+        {
+          "en": "treatment",
+          "ar": "علاج طبي",
+          "approved": true
+        },
+        {
+          "en": "equipment",
+          "ar": "معدّات / أدوات",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    },
+    {
+      "id": "lesson_7_progress_02",
+      "lessonTitle": "اختبار تقدّم — Progress Test (II) — Nature Lungs | اختبار تقدّم (2) — رئتا الطبيعة",
+      "note": "اختبار تقدّم شامل: «اختبار تقدّم (2) — رئتا الطبيعة». اقرأ النص ثم أجب عن الأسئلة.",
+      "text": "Planting trees is the ideal way to support nature. It helps other living species, including people. Trees give us oxygen, food, shelter, and they are natural air filters and noise safeguards. When trees are planted, the diversity of that zone is improved. It advances the development of species and saves them from extinction. Planting trees like wise helps birds, squirrels, and different species, giving them food and living arrangement. The least we can do is to plant a large number of trees to provide nature with what we have taken from it. Some students are volunteering for tree plantation today. It is, after all, the fastest method to make the earth greener. Tree plantation is a sign that will make the planet a great spot to live for the coming ages. The National Day of Tree is celebrated all around the world on different dates. Syria celebrates it at the end of each year on the thirty first of December.",
+      "translation": "تشبّه الوحدة الأشجار بـ«رئتي الطبيعة» لأنها تدعم الكائنات الحية وتوفّر لها الأكسجين والغذاء والمأوى، وتُحتفل بزيادة الأشجار في سوريا بالتعاون مع المتطوعين لحماية التنوّع الحيوي ومكافحة التصحر.",
+      "youtubeUrl": "",
+      "youtubeVideos": [],
+      "grammarTitle": "مراجعة الوحدات 7–12",
+      "grammarImage": "",
+      "grammarNote": "مراجعة كميات الكمّ، الأفعال الناقصة، المستقبل البسيط، الجملة الشرطية الأولى، والمبني للمجهول البسيط.",
+      "grammarRequiredSeconds": 15,
+      "quizTitle": "اختبار اختبار تقدّم — Progress Test (II) — Nature Lungs | اختبار تقدّم (2) — رئتا الطبيعة",
+      "quizAudioEnabled": true,
+      "quizTranslationEnabled": true,
+      "quizCsv": "السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhy are trees called 'nature lungs'? / لماذا تُسمّى الأشجار «رئتا الطبيعة»؟,They support living creatures and give us oxygen / تدعم الكائنات الحية وتزوّدنا بالأكسجين,They are made of metal / مصنوعة من المعدن,They make cars / تصنع السيارات,They replace water / تحلّ محل الماء,1\nWhat does 'volunteering' mean? / ماذا تعني كلمة volunteering؟,Doing something for free without being forced / العمل التطوعي المجاني بإرادة حرة,Working for a salary / العمل مقابل راتب,Going to hospital / الذهاب للمستشفى,Planting in winter only / الزراعة شتاءً فقط,1\nWhat does 'species' mean? / ماذا تعني كلمة species؟,A kind or sort of living thing / نوع أو صنف من الكائنات الحية,A large city / مدينة كبيرة,A tool / أداة,A season / فصل من السنة,1\n\"What does \"\"species\"\" mean in Arabic?\",نوع / فصيلة,التطوّع,يوفر,تنوّع,1\n\"What does \"\"volunteering\"\" mean in Arabic?\",نوع / فصيلة,التطوّع,يوفر,تنوّع,2\n\"What does \"\"provide\"\" mean in Arabic?\",نوع / فصيلة,التطوّع,يوفر,تنوّع,3\n\"What is the English word for \"\"يلاحظ / يرى\"\"?\",species,volunteering,spot,provide,3",
+      "extraDict": "species=نوع / فصيلة\nvolunteering=التطوّع\nprovide=يوفر\ndiversity=تنوّع\nspot=يلاحظ / يرى",
+      "scrambledWordCount": 5,
+      "voiceConfig": {
+        "provider": "streamelements",
+        "gender": "male",
+        "lang": "en-GB",
+        "customPassageAudioUrl": "",
+        "preset": "Matthew",
+        "rvApiKey": ""
+      },
+      "speeds": {
+        "normal": 0.95,
+        "defaultPreset": "ultraSlow",
+        "ultraSlow": 0.48,
+        "slow": 0.72
+      },
+      "words": [
+        {
+          "en": "species",
+          "ar": "نوع / فصيلة",
+          "approved": true
+        },
+        {
+          "en": "volunteering",
+          "ar": "التطوّع",
+          "approved": true
+        },
+        {
+          "en": "provide",
+          "ar": "يوفر",
+          "approved": true
+        },
+        {
+          "en": "diversity",
+          "ar": "تنوّع",
+          "approved": true
+        },
+        {
+          "en": "spot",
+          "ar": "يلاحظ / يرى",
+          "approved": true
+        }
+      ],
+      "quizQuestionCount": 0,
+      "dndWordCount": 10,
+      "memoryPairsCount": 8
+    }
+  ]
+}
