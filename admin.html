@@ -736,13 +736,13 @@
               <button type="button" class="overview-tile tone-success" onclick="openAdminPopup('secWordTrace','إعدادات كتابة الكلمات')"><span class="tile-icon">✍️</span><span class="tile-title">كتابة الكلمات</span><span class="tile-desc">سرعة الكتابة (للمدير فقط)، عدد المشاهدات، لون القلم، وتصميم اللوحة</span><span class="tile-action">فتح البطاقة ⤢</span></button>
               <button type="button" class="overview-tile tone-accent" onclick="openAdminPopup('secAnnouncementsLock','الإعلانات والإغلاق')"><span class="tile-icon">🔒</span><span class="tile-title">الإعلانات والإغلاق</span><span class="tile-desc">الشريط المتحرك، رسالة الإغلاق، الصورة، ورسالة «حول»</span><span class="tile-action">فتح البطاقة ⤢</span></button>
               <button type="button" class="overview-tile tone-indigo" onclick="openAdminPopup('secLessonContent','محتوى الدرس والأنشطة')"><span class="tile-icon">📖</span><span class="tile-title">محتوى الدرس</span><span class="tile-desc">النص والكلمات، الصوت، القاعدة والاختبار، وفيديوهات يوتيوب</span><span class="tile-action">فتح البطاقة ⤢</span></button>
-              <button type="button" class="overview-tile" onclick="switchAdminTab('lessons')"><span class="tile-icon">📚</span><span class="tile-title">مكتبة الدروس</span><span class="tile-desc">إضافة الدروس وتفعيل الدرس الحالي للصف الخامس أو السادس</span><span class="tile-action">الانتقال إلى التبويب ←</span></button>
+              <button type="button" class="overview-tile" onclick="switchAdminTab('lessons')"><span class="tile-icon">📚</span><span class="tile-title">الدروس وتفعيلها</span><span class="tile-desc">إضافة الدروس وتفعيل الدرس الحالي للصف الخامس أو السادس</span><span class="tile-action">الانتقال إلى التبويب ←</span></button>
               <button type="button" class="overview-tile tone-danger" onclick="openAdminPopup('secLogs','سجل إنجازات الطلاب')"><span class="tile-icon">📊</span><span class="tile-title">سجل الطلاب</span><span class="tile-desc">متابعة السجلات، البحث والفلترة، والحذف حسب الفترة</span><span class="tile-action">فتح البطاقة ⤢</span></button>
               <button type="button" class="overview-tile tone-success" onclick="openAdminPopup('secAchievementsAdmin','قائمة أسماء الأبطال')"><span class="tile-icon">🏆</span><span class="tile-title">الأبطال والتصدير</span><span class="tile-desc">فلترة حسب الصف والفترة، تصدير CSV/PDF، وحذف السجل حسب الفترة</span><span class="tile-action">فتح البطاقة ⤢</span></button>
             </div>
           </div>
           <div class="admin-view" id="adminView_lessons">
-            <div class="view-heading"><div><h2>📚 مكتبة الدروس وتفعيلها</h2><p>أضف دروس الصف واختر الدرس المعروض للطلاب</p></div><button type="button" class="popup-launch-btn" onclick="openAdminPopup('secLessonsManager','مكتبة الدروس')">⤢ نافذة منبثقة</button></div>
+            <div class="view-heading"><div><h2>📚 مكتبة الدروس وتفعيلها</h2><p>أضف دروس الصف واختر الدرس المعروض للطلاب — لتعديل محتوى الدرس افتح تبويب «محتوى الدرس»</p></div><button type="button" class="popup-launch-btn" onclick="openAdminPopup('secLessonsManager','مكتبة الدروس')">⤢ نافذة منبثقة</button></div>
       <div class="card">
         <div class="lessons-manager-box" id="secLessonsManager">
           <div class="lessons-manager-header">
@@ -761,6 +761,7 @@
           </div>
         </div>
       </div>
+          </div>
           <div class="admin-view" id="adminView_content">
             <div class="view-heading"><div><h2>📖 محتوى الدرس والأنشطة</h2><p>النص والكلمات، الصوت والسرعات، القاعدة والاختبار، وفيديوهات يوتيوب</p></div><button type="button" class="popup-launch-btn" onclick="openAdminPopup('secLessonContent','محتوى الدرس والأنشطة')">⤢ نافذة منبثقة</button></div>
             <div class="card" id="secLessonContent">
@@ -993,8 +994,6 @@
           <button class="btn btn-primary btn-block" id="saveAndActivateLessonBtn" type="button" onclick="saveCurrentGradeData(true)">🚀 حفظ وتفعيل هذا الدرس للطلاب</button>
         </div>
       </div>
-
-            </div>
           </div>
           <div class="admin-view" id="adminView_appearance">
             <div class="view-heading"><div><h2>🔒 الإعلانات والإغلاق ورسالة «حول»</h2><p>إدارة الرسائل والشريط المتحرك وشاشة الإغلاق</p></div></div>
@@ -1742,11 +1741,15 @@
     let adminTabsEnabled = {...DEFAULT_ADMIN_TABS_ENABLED};
     let adminPopupElement = null, adminPopupOrigin = null, adminPopupPlaceholder = null;
 
-    window.switchAdminTab = function (name) {
+    window.switchAdminTab = function (name, focusId) {
       if (adminPopupElement) closeAdminPopup();
       document.querySelectorAll(".admin-view").forEach(v => v.classList.toggle("active", v.id === "adminView_" + name));
       document.querySelectorAll(".admin-tab").forEach(b => b.classList.toggle("active", b.dataset.adminTab === name));
-      try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) {}
+      try {
+        const target = focusId ? document.getElementById(focusId) : null;
+        if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        else window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (e) {}
       if (name === "overview") updateOverviewStats();
     };
 
