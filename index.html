@@ -348,7 +348,7 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
   <div id="studentLoginCard" class="card login-box">
     <div class="welcome-announcement-banner"><div class="login-badge" id="welcomeBadgeDisplay">📢 إعلان ترحيبي للطلاب</div><h2 id="welcomeTitleDisplay">أهلاً بكم في منصة التعلم التفاعلي! 🌟</h2><p id="welcomeBodyDisplay">أدخل اسمك واختر صفك الدراسي للبدء بالقراءة والأنشطة</p><img id="welcomeImageDisplay" class="welcome-announcement-image hidden" alt="صورة الإعلان الترحيبي" loading="lazy" /></div>
     <div class="form-group"><label for="studentNameInput">اسم الطالب:</label><input type="text" id="studentNameInput" placeholder="اكتب اسمك هنا..." onkeyup="if(event.key==='Enter') enterStudentDashboard()" /></div>
-    <div class="form-group"><label>اختر الصف الدراسي:</label><div class="grade-options"><div class="grade-option active" id="gradeOpt5" onclick="selectLoginGrade('5')">الصف الخامس</div><div class="grade-option" id="gradeOpt6" onclick="selectLoginGrade('6')">الصف السادس</div><div class="grade-option" id="gradeOpt7" onclick="selectLoginGrade('7')">الصف السابع</div><div class="grade-option" id="gradeOpt8" onclick="selectLoginGrade('8')">الصف الثامن</div><div class="grade-option" id="gradeOpt9" onclick="selectLoginGrade('9')">الصف التاسع</div></div></div>
+    <div class="form-group"><label>اختر الصف الدراسي:</label><div class="grade-options"><div class="grade-option active" id="gradeOpt5" onclick="selectLoginGrade('5')">الصف الخامس</div><div class="grade-option" id="gradeOpt6" onclick="selectLoginGrade('6')">الصف السادس</div><div class="grade-option" id="gradeOpt7" onclick="selectLoginGrade('7')">الصف السابع</div><div class="grade-option" id="gradeOpt8" onclick="selectLoginGrade('8')">الصف الثامن</div><div class="grade-option" id="gradeOpt9" onclick="selectLoginGrade('9')">الصف التاسع</div></div><div id="gradeAccessMsg" class="hidden" style="margin-top:10px;padding:10px 12px;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:.88rem;font-weight:700;">⛔ لا توجد صفوف مفعّلة حالياً. انتظر تفعيل صفك من المعلّم.</div></div>
     <button class="btn btn-primary btn-block" id="studentEnterBtn" type="button" onclick="enterStudentDashboard()">دخول إلى الصفحة الرئيسية 🚀</button>
     <button class="btn btn-accent btn-block" id="pwaInstallBtn" type="button" onclick="installPwa()" style="margin-top:12px;">📲 تثبيت التطبيق على الجهاز</button>
   </div>
@@ -577,6 +577,57 @@ const GRADE_LABELS={"5":"الصف الخامس","6":"الصف السادس","7":
 function gradeLabel(g){return GRADE_LABELS[String(g)]||"الصف الخامس";}
 function gradeLabelForStudent(g){return gradeLabel(g);}
 function gradeListKey(g){return "grade"+String(g);}
+
+const GRADE_ACCESS_KEY="edu_firestore_a10d1_grade_access_v1";
+const DEFAULT_GRADE_ACCESS={grades:{ "5":{enabled:true,startTime:"",endTime:""}, "6":{enabled:true,startTime:"",endTime:""}, "7":{enabled:true,startTime:"",endTime:""}, "8":{enabled:true,startTime:"",endTime:""}, "9":{enabled:true,startTime:"",endTime:""} }};
+function normalizeGradeAccess(raw){
+  const src=(raw&&typeof raw==="object")?raw:{}; const gsrc=(src.grades&&typeof src.grades==="object")?src.grades:{};
+  const out={grades:{}};
+  ALL_GRADES.forEach(g=>{
+    const c=(gsrc[g]&&typeof gsrc[g]==="object")?gsrc[g]:{};
+    out.grades[g]={enabled:c.enabled!==false,startTime:String(c.startTime||""),endTime:String(c.endTime||"")};
+  });
+  return out;
+}
+function isGradeAvailable(grade, nowMs=Date.now()){
+  const g=String(grade||"");
+  const cfg=(gradeAccessData&&gradeAccessData.grades&&gradeAccessData.grades[g])||{enabled:true,startTime:"",endTime:""};
+  if(!cfg.enabled) return false;
+  const start=cfg.startTime?new Date(cfg.startTime).getTime():NaN;
+  const end=cfg.endTime?new Date(cfg.endTime).getTime():NaN;
+  if(Number.isFinite(start) && nowMs < start) return false;
+  if(Number.isFinite(end) && nowMs > end) return false;
+  return true;
+}
+function firstAvailableGrade(){ return ALL_GRADES.find(g=>isGradeAvailable(g)) || ""; }
+function applyGradeAccessToLoginUI(){
+  if(activeStudent && !isGradeAvailable(activeStudent.grade)){
+    closeStudentTabModal();stopAllAudioEngines();destroyYoutubePlayer();activeStudent=null;currentServedLessonId="";
+    document.getElementById("studentDashboard").classList.add("hidden");
+    document.getElementById("studentLoginCard").classList.remove("hidden");
+    showToast("⛔ انتهت فترة الصف أو تم إيقافه. عد عند تفعيله من المعلّم.");
+  }
+  let any=false;
+  ALL_GRADES.forEach(g=>{
+    const el=document.getElementById("gradeOpt"+g);
+    const ok=isGradeAvailable(g);
+    if(el){ el.classList.toggle("hidden",!ok); el.setAttribute("aria-hidden", String(!ok)); }
+    if(ok) any=true;
+  });
+  if(!isGradeAvailable(currentLoginGrade)){
+    const pick=firstAvailableGrade();
+    if(pick){ currentLoginGrade=pick; }
+  }
+  ALL_GRADES.forEach(g=>{ const el=document.getElementById("gradeOpt"+g); if(el) el.classList.toggle("active",g===currentLoginGrade && isGradeAvailable(g)); });
+  const enterBtn=document.getElementById("studentEnterBtn");
+  if(enterBtn){ enterBtn.disabled=!any; enterBtn.textContent=any?"دخول إلى الصفحة الرئيسية 🚀":"لا توجد صفوف مفعّلة حالياً"; }
+  const msg=document.getElementById("gradeAccessMsg");
+  if(msg){ msg.classList.toggle("hidden", any); }
+  ALL_GRADES.forEach(g=>{
+    const section=document.getElementById("achievementsGrade"+g+"List")?.closest(".ach-grade-section");
+    if(section) section.classList.toggle("hidden",!isGradeAvailable(g));
+  });
+}
 const DEFAULT_DATA={
 "5":{activeLessonId:"lesson_5_1",lessonTitle:"الدرس الأول — يوم سامي",note:"أهلاً بطلاب الصف الخامس الأبطال! استمعوا للنص جيداً، واضغطوا على أي كلمة لمعرفة لفظها وترجمتها، ثم حلوا الأنشطة والاختبار وأتموا المهام السبع جميعها.",text:"My name is Sami. I live in a big city with my family. Every morning, I wake up early, eat a healthy breakfast, and go to school by bus. My favorite subject is English because I love reading stories.",translation:"اسمي سامي. أعيش في مدينة كبيرة مع عائلتي. في كل صباح، أستيقظ مبكراً، وأتناول فطوراً صحياً، وأذهب إلى المدرسة بالحافلة. مادتي الدراسية المفضلة هي اللغة الإنجليزية لأنني أحب قراءة القصص.",youtubeUrl:"https://www.youtube.com/watch?v=9LZPHvQJABQ",youtubeVideos:[{title:"School Vocabulary I - At School",url:"https://www.youtube.com/watch?v=9LZPHvQJABQ"}],grammarTitle:"قاعدة الدرس",grammarImage:"",grammarNote:"",grammarRequiredSeconds:15,quizTitle:"اختبار الصف الخامس",quizAudioEnabled:true,quizTranslationEnabled:true,quizCsv:"السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nHow does Sami go to school?,By bus,By car,On foot,By plane,1\nWhat is Sami's favorite subject?,Math,English,Science,Art,2",extraDict:"sami=سامي\nbus=حافلة",scrambledWordCount:5,voiceConfig:{...DEFAULT_VOICE_CONFIG},speeds:{...DEFAULT_SPEEDS},words:[{en:"City",ar:"مدينة"},{en:"Family",ar:"عائلة"},{en:"Morning",ar:"صباح"},{en:"Healthy",ar:"صحي"},{en:"Breakfast",ar:"فطور"},{en:"School",ar:"مدرسة"},{en:"Subject",ar:"مادة دراسية"},{en:"Stories",ar:"قصص"}]},
 "6":{activeLessonId:"lesson_6_1",lessonTitle:"الدرس الأول — حماية الطبيعة",note:"أعزائي طلاب الصف السادس: ركزوا على نطق الكلمات الجديدة واستخدموا زر ترجمة النص للتحقق من فهمكم، وأتموا المهام السبع جميعها.",text:"Nature is very important for all living things on Earth. Trees give us clean air and shade during hot summer days. We must protect our environment by planting more trees and keeping our parks clean.",translation:"الطبيعة مهمة جداً لجميع الكائنات الحية على كوكب الأرض. تمنحنا الأشجار الهواء النظيف والظل خلال أيام الصيف الحارة. يجب علينا حماية بيئتنا من خلال زراعة المزيد من الأشجار والحفاظ على نظافة حدائقنا.",youtubeUrl:"https://www.youtube.com/watch?v=dljuHZNOI0I",youtubeVideos:[{title:"Protect Nature - Protect The Environment",url:"https://www.youtube.com/watch?v=dljuHZNOI0I"}],grammarTitle:"قاعدة الدرس",grammarImage:"",grammarNote:"",grammarRequiredSeconds:15,quizTitle:"اختبار الصف السادس",quizAudioEnabled:true,quizTranslationEnabled:true,quizCsv:"السؤال,الخيار 1,الخيار 2,الخيار 3,الخيار 4,الإجابة الصحيحة\nWhat do trees give us?,Clean air and shade,Heavy rain,Snow,Noise,1\nHow can we protect our environment?,Planting more trees,Cutting all trees,Wasting water,Ignoring parks,1",extraDict:"trees=الأشجار\nparks=الحدائق",scrambledWordCount:5,voiceConfig:{...DEFAULT_VOICE_CONFIG},speeds:{...DEFAULT_SPEEDS},words:[{en:"Nature",ar:"الطبيعة"},{en:"Important",ar:"مهم"},{en:"Earth",ar:"كوكب الأرض"},{en:"Clean",ar:"نظيف"},{en:"Shade",ar:"ظل"},{en:"Summer",ar:"الصيف"},{en:"Protect",ar:"يحمي"},{en:"Environment",ar:"البيئة"}]},
@@ -618,7 +669,7 @@ function normalizeTickerConfig(c){c=c&&typeof c==="object"?c:{};const text=c.tex
 const INTERACTIVE_KEY="edu_firestore_a10d1_interactive_v1";
 const WORDTRACE_KEY="edu_firestore_a10d1_wordtrace_v1";
 const TABS_ENABLED_KEY="edu_firestore_a10d1_tabs_enabled_v1";
-let appData=loadCachedData(),welcomeData=loadCached(WELCOME_KEY,DEFAULT_WELCOME),appLockData=loadCached(LOCK_KEY,DEFAULT_APP_LOCK),tickerData=loadCached(TICKER_KEY,DEFAULT_TICKER),aboutData=loadCached(ABOUT_KEY,DEFAULT_ABOUT),interactiveData=loadCached(INTERACTIVE_KEY,DEFAULT_INTERACTIVE),wordTraceSettings=loadCached(WORDTRACE_KEY,DEFAULT_WORDTRACE),tabsEnabledData=loadCached(TABS_ENABLED_KEY,DEFAULT_TABS_ENABLED);
+let appData=loadCachedData(),welcomeData=loadCached(WELCOME_KEY,DEFAULT_WELCOME),appLockData=loadCached(LOCK_KEY,DEFAULT_APP_LOCK),tickerData=loadCached(TICKER_KEY,DEFAULT_TICKER),aboutData=loadCached(ABOUT_KEY,DEFAULT_ABOUT),interactiveData=loadCached(INTERACTIVE_KEY,DEFAULT_INTERACTIVE),wordTraceSettings=loadCached(WORDTRACE_KEY,DEFAULT_WORDTRACE),tabsEnabledData=loadCached(TABS_ENABLED_KEY,DEFAULT_TABS_ENABLED),gradeAccessData=normalizeGradeAccess(loadCached(GRADE_ACCESS_KEY,DEFAULT_GRADE_ACCESS));
 let achievementsData=loadCached(ACHIEVEMENTS_KEY,{grade5:[],grade6:[],grade7:[],grade8:[],grade9:[],updatedAt:0});
 let notificationsData=(()=>{try{const a=JSON.parse(localStorage.getItem(NOTIF_CACHE_KEY)||"[]");return Array.isArray(a)?a:[];}catch(e){return[];}})();
 let lastSeenNotificationTimestamp=Number(localStorage.getItem(NOTIF_SEEN_KEY)||0)||0;
@@ -772,7 +823,7 @@ function renderAboutModal(){const t=document.getElementById("aboutModalTitle"),b
 window.openAboutModal=function(){aboutData=loadCached(ABOUT_KEY,DEFAULT_ABOUT);renderAboutModal();const o=document.getElementById("aboutModalOverlay");if(o){o.classList.remove("hidden");document.body.style.overflow="hidden";}};
 window.closeAboutModal=function(){const o=document.getElementById("aboutModalOverlay");if(o)o.classList.add("hidden");syncBodyOverflow();};
 window.addEventListener("storage",e=>{if(e.key===ABOUT_KEY){aboutData=loadCached(ABOUT_KEY,DEFAULT_ABOUT);renderAboutModal();}});
-const __welcomeImgEl=document.getElementById("welcomeImageDisplay");if(__welcomeImgEl)__welcomeImgEl.addEventListener("error",()=>{__welcomeImgEl.classList.add("hidden");});const __lockImgEl=document.getElementById("appLockImageDisplay");if(__lockImgEl)__lockImgEl.addEventListener("error",()=>{__lockImgEl.classList.add("hidden");});renderAppLockScreen();renderTickerBanner();renderWelcomeBanner();renderAboutModal();renderNotificationsBadge();if(typeof window.applyInteractiveSettingsToUI==='function')window.applyInteractiveSettingsToUI();setInterval(renderAppLockScreen,15000);
+const __welcomeImgEl=document.getElementById("welcomeImageDisplay");if(__welcomeImgEl)__welcomeImgEl.addEventListener("error",()=>{__welcomeImgEl.classList.add("hidden");});const __lockImgEl=document.getElementById("appLockImageDisplay");if(__lockImgEl)__lockImgEl.addEventListener("error",()=>{__lockImgEl.classList.add("hidden");});renderAppLockScreen();renderTickerBanner();renderWelcomeBanner();renderAboutModal();renderNotificationsBadge();if(typeof window.applyInteractiveSettingsToUI==='function')window.applyInteractiveSettingsToUI();applyGradeAccessToLoginUI();setInterval(()=>{renderAppLockScreen();applyGradeAccessToLoginUI();},15000);
 
 function setQuizAudioStatus(m){const el=document.getElementById("quizAudioLiveStatus");if(el)el.textContent=m;}
 if("speechSynthesis" in window){window.speechSynthesis.getVoices();window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();}
@@ -967,8 +1018,8 @@ document.addEventListener("click",e=>{if(!e.target.closest(".clickable-word")&&!
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const a=document.getElementById("aboutModalOverlay");if(a&&!a.classList.contains("hidden")){closeAboutModal();return;}const f=document.getElementById("grammarFullscreenOverlay");if(f&&!f.classList.contains("hidden")){closeGrammarFullscreen();return;}if(currentStudentTab!==null)closeStudentTabModal();});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&listeningRunActive){cancelListeningRun("hidden",true);stopAllAudioEngines();}});
 window.addEventListener("pagehide",()=>{if(listeningRunActive){cancelListeningRun("hidden",false);stopAllAudioEngines();}});
-window.selectLoginGrade=function(g){currentLoginGrade=g;ALL_GRADES.forEach(x=>{const el=document.getElementById("gradeOpt"+x);if(el)el.classList.toggle("active",x===g);});};
-window.enterStudentDashboard=function(){if(isAppCurrentlyLocked(appLockData)){renderAppLockScreen();return;}const n=(document.getElementById("studentNameInput")?.value||"").trim();if(!n){showToast("⚠️ يرجى كتابة اسم الطالب أولاً");return;}activeStudent={name:n,grade:currentLoginGrade,lessonId:null};const start=()=>{const g=getActiveGradeData();activeStudent.lessonId=g.activeLessonId||null;currentServedLessonId=g.activeLessonId||"";resetLessonSessionState(g);const vc=getActiveVoiceConfig();if(vc.provider==="responsivevoice")ensureResponsiveVoiceLoaded(vc.rvApiKey||"");document.getElementById("studentLoginCard").classList.add("hidden");document.getElementById("studentDashboard").classList.remove("hidden");renderStudentContent();logStudentAchievement("دخل إلى المنصة",`بدأ الدرس: ${g.lessonTitle||"-"}`,{achievementType:"login"});};try{start();}catch(err){console.error(err);appData={...appData,[activeStudent.grade]:DEFAULT_DATA[activeStudent.grade]};start();showToast("⚠️ تعذر قراءة بيانات الدرس المحفوظة، تم استخدام البيانات الافتراضية");}};
+window.selectLoginGrade=function(g){if(!isGradeAvailable(g)){showToast("⛔ هذا الصف غير مفعّل حالياً");applyGradeAccessToLoginUI();return;}currentLoginGrade=g;ALL_GRADES.forEach(x=>{const el=document.getElementById("gradeOpt"+x);if(el)el.classList.toggle("active",x===g);});};
+window.enterStudentDashboard=function(){if(isAppCurrentlyLocked(appLockData)){renderAppLockScreen();return;}if(!isGradeAvailable(currentLoginGrade)){applyGradeAccessToLoginUI();showToast("⛔ هذا الصف غير مفعّل حالياً. اختر صفاً مفعّلاً.");return;}const n=(document.getElementById("studentNameInput")?.value||"").trim();if(!n){showToast("⚠️ يرجى كتابة اسم الطالب أولاً");return;}activeStudent={name:n,grade:currentLoginGrade,lessonId:null};const start=()=>{const g=getActiveGradeData();activeStudent.lessonId=g.activeLessonId||null;currentServedLessonId=g.activeLessonId||"";resetLessonSessionState(g);const vc=getActiveVoiceConfig();if(vc.provider==="responsivevoice")ensureResponsiveVoiceLoaded(vc.rvApiKey||"");document.getElementById("studentLoginCard").classList.add("hidden");document.getElementById("studentDashboard").classList.remove("hidden");renderStudentContent();logStudentAchievement("دخل إلى المنصة",`بدأ الدرس: ${g.lessonTitle||"-"}`,{achievementType:"login"});};try{start();}catch(err){console.error(err);appData={...appData,[activeStudent.grade]:DEFAULT_DATA[activeStudent.grade]};start();showToast("⚠️ تعذر قراءة بيانات الدرس المحفوظة، تم استخدام البيانات الافتراضية");}};
 window.logoutStudent=function(){closeStudentTabModal();stopAllAudioEngines();destroyYoutubePlayer();activeStudent=null;currentServedLessonId="";document.getElementById("studentDashboard").classList.add("hidden");document.getElementById("studentLoginCard").classList.remove("hidden");};
 
 function stopGrammarTimer(){if(grammarTimerInterval){clearInterval(grammarTimerInterval);grammarTimerInterval=null;}}
@@ -1251,6 +1302,7 @@ function startFirebaseSync(){
  onSnapshot(doc(db,"settings","interactiveScreen"),s=>{if(s.exists()){interactiveData={...DEFAULT_INTERACTIVE,...s.data()};saveCached(INTERACTIVE_KEY,interactiveData);applyInteractiveSettingsToUI();}},e=>console.error("interactive:",e));
  onSnapshot(doc(db,"settings","wordTrace"),s=>{if(s.exists()){wordTraceSettings={...DEFAULT_WORDTRACE,...s.data()};saveCached(WORDTRACE_KEY,wordTraceSettings);wordTraceRender();}},e=>console.error("wordTrace settings:",e));
  onSnapshot(doc(db,"settings","tabsEnabled"),s=>{tabsEnabledData={...DEFAULT_TABS_ENABLED,...(s.exists()?s.data():{})};saveCached(TABS_ENABLED_KEY,tabsEnabledData);applyTabsEnabledToUI();},e=>console.error("tabsEnabled:",e));
+ onSnapshot(doc(db,"settings","gradeAccess"),s=>{gradeAccessData=normalizeGradeAccess(s.exists()?s.data():DEFAULT_GRADE_ACCESS);saveCached(GRADE_ACCESS_KEY,gradeAccessData);applyGradeAccessToLoginUI();},e=>console.error("gradeAccess:",e));
  onSnapshot(query(collection(db,"notifications"),orderBy("timestamp","desc"),limit(30)),snap=>{const items=snap.docs.map(d=>({id:d.id,...(d.data()||{})}));handleNotificationsUpdate(items);},e=>console.error("notifications:",e));
  onSnapshot(collection(db,"grades"),snap=>{if(!snap.empty){const next={...appData};snap.forEach(d=>{if(ALL_GRADES.includes(d.id))next[d.id]=resolveActiveLessonForGrade(d.id,d.data());});appData=next;saveCachedData(appData);if(activeStudent){const selected=getActiveGradeData(),incoming=selected.activeLessonId||"";if(currentServedLessonId&&incoming&&currentServedLessonId!==incoming){resetLessonSessionState(selected);showToast(`📚 تم تحديث الدرس الحالي: ${selected.lessonTitle||""}`);}currentServedLessonId=incoming;renderStudentContent();if(currentStudentTab===5)renderYoutubePlayer();if(currentStudentTab===6)renderGrammarSection();if(currentStudentTab===7)renderStudentQuiz();}}else{console.warn("grades: snapshot is empty; keeping cached data to avoid overwriting Firestore");}},e=>console.error("grades:",e));
 }

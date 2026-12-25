@@ -1523,6 +1523,27 @@
           </div>
           <button class="btn btn-danger" id="saveAppLockBtn" type="button" onclick="saveAppLockSettings()">💾 حفظ إعدادات الإغلاق</button>
         </div>
+
+        <div class="admin-section" id="secGradeAccess" style="margin-bottom:0;margin-top:16px;padding-top:16px;border-top:1px dashed #e2e8f0;">
+          <div class="admin-section-header">
+            <div class="section-head-row">
+              <div class="admin-section-title">🗓️ إتاحة الصفوف للطلاب (فترات زمنية لكل صف)</div>
+              <span class="section-tag">الصف غير المفعّل أو خارج فترته لا يظهر للطالب في شاشة الدخول</span>
+            </div>
+          </div>
+          <div class="logs-table-wrap" style="margin:10px 0 14px;">
+            <table>
+              <thead><tr><th>الصف</th><th>مفعّل للطلاب</th><th>بداية الفترة (اختياري)</th><th>نهاية الفترة (اختياري)</th><th>الحالة الآن</th></tr></thead>
+              <tbody id="gradeAccessRowsBody"></tbody>
+            </table>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button class="btn btn-primary" id="saveGradeAccessBtn" type="button" onclick="saveGradeAccessSettings()">💾 حفظ إتاحة الصفوف</button>
+            <button class="btn btn-outline" type="button" onclick="setAllGradesAccess(true)">تفعيل كل الصفوف</button>
+            <button class="btn btn-outline" type="button" onclick="setAllGradesAccess(false)">إيقاف كل الصفوف</button>
+            <span style="font-size:.8rem;color:#64748b;">توقيت البداية/النهاية بحسب توقيت جهازك. اتركهما فارغين ليبقى الصف مفعّلاً دائماً عند تفعيل المفتاح. يمكن تفعيل أكثر من صف في الوقت نفسه.</span>
+          </div>
+        </div>
       </div>
 
       <div class="card" id="secAboutMessage">
@@ -2088,6 +2109,44 @@
       acc[g] = adminGradesData[g].activeLessonId;
       return acc;
     }, {});
+    const DEFAULT_GRADE_ACCESS = { grades: ALL_ADMIN_GRADES.reduce((acc,g)=>{ acc[g]={enabled:true,startTime:"",endTime:""}; return acc; }, {}) };
+    let adminGradeAccess = JSON.parse(JSON.stringify(DEFAULT_GRADE_ACCESS));
+    function normalizeGradeAccess(raw){
+      const src=(raw&&typeof raw==="object")?raw:{}; const gs=(src.grades&&typeof src.grades==="object")?src.grades:{};
+      const out={grades:{}};
+      ALL_ADMIN_GRADES.forEach(g=>{ const c=(gs[g]&&typeof gs[g]==="object")?gs[g]:{}; out.grades[g]={enabled:c.enabled!==false,startTime:String(c.startTime||""),endTime:String(c.endTime||"")}; });
+      return out;
+    }
+    function gradeAccessStatus(g){
+      const c=(adminGradeAccess.grades||{})[g]||{enabled:true}; if(!c.enabled) return {label:"غير مفعّل",color:"#dc2626"};
+      const now=Date.now(); const st=c.startTime?new Date(c.startTime).getTime():NaN; const en=c.endTime?new Date(c.endTime).getTime():NaN;
+      if(Number.isFinite(st)&&now<st) return {label:"قبل الموعد",color:"#d97706"};
+      if(Number.isFinite(en)&&now>en) return {label:"انتهت الفترة",color:"#dc2626"};
+      return {label:"متاح الآن",color:"#16a34a"};
+    }
+    function renderGradeAccessRows(){
+      const body=document.getElementById("gradeAccessRowsBody"); if(!body) return;
+      body.innerHTML = ALL_ADMIN_GRADES.map(g=>{
+        const c=adminGradeAccess.grades[g]||{enabled:true,startTime:"",endTime:""};
+        const st=gradeAccessStatus(g);
+        return `<tr>
+          <td style="font-weight:800;">${adminGradeLabel(g)}</td>
+          <td><label style="display:inline-flex;align-items:center;gap:8px;font-weight:700;"><input type="checkbox" id="gaEnabled_${g}" ${c.enabled?'checked':''} onchange="onGradeAccessChanged('${g}')" style="width:18px;height:18px;"> مفعّل</label></td>
+          <td><input type="datetime-local" id="gaStart_${g}" value="${String(c.startTime||'')}" onchange="onGradeAccessChanged('${g}')" style="min-width:190px;"></td>
+          <td><input type="datetime-local" id="gaEnd_${g}" value="${String(c.endTime||'')}" onchange="onGradeAccessChanged('${g}')" style="min-width:190px;"></td>
+          <td><span id="gaStatus_${g}" style="font-weight:800;color:${st.color};">${st.label}</span></td>
+        </tr>`;
+      }).join('');
+    }
+    window.onGradeAccessChanged=function(g){
+      const en=document.getElementById('gaEnabled_'+g); const st=document.getElementById('gaStart_'+g); const ed=document.getElementById('gaEnd_'+g);
+      adminGradeAccess.grades[g]={enabled:!!(en&&en.checked), startTime:(st&&st.value)||"", endTime:(ed&&ed.value)||""};
+      const s=gradeAccessStatus(g); const el=document.getElementById('gaStatus_'+g); if(el){el.textContent=s.label; el.style.color=s.color;}
+    };
+    window.setAllGradesAccess=function(enabled){
+      ALL_ADMIN_GRADES.forEach(g=>{ adminGradeAccess.grades[g]=adminGradeAccess.grades[g]||{enabled:true,startTime:"",endTime:""}; adminGradeAccess.grades[g].enabled=!!enabled; });
+      renderGradeAccessRows();
+    };
     let allStudentLogs = [];
 
     /* ===== Admin Tab Navigation & Popup Cards ===== */
@@ -2565,6 +2624,14 @@
       onSnapshot(doc(db, "settings", "tabsEnabled"), (snap) => {
         applyAdminTabsEnabled(snap.exists() ? snap.data() : DEFAULT_ADMIN_TABS_ENABLED);
       }, (err) => console.error("tabsEnabled listener error:", err));
+
+      onSnapshot(doc(db, "settings", "gradeAccess"), (snap) => {
+        adminGradeAccess = normalizeGradeAccess(snap.exists() ? (snap.data() || {}) : DEFAULT_GRADE_ACCESS);
+        const active = document.activeElement;
+        if (active && active.closest && active.closest('#secGradeAccess')) return; // don't overwrite while editing
+        renderGradeAccessRows();
+      }, (err) => console.error("gradeAccess listener error:", err));
+      renderGradeAccessRows();
 
       onSnapshot(doc(db, "settings", "aboutInfo"), (snap) => {
         if (!snap.exists()) return;
@@ -3587,6 +3654,17 @@
         adminLockImageDirty = false;
         setLockImageStatus(adminLockImageValue ? "✅ تم حفظ الصورة" : "لا توجد صورة", adminLockImageValue ? "#166534" : "#64748b");
       }
+    };
+
+    window.saveGradeAccessSettings = async function () {
+      const btn = document.getElementById("saveGradeAccessBtn");
+      // sync from DOM
+      ALL_ADMIN_GRADES.forEach(g=>{
+        const en=document.getElementById('gaEnabled_'+g); const st=document.getElementById('gaStart_'+g); const ed=document.getElementById('gaEnd_'+g);
+        adminGradeAccess.grades[g]={enabled:!!(en&&en.checked), startTime:(st&&st.value)||"", endTime:(ed&&ed.value)||""};
+      });
+      const ok = await persistDocSafely(doc(db, "settings", "gradeAccess"), adminGradeAccess, "✅ تم حفظ إعدادات إتاحة الصفوف", btn);
+      if (ok) renderGradeAccessRows();
     };
 
     window.saveInteractiveScreenSettings = async function () {
