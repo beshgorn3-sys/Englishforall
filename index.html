@@ -689,7 +689,7 @@ const apiTranslationCache=(()=>{try{return JSON.parse(sessionStorage.getItem(API
 const sevenTasksState={listening:false,dnd:false,memory:false,scramble:false,grammar:false,wordtrace:false,video:false,quiz:false};
 let finalAchievementSaved=false,sixTasksAchievementSaved=false,videoAchievementSaved=false,grammarTimerInterval=null,grammarRemainingSeconds=0,grammarFitContain=true;
 let studentQuizAnswers={},studentQuizSubmitted=false,parsedQuizQuestions=[],quizAllQuestions=[],quizSelectionKey="";
-let lessonQuestionBanks={},activeQuestionBankUnsub=null;
+let lessonQuestionBanks={},questionBankVersion={},activeQuestionBankUnsub=null;
 function subscribeQuestionBankForLesson(lessonId){
  if(activeQuestionBankUnsub){activeQuestionBankUnsub();activeQuestionBankUnsub=null;}
  const id=String(lessonId||"");
@@ -697,6 +697,7 @@ function subscribeQuestionBankForLesson(lessonId){
  activeQuestionBankUnsub=onSnapshot(doc(db,"questionBanks",id),s=>{
   if(s.exists()&&s.data()&&s.data().quizCsv){lessonQuestionBanks[id]=String(s.data().quizCsv);}
   else delete lessonQuestionBanks[id];
+  questionBankVersion[id]=(Number(questionBankVersion[id])||0)+1;
   if(activeStudent&&getActiveGradeData().activeLessonId===id)renderStudentQuiz();
  },e=>console.error("questionBanks:",e));
 }
@@ -1198,7 +1199,7 @@ function renderStudentQuiz(){
  const csv=lessonQuestionBanks[lessonId]||g.quizCsv||"";
  const allQuestions=parseQuizCsv(csv);
  const requested=effectiveQuizQuestionCount(g);
- const selectionKey=`${lessonId}|${requested}|${allQuestions.length}|${quizSettingsData.randomize?"r":"s"}`;
+ const selectionKey=`${lessonId}|${requested}|${allQuestions.length}|${Number(questionBankVersion[lessonId])||0}|${quizSettingsData.randomize?"r":"s"}`;
  if(selectionKey!==quizSelectionKey){
   quizAllQuestions=allQuestions;
   const pool=quizSettingsData.randomize?shuffle(allQuestions):allQuestions;
