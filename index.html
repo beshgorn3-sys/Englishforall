@@ -602,7 +602,7 @@ function isGradeAvailable(grade, nowMs=Date.now()){
 function firstAvailableGrade(){ return ALL_GRADES.find(g=>isGradeAvailable(g)) || ""; }
 function applyGradeAccessToLoginUI(){
   if(activeStudent && !isGradeAvailable(activeStudent.grade)){
-    closeStudentTabModal();stopAllAudioEngines();destroyYoutubePlayer();activeStudent=null;currentServedLessonId="";
+    closeStudentTabModal();stopAllAudioEngines();destroyYoutubePlayer();if(activeQuestionBankUnsub){activeQuestionBankUnsub();activeQuestionBankUnsub=null;}activeStudent=null;currentServedLessonId="";
     document.getElementById("studentDashboard").classList.add("hidden");
     document.getElementById("studentLoginCard").classList.remove("hidden");
     showToast("⛔ انتهت فترة الصف أو تم إيقافه. عد عند تفعيله من المعلّم.");
@@ -669,7 +669,13 @@ function normalizeTickerConfig(c){c=c&&typeof c==="object"?c:{};const text=c.tex
 const INTERACTIVE_KEY="edu_firestore_a10d1_interactive_v1";
 const WORDTRACE_KEY="edu_firestore_a10d1_wordtrace_v1";
 const TABS_ENABLED_KEY="edu_firestore_a10d1_tabs_enabled_v1";
-let appData=loadCachedData(),welcomeData=loadCached(WELCOME_KEY,DEFAULT_WELCOME),appLockData=loadCached(LOCK_KEY,DEFAULT_APP_LOCK),tickerData=loadCached(TICKER_KEY,DEFAULT_TICKER),aboutData=loadCached(ABOUT_KEY,DEFAULT_ABOUT),interactiveData=loadCached(INTERACTIVE_KEY,DEFAULT_INTERACTIVE),wordTraceSettings=loadCached(WORDTRACE_KEY,DEFAULT_WORDTRACE),tabsEnabledData=loadCached(TABS_ENABLED_KEY,DEFAULT_TABS_ENABLED),gradeAccessData=normalizeGradeAccess(loadCached(GRADE_ACCESS_KEY,DEFAULT_GRADE_ACCESS));
+const QUIZ_SETTINGS_KEY="edu_firestore_a10d1_quiz_settings_v1";
+const DEFAULT_QUIZ_SETTINGS={examQuestionCount:10,randomize:true};
+function normalizeQuizSettings(raw){
+ const s=(raw&&typeof raw==="object")?raw:{};
+ return{examQuestionCount:Math.max(1,Math.min(100,parseInt(s.examQuestionCount??DEFAULT_QUIZ_SETTINGS.examQuestionCount,10)||DEFAULT_QUIZ_SETTINGS.examQuestionCount)),randomize:s.randomize!==false};
+}
+let appData=loadCachedData(),welcomeData=loadCached(WELCOME_KEY,DEFAULT_WELCOME),appLockData=loadCached(LOCK_KEY,DEFAULT_APP_LOCK),tickerData=loadCached(TICKER_KEY,DEFAULT_TICKER),aboutData=loadCached(ABOUT_KEY,DEFAULT_ABOUT),interactiveData=loadCached(INTERACTIVE_KEY,DEFAULT_INTERACTIVE),wordTraceSettings=loadCached(WORDTRACE_KEY,DEFAULT_WORDTRACE),tabsEnabledData=loadCached(TABS_ENABLED_KEY,DEFAULT_TABS_ENABLED),gradeAccessData=normalizeGradeAccess(loadCached(GRADE_ACCESS_KEY,DEFAULT_GRADE_ACCESS)),quizSettingsData=normalizeQuizSettings(loadCached(QUIZ_SETTINGS_KEY,DEFAULT_QUIZ_SETTINGS));
 let achievementsData=loadCached(ACHIEVEMENTS_KEY,{grade5:[],grade6:[],grade7:[],grade8:[],grade9:[],updatedAt:0});
 let notificationsData=(()=>{try{const a=JSON.parse(localStorage.getItem(NOTIF_CACHE_KEY)||"[]");return Array.isArray(a)?a:[];}catch(e){return[];}})();
 let lastSeenNotificationTimestamp=Number(localStorage.getItem(NOTIF_SEEN_KEY)||0)||0;
@@ -683,6 +689,21 @@ const apiTranslationCache=(()=>{try{return JSON.parse(sessionStorage.getItem(API
 const sevenTasksState={listening:false,dnd:false,memory:false,scramble:false,grammar:false,wordtrace:false,video:false,quiz:false};
 let finalAchievementSaved=false,sixTasksAchievementSaved=false,videoAchievementSaved=false,grammarTimerInterval=null,grammarRemainingSeconds=0,grammarFitContain=true;
 let studentQuizAnswers={},studentQuizSubmitted=false,parsedQuizQuestions=[],quizAllQuestions=[],quizSelectionKey="";
+let lessonQuestionBanks={},activeQuestionBankUnsub=null;
+function subscribeQuestionBankForLesson(lessonId){
+ if(activeQuestionBankUnsub){activeQuestionBankUnsub();activeQuestionBankUnsub=null;}
+ const id=String(lessonId||"");
+ if(!id)return;
+ activeQuestionBankUnsub=onSnapshot(doc(db,"questionBanks",id),s=>{
+  if(s.exists()&&s.data()&&s.data().quizCsv){lessonQuestionBanks[id]=String(s.data().quizCsv);}
+  else delete lessonQuestionBanks[id];
+  if(activeStudent&&getActiveGradeData().activeLessonId===id)renderStudentQuiz();
+ },e=>console.error("questionBanks:",e));
+}
+function effectiveQuizQuestionCount(g){
+ const override=Math.max(0,Math.min(100,parseInt(g?.quizQuestionCount??0,10)||0));
+ return override>0?override:quizSettingsData.examQuestionCount;
+}
 let activeCloudAudioEl=null,sequencePlaySessionId=0,selectedDndWord=null;
 let scrambleWords=[],scrambleIndex=0,scrambleShapeCircular=true,scrambleSlots=[],scrambleSolved=false;
 let ytApiReady=Boolean(window.YT&&window.YT.Player),ytPlayerInstance=null,pendingYoutubeVideoId=null,videoWatchMonitorInterval=null,completedVideoIndices=new Set(),videoWasPlaying=false;
@@ -1019,8 +1040,8 @@ document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const a=docum
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&listeningRunActive){cancelListeningRun("hidden",true);stopAllAudioEngines();}});
 window.addEventListener("pagehide",()=>{if(listeningRunActive){cancelListeningRun("hidden",false);stopAllAudioEngines();}});
 window.selectLoginGrade=function(g){if(!isGradeAvailable(g)){showToast("⛔ هذا الصف غير مفعّل حالياً");applyGradeAccessToLoginUI();return;}currentLoginGrade=g;ALL_GRADES.forEach(x=>{const el=document.getElementById("gradeOpt"+x);if(el)el.classList.toggle("active",x===g);});};
-window.enterStudentDashboard=function(){if(isAppCurrentlyLocked(appLockData)){renderAppLockScreen();return;}if(!isGradeAvailable(currentLoginGrade)){applyGradeAccessToLoginUI();showToast("⛔ هذا الصف غير مفعّل حالياً. اختر صفاً مفعّلاً.");return;}const n=(document.getElementById("studentNameInput")?.value||"").trim();if(!n){showToast("⚠️ يرجى كتابة اسم الطالب أولاً");return;}activeStudent={name:n,grade:currentLoginGrade,lessonId:null};const start=()=>{const g=getActiveGradeData();activeStudent.lessonId=g.activeLessonId||null;currentServedLessonId=g.activeLessonId||"";resetLessonSessionState(g);const vc=getActiveVoiceConfig();if(vc.provider==="responsivevoice")ensureResponsiveVoiceLoaded(vc.rvApiKey||"");document.getElementById("studentLoginCard").classList.add("hidden");document.getElementById("studentDashboard").classList.remove("hidden");renderStudentContent();logStudentAchievement("دخل إلى المنصة",`بدأ الدرس: ${g.lessonTitle||"-"}`,{achievementType:"login"});};try{start();}catch(err){console.error(err);appData={...appData,[activeStudent.grade]:DEFAULT_DATA[activeStudent.grade]};start();showToast("⚠️ تعذر قراءة بيانات الدرس المحفوظة، تم استخدام البيانات الافتراضية");}};
-window.logoutStudent=function(){closeStudentTabModal();stopAllAudioEngines();destroyYoutubePlayer();activeStudent=null;currentServedLessonId="";document.getElementById("studentDashboard").classList.add("hidden");document.getElementById("studentLoginCard").classList.remove("hidden");};
+window.enterStudentDashboard=function(){if(isAppCurrentlyLocked(appLockData)){renderAppLockScreen();return;}if(!isGradeAvailable(currentLoginGrade)){applyGradeAccessToLoginUI();showToast("⛔ هذا الصف غير مفعّل حالياً. اختر صفاً مفعّلاً.");return;}const n=(document.getElementById("studentNameInput")?.value||"").trim();if(!n){showToast("⚠️ يرجى كتابة اسم الطالب أولاً");return;}activeStudent={name:n,grade:currentLoginGrade,lessonId:null};const start=()=>{const g=getActiveGradeData();activeStudent.lessonId=g.activeLessonId||null;currentServedLessonId=g.activeLessonId||"";resetLessonSessionState(g);subscribeQuestionBankForLesson(g.activeLessonId);const vc=getActiveVoiceConfig();if(vc.provider==="responsivevoice")ensureResponsiveVoiceLoaded(vc.rvApiKey||"");document.getElementById("studentLoginCard").classList.add("hidden");document.getElementById("studentDashboard").classList.remove("hidden");renderStudentContent();logStudentAchievement("دخل إلى المنصة",`بدأ الدرس: ${g.lessonTitle||"-"}`,{achievementType:"login"});};try{start();}catch(err){console.error(err);appData={...appData,[activeStudent.grade]:DEFAULT_DATA[activeStudent.grade]};start();showToast("⚠️ تعذر قراءة بيانات الدرس المحفوظة، تم استخدام البيانات الافتراضية");}};
+window.logoutStudent=function(){closeStudentTabModal();stopAllAudioEngines();destroyYoutubePlayer();if(activeQuestionBankUnsub){activeQuestionBankUnsub();activeQuestionBankUnsub=null;}activeStudent=null;currentServedLessonId="";document.getElementById("studentDashboard").classList.add("hidden");document.getElementById("studentLoginCard").classList.remove("hidden");};
 
 function stopGrammarTimer(){if(grammarTimerInterval){clearInterval(grammarTimerInterval);grammarTimerInterval=null;}}
 function updateGrammarTimerUI(req){const b=document.getElementById("grammarTimerBanner"),t=document.getElementById("grammarTimerText"),badge=document.getElementById("grammarTimerBadge"),fs=document.getElementById("grammarFsTimerBadge");const label=(sevenTasksState.grammar||grammarRemainingSeconds<=0)?"مكتمل":`${grammarRemainingSeconds} ثانية متبقية`;if(fs)fs.textContent=label;if(!b||!t||!badge)return;if(sevenTasksState.grammar||grammarRemainingSeconds<=0){b.classList.add("completed");t.textContent="✅ تم استعراض القاعدة للمدة المطلوبة بالكامل!";badge.textContent="مكتمل";}else{b.classList.remove("completed");t.textContent=`⏳ يرجى إبقاء القاعدة معروضة لمدة (${req} ثانية) لاحتساب الإنجاز:`;badge.textContent=label;}}
@@ -1173,12 +1194,15 @@ function renderStudentQuiz(){
  if(title)title.textContent=g.quizTitle||"اختبارات الدرس";
  if(voiceLbl)voiceLbl.textContent=`الصوت المعتمد: ${voiceDisplayLabel(getActiveVoiceConfig())}`;
  if(!box)return;
- const allQuestions=parseQuizCsv(g.quizCsv||"");
- const requested=Math.max(1,Math.min(100,parseInt(g.quizQuestionCount??5,10)||5));
- const selectionKey=`${g.id||g.activeLessonId||""}|${requested}|${allQuestions.length}`;
+ const lessonId=String(g.activeLessonId||g.id||"");
+ const csv=lessonQuestionBanks[lessonId]||g.quizCsv||"";
+ const allQuestions=parseQuizCsv(csv);
+ const requested=effectiveQuizQuestionCount(g);
+ const selectionKey=`${lessonId}|${requested}|${allQuestions.length}|${quizSettingsData.randomize?"r":"s"}`;
  if(selectionKey!==quizSelectionKey){
   quizAllQuestions=allQuestions;
-  parsedQuizQuestions=allQuestions.slice(0,Math.min(requested,allQuestions.length));
+  const pool=quizSettingsData.randomize?shuffle(allQuestions):allQuestions;
+  parsedQuizQuestions=pool.slice(0,Math.min(requested,pool.length));
   quizSelectionKey=selectionKey;
   studentQuizAnswers={};studentQuizSubmitted=false;
  }
@@ -1190,7 +1214,7 @@ function renderStudentQuiz(){
  if(studentQuizSubmitted){let score=0;parsedQuizQuestions.forEach((q,i)=>{if(studentQuizAnswers[i]===q.correct)score++;});const res=document.createElement("div");res.className="quiz-result-box";res.textContent=`النتيجة: ${score} / ${parsedQuizQuestions.length}`;box.appendChild(res);}
 }
 function submitStudentQuiz(){if(!parsedQuizQuestions.length)return;const unanswered=parsedQuizQuestions.findIndex((_,i)=>!studentQuizAnswers[i]);if(unanswered>=0){showToast(`⚠️ أجب عن السؤال رقم ${unanswered+1} أولاً`);return;}studentQuizSubmitted=true;renderStudentQuiz();let score=0;parsedQuizQuestions.forEach((q,i)=>{if(studentQuizAnswers[i]===q.correct)score++;});const g=getActiveGradeData();logStudentAchievement("نتيجة الاختبار",`الدرس: ${g.lessonTitle||"-"} — النتيجة: ${score} / ${parsedQuizQuestions.length}`,{achievementType:"quiz_score",score,total:parsedQuizQuestions.length});markSevenTaskDone("quiz","✅ تم إتمام الاختبار بنجاح");}
-window.resetStudentQuiz=function(){studentQuizAnswers={};studentQuizSubmitted=false;renderStudentQuiz();showToast("🔄 تمت إعادة المحاولة");};
+window.resetStudentQuiz=function(){studentQuizAnswers={};studentQuizSubmitted=false;quizSelectionKey="";renderStudentQuiz();showToast("🔄 تمت إعادة المحاولة بأسئلة جديدة");};
 window.testQuizAudioNow=function(){speakUnifiedText("Listen and choose the correct answer.",.88,null,"",{preferBrowserFirst:true});};
 function syncBodyOverflow(){const anyOverlay=["aboutModalOverlay","achievementsModalOverlay","notificationsModalOverlay"].some(id=>{const el=document.getElementById(id);return el&&!el.classList.contains("hidden");});document.body.style.overflow=(anyOverlay||currentStudentTab!==null)?"hidden":"";}
 function normalizedStudentName(name){return String(name||"").trim().replace(/\s+/g," ").toLowerCase();}
@@ -1303,8 +1327,9 @@ function startFirebaseSync(){
  onSnapshot(doc(db,"settings","wordTrace"),s=>{if(s.exists()){wordTraceSettings={...DEFAULT_WORDTRACE,...s.data()};saveCached(WORDTRACE_KEY,wordTraceSettings);wordTraceRender();}},e=>console.error("wordTrace settings:",e));
  onSnapshot(doc(db,"settings","tabsEnabled"),s=>{tabsEnabledData={...DEFAULT_TABS_ENABLED,...(s.exists()?s.data():{})};saveCached(TABS_ENABLED_KEY,tabsEnabledData);applyTabsEnabledToUI();},e=>console.error("tabsEnabled:",e));
  onSnapshot(doc(db,"settings","gradeAccess"),s=>{gradeAccessData=normalizeGradeAccess(s.exists()?s.data():DEFAULT_GRADE_ACCESS);saveCached(GRADE_ACCESS_KEY,gradeAccessData);applyGradeAccessToLoginUI();},e=>console.error("gradeAccess:",e));
+ onSnapshot(doc(db,"settings","quizSettings"),s=>{const next=normalizeQuizSettings(s.exists()?s.data():DEFAULT_QUIZ_SETTINGS);if(next.examQuestionCount!==quizSettingsData.examQuestionCount||next.randomize!==quizSettingsData.randomize){quizSettingsData=next;quizSelectionKey="";}saveCached(QUIZ_SETTINGS_KEY,next);if(currentStudentTab===7)renderStudentQuiz();},e=>console.error("quizSettings:",e));
  onSnapshot(query(collection(db,"notifications"),orderBy("timestamp","desc"),limit(30)),snap=>{const items=snap.docs.map(d=>({id:d.id,...(d.data()||{})}));handleNotificationsUpdate(items);},e=>console.error("notifications:",e));
- onSnapshot(collection(db,"grades"),snap=>{if(!snap.empty){const next={...appData};snap.forEach(d=>{if(ALL_GRADES.includes(d.id))next[d.id]=resolveActiveLessonForGrade(d.id,d.data());});appData=next;saveCachedData(appData);if(activeStudent){const selected=getActiveGradeData(),incoming=selected.activeLessonId||"";if(currentServedLessonId&&incoming&&currentServedLessonId!==incoming){resetLessonSessionState(selected);showToast(`📚 تم تحديث الدرس الحالي: ${selected.lessonTitle||""}`);}currentServedLessonId=incoming;renderStudentContent();if(currentStudentTab===5)renderYoutubePlayer();if(currentStudentTab===6)renderGrammarSection();if(currentStudentTab===7)renderStudentQuiz();}}else{console.warn("grades: snapshot is empty; keeping cached data to avoid overwriting Firestore");}},e=>console.error("grades:",e));
+ onSnapshot(collection(db,"grades"),snap=>{if(!snap.empty){const next={...appData};snap.forEach(d=>{if(ALL_GRADES.includes(d.id))next[d.id]=resolveActiveLessonForGrade(d.id,d.data());});appData=next;saveCachedData(appData);if(activeStudent){const selected=getActiveGradeData(),incoming=selected.activeLessonId||"";const changed=Boolean(currentServedLessonId&&incoming&&currentServedLessonId!==incoming);if(changed){resetLessonSessionState(selected);showToast(`📚 تم تحديث الدرس الحالي: ${selected.lessonTitle||""}`);}currentServedLessonId=incoming;if(changed||!activeQuestionBankUnsub)subscribeQuestionBankForLesson(incoming);renderStudentContent();if(currentStudentTab===5)renderYoutubePlayer();if(currentStudentTab===6)renderGrammarSection();if(currentStudentTab===7)renderStudentQuiz();}}else{console.warn("grades: snapshot is empty; keeping cached data to avoid overwriting Firestore");}},e=>console.error("grades:",e));
 }
 window.openStudentTabModal=function(n){if(isAppCurrentlyLocked(appLockData)){renderAppLockScreen();return;}if(!isTabNumberEnabled(n)){showToast("🔒 هذا التبويب غير مفعّل حالياً من لوحة المدير.");return;}if(currentStudentTab===1&&n!==1&&listeningRunActive){cancelListeningRun("left",true);stopAllAudioEngines();}currentStudentTab=n;const o=document.getElementById("tabModalOverlay"),title=document.getElementById("tabModalTitle");if(o)o.classList.remove("hidden");document.body.style.overflow="hidden";if(title)title.textContent=TAB_TITLES[n]||"";for(let i=1;i<=9;i++){const c=document.getElementById("tabContent"+i);if(c)c.classList.toggle("hidden",i!==n);}if(n===1)renderPassage();if(n===2)initDragAndDrop();if(n===3)initMemoryGame();if(n===4)initScrambleGame();if(n===5)renderYoutubePlayer();if(n===6){renderGrammarSection();startGrammarCountdown();}if(n===7)renderStudentQuiz();if(n===8)initInteractiveScreen();if(n===9){wordTraceRender();}};
 window.closeStudentTabModal=function(){if(currentStudentTab===1&&listeningRunActive){cancelListeningRun("left",true);stopAllAudioEngines();}if(videoWatchMonitorInterval){clearInterval(videoWatchMonitorInterval);videoWatchMonitorInterval=null;}stopGrammarTimer();if(ytPlayerInstance&&typeof ytPlayerInstance.pauseVideo==="function"){try{ytPlayerInstance.pauseVideo();}catch(e){}}const o=document.getElementById("tabModalOverlay");if(o)o.classList.add("hidden");currentStudentTab=null;document.body.style.overflow="";};
@@ -1321,7 +1346,7 @@ function applyTabsEnabledToUI(){
   if(currentStudentTab && !isTabNumberEnabled(currentStudentTab)) closeStudentTabModal();
   updateSevenTasksUI();
 }
-function renderStudentContent(){if(!activeStudent)return;const g=getActiveGradeData(),name=document.getElementById("displayStudentName"),grade=document.getElementById("displayStudentGrade"),lesson=document.getElementById("displayActiveLessonTitle"),note=document.getElementById("studentTeacherNote"),rateSel=document.getElementById("speechRate");if(name)name.textContent=activeStudent.name;if(grade)grade.textContent=activeStudent.grade==="5"?"الصف الخامس":"الصف السادس";if(lesson)lesson.textContent=g.lessonTitle||"الدرس الحالي";if(activeStudent&&g.activeLessonId)activeStudent.lessonId=g.activeLessonId;renderStudentLessonSelect();if(note)note.textContent=g.note||"لا توجد ملاحظات";const sp=getActiveSpeeds();if(rateSel){rateSel.innerHTML="";[["ultraSlow",sp.ultraSlow,"أبطأ من البطيئة"],["slow",sp.slow,"بطيئة"],["normal",sp.normal,"عادية"]].forEach(([k,v,l])=>{const op=document.createElement("option");op.value=k;op.textContent=`${l} (${v})`;rateSel.appendChild(op);});rateSel.value=sp.defaultPreset||"ultraSlow";}renderPassage();initDragAndDrop();initMemoryGame();initScrambleGame();renderGrammarSection();renderYoutubePlayer();renderStudentQuiz();applyTabsEnabledToUI();}
+function renderStudentContent(){if(!activeStudent)return;const g=getActiveGradeData(),name=document.getElementById("displayStudentName"),grade=document.getElementById("displayStudentGrade"),lesson=document.getElementById("displayActiveLessonTitle"),note=document.getElementById("studentTeacherNote"),rateSel=document.getElementById("speechRate");if(name)name.textContent=activeStudent.name;if(grade)grade.textContent=gradeLabelForStudent(activeStudent.grade);if(lesson)lesson.textContent=g.lessonTitle||"الدرس الحالي";if(activeStudent&&g.activeLessonId)activeStudent.lessonId=g.activeLessonId;renderStudentLessonSelect();if(note)note.textContent=g.note||"لا توجد ملاحظات";const sp=getActiveSpeeds();if(rateSel){rateSel.innerHTML="";[["ultraSlow",sp.ultraSlow,"أبطأ من البطيئة"],["slow",sp.slow,"بطيئة"],["normal",sp.normal,"عادية"]].forEach(([k,v,l])=>{const op=document.createElement("option");op.value=k;op.textContent=`${l} (${v})`;rateSel.appendChild(op);});rateSel.value=sp.defaultPreset||"ultraSlow";}renderPassage();initDragAndDrop();initMemoryGame();initScrambleGame();renderGrammarSection();renderYoutubePlayer();renderStudentQuiz();applyTabsEnabledToUI();}
 (async function bootFirebase(){try{const timeout=new Promise((_,rej)=>setTimeout(()=>rej(new Error("firebase-load-timeout")),60000));const [appMod,fsMod]=await Promise.race([Promise.all([import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")]),timeout]);({initializeApp}=appMod);({getFirestore,collection,doc,setDoc,addDoc,getDoc,getDocs,query,orderBy,limit,onSnapshot,runTransaction,increment}=fsMod);db=getFirestore(initializeApp(firebaseConfig));firebaseAvailable=true;startFirebaseSync();flushPendingStudentLogs();flushPendingFirestoreWrites();}catch(err){console.warn("تعذر تحميل Firebase:",err);}})();
 /* ================= Interactive Screen ================= */
 let interactiveDrawColor = "";

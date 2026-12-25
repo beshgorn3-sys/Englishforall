@@ -1307,6 +1307,31 @@
               <div class="hero-main"><div class="hero-icon">📝</div><div><div class="hero-title">تفعيل تبويب «اختبارات» للطلاب</div><div class="hero-desc">عند الإيقاف يختفي التبويب من صفحة الطالب ولا يُحتسب إنجازه في المهام.</div></div></div>
               <label class="hero-switch" for="tabEnabled_quiz"><span>إظهار للطالب</span><input type="checkbox" id="tabEnabled_quiz" checked onchange="syncTabToggleCard('quiz')" /></label>
             </div>
+            <div class="card" id="secQuizExamSettings" style="margin-bottom:16px;">
+              <div class="admin-section" style="margin:0;">
+                <div class="admin-section-header">
+                  <div class="section-head-row">
+                    <div class="admin-section-title">⚙️ إعداد جلب أسئلة الاختبارات (لجميع الصفوف)</div>
+                    <span class="section-tag">بنك 100 سؤال لكل نص</span>
+                  </div>
+                </div>
+                <p style="font-size:.9rem;color:var(--muted);margin:6px 0 12px;">يحتوي كل نص على 100 سؤال محفوظ. حدّد عدد الأسئلة التي تُسحب للطالب عند فتح الاختبار، ويمكن ترك التحديد العشوائي مفعّلاً ليحصل كل طالب على مجموعة مختلفة.</p>
+                <div class="grid-3">
+                  <div class="form-group">
+                    <label for="examQuestionCountInput">عدد الأسئلة التي تُجلب في الاختبار (1–100):</label>
+                    <input type="number" id="examQuestionCountInput" min="1" max="100" value="10" oninput="updateQuizAvailableCount()" />
+                  </div>
+                  <div class="switch-row" style="margin-bottom:0;height:fit-content;align-self:end;">
+                    <label for="examRandomizeInput">سحب عشوائي للأسئلة عند كل اختبار</label>
+                    <input type="checkbox" id="examRandomizeInput" checked style="width:19px;height:19px;" />
+                  </div>
+                  <div class="form-group" style="display:flex;align-items:end;">
+                    <button type="button" class="btn btn-primary" id="saveQuizExamSettingsBtn" onclick="saveQuizExamSettings()">💾 حفظ إعداد الاختبار</button>
+                  </div>
+                </div>
+                <div id="examBankSummary" style="font-size:.85rem;color:var(--muted);margin-top:10px;"></div>
+              </div>
+            </div>
             <div class="card" id="secTabSettings_quiz">
         <div class="admin-section" id="secQuiz">
           <div class="admin-section-header">
@@ -1331,9 +1356,9 @@
             </div>
           </div>
           <div class="form-group" style="margin-top:14px;">
-            <label for="adminQuizQuestionCountInput">عدد الأسئلة التي تظهر للطالب في الاختبار (الافتراضي 5):</label>
+            <label for="adminQuizQuestionCountInput">تخصيص عدد الأسئلة لهذا الدرس فقط (0 = استخدام الإعداد العام أعلاه):</label>
             <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-              <input type="number" id="adminQuizQuestionCountInput" min="1" max="100" value="5" style="max-width:150px;" oninput="updateQuizAvailableCount()" />
+              <input type="number" id="adminQuizQuestionCountInput" min="0" max="100" value="0" style="max-width:150px;" oninput="updateQuizAvailableCount()" />
               <span id="adminQuizAvailableCount" style="font-size:.9rem; color:var(--muted);">عدد الأسئلة المتوفرة: 0</span>
             </div>
           </div>
@@ -1742,6 +1767,7 @@
     let setDoc = () => Promise.reject(new Error("firebase-unavailable"));
     let deleteDoc = () => Promise.reject(new Error("firebase-unavailable"));
     let getDocs = () => Promise.reject(new Error("firebase-unavailable"));
+    let getDoc = () => Promise.reject(new Error("firebase-unavailable"));
     let writeBatch = () => ({ delete() {}, commit: () => Promise.reject(new Error("firebase-unavailable")) });
     let onSnapshot = () => () => {};
     let firebaseAvailable = false;
@@ -1982,7 +2008,8 @@
         quizTitle: base.quizTitle ?? "اختبار الدرس",
         quizAudioEnabled: base.quizAudioEnabled !== false,
         quizTranslationEnabled: base.quizTranslationEnabled !== false,
-        quizQuestionCount: Math.max(1, Math.min(100, parseInt(base.quizQuestionCount ?? 5, 10) || 5)),
+        quizQuestionCount: Math.max(0, Math.min(100, parseInt(base.quizQuestionCount ?? 0, 10) || 0)),
+        quizBankSize: Math.max(0, parseInt(base.quizBankSize ?? 0, 10) || 0),
         quizCsv: base.quizCsv ?? "",
         extraDict: base.extraDict ?? "",
         scrambledWordCount: Math.max(1, Math.min(30, parseInt(base.scrambledWordCount ?? 5, 10) || 5)),
@@ -2111,6 +2138,27 @@
     }, {});
     const DEFAULT_GRADE_ACCESS = { grades: ALL_ADMIN_GRADES.reduce((acc,g)=>{ acc[g]={enabled:true,startTime:"",endTime:""}; return acc; }, {}) };
     let adminGradeAccess = JSON.parse(JSON.stringify(DEFAULT_GRADE_ACCESS));
+    const DEFAULT_QUIZ_SETTINGS = { examQuestionCount: 10, randomize: true };
+    let adminQuizSettings = { ...DEFAULT_QUIZ_SETTINGS };
+    let adminQuestionBankCache = {};
+    function normalizeAdminQuizSettings(raw) {
+      const s = (raw && typeof raw === "object") ? raw : {};
+      return {
+        examQuestionCount: Math.max(1, Math.min(100, parseInt(s.examQuestionCount ?? DEFAULT_QUIZ_SETTINGS.examQuestionCount, 10) || DEFAULT_QUIZ_SETTINGS.examQuestionCount)),
+        randomize: s.randomize !== false
+      };
+    }
+    function compactQuizCsv(csv) {
+      const lines = String(csv || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (!lines.length) return "";
+      const first = parseAdminCsvLine(lines[0]).join(" ").toLowerCase();
+      const start = first.includes("سؤال") || first.includes("question") ? 1 : 0;
+      return [lines[0], ...lines.slice(start, start + 8)].join("\n");
+    }
+    function effectiveExamQuestionCount(lesson) {
+      const override = Math.max(0, Math.min(100, parseInt((lesson && lesson.quizQuestionCount) ?? 0, 10) || 0));
+      return override > 0 ? override : adminQuizSettings.examQuestionCount;
+    }
     function normalizeGradeAccess(raw){
       const src=(raw&&typeof raw==="object")?raw:{}; const gs=(src.grades&&typeof src.grades==="object")?src.grades:{};
       const out={grades:{}};
@@ -2385,7 +2433,8 @@
         const isLive = activeIds.includes(lesson.id);
         const isEditing = lesson.id === editingId;
         const wordsCount = Array.isArray(lesson.words) ? lesson.words.length : 0;
-        const quizCount = parseAdminQuizQuestions(lesson.quizCsv || "").length;
+        const quizCount = Math.max(parseAdminQuizQuestions(lesson.quizCsv || "").length, parseInt(lesson.quizBankSize || 0, 10) || 0);
+        const shownCount = Math.min(quizCount, effectiveExamQuestionCount(lesson));
         const lessonVoice = normalizeAdminVoiceConfig(lesson.voiceConfig || {});
         const voiceLabel = `${lessonVoice.preset} — ${voiceGenderArabic(lessonVoice.gender)}`;
         const safeId = escapeHtml(lesson.id);
@@ -2397,7 +2446,7 @@
                 <div class="lesson-item-title">${index + 1}. ${safeTitle}</div>
                 <span class="lesson-status-badge ${isLive ? "live" : "draft"}">${isLive ? "✅ مفعّل للطلاب" : "محفوظ"}</span>
               </div>
-              <div class="lesson-item-meta">الكلمات المعتمدة: ${wordsCount} • الأسئلة المتوفرة: ${quizCount} • يظهر: ${Math.min(quizCount, lesson.quizQuestionCount || 5)} • الصوت: ${escapeHtml(voiceLabel)} • مدة القاعدة: ${escapeHtml(lesson.grammarRequiredSeconds || 15)} ث</div>
+              <div class="lesson-item-meta">الكلمات المعتمدة: ${wordsCount} • الأسئلة المتوفرة: ${quizCount} • يظهر: ${shownCount} • الصوت: ${escapeHtml(voiceLabel)} • مدة القاعدة: ${escapeHtml(lesson.grammarRequiredSeconds || 15)} ث</div>
             </div>
             <div class="lesson-item-actions">
               <button type="button" class="btn btn-outline btn-sm" data-action="edit" data-lesson-id="${safeId}">✏️ تحرير</button>
@@ -2632,6 +2681,19 @@
         renderGradeAccessRows();
       }, (err) => console.error("gradeAccess listener error:", err));
       renderGradeAccessRows();
+
+      onSnapshot(doc(db, "settings", "quizSettings"), (snap) => {
+        adminQuizSettings = normalizeAdminQuizSettings(snap.exists() ? (snap.data() || {}) : DEFAULT_QUIZ_SETTINGS);
+        const active = document.activeElement;
+        if (!active || !active.closest || !active.closest('#secQuizExamSettings')) {
+          const cnt = document.getElementById("examQuestionCountInput");
+          const rnd = document.getElementById("examRandomizeInput");
+          if (cnt) cnt.value = adminQuizSettings.examQuestionCount;
+          if (rnd) rnd.checked = adminQuizSettings.randomize;
+        }
+        updateQuizAvailableCount();
+        renderLessonsCards(document.getElementById("adminGradeSelect")?.value || "5");
+      }, (err) => console.error("quizSettings listener error:", err));
 
       onSnapshot(doc(db, "settings", "aboutInfo"), (snap) => {
         if (!snap.exists()) return;
@@ -3456,11 +3518,52 @@
     }
 
     window.updateQuizAvailableCount = function () {
+      adminQuizSettings = normalizeAdminQuizSettings({
+        examQuestionCount: document.getElementById("examQuestionCountInput")?.value || adminQuizSettings.examQuestionCount,
+        randomize: document.getElementById("examRandomizeInput")?.checked !== false
+      });
       const total = parseAdminQuizQuestions(document.getElementById("adminQuizCsvInput")?.value || "").length;
-      const requested = Math.max(1, Math.min(100, parseInt(document.getElementById("adminQuizQuestionCountInput")?.value, 10) || 5));
+      const override = Math.max(0, Math.min(100, parseInt(document.getElementById("adminQuizQuestionCountInput")?.value, 10) || 0));
+      const requested = override > 0 ? override : adminQuizSettings.examQuestionCount;
       const label = document.getElementById("adminQuizAvailableCount");
       if (label) label.textContent = `عدد الأسئلة المتوفرة: ${total} — سيظهر للطالب: ${Math.min(requested, total)} سؤالاً`;
+      const summary = document.getElementById("examBankSummary");
+      if (summary) summary.textContent = `الإعداد العام الفعّال: ${adminQuizSettings.examQuestionCount} سؤالاً من بنك كل نص (100 سؤال) • السحب العشوائي: ${adminQuizSettings.randomize ? "مفعّل" : "متوقف"}`;
     };
+
+    window.saveQuizExamSettings = async function () {
+      const btn = document.getElementById("saveQuizExamSettingsBtn");
+      const payload = normalizeAdminQuizSettings({
+        examQuestionCount: document.getElementById("examQuestionCountInput")?.value,
+        randomize: document.getElementById("examRandomizeInput")?.checked !== false
+      });
+      const ok = await persistDocSafely(doc(db, "settings", "quizSettings"), { ...payload, updatedAt: Date.now() }, "✅ تم حفظ إعداد جلب أسئلة الاختبارات وتطبيقه على الطلاب", btn);
+      if (ok) {
+        adminQuizSettings = payload;
+        updateQuizAvailableCount();
+        renderLessonsCards(document.getElementById("adminGradeSelect")?.value || "5");
+      }
+    };
+
+    async function loadQuizBankForForm(grade, lessonId) {
+      const input = document.getElementById("adminQuizCsvInput");
+      if (!input || !lessonId) return;
+      try {
+        let csv = adminQuestionBankCache[lessonId];
+        if (typeof csv !== "string") {
+          const snap = await getDoc(doc(db, "questionBanks", lessonId));
+          csv = snap.exists() && snap.data() ? String(snap.data().quizCsv || "") : "";
+          adminQuestionBankCache[lessonId] = csv;
+        }
+        const targetLesson = (adminGradesData[grade]?.lessons || []).find(l => l.id === lessonId);
+        const currentEditing = editingLessonIdByGrade[grade] || targetLesson?.id;
+        if (currentEditing !== lessonId) return;
+        if (csv) input.value = csv;
+        updateQuizAvailableCount();
+      } catch (err) {
+        console.error("loadQuizBankForForm:", err);
+      }
+    }
 
     window.insertQuizTemplate = function () {
       document.getElementById("adminQuizCsvInput").value =
@@ -3525,9 +3628,10 @@
       document.getElementById("adminQuizTitleInput").value = d.quizTitle || "";
       document.getElementById("adminQuizAudioEnabledInput").checked = d.quizAudioEnabled !== false;
       document.getElementById("adminQuizTranslationEnabledInput").checked = d.quizTranslationEnabled !== false;
-      document.getElementById("adminQuizQuestionCountInput").value = d.quizQuestionCount || 5;
+      document.getElementById("adminQuizQuestionCountInput").value = d.quizQuestionCount || 0;
       document.getElementById("adminQuizCsvInput").value = d.quizCsv || "";
       updateQuizAvailableCount();
+      loadQuizBankForForm(grade, lessonId);
       renderWordsEditorRows(d.words || []);
       renderVideosEditorRows(d.youtubeVideos || [], d.youtubeUrl || "");
     }
@@ -3569,8 +3673,9 @@
         quizTitle: document.getElementById("adminQuizTitleInput").value || "",
         quizAudioEnabled: document.getElementById("adminQuizAudioEnabledInput").checked,
         quizTranslationEnabled: document.getElementById("adminQuizTranslationEnabledInput").checked,
-        quizQuestionCount: Math.max(1, Math.min(100, parseInt(document.getElementById("adminQuizQuestionCountInput").value, 10) || 5)),
-        quizCsv: document.getElementById("adminQuizCsvInput").value || "",
+        quizQuestionCount: Math.max(0, Math.min(100, parseInt(document.getElementById("adminQuizQuestionCountInput").value, 10) || 0)),
+        quizBankSize: parseAdminQuizQuestions(document.getElementById("adminQuizCsvInput").value || "").length,
+        quizCsv: compactQuizCsv(document.getElementById("adminQuizCsvInput").value || ""),
         youtubeUrl: primaryUrl,
         youtubeVideos: videos
       });
@@ -3602,6 +3707,22 @@
         : `✅ تم حفظ الدرس «${builtLesson.lessonTitle}» (${builtLesson.words.length} كلمة معتمدة) في قاعدة البيانات`;
       const ok = await persistDocSafely(doc(db, "grades", grade), updated, silent ? "" : msg, btn);
       if (ok) {
+        const typedCsv = document.getElementById("adminQuizCsvInput")?.value || "";
+        const cachedCsv = adminQuestionBankCache[builtLesson.id];
+        const fullCsv = (typeof cachedCsv === "string" && cachedCsv && compactQuizCsv(cachedCsv) === typedCsv) ? cachedCsv : typedCsv;
+        try {
+          await setDoc(doc(db, "questionBanks", builtLesson.id), {
+            lessonId: builtLesson.id,
+            grade,
+            quizCsv: fullCsv,
+            questionCount: parseAdminQuizQuestions(fullCsv).length,
+            updatedAt: Date.now()
+          });
+          adminQuestionBankCache[builtLesson.id] = fullCsv;
+        } catch (err) {
+          console.error("saveQuestionBank error:", err);
+          showToast("⚠️ تم حفظ الدرس، لكن تعذّر حفظ بنك الأسئلة الكامل");
+        }
         adminGradesData[grade] = normalizeGradeRecord(grade, updated);
         editingLessonIdByGrade[grade] = builtLesson.id;
         renderLessonsCards(grade);
@@ -3754,7 +3875,7 @@
           timeout
         ]);
         ({ initializeApp } = appMod);
-        ({ getFirestore, collection, doc, setDoc, deleteDoc, getDocs, writeBatch, query, orderBy, limit, onSnapshot } = fsMod);
+        ({ getFirestore, collection, doc, getDoc, setDoc, deleteDoc, getDocs, writeBatch, query, orderBy, limit, onSnapshot } = fsMod);
         db = getFirestore(initializeApp(firebaseConfig));
         firebaseAvailable = true;
         if (adminLoggedIn) { startAdminListeners(); loadAchievementsAdmin(false); }
