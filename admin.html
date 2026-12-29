@@ -2502,6 +2502,22 @@ const EXERCISES_DEFAULT_SEED={"5":{"items":[{"id":"g5_pupil_u01","bookType":"ك�
       renderExercisesAdminRows(true);
     };
 
+    function syncHostedGameUrlParams(url, id, pageNumber) {
+      const raw = String(url || "").trim();
+      if (!raw || raw.indexOf("exercises/play.html") === -1) return raw;
+      try {
+        const u = new URL(raw, "https://hosted.local/");
+        if (!/\/exercises\/play\.html$/i.test(u.pathname)) return raw;
+        u.searchParams.set("id", String(id));
+        u.searchParams.set("page", String(pageNumber));
+        if (raw.indexOf("?") === -1 && u.search === "") return raw;
+        const relPath = raw.split("?")[0];
+        return relPath + u.search + (raw.includes("#") ? "#" + raw.split("#").slice(1).join("#") : "");
+      } catch (e) {
+        return raw;
+      }
+    }
+
     function exBuildHostedUrl(g, packKey, row) {
       const pk = String(packKey || "").trim();
       if (!pk) return row.url || "";
@@ -2679,6 +2695,7 @@ const EXERCISES_DEFAULT_SEED={"5":{"items":[{"id":"g5_pupil_u01","bookType":"ك�
       const items = getExercisesAdminItems(exAdminCurrentGrade());
       if (!items[idx]) return;
       const copy = Object.assign({}, items[idx], { id: "ex_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 5) });
+      copy.url = syncHostedGameUrlParams(copy.url, copy.id, copy.pageNumber);
       items.splice(idx + 1, 0, copy);
       exercisesAdminDirty[exAdminCurrentGrade()] = true;
       renderExercisesAdminRows(true);
@@ -2892,12 +2909,13 @@ const EXERCISES_DEFAULT_SEED={"5":{"items":[{"id":"g5_pupil_u01","bookType":"ك�
         let id = String(it.id || "").trim() || ("ex_" + idx.toString(36) + "_" + pg);
         if (usedIds.has(id)) id = id + "_" + Math.random().toString(36).slice(2, 6);
         usedIds.add(id);
+        const cleanUrl = syncHostedGameUrlParams(it.url, id, pg);
         cleaned.push({
           id,
           bookType: String(it.bookType || "كتاب الطالب").trim() || "كتاب الطالب",
           pageNumber: pg,
           title: String(it.title || "").trim(),
-          url: String(it.url || "").trim(),
+          url: cleanUrl,
           enabled: it.enabled !== false
         });
       });
