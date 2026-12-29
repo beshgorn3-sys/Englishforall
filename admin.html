@@ -758,7 +758,44 @@
       .word-row, .video-row { grid-template-columns: 1fr; }
       .admin-tabs-toggle-grid { grid-template-columns: 1fr; }
     }
-  </style>
+  
+.ex-admin-toolbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px;align-items:end;margin-bottom:10px}
+.ex-admin-toolbar input,.ex-admin-toolbar select{padding:8px 10px;font-size:.88rem;border-radius:10px}
+.ex-admin-summary{font-size:.85rem;font-weight:700;color:#334155;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin-bottom:10px;line-height:1.8}
+.ex-admin-actions{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.ex-admin-rows{display:flex;flex-direction:column;gap:10px}
+.ex-edit-card{border:1.5px solid #cbd5e1;border-radius:14px;padding:12px;background:#fff;transition:border-color .15s}
+.ex-edit-card:hover{border-color:#93c5fd}
+.ex-edit-card.row-off{background:#f8fafc;opacity:.82}
+.ex-edit-card.ex-row-dirty{border-right:4px solid #f59e0b}
+.ex-edit-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.ex-edit-idx{font-weight:900;color:#1e3a8a;font-size:.88rem}
+.ex-edit-controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.ex-icon-btn{border:1px solid #cbd5e1;background:#f8fafc;border-radius:8px;padding:5px 9px;cursor:pointer;font-size:.85rem;font-family:inherit;line-height:1.2}
+.ex-icon-btn:hover{background:#e2e8f0}
+.ex-icon-btn.danger{color:#b91c1c;border-color:#fecaca;background:#fff1f2}
+.ex-edit-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;align-items:end}
+.ex-edit-grid .eg-2{grid-column:span 2}
+.ex-edit-grid .eg-3{grid-column:span 3}
+.ex-edit-grid .eg-4{grid-column:span 4}
+.ex-edit-grid .eg-5{grid-column:span 5}
+.ex-edit-grid .eg-6{grid-column:span 6}
+.ex-edit-grid .eg-7{grid-column:span 7}
+.ex-edit-grid .eg-8{grid-column:span 8}
+.ex-edit-grid .eg-12{grid-column:span 12}
+.ex-edit-grid label{display:block;font-size:.76rem;font-weight:800;color:#475569;margin-bottom:4px}
+.ex-edit-grid input[type="text"],.ex-edit-grid input[type="number"],.ex-edit-grid select{width:100%;padding:8px 9px;font-size:.88rem;border-radius:9px;border:1.5px solid var(--border,#cbd5e1)}
+.ex-toggle-lbl{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:800;color:#166534;cursor:pointer}
+@media (max-width:860px){
+  .ex-edit-grid .eg-2,.ex-edit-grid .eg-3,.ex-edit-grid .eg-4,.ex-edit-grid .eg-5,.ex-edit-grid .eg-6,.ex-edit-grid .eg-7{grid-column:span 6}
+.ex-edit-grid .eg-7{grid-column:span 7}
+  .ex-edit-grid .eg-8{grid-column:span 12}
+}
+@media (max-width:520px){
+  .ex-edit-grid .eg-2,.ex-edit-grid .eg-3{grid-column:span 6}
+  .ex-edit-grid .eg-4,.ex-edit-grid .eg-5,.ex-edit-grid .eg-6,.ex-edit-grid .eg-7{grid-column:span 12}
+}
+</style>
 </head>
 <body>
 
@@ -820,7 +857,7 @@
           <button type="button" class="admin-tab active" data-admin-tab="overview" onclick="switchAdminTab('overview')"><span class="tab-emoji">🏠</span><span>نظرة عامة</span></button>
           <button type="button" class="admin-tab" data-admin-tab="lessons" onclick="switchAdminTab('lessons')"><span class="tab-emoji">📚</span><span>الدروس وتفعيلها</span></button>
           <button type="button" class="admin-tab" data-admin-tab="content" onclick="switchAdminTab('content')"><span class="tab-emoji">📖</span><span>محتوى الدرس</span></button>
-            <div class="sidebar-label">إعدادات تبويبات الطالب <span class="sidebar-count">9</span></div>
+            <div class="sidebar-label">إعدادات تبويبات الطالب <span class="sidebar-count">10</span></div>
           <button type="button" class="admin-tab compact" data-admin-tab="tab_listening" onclick="switchAdminTab('tab_listening')"><span class="tab-emoji">📖</span><span>النص وقراءته</span><span class="tab-state-dot active" data-state-dot="listening"></span></button>
           <button type="button" class="admin-tab compact" data-admin-tab="tab_dnd" onclick="switchAdminTab('tab_dnd')"><span class="tab-emoji">🔗</span><span>توصيل الكلمات</span><span class="tab-state-dot active" data-state-dot="dnd"></span></button>
           <button type="button" class="admin-tab compact" data-admin-tab="tab_memory" onclick="switchAdminTab('tab_memory')"><span class="tab-emoji">🧠</span><span>لعبة الذاكرة</span><span class="tab-state-dot active" data-state-dot="memory"></span></button>
@@ -830,6 +867,7 @@
           <button type="button" class="admin-tab compact" data-admin-tab="tab_quiz" onclick="switchAdminTab('tab_quiz')"><span class="tab-emoji">📝</span><span>اختبارات</span><span class="tab-state-dot active" data-state-dot="quiz"></span></button>
           <button type="button" class="admin-tab compact" data-admin-tab="tab_video" onclick="switchAdminTab('tab_video')"><span class="tab-emoji">🎬</span><span>فيديوهات يوتيوب</span><span class="tab-state-dot active" data-state-dot="video"></span></button>
           <button type="button" class="admin-tab compact" data-admin-tab="tab_interactive" onclick="switchAdminTab('tab_interactive')"><span class="tab-emoji">🖊️</span><span>الشاشة التفاعلية</span><span class="tab-state-dot active" data-state-dot="interactive"></span></button>
+          <button type="button" class="admin-tab compact" data-admin-tab="tab_exercises" onclick="switchAdminTab('tab_exercises')"><span class="tab-emoji">📚</span><span>التمارين</span><span class="tab-state-dot active" data-state-dot="exercises"></span></button>
             <div class="sidebar-label">الإعدادات العامة والسجلات</div>
           <button type="button" class="admin-tab" data-admin-tab="appearance" onclick="switchAdminTab('appearance')"><span class="tab-emoji">🔒</span><span>الإعلانات والإغلاق</span></button>
           <button type="button" class="admin-tab" data-admin-tab="records" onclick="switchAdminTab('records')"><span class="tab-emoji">📊</span><span>السجلات والأبطال</span></button>
@@ -841,7 +879,7 @@
             <div class="view-heading"><div><h2>🏠 نظرة عامة على لوحة التحكم</h2><p>وصول سريع إلى الإعدادات عبر تبويبات منظمة وبطاقات منبثقة</p></div><span class="section-tag" id="overviewGradeTag">الصف الخامس</span></div>
             <div class="overview-stats">
               <div class="stat-tile"><div class="stat-label">الدرس المفعّل حالياً</div><div class="stat-value" id="overviewActiveLesson" style="font-size:1.02rem;">-</div></div>
-              <div class="stat-tile"><div class="stat-label">التبويبات المفعّلة للطالب</div><div class="stat-value" id="overviewEnabledTabs">9 / 9</div></div>
+              <div class="stat-tile"><div class="stat-label">التبويبات المفعّلة للطالب</div><div class="stat-value" id="overviewEnabledTabs">10 / 10</div></div>
               <div class="stat-tile"><div class="stat-label">سجلات الطلاب</div><div class="stat-value" id="overviewLogsCount">0</div></div>
               <div class="stat-tile"><div class="stat-label">أسماء الأبطال</div><div class="stat-value" id="overviewAchievementsCount">0</div></div>
             </div>
@@ -866,10 +904,11 @@
               <button type="button" class="overview-tile" onclick="switchAdminTab('tab_quiz')"><span class="tile-icon">📝</span><span class="tile-title">اختبارات</span><span class="tile-desc">عنوان الاختبار، النطق، الترجمة، وعدد الأسئلة</span><span class="tile-action">إعدادات التبويب ←</span></button>
               <button type="button" class="overview-tile" onclick="switchAdminTab('tab_video')"><span class="tile-icon">🎬</span><span class="tile-title">فيديوهات يوتيوب</span><span class="tile-desc">قائمة الفيديوهات التعليمية المطلوبة</span><span class="tile-action">إعدادات التبويب ←</span></button>
               <button type="button" class="overview-tile" onclick="switchAdminTab('tab_interactive')"><span class="tile-icon">🖊️</span><span class="tile-title">الشاشة التفاعلية</span><span class="tile-desc">القلم، الألوان، حد الإرسال، وتيليجرام</span><span class="tile-action">إعدادات التبويب ←</span></button>
+              <button type="button" class="overview-tile" onclick="switchAdminTab('tab_exercises')"><span class="tile-icon">📚</span><span class="tile-title">التمارين</span><span class="tile-desc">أرقام صفحات الكتب المطبوعة وروابط الألعاب التفاعلية لكل صف</span><span class="tile-action">إعدادات التبويب ←</span></button>
             </div>
             <div class="overview-group-title">⚙️ الإدارة العامة</div>
             <div class="overview-grid">
-              <button type="button" class="overview-tile" onclick="openAdminPopup('secTabsControl','تفعيل تبويبات الطالب')"><span class="tile-icon">🗂️</span><span class="tile-title">تفعيل/إخفاء التبويبات</span><span class="tile-desc">نظرة سريعة على حالة التبويبات التسعة وتفعيلها أو إيقافها دفعة واحدة</span><span class="tile-action">فتح البطاقة ⤢</span></button>
+              <button type="button" class="overview-tile" onclick="openAdminPopup('secTabsControl','تفعيل تبويبات الطالب')"><span class="tile-icon">🗂️</span><span class="tile-title">تفعيل/إخفاء التبويبات</span><span class="tile-desc">نظرة سريعة على حالة التبويبات العشرة وتفعيلها أو إيقافها دفعة واحدة</span><span class="tile-action">فتح البطاقة ⤢</span></button>
               <button type="button" class="overview-tile" onclick="switchAdminTab('lessons')"><span class="tile-icon">📚</span><span class="tile-title">الدروس وتفعيلها</span><span class="tile-desc">إضافة الدروس وتفعيل الدرس الحالي للصف الخامس أو السادس</span><span class="tile-action">الانتقال إلى التبويب ←</span></button>
               <button type="button" class="overview-tile tone-indigo" onclick="switchAdminTab('content')"><span class="tile-icon">📖</span><span class="tile-title">محتوى الدرس</span><span class="tile-desc">النص والترجمة والتوجيهات والكلمات المعتمدة المشتركة</span><span class="tile-action">الانتقال إلى المحرر ←</span></button>
               <button type="button" class="overview-tile tone-accent" onclick="openAdminPopup('secAnnouncementsLock','الإعلانات والإغلاق')"><span class="tile-icon">🔒</span><span class="tile-title">الإعلانات والإغلاق</span><span class="tile-desc">الشريط المتحرك، رسالة الإغلاق، الصورة، ورسالة «حول»</span><span class="tile-action">فتح البطاقة ⤢</span></button>
@@ -969,7 +1008,7 @@
       </div>
           </div>
           <div class="admin-view" id="adminView_tab_listening">
-            <div class="view-heading"><div><span class="view-eyebrow">إعدادات تبويب الطالب • 1 من 9</span><h2>📖 النص وقراءته</h2><p>الصوت المعتمد، سرعات القراءة، والملف الصوتي المخصص</p></div><span class="tab-status-pill" id="statusPill_listening">مفعّل</span></div>
+            <div class="view-heading"><div><span class="view-eyebrow">إعدادات تبويب الطالب • 1 من 10</span><h2>📖 النص وقراءته</h2><p>الصوت المعتمد، سرعات القراءة، والملف الصوتي المخصص</p></div><span class="tab-status-pill" id="statusPill_listening">مفعّل</span></div>
             <div class="tab-settings-hero" data-hero-card="listening">
               <div class="hero-main"><div class="hero-icon">📖</div><div><div class="hero-title">تفعيل تبويب «النص وقراءته» للطلاب</div><div class="hero-desc">عند الإيقاف يختفي التبويب من صفحة الطالب ولا يُحتسب إنجازه في المهام.</div></div></div>
               <label class="hero-switch" for="tabEnabled_listening"><span>إظهار للطالب</span><input type="checkbox" id="tabEnabled_listening" checked onchange="syncTabToggleCard('listening')" /></label>
@@ -1079,7 +1118,7 @@
           </div>
 
           <div class="admin-view" id="adminView_tab_dnd">
-            <div class="view-heading"><div><span class="view-eyebrow">إعدادات تبويب الطالب • 2 من 9</span><h2>🔗 توصيل الكلمات</h2><p>عدد الكلمات المعروضة في نشاط التوصيل</p></div><span class="tab-status-pill" id="statusPill_dnd">مفعّل</span></div>
+            <div class="view-heading"><div><span class="view-eyebrow">إعدادات تبويب الطالب • 2 من 10</span><h2>🔗 توصيل الكلمات</h2><p>عدد الكلمات المعروضة في نشاط التوصيل</p></div><span class="tab-status-pill" id="statusPill_dnd">مفعّل</span></div>
             <div class="tab-settings-hero" data-hero-card="dnd">
               <div class="hero-main"><div class="hero-icon">🔗</div><div><div class="hero-title">تفعيل تبويب «توصيل الكلمات» للطلاب</div><div class="hero-desc">عند الإيقاف يختفي التبويب من صفحة الطالب ولا يُحتسب إنجازه في المهام.</div></div></div>
               <label class="hero-switch" for="tabEnabled_dnd"><span>إظهار للطالب</span><input type="checkbox" id="tabEnabled_dnd" checked onchange="syncTabToggleCard('dnd')" /></label>
@@ -1114,7 +1153,7 @@
           </div>
 
           <div class="admin-view" id="adminView_tab_memory">
-            <div class="view-heading"><div><span class="view-eyebrow">إعدادات تبويب الطالب • 3 من 9</span><h2>🧠 لعبة الذاكرة</h2><p>عدد أزواج البطاقات في اللعبة</p></div><span class="tab-status-pill" id="statusPill_memory">مفعّل</span></div>
+            <div class="view-heading"><div><span class="view-eyebrow">إعدادات تبويب الطالب • 3 من 10</span><h2>🧠 لعبة الذاكرة</h2><p>عدد أزواج البطاقات في اللعبة</p></div><span class="tab-status-pill" id="statusPill_memory">مفعّل</span></div>
             <div class="tab-settings-hero" data-hero-card="memory">
               <div class="hero-main"><div class="hero-icon">🧠</div><div><div class="hero-title">تفعيل تبويب «لعبة الذاكرة» للطلاب</div><div class="hero-desc">عند الإيقاف يختفي التبويب من صفحة الطالب ولا يُحتسب إنجازه في المهام.</div></div></div>
               <label class="hero-switch" for="tabEnabled_memory"><span>إظهار للطالب</span><input type="checkbox" id="tabEnabled_memory" checked onchange="syncTabToggleCard('memory')" /></label>
@@ -1148,7 +1187,7 @@
           </div>
 
           <div class="admin-view" id="adminView_tab_scramble">
-            <div class="view-heading"><div><span class="view-eyebrow">إعدادات تبويب الطالب • 4 من 9</span><h2>🔤 الكلمات المبعثرة</h2><p>عدد الكلمات المطلوب ترتيبها</p></div><span class="tab-status-pill" id="statusPill_scramble">مفعّل</span></div>
+            <div class="view-heading"><div><span class="view-eyebrow">إعدادات تبويب الطالب • 4 من 10</span><h2>🔤 الكلمات المبعثرة</h2><p>عدد الكلمات المطلوب ترتيبها</p></div><span class="tab-status-pill" id="statusPill_scramble">مفعّل</span></div>
             <div class="tab-settings-hero" data-hero-card="scramble">
               <div class="hero-main"><div class="hero-icon">🔤</div><div><div class="hero-title">تفعيل تبويب «الكلمات المبعثرة» للطلاب</div><div class="hero-desc">عند الإيقاف يختفي التبويب من صفحة الطالب ولا يُحتسب إنجازه في المهام.</div></div></div>
               <label class="hero-switch" for="tabEnabled_scramble"><span>إظهار للطالب</span><input type="checkbox" id="tabEnabled_scramble" checked onchange="syncTabToggleCard('scramble')" /></label>
@@ -1182,7 +1221,7 @@
           </div>
 
           <div class="admin-view" id="adminView_tab_wordtrace">
-            <div class="view-heading"><div><span class="view-eyebrow">إعدادات تبويب الطالب • 9 من 9</span><h2>✍️ كتابة الكلمات</h2><p>عدد المشاهدات، السرعة، القلم، وتصميم اللوحة</p></div><span class="tab-status-pill" id="statusPill_wordtrace">مفعّل</span></div>
+            <div class="view-heading"><div><span class="view-eyebrow">إعدادات تبويب الطالب • 9 من 10</span><h2>✍️ كتابة الكلمات</h2><p>عدد المشاهدات، السرعة، القلم، وتصميم اللوحة</p></div><span class="tab-status-pill" id="statusPill_wordtrace">مفعّل</span></div>
             <div class="tab-settings-hero" data-hero-card="wordtrace">
               <div class="hero-main"><div class="hero-icon">✍️</div><div><div class="hero-title">تفعيل تبويب «كتابة الكلمات» للطلاب</div><div class="hero-desc">عند الإيقاف يختفي التبويب من صفحة الطالب ولا يُحتسب إنجازه في المهام.</div></div></div>
               <label class="hero-switch" for="tabEnabled_wordtrace"><span>إظهار للطالب</span><input type="checkbox" id="tabEnabled_wordtrace" checked onchange="syncTabToggleCard('wordtrace')" /></label>
@@ -1257,7 +1296,7 @@
           </div>
 
           <div class="admin-view" id="adminView_tab_grammar">
-            <div class="view-heading"><div><span class="view-eyebrow">إعدادات تبويب الطالب • 6 من 9</span><h2>📐 القاعدة الإنجليزية</h2><p>صورة القاعدة، المدة الإلزامية، والنص المرفق</p></div><span class="tab-status-pill" id="statusPill_grammar">مفعّل</span></div>
+            <div class="view-heading"><div><span class="view-eyebrow">إعدادات تبويب الطالب • 6 من 10</span><h2>📐 القاعدة الإنجليزية</h2><p>صورة القاعدة، المدة الإلزامية، والنص المرفق</p></div><span class="tab-status-pill" id="statusPill_grammar">مفعّل</span></div>
             <div class="tab-settings-hero" data-hero-card="grammar">
               <div class="hero-main"><div class="hero-icon">📐</div><div><div class="hero-title">تفعيل تبويب «القاعدة الإنجليزية» للطلاب</div><div class="hero-desc">عند الإيقاف يختفي التبويب من صفحة الطالب ولا يُحتسب إنجازه في المهام.</div></div></div>
               <label class="hero-switch" for="tabEnabled_grammar"><span>إظهار للطالب</span><input type="checkbox" id="tabEnabled_grammar" checked onchange="syncTabToggleCard('grammar')" /></label>
@@ -1302,7 +1341,7 @@
           </div>
 
           <div class="admin-view" id="adminView_tab_quiz">
-            <div class="view-heading"><div><span class="view-eyebrow">إعدادات تبويب الطالب • 7 من 9</span><h2>📝 اختبارات</h2><p>عنوان الاختبار، النطق، الترجمة، وعدد الأسئلة</p></div><span class="tab-status-pill" id="statusPill_quiz">مفعّل</span></div>
+            <div class="view-heading"><div><span class="view-eyebrow">إعدادات تبويب الطالب • 7 من 10</span><h2>📝 اختبارات</h2><p>عنوان الاختبار، النطق، الترجمة، وعدد الأسئلة</p></div><span class="tab-status-pill" id="statusPill_quiz">مفعّل</span></div>
             <div class="tab-settings-hero" data-hero-card="quiz">
               <div class="hero-main"><div class="hero-icon">📝</div><div><div class="hero-title">تفعيل تبويب «اختبارات» للطلاب</div><div class="hero-desc">عند الإيقاف يختفي التبويب من صفحة الطالب ولا يُحتسب إنجازه في المهام.</div></div></div>
               <label class="hero-switch" for="tabEnabled_quiz"><span>إظهار للطالب</span><input type="checkbox" id="tabEnabled_quiz" checked onchange="syncTabToggleCard('quiz')" /></label>
@@ -1385,7 +1424,7 @@
           </div>
 
           <div class="admin-view" id="adminView_tab_video">
-            <div class="view-heading"><div><span class="view-eyebrow">إعدادات تبويب الطالب • 5 من 9</span><h2>🎬 فيديوهات يوتيوب</h2><p>قائمة الفيديوهات التعليمية المطلوبة</p></div><span class="tab-status-pill" id="statusPill_video">مفعّل</span></div>
+            <div class="view-heading"><div><span class="view-eyebrow">إعدادات تبويب الطالب • 5 من 10</span><h2>🎬 فيديوهات يوتيوب</h2><p>قائمة الفيديوهات التعليمية المطلوبة</p></div><span class="tab-status-pill" id="statusPill_video">مفعّل</span></div>
             <div class="tab-settings-hero" data-hero-card="video">
               <div class="hero-main"><div class="hero-icon">🎬</div><div><div class="hero-title">تفعيل تبويب «فيديوهات يوتيوب» للطلاب</div><div class="hero-desc">عند الإيقاف يختفي التبويب من صفحة الطالب ولا يُحتسب إنجازه في المهام.</div></div></div>
               <label class="hero-switch" for="tabEnabled_video"><span>إظهار للطالب</span><input type="checkbox" id="tabEnabled_video" checked onchange="syncTabToggleCard('video')" /></label>
@@ -1409,7 +1448,7 @@
           </div>
 
           <div class="admin-view" id="adminView_tab_interactive">
-            <div class="view-heading"><div><span class="view-eyebrow">إعدادات تبويب الطالب • 8 من 9</span><h2>🖊️ الشاشة التفاعلية</h2><p>القلم، الألوان، حد الإرسال، وتيليجرام</p></div><span class="tab-status-pill" id="statusPill_interactive">مفعّل</span></div>
+            <div class="view-heading"><div><span class="view-eyebrow">إعدادات تبويب الطالب • 8 من 10</span><h2>🖊️ الشاشة التفاعلية</h2><p>القلم، الألوان، حد الإرسال، وتيليجرام</p></div><span class="tab-status-pill" id="statusPill_interactive">مفعّل</span></div>
             <div class="tab-settings-hero" data-hero-card="interactive">
               <div class="hero-main"><div class="hero-icon">🖊️</div><div><div class="hero-title">تفعيل تبويب «الشاشة التفاعلية» للطلاب</div><div class="hero-desc">عند الإيقاف يختفي التبويب من صفحة الطالب ولا يُحتسب إنجازه في المهام.</div></div></div>
               <label class="hero-switch" for="tabEnabled_interactive"><span>إظهار للطالب</span><input type="checkbox" id="tabEnabled_interactive" checked onchange="syncTabToggleCard('interactive')" /></label>
@@ -1452,6 +1491,97 @@
               <div class="save-buttons">
                 <button type="button" class="btn btn-outline btn-sm" onclick="switchAdminTab('content')">📖 محتوى الدرس</button>
                 <button type="button" class="btn btn-primary" onclick="saveTabAdminSettings('interactive')">💾 حفظ إعدادات «الشاشة التفاعلية»</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-view" id="adminView_tab_exercises">
+            <div class="view-heading"><div><span class="view-eyebrow">إعدادات تبويب الطالب • 10 من 10</span><h2>📚 التمارين</h2><p>صفحات الكتب المطبوعة حسب الصف ونوع الكتاب وروابط الأنشطة التفاعلية لكل صفحة</p></div><span class="tab-status-pill" id="statusPill_exercises">مفعّل</span></div>
+            <div class="tab-settings-hero" data-hero-card="exercises">
+              <div class="hero-main"><div class="hero-icon">📚</div><div><div class="hero-title">تفعيل تبويب «📚 التمارين» للطلاب</div><div class="hero-desc">عند الإيقاف يختفي التبويب من صفحة الطالب ولا يُحتسب إنجازه في المهام المطلوبة.</div></div></div>
+              <label class="hero-switch" for="tabEnabled_exercises"><span>إظهار للطالب</span><input type="checkbox" id="tabEnabled_exercises" checked onchange="syncTabToggleCard('exercises')" /></label>
+            </div>
+            <div class="card" id="secTabSettings_exercises">
+        <div class="admin-section" id="secExercisesGoalSettings">
+          <div class="admin-section-header">
+            <div class="section-head-row">
+              <div class="admin-section-title">🎯 عدد التمارين المطلوب إنجازها</div>
+              <span class="section-tag">لكل الطلاب في كل الصفوف</span>
+            </div>
+            <button type="button" class="popup-launch-btn" onclick="openAdminPopup('secExercisesGoalSettings','عدد التمارين المطلوبة')">⤢ نافذة منبثقة</button>
+          </div>
+          <div class="form-group">
+            <label for="exercisesRequiredCountInput">عدد التمارين (الصفحات المختلفة) التي يجب على الطالب إنجازها من صفحات صفه:</label>
+            <input type="number" id="exercisesRequiredCountInput" min="1" max="500" value="3" oninput="exAdminMarkGoalDirty()" style="max-width:220px;" />
+            <small style="display:block;margin-top:6px;color:#64748b;font-size:.83rem;line-height:1.8;">
+              يُحتسب الطالب أنجز مهمة التمارين عند إكمال هذا العدد من الصفحات المختلفة من فهرس صفه (لا يهم من أي كتاب).<br>
+              • إذا كان عدد الصفحات المتاحة للصف أقل من الرقم المحدد، يُشترط إنجاز جميع الصفحات المتاحة.<br>
+              • إذا لم توجد أي صفحات تمارين مفعّلة ذات روابط للصف، تُحتسب المهمة مكتملة تلقائياً.<br>
+              • التقدّم في عدّاد التمارين محفوظ للطالب باسمه وصفّه ولا يضيع عند تغيير الدرس.
+            </small>
+          </div>
+          <button type="button" class="btn btn-primary" data-ex-save-btn onclick="saveTabAdminSettings('exercises')">💾 حفظ إعدادات التمارين</button>
+        </div>
+
+        <div class="admin-section" id="secExercisesPagesEditor" style="margin-top:22px;">
+          <div class="admin-section-header">
+            <div class="section-head-row">
+              <div class="admin-section-title">📄 فهرس صفحات الكتب وروابط التمارين</div>
+              <span class="section-tag">مستقل لكل صف دراسي</span>
+            </div>
+            <button type="button" class="popup-launch-btn" onclick="openAdminPopup('secExercisesPagesEditor','فهرس صفحات التمارين وروابطها')">⤢ نافذة منبثقة</button>
+          </div>
+          <small style="display:block;margin:-4px 0 12px;color:#64748b;font-size:.85rem;line-height:1.8;">
+            الأرقام هي أرقام الصفحات المطبوعة الحقيقية في كتاب الطالب وكتاب الأنشطة (مُعبّأة مسبقاً ومرتبطة بألعاب HTML تفاعلية مستضافة على المنصة بدون إعلانات). يمكنك تعديل رقم الصفحة أو عنوانه، استبدال الرابط برابط خارجي، أو إيقاف ظهور أي صفحة للطالب.
+            الصفحة التي يكون رابطها فارغاً أو غير مفعّلة لا تظهر للطالب ولا تُحتسب ضمن المتاح.<br>
+            <strong>⚠️ بعد التعديل أو الاستيراد اضغط «💾 حفظ إعدادات التمارين»</strong> لتُحفظ التغييرات في قاعدة البيانات وتظهر للطلاب.
+          </small>
+          <div class="ex-admin-toolbar">
+            <div class="form-group" style="margin:0;">
+              <label for="exercisesAdminGradeSelect" style="font-size:.82rem;">الصف الدراسي:</label>
+              <select id="exercisesAdminGradeSelect" onchange="onExercisesAdminGradeChange()">
+                <option value="5">الصف الخامس</option>
+                <option value="6">الصف السادس</option>
+                <option value="7">الصف السابع</option>
+                <option value="8">الصف الثامن</option>
+                <option value="9">الصف التاسع</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label for="exercisesAdminTypeFilter" style="font-size:.82rem;">تصفية حسب الكتاب:</label>
+              <select id="exercisesAdminTypeFilter" onchange="renderExercisesAdminRows(true)">
+                <option value="all">كل الأنواع</option>
+                <option value="كتاب الطالب">كتاب الطالب</option>
+                <option value="كتاب الأنشطة">كتاب الأنشطة</option>
+                <option value="المراجعة">المراجعة</option>
+                <option value="اختبار التقدّم">اختبار التقدّم</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0;min-width:210px;flex:1;">
+              <label for="exercisesAdminSearch" style="font-size:.82rem;">بحث برقم الصفحة أو العنوان:</label>
+              <input type="text" id="exercisesAdminSearch" placeholder="مثال: 54 أو Revision" oninput="renderExercisesAdminRows(true)" />
+            </div>
+          </div>
+          <div id="exercisesAdminSummary" class="ex-admin-summary"></div>
+          <div class="ex-admin-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="exAdminAddRow()">➕ إضافة صفحة</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="exAdminFillEmptyUrls()">🎮 توليد روابط ألعاب المنصة للروابط الفارغة</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="exAdminExportCsv()">⬇ تصدير CSV</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('exercisesCsvFileInput').click()">⬆ استيراد CSV</button>
+            <input type="file" id="exercisesCsvFileInput" accept=".csv,text/csv" style="display:none" onchange="exAdminImportCsvFile(event)" />
+            <button type="button" class="btn btn-outline btn-sm" onclick="exAdminRestoreDefaultSeed()">♻️ استعادة الفهرس الافتراضي لهذا الصف</button>
+            <button type="button" class="btn btn-green btn-sm" data-ex-save-btn onclick="saveTabAdminSettings('exercises')">💾 حفظ التغييرات الآن</button>
+          </div>
+          <div id="exercisesAdminRows" class="ex-admin-rows"></div>
+          <div style="margin-top:12px;display:flex;justify-content:flex-end;">
+            <button type="button" class="btn btn-primary" data-ex-save-btn onclick="saveTabAdminSettings('exercises')">💾 حفظ إعدادات التمارين للصف المحدد</button>
+          </div>
+        </div>
+            </div>
+            <div class="tab-save-bar">
+              <span class="save-hint">💡 تُحفظ حالة التبويب وعدد التمارين المطلوبة وفهرس الصف المحدد في «فهرس صفحات الكتب» بضغطة واحدة، دون المساس بمحتوى الدروس.</span>
+              <div class="save-buttons">
+                <button type="button" class="btn btn-primary" data-ex-save-btn onclick="saveTabAdminSettings('exercises')">💾 حفظ إعدادات «التمارين»</button>
               </div>
             </div>
           </div>
@@ -1616,7 +1746,7 @@
           <div class="admin-section-header">
             <div class="section-head-row">
               <div class="admin-section-title">🗂️ تفعيل وإعدادات تبويبات الطالب</div>
-              <span class="section-tag">9 تبويبات مستقلة</span>
+              <span class="section-tag">10 تبويبات مستقلة</span>
             </div>
             <button type="button" class="popup-launch-btn" onclick="openAdminPopup('secTabsControl','تفعيل تبويبات الطالب')">⤢ نافذة منبثقة</button>
           </div>
@@ -1631,6 +1761,7 @@
             <button type="button" class="tab-jump-card" data-jump-card="quiz" onclick="switchAdminTab('tab_quiz')"><span><span class="tab-jump-title">📝 اختبارات</span><br><span class="tab-jump-sub">عنوان الاختبار، النطق، الترجمة، وعدد الأسئلة</span></span><span class="tab-jump-arrow">تعديل ←</span></button>
             <button type="button" class="tab-jump-card" data-jump-card="video" onclick="switchAdminTab('tab_video')"><span><span class="tab-jump-title">🎬 فيديوهات يوتيوب</span><br><span class="tab-jump-sub">قائمة الفيديوهات التعليمية المطلوبة</span></span><span class="tab-jump-arrow">تعديل ←</span></button>
             <button type="button" class="tab-jump-card" data-jump-card="interactive" onclick="switchAdminTab('tab_interactive')"><span><span class="tab-jump-title">🖊️ الشاشة التفاعلية</span><br><span class="tab-jump-sub">القلم، الألوان، حد الإرسال، وتيليجرام</span></span><span class="tab-jump-arrow">تعديل ←</span></button>
+            <button type="button" class="tab-jump-card" data-jump-card="exercises" onclick="switchAdminTab('tab_exercises')"><span><span class="tab-jump-title">📚 التمارين</span><br><span class="tab-jump-sub">أرقام صفحات الكتب، روابط الأنشطة، وعدد التمارين المطلوبة</span></span><span class="tab-jump-arrow">تعديل ←</span></button>
           </div>
           <div class="settings-link-row" style="margin-top:0;">
             <button type="button" class="settings-chip-link" onclick="setAllTabsEnabled(true)">✅ تفعيل جميع التبويبات</button>
@@ -2198,7 +2329,7 @@
     let allStudentLogs = [];
 
     /* ===== Admin Tab Navigation & Popup Cards ===== */
-    const ADMIN_TAB_KEYS = ["listening","dnd","memory","scramble","wordtrace","grammar","quiz","video","interactive"];
+    const ADMIN_TAB_KEYS = ["listening","dnd","memory","scramble","wordtrace","grammar","quiz","video","interactive","exercises"];
     const DEFAULT_ADMIN_TABS_ENABLED = ADMIN_TAB_KEYS.reduce((acc,k)=>{acc[k]=true;return acc;},{});
     let adminTabsEnabled = {...DEFAULT_ADMIN_TABS_ENABLED};
     let adminPopupElement = null, adminPopupOrigin = null, adminPopupPlaceholder = null;
@@ -2213,6 +2344,7 @@
         else window.scrollTo({ top: 0, behavior: "smooth" });
       } catch (e) {}
       if (name === "overview") updateOverviewStats();
+      if (name === "tab_exercises" && typeof renderExercisesAdminRows === "function") renderExercisesAdminRows();
     };
 
     window.openAdminPopup = function (targetId, title) {
@@ -2268,6 +2400,7 @@
       }
       updateOverviewStats();
     }
+    window.syncTabToggleCard = syncTabToggleCard;
 
     window.setAllTabsEnabled = async function (enabled) {
       ADMIN_TAB_KEYS.forEach(key => {
@@ -2279,6 +2412,10 @@
     };
 
     window.saveTabAdminSettings = async function (key) {
+      if (key === "exercises") {
+        await saveExercisesAdminSettings();
+        return;
+      }
       const okTabs = await saveTabsEnabledSettings(true);
       if (!okTabs) return;
       await saveCurrentGradeData(false, true);
@@ -2325,6 +2462,486 @@
       if (ok) applyAdminTabsEnabled(payload);
       return ok;
     };
+
+const EXERCISES_DEFAULT_SEED={"5":{"items":[{"id":"g5_pupil_u01","bookType":"كتاب الطالب","pageNumber":3,"title":"الوحدة 1 — At School — في المدرسة","url":"exercises/play.html?grade=5&lesson=lesson_5_unit_01&id=g5_pupil_u01&page=3","enabled":true},{"id":"g5_pupil_u02","bookType":"كتاب الطالب","pageNumber":6,"title":"الوحدة 2 — Family — العائلة","url":"exercises/play.html?grade=5&lesson=lesson_5_unit_02&id=g5_pupil_u02&page=6","enabled":true},{"id":"g5_pupil_u03","bookType":"كتاب الطالب","pageNumber":9,"title":"الوحدة 3 — Daily Routines — الروتين اليومي","url":"exercises/play.html?grade=5&lesson=lesson_5_unit_03&id=g5_pupil_u03&page=9","enabled":true},{"id":"g5_pupil_u04","bookType":"كتاب الطالب","pageNumber":12,"title":"الوحدة 4 — The Five Senses — الحواس الخمس","url":"exercises/play.html?grade=5&lesson=lesson_5_unit_04&id=g5_pupil_u04&page=12","enabled":true},{"id":"g5_pupil_u05","bookType":"كتاب الطالب","pageNumber":15,"title":"الوحدة 5 — Clothes — الملابس","url":"exercises/play.html?grade=5&lesson=lesson_5_unit_05&id=g5_pupil_u05&page=15","enabled":true},{"id":"g5_pupil_u06","bookType":"كتاب الطالب","pageNumber":21,"title":"الوحدة 6 — Healthy Lifestyle — نمط الحياة الصحي","url":"exercises/play.html?grade=5&lesson=lesson_5_unit_06&id=g5_pupil_u06&page=21","enabled":true},{"id":"g5_pupil_u07","bookType":"كتاب الطالب","pageNumber":24,"title":"الوحدة 7 — Hobbies — الهوايات","url":"exercises/play.html?grade=5&lesson=lesson_5_unit_07&id=g5_pupil_u07&page=24","enabled":true},{"id":"g5_pupil_u08","bookType":"كتاب الطالب","pageNumber":27,"title":"الوحدة 8 — Inventions — الاختراعات","url":"exercises/play.html?grade=5&lesson=lesson_5_unit_08&id=g5_pupil_u08&page=27","enabled":true},{"id":"g5_pupil_u09","bookType":"كتاب الطالب","pageNumber":30,"title":"الوحدة 9 — Music — الموسيقى","url":"exercises/play.html?grade=5&lesson=lesson_5_unit_09&id=g5_pupil_u09&page=30","enabled":true},{"id":"g5_pupil_u10","bookType":"كتاب الطالب","pageNumber":33,"title":"الوحدة 10 — Technology — التكنولوجيا","url":"exercises/play.html?grade=5&lesson=lesson_5_unit_10&id=g5_pupil_u10&page=33","enabled":true},{"id":"g5_pupil_u11","bookType":"كتاب الطالب","pageNumber":39,"title":"الوحدة 11 — Nature — الطبيعة","url":"exercises/play.html?grade=5&lesson=lesson_5_unit_11&id=g5_pupil_u11&page=39","enabled":true},{"id":"g5_pupil_u12","bookType":"كتاب الطالب","pageNumber":42,"title":"الوحدة 12 — Jobs — الوظائف","url":"exercises/play.html?grade=5&lesson=lesson_5_unit_12&id=g5_pupil_u12&page=42","enabled":true},{"id":"g5_pupil_u13","bookType":"كتاب الطالب","pageNumber":45,"title":"الوحدة 13 — Houses — المنازل","url":"exercises/play.html?grade=5&lesson=lesson_5_unit_13&id=g5_pupil_u13&page=45","enabled":true},{"id":"g5_pupil_u14","bookType":"كتاب الطالب","pageNumber":48,"title":"الوحدة 14 — At the Sports Centre — في المركز الرياضي","url":"exercises/play.html?grade=5&lesson=lesson_5_unit_14&id=g5_pupil_u14&page=48","enabled":true},{"id":"g5_pupil_u15","bookType":"كتاب الطالب","pageNumber":51,"title":"الوحدة 15 — Sports Equipment — الأدوات الرياضية","url":"exercises/play.html?grade=5&lesson=lesson_5_unit_15&id=g5_pupil_u15&page=51","enabled":true},{"id":"g5_pupil_u16","bookType":"كتاب الطالب","pageNumber":56,"title":"الوحدة 16 — Food and Drinks — الطعام والشراب","url":"exercises/play.html?grade=5&lesson=lesson_5_unit_16&id=g5_pupil_u16&page=56","enabled":true},{"id":"g5_pupil_u17","bookType":"كتاب الطالب","pageNumber":59,"title":"الوحدة 17 — Farming — الزراعة","url":"exercises/play.html?grade=5&lesson=lesson_5_unit_17&id=g5_pupil_u17&page=59","enabled":true},{"id":"g5_pupil_u18","bookType":"كتاب الطالب","pageNumber":62,"title":"الوحدة 18 — At the Airport — في المطار","url":"exercises/play.html?grade=5&lesson=lesson_5_unit_18&id=g5_pupil_u18&page=62","enabled":true},{"id":"g5_pupil_u19","bookType":"كتاب الطالب","pageNumber":65,"title":"الوحدة 19 — Festivals — المهرجانات","url":"exercises/play.html?grade=5&lesson=lesson_5_unit_19&id=g5_pupil_u19&page=65","enabled":true},{"id":"g5_pupil_u20","bookType":"كتاب الطالب","pageNumber":68,"title":"الوحدة 20 — Places Around the World — أماكن حول العالم","url":"exercises/play.html?grade=5&lesson=lesson_5_unit_20&id=g5_pupil_u20&page=68","enabled":true},{"id":"g5_act_u01","bookType":"كتاب الأنشطة","pageNumber":5,"title":"الوحدة 1 — At School — في المدرسة","url":"exercises/play.html?grade=5&lesson=lesson_5_wb_01&id=g5_act_u01&page=5","enabled":true},{"id":"g5_act_u02","bookType":"كتاب الأنشطة","pageNumber":8,"title":"الوحدة 2 — Family — العائلة","url":"exercises/play.html?grade=5&lesson=lesson_5_wb_02&id=g5_act_u02&page=8","enabled":true},{"id":"g5_act_u03","bookType":"كتاب الأنشطة","pageNumber":11,"title":"الوحدة 3 — Daily Routines — الروتين اليومي","url":"exercises/play.html?grade=5&lesson=lesson_5_wb_03&id=g5_act_u03&page=11","enabled":true},{"id":"g5_act_u04","bookType":"كتاب الأنشطة","pageNumber":14,"title":"الوحدة 4 — The Five Senses — الحواس الخمس","url":"exercises/play.html?grade=5&lesson=lesson_5_wb_04&id=g5_act_u04&page=14","enabled":true},{"id":"g5_act_u05","bookType":"كتاب الأنشطة","pageNumber":17,"title":"الوحدة 5 — Clothes — الملابس","url":"exercises/play.html?grade=5&lesson=lesson_5_wb_05&id=g5_act_u05&page=17","enabled":true},{"id":"g5_act_u06","bookType":"كتاب الأنشطة","pageNumber":22,"title":"الوحدة 6 — Healthy Lifestyle — نمط الحياة الصحي","url":"exercises/play.html?grade=5&lesson=lesson_5_wb_06&id=g5_act_u06&page=22","enabled":true},{"id":"g5_act_u07","bookType":"كتاب الأنشطة","pageNumber":25,"title":"الوحدة 7 — Hobbies — الهوايات","url":"exercises/play.html?grade=5&lesson=lesson_5_wb_07&id=g5_act_u07&page=25","enabled":true},{"id":"g5_act_u08","bookType":"كتاب الأنشطة","pageNumber":28,"title":"الوحدة 8 — Inventions — الاختراعات","url":"exercises/play.html?grade=5&lesson=lesson_5_wb_08&id=g5_act_u08&page=28","enabled":true},{"id":"g5_act_u09","bookType":"كتاب الأنشطة","pageNumber":31,"title":"الوحدة 9 — Music — الموسيقى","url":"exercises/play.html?grade=5&lesson=lesson_5_wb_09&id=g5_act_u09&page=31","enabled":true},{"id":"g5_act_u10","bookType":"كتاب الأنشطة","pageNumber":34,"title":"الوحدة 10 — Technology — التكنولوجيا","url":"exercises/play.html?grade=5&lesson=lesson_5_wb_10&id=g5_act_u10&page=34","enabled":true},{"id":"g5_act_u11","bookType":"كتاب الأنشطة","pageNumber":39,"title":"الوحدة 11 — Nature — الطبيعة","url":"exercises/play.html?grade=5&lesson=lesson_5_wb_11&id=g5_act_u11&page=39","enabled":true},{"id":"g5_act_u12","bookType":"كتاب الأنشطة","pageNumber":42,"title":"الوحدة 12 — Jobs — الوظائف","url":"exercises/play.html?grade=5&lesson=lesson_5_wb_12&id=g5_act_u12&page=42","enabled":true},{"id":"g5_act_u13","bookType":"كتاب الأنشطة","pageNumber":45,"title":"الوحدة 13 — Houses — المنازل","url":"exercises/play.html?grade=5&lesson=lesson_5_wb_13&id=g5_act_u13&page=45","enabled":true},{"id":"g5_act_u14","bookType":"كتاب الأنشطة","pageNumber":48,"title":"الوحدة 14 — At the Sports Centre — في المركز الرياضي","url":"exercises/play.html?grade=5&lesson=lesson_5_wb_14&id=g5_act_u14&page=48","enabled":true},{"id":"g5_act_u15","bookType":"كتاب الأنشطة","pageNumber":51,"title":"الوحدة 15 — Sports Equipment — الأدوات الرياضية","url":"exercises/play.html?grade=5&lesson=lesson_5_wb_15&id=g5_act_u15&page=51","enabled":true},{"id":"g5_act_u16","bookType":"كتاب الأنشطة","pageNumber":56,"title":"الوحدة 16 — Food and Drinks — الطعام والشراب","url":"exercises/play.html?grade=5&lesson=lesson_5_wb_16&id=g5_act_u16&page=56","enabled":true},{"id":"g5_act_u17","bookType":"كتاب الأنشطة","pageNumber":59,"title":"الوحدة 17 — Farming — الزراعة","url":"exercises/play.html?grade=5&lesson=lesson_5_wb_17&id=g5_act_u17&page=59","enabled":true},{"id":"g5_act_u18","bookType":"كتاب الأنشطة","pageNumber":62,"title":"الوحدة 18 — At the Airport — في المطار","url":"exercises/play.html?grade=5&lesson=lesson_5_wb_18&id=g5_act_u18&page=62","enabled":true},{"id":"g5_act_u19","bookType":"كتاب الأنشطة","pageNumber":65,"title":"الوحدة 19 — Festivals — المهرجانات","url":"exercises/play.html?grade=5&lesson=lesson_5_wb_19&id=g5_act_u19&page=65","enabled":true},{"id":"g5_act_u20","bookType":"كتاب الأنشطة","pageNumber":68,"title":"الوحدة 20 — Places Around the World — أماكن حول العالم","url":"exercises/play.html?grade=5&lesson=lesson_5_wb_20&id=g5_act_u20&page=68","enabled":true},{"id":"g5_prev_r1","bookType":"المراجعة","pageNumber":18,"title":"مراجعة 1 (Revision 1) — كتاب الطالب، الوحدات 1–5","url":"exercises/play.html?grade=5&lesson=lesson_5_unit_01,lesson_5_unit_02,lesson_5_unit_03,lesson_5_unit_04,lesson_5_unit_05&id=g5_prev_r1&page=18","enabled":true},{"id":"g5_arev_r1","bookType":"المراجعة","pageNumber":20,"title":"مراجعة 1 (Revision 1) — كتاب الأنشطة، الوحدات 1–5","url":"exercises/play.html?grade=5&lesson=lesson_5_wb_01,lesson_5_wb_02,lesson_5_wb_03,lesson_5_wb_04,lesson_5_wb_05&id=g5_arev_r1&page=20","enabled":true},{"id":"g5_prev_r2","bookType":"المراجعة","pageNumber":36,"title":"مراجعة 2 (Revision 2) — كتاب الطالب، الوحدات 6–10","url":"exercises/play.html?grade=5&lesson=lesson_5_unit_06,lesson_5_unit_07,lesson_5_unit_08,lesson_5_unit_09,lesson_5_unit_10&id=g5_prev_r2&page=36","enabled":true},{"id":"g5_arev_r2","bookType":"المراجعة","pageNumber":37,"title":"مراجعة 2 (Revision 2) — كتاب الأنشطة، الوحدات 6–10","url":"exercises/play.html?grade=5&lesson=lesson_5_wb_06,lesson_5_wb_07,lesson_5_wb_08,lesson_5_wb_09,lesson_5_wb_10&id=g5_arev_r2&page=37","enabled":true},{"id":"g5_prev_r3","bookType":"المراجعة","pageNumber":54,"title":"مراجعة 3 (Revision 3) — كتاب الطالب، الوحدات 11–15","url":"exercises/play.html?grade=5&lesson=lesson_5_unit_11,lesson_5_unit_12,lesson_5_unit_13,lesson_5_unit_14,lesson_5_unit_15&id=g5_prev_r3&page=54","enabled":true},{"id":"g5_arev_r3","bookType":"المراجعة","pageNumber":54,"title":"مراجعة 3 (Revision 3) — كتاب الأنشطة، الوحدات 11–15","url":"exercises/play.html?grade=5&lesson=lesson_5_wb_11,lesson_5_wb_12,lesson_5_wb_13,lesson_5_wb_14,lesson_5_wb_15&id=g5_arev_r3&page=54","enabled":true},{"id":"g5_prev_r4","bookType":"المراجعة","pageNumber":71,"title":"مراجعة 4 (Revision 4) — كتاب الطالب، الوحدات 16–20","url":"exercises/play.html?grade=5&lesson=lesson_5_unit_16,lesson_5_unit_17,lesson_5_unit_18,lesson_5_unit_19,lesson_5_unit_20&id=g5_prev_r4&page=71","enabled":true},{"id":"g5_arev_r4","bookType":"المراجعة","pageNumber":71,"title":"مراجعة 4 (Revision 4) — كتاب الأنشطة، الوحدات 16–20","url":"exercises/play.html?grade=5&lesson=lesson_5_wb_16,lesson_5_wb_17,lesson_5_wb_18,lesson_5_wb_19,lesson_5_wb_20&id=g5_arev_r4&page=71","enabled":true}]},"6":{"items":[{"id":"g6_pupil_u01","bookType":"كتاب الطالب","pageNumber":8,"title":"الوحدة 1 — My Country — بلدي","url":"exercises/play.html?grade=6&lesson=lesson_6_unit_01&id=g6_pupil_u01&page=8","enabled":true},{"id":"g6_pupil_u02","bookType":"كتاب الطالب","pageNumber":12,"title":"الوحدة 2 — At the Theatre — في المسرح","url":"exercises/play.html?grade=6&lesson=lesson_6_unit_02&id=g6_pupil_u02&page=12","enabled":true},{"id":"g6_pupil_u03","bookType":"كتاب الطالب","pageNumber":16,"title":"الوحدة 3 — The Big Blue — البحر الكبير","url":"exercises/play.html?grade=6&lesson=lesson_6_unit_03&id=g6_pupil_u03&page=16","enabled":true},{"id":"g6_pupil_u04","bookType":"كتاب الطالب","pageNumber":20,"title":"الوحدة 4 — Arts — الفنون","url":"exercises/play.html?grade=6&lesson=lesson_6_unit_04&id=g6_pupil_u04&page=20","enabled":true},{"id":"g6_pupil_u05","bookType":"كتاب الطالب","pageNumber":24,"title":"الوحدة 5 — What's on TV? — ماذا على التلفاز؟","url":"exercises/play.html?grade=6&lesson=lesson_6_unit_05&id=g6_pupil_u05&page=24","enabled":true},{"id":"g6_pupil_u06","bookType":"كتاب الطالب","pageNumber":32,"title":"الوحدة 6 — At the Hospital — في المستشفى","url":"exercises/play.html?grade=6&lesson=lesson_6_unit_06&id=g6_pupil_u06&page=32","enabled":true},{"id":"g6_pupil_u07","bookType":"كتاب الطالب","pageNumber":36,"title":"الوحدة 7 — Free Time — وقت الفراغ","url":"exercises/play.html?grade=6&lesson=lesson_6_unit_07&id=g6_pupil_u07&page=36","enabled":true},{"id":"g6_pupil_u08","bookType":"كتاب الطالب","pageNumber":40,"title":"الوحدة 8 — Appearance — المظهر","url":"exercises/play.html?grade=6&lesson=lesson_6_unit_08&id=g6_pupil_u08&page=40","enabled":true},{"id":"g6_pupil_u09","bookType":"كتاب الطالب","pageNumber":44,"title":"الوحدة 9 — Farming — الزراعة","url":"exercises/play.html?grade=6&lesson=lesson_6_unit_09&id=g6_pupil_u09&page=44","enabled":true},{"id":"g6_pupil_u10","bookType":"كتاب الطالب","pageNumber":48,"title":"الوحدة 10 — Recycling and Reusing — إعادة التدوير وإعادة الاستخدام","url":"exercises/play.html?grade=6&lesson=lesson_6_unit_10&id=g6_pupil_u10&page=48","enabled":true},{"id":"g6_pupil_u11","bookType":"كتاب الطالب","pageNumber":56,"title":"الوحدة 11 — Tasty Food — طعام لذيذ","url":"exercises/play.html?grade=6&lesson=lesson_6_unit_11&id=g6_pupil_u11&page=56","enabled":true},{"id":"g6_pupil_u12","bookType":"كتاب الطالب","pageNumber":60,"title":"الوحدة 12 — Shopping World — عالم التسوق","url":"exercises/play.html?grade=6&lesson=lesson_6_unit_12&id=g6_pupil_u12&page=60","enabled":true},{"id":"g6_pupil_u13","bookType":"كتاب الطالب","pageNumber":64,"title":"الوحدة 13 — Feelings — المشاعر","url":"exercises/play.html?grade=6&lesson=lesson_6_unit_13&id=g6_pupil_u13&page=64","enabled":true},{"id":"g6_pupil_u14","bookType":"كتاب الطالب","pageNumber":68,"title":"الوحدة 14 — Natural Resources — الموارد الطبيعية","url":"exercises/play.html?grade=6&lesson=lesson_6_unit_14&id=g6_pupil_u14&page=68","enabled":true},{"id":"g6_pupil_u15","bookType":"كتاب الطالب","pageNumber":72,"title":"الوحدة 15 — I Know My Rights — أعرف حقوقي","url":"exercises/play.html?grade=6&lesson=lesson_6_unit_15&id=g6_pupil_u15&page=72","enabled":true},{"id":"g6_pupil_u16","bookType":"كتاب الطالب","pageNumber":80,"title":"الوحدة 16 — Parties — الحفلات","url":"exercises/play.html?grade=6&lesson=lesson_6_unit_16&id=g6_pupil_u16&page=80","enabled":true},{"id":"g6_pupil_u17","bookType":"كتاب الطالب","pageNumber":84,"title":"الوحدة 17 — Maths — الرياضيات","url":"exercises/play.html?grade=6&lesson=lesson_6_unit_17&id=g6_pupil_u17&page=84","enabled":true},{"id":"g6_pupil_u18","bookType":"كتاب الطالب","pageNumber":88,"title":"الوحدة 18 — Technology — التكنولوجيا","url":"exercises/play.html?grade=6&lesson=lesson_6_unit_18&id=g6_pupil_u18&page=88","enabled":true},{"id":"g6_pupil_u19","bookType":"كتاب الطالب","pageNumber":92,"title":"الوحدة 19 — Holidays — العطلات","url":"exercises/play.html?grade=6&lesson=lesson_6_unit_19&id=g6_pupil_u19&page=92","enabled":true},{"id":"g6_pupil_u20","bookType":"كتاب الطالب","pageNumber":96,"title":"الوحدة 20 — The Solar System — النظام الشمسي","url":"exercises/play.html?grade=6&lesson=lesson_6_unit_20&id=g6_pupil_u20&page=96","enabled":true},{"id":"g6_act_u01","bookType":"كتاب الأنشطة","pageNumber":5,"title":"الوحدة 1 — Countries — المواطنة","url":"exercises/play.html?grade=6&lesson=lesson_6_wb_01&id=g6_act_u01&page=5","enabled":true},{"id":"g6_act_u02","bookType":"كتاب الأنشطة","pageNumber":9,"title":"الوحدة 2 — At the Theatre — تاريخ المسرح","url":"exercises/play.html?grade=6&lesson=lesson_6_wb_02&id=g6_act_u02&page=9","enabled":true},{"id":"g6_act_u03","bookType":"كتاب الأنشطة","pageNumber":13,"title":"الوحدة 3 — The Big Blue — السلاحف البحرية","url":"exercises/play.html?grade=6&lesson=lesson_6_wb_03&id=g6_act_u03&page=13","enabled":true},{"id":"g6_act_u04","bookType":"كتاب الأنشطة","pageNumber":17,"title":"الوحدة 4 — Arts — خلف الكواليس","url":"exercises/play.html?grade=6&lesson=lesson_6_wb_04&id=g6_act_u04&page=17","enabled":true},{"id":"g6_act_u05","bookType":"كتاب الأنشطة","pageNumber":21,"title":"الوحدة 5 — What's on TV? — ماذا يشاهد نايا؟","url":"exercises/play.html?grade=6&lesson=lesson_6_wb_05&id=g6_act_u05&page=21","enabled":true},{"id":"g6_act_u06","bookType":"كتاب الأنشطة","pageNumber":27,"title":"الوحدة 6 — At the Hospital — مرض السيدة براون","url":"exercises/play.html?grade=6&lesson=lesson_6_wb_06&id=g6_act_u06&page=27","enabled":true},{"id":"g6_act_u07","bookType":"كتاب الأنشطة","pageNumber":31,"title":"الوحدة 7 — Free Time — وقت الفراغ","url":"exercises/play.html?grade=6&lesson=lesson_6_wb_07&id=g6_act_u07&page=31","enabled":true},{"id":"g6_act_u08","bookType":"كتاب الأنشطة","pageNumber":35,"title":"الوحدة 8 — Appearance — وصف المظهر","url":"exercises/play.html?grade=6&lesson=lesson_6_wb_08&id=g6_act_u08&page=35","enabled":true},{"id":"g6_act_u09","bookType":"كتاب الأنشطة","pageNumber":39,"title":"الوحدة 9 — Farming — النباتات","url":"exercises/play.html?grade=6&lesson=lesson_6_wb_09&id=g6_act_u09&page=39","enabled":true},{"id":"g6_act_u10","bookType":"كتاب الأنشطة","pageNumber":43,"title":"الوحدة 10 — Recycling and Reusing — إعادة الاستخدام","url":"exercises/play.html?grade=6&lesson=lesson_6_wb_10&id=g6_act_u10&page=43","enabled":true},{"id":"g6_act_u11","bookType":"كتاب الأنشطة","pageNumber":49,"title":"الوحدة 11 — Tasty Food — مغامرة الفواكه","url":"exercises/play.html?grade=6&lesson=lesson_6_wb_11&id=g6_act_u11&page=49","enabled":true},{"id":"g6_act_u12","bookType":"كتاب الأنشطة","pageNumber":53,"title":"الوحدة 12 — Shopping World — التسوق في السوق","url":"exercises/play.html?grade=6&lesson=lesson_6_wb_12&id=g6_act_u12&page=53","enabled":true},{"id":"g6_act_u13","bookType":"كتاب الأنشطة","pageNumber":57,"title":"الوحدة 13 — Feelings — لمّ الشمل","url":"exercises/play.html?grade=6&lesson=lesson_6_wb_13&id=g6_act_u13&page=57","enabled":true},{"id":"g6_act_u14","bookType":"كتاب الأنشطة","pageNumber":61,"title":"الوحدة 14 — Natural Resources — الطاقة الشمسية","url":"exercises/play.html?grade=6&lesson=lesson_6_wb_14&id=g6_act_u14&page=61","enabled":true},{"id":"g6_act_u15","bookType":"كتاب الأنشطة","pageNumber":65,"title":"الوحدة 15 — I Know My Rights — يوم الطفل العالمي","url":"exercises/play.html?grade=6&lesson=lesson_6_wb_15&id=g6_act_u15&page=65","enabled":true},{"id":"g6_act_u16","bookType":"كتاب الأنشطة","pageNumber":71,"title":"الوحدة 16 — Parties — عيد الأم","url":"exercises/play.html?grade=6&lesson=lesson_6_wb_16&id=g6_act_u16&page=71","enabled":true},{"id":"g6_act_u17","bookType":"كتاب الأنشطة","pageNumber":75,"title":"الوحدة 17 — Maths — حل الألغاز الحسابية","url":"exercises/play.html?grade=6&lesson=lesson_6_wb_17&id=g6_act_u17&page=75","enabled":true},{"id":"g6_act_u18","bookType":"كتاب الأنشطة","pageNumber":79,"title":"الوحدة 18 — Technology — استراحة من التكنولوجيا","url":"exercises/play.html?grade=6&lesson=lesson_6_wb_18&id=g6_act_u18&page=79","enabled":true},{"id":"g6_act_u19","bookType":"كتاب الأنشطة","pageNumber":83,"title":"الوحدة 19 — Holidays — عطلة التخييم","url":"exercises/play.html?grade=6&lesson=lesson_6_wb_19&id=g6_act_u19&page=83","enabled":true},{"id":"g6_act_u20","bookType":"كتاب الأنشطة","pageNumber":87,"title":"الوحدة 20 — The Solar System — الأرض والشمس","url":"exercises/play.html?grade=6&lesson=lesson_6_wb_20&id=g6_act_u20&page=87","enabled":true},{"id":"g6_prev_r1","bookType":"المراجعة","pageNumber":28,"title":"مراجعة 1 (Revision 1) — كتاب الطالب، الوحدات 1–5","url":"exercises/play.html?grade=6&lesson=lesson_6_unit_01,lesson_6_unit_02,lesson_6_unit_03,lesson_6_unit_04,lesson_6_unit_05&id=g6_prev_r1&page=28","enabled":true},{"id":"g6_arev_r1","bookType":"المراجعة","pageNumber":25,"title":"مراجعة 1 (Revision 1) — كتاب الأنشطة، الوحدات 1–5","url":"exercises/play.html?grade=6&lesson=lesson_6_wb_01,lesson_6_wb_02,lesson_6_wb_03,lesson_6_wb_04,lesson_6_wb_05&id=g6_arev_r1&page=25","enabled":true},{"id":"g6_prev_r2","bookType":"المراجعة","pageNumber":52,"title":"مراجعة 2 (Revision 2) — كتاب الطالب، الوحدات 6–10","url":"exercises/play.html?grade=6&lesson=lesson_6_unit_06,lesson_6_unit_07,lesson_6_unit_08,lesson_6_unit_09,lesson_6_unit_10&id=g6_prev_r2&page=52","enabled":true},{"id":"g6_arev_r2","bookType":"المراجعة","pageNumber":47,"title":"مراجعة 2 (Revision 2) — كتاب الأنشطة، الوحدات 6–10","url":"exercises/play.html?grade=6&lesson=lesson_6_wb_06,lesson_6_wb_07,lesson_6_wb_08,lesson_6_wb_09,lesson_6_wb_10&id=g6_arev_r2&page=47","enabled":true},{"id":"g6_prev_r3","bookType":"المراجعة","pageNumber":76,"title":"مراجعة 3 (Revision 3) — كتاب الطالب، الوحدات 11–15","url":"exercises/play.html?grade=6&lesson=lesson_6_unit_11,lesson_6_unit_12,lesson_6_unit_13,lesson_6_unit_14,lesson_6_unit_15&id=g6_prev_r3&page=76","enabled":true},{"id":"g6_arev_r3","bookType":"المراجعة","pageNumber":69,"title":"مراجعة 3 (Revision 3) — كتاب الأنشطة، الوحدات 11–15","url":"exercises/play.html?grade=6&lesson=lesson_6_wb_11,lesson_6_wb_12,lesson_6_wb_13,lesson_6_wb_14,lesson_6_wb_15&id=g6_arev_r3&page=69","enabled":true},{"id":"g6_prev_r4","bookType":"المراجعة","pageNumber":100,"title":"مراجعة 4 (Revision 4) — كتاب الطالب، الوحدات 16–20","url":"exercises/play.html?grade=6&lesson=lesson_6_unit_16,lesson_6_unit_17,lesson_6_unit_18,lesson_6_unit_19,lesson_6_unit_20&id=g6_prev_r4&page=100","enabled":true},{"id":"g6_arev_r4","bookType":"المراجعة","pageNumber":91,"title":"مراجعة 4 (Revision 4) — كتاب الأنشطة، الوحدات 16–20","url":"exercises/play.html?grade=6&lesson=lesson_6_wb_16,lesson_6_wb_17,lesson_6_wb_18,lesson_6_wb_19,lesson_6_wb_20&id=g6_arev_r4&page=91","enabled":true}]},"7":{"items":[{"id":"g7_pupil_u01","bookType":"كتاب الطالب","pageNumber":4,"title":"الوحدة 1 — A Window on the World — نافذة على العالم","url":"exercises/play.html?grade=7&lesson=lesson_7_unit_01&id=g7_pupil_u01&page=4","enabled":true},{"id":"g7_pupil_u02","bookType":"كتاب الطالب","pageNumber":10,"title":"الوحدة 2 — Even a Giant Needs Friends — حتى العملاق يحتاج أصدقاء","url":"exercises/play.html?grade=7&lesson=lesson_7_unit_02&id=g7_pupil_u02&page=10","enabled":true},{"id":"g7_pupil_u03","bookType":"كتاب الطالب","pageNumber":18,"title":"الوحدة 3 — Let's Practice Origami — لنتدرّب على الأوريغامي","url":"exercises/play.html?grade=7&lesson=lesson_7_unit_03&id=g7_pupil_u03&page=18","enabled":true},{"id":"g7_pupil_u04","bookType":"كتاب الطالب","pageNumber":23,"title":"الوحدة 4 — An Unforgettable Experience — تجربة لا تُنسى","url":"exercises/play.html?grade=7&lesson=lesson_7_unit_04&id=g7_pupil_u04&page=23","enabled":true},{"id":"g7_pupil_u05","bookType":"كتاب الطالب","pageNumber":31,"title":"الوحدة 5 — Social Media — وسائل التواصل الاجتماعي","url":"exercises/play.html?grade=7&lesson=lesson_7_unit_05&id=g7_pupil_u05&page=31","enabled":true},{"id":"g7_pupil_u06","bookType":"كتاب الطالب","pageNumber":36,"title":"الوحدة 6 — A Little Inventor — مخترع صغير","url":"exercises/play.html?grade=7&lesson=lesson_7_unit_06&id=g7_pupil_u06&page=36","enabled":true},{"id":"g7_pupil_u07","bookType":"كتاب الطالب","pageNumber":45,"title":"الوحدة 7 — A Safe Life — حياة آمنة","url":"exercises/play.html?grade=7&lesson=lesson_7_unit_07&id=g7_pupil_u07&page=45","enabled":true},{"id":"g7_pupil_u08","bookType":"كتاب الطالب","pageNumber":50,"title":"الوحدة 8 — Natural Remedies — العلاجات الطبيعية","url":"exercises/play.html?grade=7&lesson=lesson_7_unit_08&id=g7_pupil_u08&page=50","enabled":true},{"id":"g7_pupil_u09","bookType":"كتاب الطالب","pageNumber":60,"title":"الوحدة 9 — Where There Is a Will There Is a Way — حيث توجد الإرادة يوجد الطريق","url":"exercises/play.html?grade=7&lesson=lesson_7_unit_09&id=g7_pupil_u09&page=60","enabled":true},{"id":"g7_pupil_u10","bookType":"كتاب الطالب","pageNumber":65,"title":"الوحدة 10 — Penguin's New Suit — بدلة البطريق الجديدة","url":"exercises/play.html?grade=7&lesson=lesson_7_unit_10&id=g7_pupil_u10&page=65","enabled":true},{"id":"g7_pupil_u11","bookType":"كتاب الطالب","pageNumber":72,"title":"الوحدة 11 — Here and There — هنا وهناك","url":"exercises/play.html?grade=7&lesson=lesson_7_unit_11&id=g7_pupil_u11&page=72","enabled":true},{"id":"g7_pupil_u12","bookType":"كتاب الطالب","pageNumber":77,"title":"الوحدة 12 — Cultural Diversity — التنوّع الثقافي","url":"exercises/play.html?grade=7&lesson=lesson_7_unit_12&id=g7_pupil_u12&page=77","enabled":true},{"id":"g7_act_u01","bookType":"كتاب الأنشطة","pageNumber":2,"title":"الوحدة 1 (كتاب الأنشطة) — Imagine If... — تخيّل لو...","url":"exercises/play.html?grade=7&lesson=lesson_7_wb_01&id=g7_act_u01&page=2","enabled":true},{"id":"g7_act_u02","bookType":"كتاب الأنشطة","pageNumber":6,"title":"الوحدة 2 (كتاب الأنشطة) — True Friends — الأصدقاء الحقيقيون","url":"exercises/play.html?grade=7&lesson=lesson_7_wb_02&id=g7_act_u02&page=6","enabled":true},{"id":"g7_act_u03","bookType":"كتاب الأنشطة","pageNumber":10,"title":"الوحدة 3 (كتاب الأنشطة) — Hobbies Around the World — هوايات حول العالم","url":"exercises/play.html?grade=7&lesson=lesson_7_wb_03&id=g7_act_u03&page=10","enabled":true},{"id":"g7_act_u04","bookType":"كتاب الأنشطة","pageNumber":14,"title":"الوحدة 4 (كتاب الأنشطة) — Lost in the Forest — التائه في الغابة","url":"exercises/play.html?grade=7&lesson=lesson_7_wb_04&id=g7_act_u04&page=14","enabled":true},{"id":"g7_act_u05","bookType":"كتاب الأنشطة","pageNumber":18,"title":"الوحدة 5 (كتاب الأنشطة) — Stop Wilfing — توقّف عن التصفّح بلا هدف","url":"exercises/play.html?grade=7&lesson=lesson_7_wb_05&id=g7_act_u05&page=18","enabled":true},{"id":"g7_act_u06","bookType":"كتاب الأنشطة","pageNumber":22,"title":"الوحدة 6 (كتاب الأنشطة) — The Latest Innovation — أحدث ابتكار","url":"exercises/play.html?grade=7&lesson=lesson_7_wb_06&id=g7_act_u06&page=22","enabled":true},{"id":"g7_act_u07","bookType":"كتاب الأنشطة","pageNumber":30,"title":"الوحدة 7 (كتاب الأنشطة) — Cool Green Solutions — حلول خضراء لكوكب دافئ","url":"exercises/play.html?grade=7&lesson=lesson_7_wb_07&id=g7_act_u07&page=30","enabled":true},{"id":"g7_act_u08","bookType":"كتاب الأنشطة","pageNumber":34,"title":"الوحدة 8 (كتاب الأنشطة) — The Brave Little Tortoise — السلحفاة الصغيرة الشجاعة","url":"exercises/play.html?grade=7&lesson=lesson_7_wb_08&id=g7_act_u08&page=34","enabled":true},{"id":"g7_act_u09","bookType":"كتاب الأنشطة","pageNumber":38,"title":"الوحدة 9 (كتاب الأنشطة) — Chance Interview — مقابلة مع بطل أولمبي","url":"exercises/play.html?grade=7&lesson=lesson_7_wb_09&id=g7_act_u09&page=38","enabled":true},{"id":"g7_act_u10","bookType":"كتاب الأنشطة","pageNumber":42,"title":"الوحدة 10 (كتاب الأنشطة) — The Story of The Burger — قصة البرجر","url":"exercises/play.html?grade=7&lesson=lesson_7_wb_10&id=g7_act_u10&page=42","enabled":true},{"id":"g7_act_u11","bookType":"كتاب الأنشطة","pageNumber":46,"title":"الوحدة 11 (كتاب الأنشطة) — Beliefs — معتقدات شعبية","url":"exercises/play.html?grade=7&lesson=lesson_7_wb_11&id=g7_act_u11&page=46","enabled":true},{"id":"g7_act_u12","bookType":"كتاب الأنشطة","pageNumber":50,"title":"الوحدة 12 (كتاب الأنشطة) — The Lighthouse of Alexandria — منارة الإسكندرية","url":"exercises/play.html?grade=7&lesson=lesson_7_wb_12&id=g7_act_u12&page=50","enabled":true},{"id":"g7_rev_1","bookType":"المراجعة","pageNumber":42,"title":"مراجعة 1 — Review 1: تجارب اليوم الأول في المدرسة (كتاب الطالب)","url":"exercises/play.html?grade=7&lesson=lesson_7_unit_01,lesson_7_unit_02,lesson_7_unit_03,lesson_7_unit_04,lesson_7_unit_05,lesson_7_unit_06&id=g7_rev_1&page=42","enabled":true},{"id":"g7_rev_2","bookType":"المراجعة","pageNumber":86,"title":"مراجعة 2 — Review 2: Sleep (كتاب الطالب)","url":"exercises/play.html?grade=7&lesson=lesson_7_unit_07,lesson_7_unit_08,lesson_7_unit_09,lesson_7_unit_10,lesson_7_unit_11,lesson_7_unit_12&id=g7_rev_2&page=86","enabled":true},{"id":"g7_prog_1","bookType":"اختبار التقدّم","pageNumber":26,"title":"اختبار التقدّم 1 — Progress Test (I): Hospitals (المستشفيات)","url":"exercises/play.html?grade=7&lesson=lesson_7_progress_01&id=g7_prog_1&page=26","enabled":true},{"id":"g7_prog_2","bookType":"اختبار التقدّم","pageNumber":54,"title":"اختبار التقدّم 2 — Progress Test (II): Nature Lungs (رئتا الطبيعة)","url":"exercises/play.html?grade=7&lesson=lesson_7_progress_02&id=g7_prog_2&page=54","enabled":true}]},"8":{"items":[{"id":"g8_pupil_u01","bookType":"كتاب الطالب","pageNumber":6,"title":"الوحدة 1 — Schools in the Past, Present and Future — المدارس في الماضي والحاضر والمستقبل","url":"exercises/play.html?grade=8&lesson=lesson_8_unit_01&id=g8_pupil_u01&page=6","enabled":true},{"id":"g8_pupil_u02","bookType":"كتاب الطالب","pageNumber":12,"title":"الوحدة 2 — A Worrying Problem — مشكلة مُقلقة (مشكلات المدرسة)","url":"exercises/play.html?grade=8&lesson=lesson_8_unit_02&id=g8_pupil_u02&page=12","enabled":true},{"id":"g8_pupil_u03","bookType":"كتاب الطالب","pageNumber":20,"title":"الوحدة 3 — My Journey to Spain — رحلتي إلى إسبانيا","url":"exercises/play.html?grade=8&lesson=lesson_8_unit_03&id=g8_pupil_u03&page=20","enabled":true},{"id":"g8_pupil_u04","bookType":"كتاب الطالب","pageNumber":26,"title":"الوحدة 4 — Iguazu Falls — شلالات إيغوازو","url":"exercises/play.html?grade=8&lesson=lesson_8_unit_04&id=g8_pupil_u04&page=26","enabled":true},{"id":"g8_pupil_u05","bookType":"كتاب الطالب","pageNumber":34,"title":"الوحدة 5 — Beware! Cyber Bullying — احذر! التنمّر الإلكتروني","url":"exercises/play.html?grade=8&lesson=lesson_8_unit_05&id=g8_pupil_u05&page=34","enabled":true},{"id":"g8_pupil_u06","bookType":"كتاب الطالب","pageNumber":40,"title":"الوحدة 6 — Dreams Can Come True — Jeff Bezos (الأحلام تتحقّق)","url":"exercises/play.html?grade=8&lesson=lesson_8_unit_06&id=g8_pupil_u06&page=40","enabled":true},{"id":"g8_pupil_u07","bookType":"كتاب الطالب","pageNumber":50,"title":"الوحدة 7 — Faces — Doris and Lou (وجوه — دوريس ولو)","url":"exercises/play.html?grade=8&lesson=lesson_8_unit_09&id=g8_pupil_u07&page=50","enabled":true},{"id":"g8_pupil_u08","bookType":"كتاب الطالب","pageNumber":56,"title":"الوحدة 8 — Around the World Fashion — الأزياء حول العالم","url":"exercises/play.html?grade=8&lesson=lesson_8_unit_10&id=g8_pupil_u08&page=56","enabled":true},{"id":"g8_pupil_u09","bookType":"كتاب الطالب","pageNumber":66,"title":"الوحدة 9 — How to Achieve Your Goal / Dream, Believe, Achieve — Natalie du Toit","url":"exercises/play.html?grade=8&lesson=lesson_8_unit_11&id=g8_pupil_u09&page=66","enabled":true},{"id":"g8_pupil_u10","bookType":"كتاب الطالب","pageNumber":72,"title":"الوحدة 10 — How to Find Out Your Dreams — كيف تكتشف أحلامك","url":"exercises/play.html?grade=8&lesson=lesson_8_unit_12&id=g8_pupil_u10&page=72","enabled":true},{"id":"g8_pupil_u11","bookType":"كتاب الطالب","pageNumber":80,"title":"الوحدة 11 — Supernatural Powers — القوى الخارقة (Telekinesis)","url":"exercises/play.html?grade=8&lesson=extra_g8_u11&id=g8_pupil_u11&page=80","enabled":true},{"id":"g8_pupil_u12","bookType":"كتاب الطالب","pageNumber":86,"title":"الوحدة 12 — Unknown Nature — الظواهر الغامضة (UFO)","url":"exercises/play.html?grade=8&lesson=extra_g8_u12&id=g8_pupil_u12&page=86","enabled":true},{"id":"g8_act_u01","bookType":"كتاب الأنشطة","pageNumber":2,"title":"الوحدة 1 (كتاب الأنشطة) — My First Day at School — يومي الأول في المدرسة","url":"exercises/play.html?grade=8&lesson=lesson_8_wb_01&id=g8_act_u01&page=2","enabled":true},{"id":"g8_act_u02","bookType":"كتاب الأنشطة","pageNumber":6,"title":"الوحدة 2 (كتاب الأنشطة) — Bullying at School — التنمّر في المدرسة","url":"exercises/play.html?grade=8&lesson=lesson_8_wb_02&id=g8_act_u02&page=6","enabled":true},{"id":"g8_act_u03","bookType":"كتاب الأنشطة","pageNumber":10,"title":"الوحدة 3 (كتاب الأنشطة) — My Favourite Journey — Australia — رحلتي المفضّلة — أستراليا","url":"exercises/play.html?grade=8&lesson=lesson_8_wb_03&id=g8_act_u03&page=10","enabled":true},{"id":"g8_act_u04","bookType":"كتاب الأنشطة","pageNumber":14,"title":"الوحدة 4 (كتاب الأنشطة) — Cities to Visit — مدن تستحق الزيارة","url":"exercises/play.html?grade=8&lesson=lesson_8_wb_04&id=g8_act_u04&page=14","enabled":true},{"id":"g8_act_u05","bookType":"كتاب الأنشطة","pageNumber":18,"title":"الوحدة 5 (كتاب الأنشطة) — How to Feel Happy on Social Media — كيف تشعر بالسعادة على وسائل التواصل","url":"exercises/play.html?grade=8&lesson=lesson_8_wb_05&id=g8_act_u05&page=18","enabled":true},{"id":"g8_act_u06","bookType":"كتاب الأنشطة","pageNumber":22,"title":"الوحدة 6 (كتاب الأنشطة) — The World's Most Popular Social Media Sites — أشهر مواقع التواصل الاجتماعي","url":"exercises/play.html?grade=8&lesson=lesson_8_wb_06&id=g8_act_u06&page=22","enabled":true},{"id":"g8_act_u07","bookType":"كتاب الأنشطة","pageNumber":30,"title":"الوحدة 7 (كتاب الأنشطة) — Record Breakers — أصحاب الأرقام القياسية","url":"exercises/play.html?grade=8&lesson=lesson_8_wb_07&id=g8_act_u07&page=30","enabled":true},{"id":"g8_act_u08","bookType":"كتاب الأنشطة","pageNumber":34,"title":"الوحدة 8 (كتاب الأنشطة) — Fashionable Animals — حيوانات على الموضة","url":"exercises/play.html?grade=8&lesson=lesson_8_wb_08&id=g8_act_u08&page=34","enabled":true},{"id":"g8_act_u09","bookType":"كتاب الأنشطة","pageNumber":38,"title":"الوحدة 9 (كتاب الأنشطة) — Failure to Fame — Walt Disney — من الفشل إلى الشهرة — والت ديزني","url":"exercises/play.html?grade=8&lesson=lesson_8_wb_09&id=g8_act_u09&page=38","enabled":true},{"id":"g8_act_u10","bookType":"كتاب الأنشطة","pageNumber":42,"title":"الوحدة 10 (كتاب الأنشطة) — Be a Warrior of Your Dream — كن محارباً لحلمك","url":"exercises/play.html?grade=8&lesson=lesson_8_wb_10&id=g8_act_u10&page=42","enabled":true},{"id":"g8_act_u11","bookType":"كتاب الأنشطة","pageNumber":46,"title":"الوحدة 11 (كتاب الأنشطة) — Déjà Vu — دéjà vu — إحساس «رؤية السابقة","url":"exercises/play.html?grade=8&lesson=lesson_8_wb_11&id=g8_act_u11&page=46","enabled":true},{"id":"g8_act_u12","bookType":"كتاب الأنشطة","pageNumber":50,"title":"الوحدة 12 (كتاب الأنشطة) — The Bermuda Triangle — مثلث برمودا","url":"exercises/play.html?grade=8&lesson=lesson_8_wb_12&id=g8_act_u12&page=50","enabled":true},{"id":"g8_rev_1","bookType":"المراجعة","pageNumber":44,"title":"Focus On — How to Improve Your Memory (كيف تحسّن ذاكرتك)","url":"exercises/play.html?grade=8&lesson=lesson_8_unit_07&id=g8_rev_1&page=44","enabled":true},{"id":"g8_rev_2","bookType":"المراجعة","pageNumber":46,"title":"مراجعة 1 — Review 1: A Scottish Summer Camp (كتاب الطالب)","url":"exercises/play.html?grade=8&lesson=lesson_8_unit_08&id=g8_rev_2&page=46","enabled":true},{"id":"g8_rev_3","bookType":"المراجعة","pageNumber":95,"title":"مراجعة 2 — Review 2: Reading & Grammar (كتاب الطالب)","url":"exercises/play.html?grade=8&lesson=lesson_8_unit_10,lesson_8_unit_11,lesson_8_unit_12,lesson_8_unit_06&id=g8_rev_3&page=95","enabled":true},{"id":"g8_prog_1","bookType":"اختبار التقدّم","pageNumber":26,"title":"اختبار التقدّم 1 — Progress Test (I): Celebrations of Culture (احتفالات الثقافات)","url":"exercises/play.html?grade=8&lesson=lesson_8_progress_01&id=g8_prog_1&page=26","enabled":true},{"id":"g8_prog_2","bookType":"اختبار التقدّم","pageNumber":54,"title":"اختبار التقدّم 2 — Progress Test (II): Differences between People (الفروق بين الناس)","url":"exercises/play.html?grade=8&lesson=lesson_8_progress_02&id=g8_prog_2&page=54","enabled":true}]},"9":{"items":[{"id":"g9_pupil_u01","bookType":"كتاب الطالب","pageNumber":4,"title":"الوحدة 1 — Work Together to Make it Better — نعمل معاً لنُحسّن","url":"exercises/play.html?grade=9&lesson=lesson_9_unit_01&id=g9_pupil_u01&page=4","enabled":true},{"id":"g9_pupil_u02","bookType":"كتاب الطالب","pageNumber":9,"title":"الوحدة 2 — Creativity & Initiatives — الإبداع والمبادرات","url":"exercises/play.html?grade=9&lesson=lesson_9_unit_02&id=g9_pupil_u02&page=9","enabled":true},{"id":"g9_pupil_u03","bookType":"كتاب الطالب","pageNumber":16,"title":"الوحدة 3 — A More Comfortable Life — حياة أكثر راحة","url":"exercises/play.html?grade=9&lesson=lesson_9_unit_03&id=g9_pupil_u03&page=16","enabled":true},{"id":"g9_pupil_u04","bookType":"كتاب الطالب","pageNumber":21,"title":"الوحدة 4 — Transport and Tourism — النقل والسياحة","url":"exercises/play.html?grade=9&lesson=lesson_9_unit_04&id=g9_pupil_u04&page=21","enabled":true},{"id":"g9_pupil_u05","bookType":"كتاب الطالب","pageNumber":28,"title":"الوحدة 5 — Make Up Your Mind — اتخذ قرارك","url":"exercises/play.html?grade=9&lesson=lesson_9_unit_05&id=g9_pupil_u05&page=28","enabled":true},{"id":"g9_pupil_u06","bookType":"كتاب الطالب","pageNumber":32,"title":"الوحدة 6 — Exciting Challenge — تحدٍّ مثير","url":"exercises/play.html?grade=9&lesson=lesson_9_unit_06&id=g9_pupil_u06&page=32","enabled":true},{"id":"g9_pupil_u07","bookType":"كتاب الطالب","pageNumber":42,"title":"الوحدة 7 — Critical Moments — لحظات حاسمة","url":"exercises/play.html?grade=9&lesson=lesson_9_unit_07&id=g9_pupil_u07&page=42","enabled":true},{"id":"g9_pupil_u08","bookType":"كتاب الطالب","pageNumber":47,"title":"الوحدة 8 — At Risk — في خطر","url":"exercises/play.html?grade=9&lesson=lesson_9_unit_08&id=g9_pupil_u08&page=47","enabled":true},{"id":"g9_pupil_u09","bookType":"كتاب الطالب","pageNumber":56,"title":"الوحدة 9 — Stay Positive — ابقَ إيجابياً","url":"exercises/play.html?grade=9&lesson=lesson_9_unit_09&id=g9_pupil_u09&page=56","enabled":true},{"id":"g9_pupil_u10","bookType":"كتاب الطالب","pageNumber":60,"title":"الوحدة 10 — Time waits for no one — الوقت لا ينتظر أحداً","url":"exercises/play.html?grade=9&lesson=lesson_9_unit_10&id=g9_pupil_u10&page=60","enabled":true},{"id":"g9_pupil_u11","bookType":"كتاب الطالب","pageNumber":67,"title":"الوحدة 11 — Ready to Contact? — هل أنت مستعد للتواصل؟","url":"exercises/play.html?grade=9&lesson=lesson_9_unit_11&id=g9_pupil_u11&page=67","enabled":true},{"id":"g9_pupil_u12","bookType":"كتاب الطالب","pageNumber":72,"title":"الوحدة 12 — Silent, yet Talking! — صامت… لكنه يتكلّم!","url":"exercises/play.html?grade=9&lesson=lesson_9_unit_12&id=g9_pupil_u12&page=72","enabled":true},{"id":"g9_act_u01","bookType":"كتاب الأنشطة","pageNumber":3,"title":"الوحدة 1 (كتاب الأنشطة) — From Microsoft to Tomatoes — من مايكروسوفت إلى الطماطم","url":"exercises/play.html?grade=9&lesson=lesson_9_wb_01&id=g9_act_u01&page=3","enabled":true},{"id":"g9_act_u02","bookType":"كتاب الأنشطة","pageNumber":7,"title":"الوحدة 2 (كتاب الأنشطة) — Pay It Forward — ردّ الجميل للآخرين","url":"exercises/play.html?grade=9&lesson=lesson_9_wb_02&id=g9_act_u02&page=7","enabled":true},{"id":"g9_act_u03","bookType":"كتاب الأنشطة","pageNumber":11,"title":"الوحدة 3 (كتاب الأنشطة) — Living in Space — الحياة في الفضاء","url":"exercises/play.html?grade=9&lesson=lesson_9_wb_03&id=g9_act_u03&page=11","enabled":true},{"id":"g9_act_u04","bookType":"كتاب الأنشطة","pageNumber":14,"title":"الوحدة 4 (كتاب الأنشطة) — Ecological Cities — المدن البيئية","url":"exercises/play.html?grade=9&lesson=lesson_9_wb_04&id=g9_act_u04&page=14","enabled":true},{"id":"g9_act_u05","bookType":"كتاب الأنشطة","pageNumber":19,"title":"الوحدة 5 (كتاب الأنشطة) — Late to Go Back — فات الأوان للرجوع","url":"exercises/play.html?grade=9&lesson=lesson_9_wb_05&id=g9_act_u05&page=19","enabled":true},{"id":"g9_act_u06","bookType":"كتاب الأنشطة","pageNumber":23,"title":"الوحدة 6 (كتاب الأنشطة) — All are Involved Without Exception — الجميع مشاركون بلا استثناء","url":"exercises/play.html?grade=9&lesson=lesson_9_wb_06&id=g9_act_u06&page=23","enabled":true},{"id":"g9_act_u07","bookType":"كتاب الأنشطة","pageNumber":32,"title":"الوحدة 7 (كتاب الأنشطة) — Back to Life — العودة إلى الحياة","url":"exercises/play.html?grade=9&lesson=lesson_9_wb_07&id=g9_act_u07&page=32","enabled":true},{"id":"g9_act_u08","bookType":"كتاب الأنشطة","pageNumber":37,"title":"الوحدة 8 (كتاب الأنشطة) — On the Edge of Innocence — على حافة البراءة","url":"exercises/play.html?grade=9&lesson=lesson_9_wb_08&id=g9_act_u08&page=37","enabled":true},{"id":"g9_act_u09","bookType":"كتاب الأنشطة","pageNumber":42,"title":"الوحدة 9 (كتاب الأنشطة) — An Active Citizen, A Better World — مواطن فعّال، عالم أفضل","url":"exercises/play.html?grade=9&lesson=lesson_9_wb_09&id=g9_act_u09&page=42","enabled":true},{"id":"g9_act_u10","bookType":"كتاب الأنشطة","pageNumber":47,"title":"الوحدة 10 (كتاب الأنشطة) — Hurry up Before the Gates are Shut! — أسرع قبل إغلاق البوابات!","url":"exercises/play.html?grade=9&lesson=lesson_9_wb_10&id=g9_act_u10&page=47","enabled":true},{"id":"g9_act_u11","bookType":"كتاب الأنشطة","pageNumber":51,"title":"الوحدة 11 (كتاب الأنشطة) — Messages to and from Outer Space — رسائل إلى الفضاء ومنه","url":"exercises/play.html?grade=9&lesson=lesson_9_wb_11&id=g9_act_u11&page=51","enabled":true},{"id":"g9_act_u12","bookType":"كتاب الأنشطة","pageNumber":56,"title":"الوحدة 12 (كتاب الأنشطة) — Do Animals Have a Language? — هل للحيوانات لغة؟","url":"exercises/play.html?grade=9&lesson=lesson_9_wb_12&id=g9_act_u12&page=56","enabled":true},{"id":"g9_rev_1","bookType":"المراجعة","pageNumber":38,"title":"مراجعة 1 — Review 1: Secrets of a Happy Brain (كتاب الطالب)","url":"exercises/play.html?grade=9&lesson=lesson_9_unit_01,lesson_9_unit_02,lesson_9_unit_03,lesson_9_unit_04,lesson_9_unit_05,lesson_9_unit_06&id=g9_rev_1&page=38","enabled":true},{"id":"g9_rev_2","bookType":"المراجعة","pageNumber":79,"title":"مراجعة نهائية — How to be a Good Son or Daughter (مراجعة الأفعال والقواعد)","url":"exercises/play.html?grade=9&lesson=lesson_9_unit_07,lesson_9_unit_08,lesson_9_unit_09,lesson_9_unit_10,lesson_9_unit_11,lesson_9_unit_12&id=g9_rev_2&page=79","enabled":true},{"id":"g9_prog_1","bookType":"اختبار التقدّم","pageNumber":27,"title":"اختبار التقدّم 1 — Progress Test (I): Trekking (رحلة المشي)","url":"exercises/play.html?grade=9&lesson=lesson_9_progress_01&id=g9_prog_1&page=27","enabled":true},{"id":"g9_prog_2","bookType":"اختبار التقدّم","pageNumber":61,"title":"اختبار التقدّم 2 — Progress Test (II): Overseas Pen Friends (أصدقاء المراسلة)","url":"exercises/play.html?grade=9&lesson=lesson_9_progress_02&id=g9_prog_2&page=61","enabled":true}]}};
+
+    /* ===== Exercises Admin Editor (Tab 10) ===== */
+    const EX_ADMIN_BOOK_TYPES = ["كتاب الطالب", "كتاب الأنشطة", "المراجعة", "اختبار التقدّم"];
+    const exercisesAdminSettings = { requiredExercisesCount: 3 };
+    const exercisesAdminItemsByGrade = {};
+    const exercisesAdminDirty = {};
+    let exercisesGoalDirty = false;
+    ALL_ADMIN_GRADES.forEach(g => {
+      const seed = (typeof EXERCISES_DEFAULT_SEED === "object" && EXERCISES_DEFAULT_SEED[g] && Array.isArray(EXERCISES_DEFAULT_SEED[g].items)) ? EXERCISES_DEFAULT_SEED[g].items : [];
+      exercisesAdminItemsByGrade[g] = seed.map(normalizeExAdminRow);
+      exercisesAdminDirty[g] = false;
+    });
+
+    function normalizeExAdminRow(it) {
+      const pg = parseInt(it && it.pageNumber, 10);
+      return {
+        id: String((it && it.id) || ("ex_" + Math.random().toString(36).slice(2, 10))).trim(),
+        bookType: String((it && it.bookType) || "كتاب الطالب").trim() || "كتاب الطالب",
+        pageNumber: Number.isFinite(pg) && pg > 0 ? pg : 0,
+        title: String((it && it.title) || "").trim(),
+        url: String((it && it.url) || "").trim(),
+        enabled: !it || it.enabled !== false
+      };
+    }
+    function exAdminCurrentGrade() {
+      const sel = document.getElementById("exercisesAdminGradeSelect");
+      const v = sel ? String(sel.value || "5") : "5";
+      return ALL_ADMIN_GRADES.includes(v) ? v : "5";
+    }
+    function getExercisesAdminItems(g) {
+      if (!Array.isArray(exercisesAdminItemsByGrade[g])) exercisesAdminItemsByGrade[g] = [];
+      return exercisesAdminItemsByGrade[g];
+    }
+    window.exAdminMarkGoalDirty = function () { exercisesGoalDirty = true; };
+    window.onExercisesAdminGradeChange = function () {
+      renderExercisesAdminRows(true);
+    };
+
+    function exBuildHostedUrl(g, packKey, row) {
+      const pk = String(packKey || "").trim();
+      if (!pk) return row.url || "";
+      const lessonParam = (pk.indexOf("lesson_") === 0 || pk.indexOf("extra_") === 0) ? pk : ("lesson_" + g + "_" + pk);
+      return "exercises/play.html?grade=" + encodeURIComponent(g) +
+        "&lesson=" + encodeURIComponent(lessonParam) +
+        "&id=" + encodeURIComponent(row.id || ("g" + g + "_" + (row.pageNumber || 0))) +
+        "&page=" + encodeURIComponent(row.pageNumber || 0);
+    }
+
+    function exPackOptionsHtml(g) {
+      const unitCount = (g === "5" || g === "6") ? 20 : 12;
+      const pad = n => String(n).padStart(2, "0");
+      let html = '<option value="">🎮 تحديث الرابط بلعبة من المنصة…</option>';
+      html += '<optgroup label="وحدات كتاب الطالب (ألعاب المنصة)">';
+      for (let i = 1; i <= unitCount; i++) {
+        const k = "unit_" + pad(i);
+        html += '<option value="' + k + '">📘 لعبة الوحدة ' + i + '</option>';
+      }
+      html += '</optgroup><optgroup label="وحدات كتاب الأنشطة">';
+      for (let i = 1; i <= unitCount; i++) {
+        const k = "wb_" + pad(i);
+        html += '<option value="' + k + '">📗 لعبة أنشطة الوحدة ' + i + '</option>';
+      }
+      html += '</optgroup>';
+      if (g === "7" || g === "8" || g === "9") {
+        html += '<optgroup label="اختبارات التقدّم"><option value="progress_01">🎯 اختبار التقدّم 1</option><option value="progress_02">🎯 اختبار التقدّم 2</option></optgroup>';
+      }
+      if (g === "8") {
+        html += '<optgroup label="حزم خاصة للصف الثامن"><option value="extra_g8_u11">✨ Supernatural Powers (الوحدة 11)</option><option value="extra_g8_u12">🛸 Unknown Nature (الوحدة 12)</option></optgroup>';
+      }
+      return html;
+    }
+
+    function findSeedItemForRow(g, row) {
+      const seedArr = (EXERCISES_DEFAULT_SEED[g] && EXERCISES_DEFAULT_SEED[g].items) || [];
+      return seedArr.find(s => String(s.id) === String(row.id)) ||
+        seedArr.find(s => s.bookType === row.bookType && Number(s.pageNumber) === Number(row.pageNumber)) ||
+        null;
+    }
+
+    function exAdminUpdateSummary() {
+      const g = exAdminCurrentGrade();
+      const items = getExercisesAdminItems(g);
+      const el = document.getElementById("exercisesAdminSummary");
+      if (!el) return;
+      const enabledWithUrl = items.filter(x => x.enabled && x.pageNumber > 0 && x.url).length;
+      const enabledTotal = items.filter(x => x.enabled && x.pageNumber > 0).length;
+      const emptyUrlCount = items.filter(x => x.enabled && x.pageNumber > 0 && !x.url).length;
+      const req = Math.max(1, Math.min(500, parseInt(document.getElementById("exercisesRequiredCountInput")?.value || "3", 10) || 3));
+      const effectiveTarget = enabledWithUrl === 0 ? 0 : Math.min(req, enabledWithUrl);
+      el.innerHTML = 'الصف المعروض: <strong>' + escapeHtml(adminGradeLabel(g)) + '</strong> • إجمالي الصفوف: <strong>' + items.length + '</strong> • المفعّلة: <strong>' + enabledTotal + '</strong> • المتاحة للطالب (مفعّلة ولها رابط): <strong>' + enabledWithUrl + '</strong>' +
+        (emptyUrlCount ? ' • <span style="color:#b45309">صفوف مفعّلة بدون رابط (مخفية عن الطالب): ' + emptyUrlCount + '</span>' : '') +
+        '<br>🎯 المطلوب من الطالب لإنجاز المهمة حالياً: <strong>' + (enabledWithUrl === 0 ? "مكتملة تلقائياً (0 صفحات متاحة)" : effectiveTarget + " صفحة مختلفة") + '</strong>' +
+        (exercisesAdminDirty[g] || exercisesGoalDirty ? ' &nbsp; <span style="color:#b45309">● توجد تغييرات غير محفوظة</span>' : ' &nbsp; <span style="color:#15803d">✓ محفوظ</span>');
+    }
+
+    function renderExercisesAdminRows(force = false) {
+      const container = document.getElementById("exercisesAdminRows");
+      if (!container) return;
+      if (!force) {
+        const ae = document.activeElement;
+        if (ae && container.contains(ae) && ae.matches("input, select, textarea")) {
+          exAdminUpdateSummary();
+          return;
+        }
+      }
+      const reqInput = document.getElementById("exercisesRequiredCountInput");
+      if (reqInput && document.activeElement !== reqInput && !exercisesGoalDirty) {
+        reqInput.value = exercisesAdminSettings.requiredExercisesCount;
+      }
+      const g = exAdminCurrentGrade();
+      const items = getExercisesAdminItems(g);
+      const typeFilter = document.getElementById("exercisesAdminTypeFilter")?.value || "all";
+      const search = String(document.getElementById("exercisesAdminSearch")?.value || "").trim().toLowerCase();
+
+      const view = items.map((it, idx) => ({ it, idx })).filter(({ it }) => {
+        if (typeFilter !== "all" && it.bookType !== typeFilter) return false;
+        if (search) {
+          const hay = (String(it.pageNumber) + " " + it.title + " " + it.bookType).toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      const packOpts = exPackOptionsHtml(g);
+      if (!view.length) {
+        container.innerHTML = '<div style="padding:22px;text-align:center;color:#64748b;background:#f8fafc;border:2px dashed #cbd5e1;border-radius:14px;">لا توجد صفوف مطابقة للتصفية الحالية. اضغط «➕ إضافة صفحة» لإضافة صفحة جديدة أو امسح البحث.</div>';
+        exAdminUpdateSummary();
+        return;
+      }
+
+      container.innerHTML = view.map(({ it, idx }) => {
+        const safeId = escapeHtml(it.id);
+        const types = EX_ADMIN_BOOK_TYPES.slice();
+        if (it.bookType && !types.includes(it.bookType)) types.push(it.bookType);
+        const typeOpts = types.map(t => '<option value="' + escapeHtml(t) + '"' + (t === it.bookType ? " selected" : "") + '>' + escapeHtml(t) + '</option>').join("");
+        const isSeedMatch = Boolean(findSeedItemForRow(g, it));
+        return '<div class="ex-edit-card' + (!it.enabled ? " row-off" : "") + '" data-row-card="' + idx + '">' +
+          '<div class="ex-edit-top">' +
+            '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
+              '<span class="ex-edit-idx">#' + (idx + 1) + ' — صفحة <span data-pg-lbl="' + idx + '">' + escapeHtml(it.pageNumber || "—") + '</span></span>' +
+              '<label class="ex-toggle-lbl"><input type="checkbox" ' + (it.enabled ? "checked" : "") + ' onchange="exAdminToggleEnabled(' + idx + ', this.checked)" style="width:18px;height:18px;" /> ظهور للطالب</label>' +
+              (isSeedMatch ? '<span style="font-size:.72rem;color:#1d4ed8;background:#eff6ff;padding:2px 8px;border-radius:999px;">من الفهرس الأساسي</span>' : '<span style="font-size:.72rem;color:#6d28d9;background:#f5f3ff;padding:2px 8px;border-radius:999px;">صف مضاف</span>') +
+            '</div>' +
+            '<div class="ex-edit-controls">' +
+              '<button type="button" class="ex-icon-btn" title="تحريك لأعلى" onclick="exAdminMoveRow(' + idx + ', -1)">⬆</button>' +
+              '<button type="button" class="ex-icon-btn" title="تحريك لأسفل" onclick="exAdminMoveRow(' + idx + ', 1)">⬇</button>' +
+              '<button type="button" class="ex-icon-btn" title="تكرار الصف" onclick="exAdminDuplicateRow(' + idx + ')">⧉ نسخ</button>' +
+              '<button type="button" class="ex-icon-btn danger" title="حذف الصف" onclick="exAdminDeleteRow(' + idx + ')">🗑 حذف</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="ex-edit-grid">' +
+            '<div class="eg-3"><label>نوع الكتاب</label><select onchange="exAdminChangeType(' + idx + ', this.value)">' + typeOpts + '</select></div>' +
+            '<div class="eg-2"><label>رقم الصفحة المطبوعة</label><input type="number" min="1" max="999" value="' + escapeHtml(it.pageNumber || "") + '" oninput="exAdminUpdateField(' + idx + ', &quot;pageNumber&quot;, this.value)" /></div>' +
+            '<div class="eg-7"><label>عنوان التمرين / الدرس (اختياري — يظهر للطالب)</label><input type="text" value="' + escapeHtml(it.title) + '" placeholder="مثال: الوحدة 1 — قراءة وفهم" oninput="exAdminUpdateField(' + idx + ', &quot;title&quot;, this.value)" /></div>' +
+            '<div class="eg-8"><label>رابط صفحة HTML للتمرين (من المنصة أو رابط خارجي)</label><input type="text" dir="ltr" value="' + escapeHtml(it.url) + '" placeholder="exercises/play.html?... أو https://..." oninput="exAdminUpdateField(' + idx + ', &quot;url&quot;, this.value)" /></div>' +
+            '<div class="eg-4"><label>تعبئة سريعة برابط لعبة المنصة</label><select onchange="exAdminApplyPack(' + idx + ', this.value); this.value=&quot;&quot;;">' + packOpts + '</select></div>' +
+            '<input type="hidden" data-safe-id="' + safeId + '" value="" />' +
+          '</div>' +
+        '</div>';
+      }).join("");
+      exAdminUpdateSummary();
+    }
+    window.renderExercisesAdminRows = renderExercisesAdminRows;
+
+    window.exAdminUpdateField = function (idx, field, value) {
+      const items = getExercisesAdminItems(exAdminCurrentGrade());
+      if (!items[idx]) return;
+      if (field === "pageNumber") {
+        items[idx].pageNumber = parseInt(value, 10) || 0;
+        const lbl = document.querySelector('[data-pg-lbl="' + idx + '"]');
+        if (lbl) lbl.textContent = items[idx].pageNumber || "—";
+      } else {
+        items[idx][field] = String(value == null ? "" : value);
+      }
+      exercisesAdminDirty[exAdminCurrentGrade()] = true;
+      exAdminUpdateSummary();
+    };
+    window.exAdminToggleEnabled = function (idx, checked) {
+      const items = getExercisesAdminItems(exAdminCurrentGrade());
+      if (!items[idx]) return;
+      items[idx].enabled = Boolean(checked);
+      exercisesAdminDirty[exAdminCurrentGrade()] = true;
+      const card = document.querySelector('[data-row-card="' + idx + '"]');
+      if (card) card.classList.toggle("row-off", !checked);
+      exAdminUpdateSummary();
+    };
+    window.exAdminChangeType = function (idx, value) {
+      const items = getExercisesAdminItems(exAdminCurrentGrade());
+      if (!items[idx]) return;
+      items[idx].bookType = String(value || "كتاب الطالب");
+      exercisesAdminDirty[exAdminCurrentGrade()] = true;
+      renderExercisesAdminRows(true);
+    };
+    window.exAdminApplyPack = function (idx, packKey) {
+      if (!packKey) return;
+      const items = getExercisesAdminItems(exAdminCurrentGrade());
+      if (!items[idx]) return;
+      const g = exAdminCurrentGrade();
+      if (!items[idx].pageNumber) items[idx].pageNumber = 1;
+      items[idx].url = exBuildHostedUrl(g, packKey, items[idx]);
+      exercisesAdminDirty[g] = true;
+      renderExercisesAdminRows(true);
+    };
+    window.exAdminMoveRow = function (idx, delta) {
+      const items = getExercisesAdminItems(exAdminCurrentGrade());
+      const j = idx + delta;
+      if (idx < 0 || idx >= items.length || j < 0 || j >= items.length) return;
+      const tmp = items[idx]; items[idx] = items[j]; items[j] = tmp;
+      exercisesAdminDirty[exAdminCurrentGrade()] = true;
+      renderExercisesAdminRows(true);
+    };
+    window.exAdminDuplicateRow = function (idx) {
+      const items = getExercisesAdminItems(exAdminCurrentGrade());
+      if (!items[idx]) return;
+      const copy = Object.assign({}, items[idx], { id: "ex_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 5) });
+      items.splice(idx + 1, 0, copy);
+      exercisesAdminDirty[exAdminCurrentGrade()] = true;
+      renderExercisesAdminRows(true);
+    };
+    window.exAdminDeleteRow = function (idx) {
+      const items = getExercisesAdminItems(exAdminCurrentGrade());
+      if (!items[idx]) return;
+      items.splice(idx, 1);
+      exercisesAdminDirty[exAdminCurrentGrade()] = true;
+      renderExercisesAdminRows(true);
+    };
+    window.exAdminAddRow = function () {
+      const g = exAdminCurrentGrade();
+      const items = getExercisesAdminItems(g);
+      const maxPg = items.reduce((m, x) => Math.max(m, parseInt(x.pageNumber, 10) || 0), 0);
+      const typeFilter = document.getElementById("exercisesAdminTypeFilter")?.value || "all";
+      const bt = EX_ADMIN_BOOK_TYPES.includes(typeFilter) ? typeFilter : "كتاب الطالب";
+      const newRow = {
+        id: "ex_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 5),
+        bookType: bt,
+        pageNumber: Math.min(999, maxPg + 1),
+        title: "تمرين صفحة " + Math.min(999, maxPg + 1),
+        url: "",
+        enabled: true
+      };
+      newRow.url = exBuildHostedUrl(g, "unit_01", newRow);
+      items.push(newRow);
+      exercisesAdminDirty[g] = true;
+      const searchEl = document.getElementById("exercisesAdminSearch");
+      if (searchEl) searchEl.value = "";
+      renderExercisesAdminRows(true);
+      showToast("➕ تمت إضافة صفحة جديدة — عدّل رقمها ونوعها ورابطها ثم اضغط حفظ");
+      setTimeout(() => {
+        const inputs = document.querySelectorAll('#exercisesAdminRows input[type="number"]');
+        if (inputs.length) inputs[inputs.length - 1].focus();
+      }, 40);
+    };
+
+    window.exAdminFillEmptyUrls = function () {
+      const g = exAdminCurrentGrade();
+      const items = getExercisesAdminItems(g);
+      let filled = 0;
+      items.forEach((it, i) => {
+        if (it.url && it.url.trim()) return;
+        if (it.pageNumber <= 0) return;
+        const seed = findSeedItemForRow(g, it);
+        if (seed && seed.url) {
+          const u = new URL(seed.url, "https://example.com/");
+          u.searchParams.set("id", it.id);
+          u.searchParams.set("page", String(it.pageNumber));
+          it.url = u.pathname.replace(/^\//, "") + u.search;
+        } else {
+          const unitCount = (g === "5" || g === "6") ? 20 : 12;
+          const prefix = it.bookType === "كتاب الأنشطة" ? "wb_" : "unit_";
+          const unitNum = String(((it.pageNumber + i) % unitCount) + 1).padStart(2, "0");
+          it.url = exBuildHostedUrl(g, prefix + unitNum, it);
+        }
+        filled++;
+      });
+      if (filled) {
+        exercisesAdminDirty[g] = true;
+        renderExercisesAdminRows(true);
+        showToast("🎮 تم توليد روابط ألعاب المنصة لـ " + filled + " صفحة فارغة — اضغط حفظ لاعتمادها");
+      } else {
+        showToast("✅ جميع الصفوف التي لها رقم صفحة تحتوي روابط بالفعل");
+      }
+    };
+
+    window.exAdminRestoreDefaultSeed = function () {
+      const g = exAdminCurrentGrade();
+      if (!confirm("سيتم استبدال قائمة صفحات " + adminGradeLabel(g) + " الحالية بالفهرس الافتراضي الكامل (الصفحات الحقيقية وروابط ألعاب المنصة).\nلن يُطبَّق على الطلاب حتى تضغط «حفظ». هل تريد المتابعة؟")) return;
+      const seed = (EXERCISES_DEFAULT_SEED[g] && EXERCISES_DEFAULT_SEED[g].items) || [];
+      exercisesAdminItemsByGrade[g] = seed.map(normalizeExAdminRow);
+      exercisesAdminDirty[g] = true;
+      const tf = document.getElementById("exercisesAdminTypeFilter"); if (tf) tf.value = "all";
+      const se = document.getElementById("exercisesAdminSearch"); if (se) se.value = "";
+      renderExercisesAdminRows(true);
+      showToast("♻️ تم استعادة الفهرس الافتراضي للصف — اضغط «حفظ» لنشره للطلاب");
+    };
+
+    function csvCell(v) {
+      const s = String(v == null ? "" : v);
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    window.exAdminExportCsv = function () {
+      const g = exAdminCurrentGrade();
+      const items = getExercisesAdminItems(g);
+      const lines = [["id", "bookType", "pageNumber", "title", "url", "enabled"].map(csvCell).join(",")];
+      items.forEach(it => {
+        lines.push([it.id, it.bookType, it.pageNumber, it.title, it.url, it.enabled ? "1" : "0"].map(csvCell).join(","));
+      });
+      const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "exercises-grade" + g + ".csv";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 300);
+      showToast("⬇ تم تصدير فهرس " + adminGradeLabel(g) + " بصيغة CSV");
+    };
+
+    function parseCsvText(text) {
+      const src = String(text || "").replace(/^\ufeff/, "");
+      const rows = [];
+      let row = [], field = "", inQ = false;
+      for (let i = 0; i < src.length; i++) {
+        const ch = src[i];
+        if (inQ) {
+          if (ch === '"') {
+            if (src[i + 1] === '"') { field += '"'; i++; }
+            else inQ = false;
+          } else field += ch;
+        } else {
+          if (ch === '"') inQ = true;
+          else if (ch === ",") { row.push(field); field = ""; }
+          else if (ch === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+          else if (ch === "\r") { /* skip */ }
+          else field += ch;
+        }
+      }
+      if (field.length || row.length) { row.push(field); rows.push(row); }
+      return rows.filter(r => r.some(c => String(c).trim() !== ""));
+    }
+
+    window.exAdminImportCsvFile = async function (ev) {
+      const input = ev.target;
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const g = exAdminCurrentGrade();
+      try {
+        const text = await file.text();
+        const rows = parseCsvText(text);
+        if (!rows.length) { showToast("⚠️ ملف CSV فارغ"); return; }
+        let startIdx = 0, colMap = null;
+        const h0 = rows[0].map(x => String(x).trim().toLowerCase());
+        if (h0.includes("pagenumber") || h0.includes("page") || h0.includes("booktype") || h0.includes("رقم الصفحة")) {
+          startIdx = 1;
+          colMap = {
+            id: h0.findIndex(x => x === "id"),
+            bookType: Math.max(h0.indexOf("booktype"), h0.indexOf("نوع الكتاب")),
+            pageNumber: Math.max(h0.indexOf("pagenumber"), h0.indexOf("page"), h0.indexOf("رقم الصفحة")),
+            title: h0.indexOf("title"),
+            url: h0.indexOf("url"),
+            enabled: h0.indexOf("enabled")
+          };
+        }
+        const getCell = (r, key, fallbackPos) => {
+          if (colMap) return colMap[key] >= 0 ? (r[colMap[key]] || "") : "";
+          return r[fallbackPos] || "";
+        };
+        const imported = [];
+        const existingIds = new Set();
+        for (let i = startIdx; i < rows.length; i++) {
+          const r = rows[i];
+          const pg = parseInt(String(getCell(r, "pageNumber", colMap ? -1 : 2)).trim(), 10);
+          if (!pg || pg <= 0) continue;
+          let id = String(getCell(r, "id", 0) || "").trim();
+          if (!id || existingIds.has(id)) id = "ex_" + Date.now().toString(36) + "_" + i + "_" + Math.random().toString(36).slice(2, 4);
+          existingIds.add(id);
+          const enRaw = String(getCell(r, "enabled", colMap ? -1 : 5)).trim().toLowerCase();
+          const enabled = !(enRaw === "0" || enRaw === "false" || enRaw === "لا" || enRaw === "off");
+          imported.push(normalizeExAdminRow({
+            id,
+            bookType: String(getCell(r, "bookType", 1) || "كتاب الطالب").trim() || "كتاب الطالب",
+            pageNumber: pg,
+            title: String(getCell(r, "title", 3) || "").trim(),
+            url: String(getCell(r, "url", 4) || "").trim(),
+            enabled
+          }));
+        }
+        if (!imported.length) { showToast("⚠️ لم يتم العثور على صفوف صالحة برقم صفحة داخل الملف"); input.value = ""; return; }
+        const replaceExisting = confirm("تم قراءة " + imported.length + " صفحة صالحة من الملف.\n\n• اضغط «موافق» لاستبدال القائمة الحالية بالكامل بهذه الصفوف.\n• اضغط «إلغاء» لإضافتها إلى نهاية القائمة الحالية دون حذفها.");
+        const targetItems = getExercisesAdminItems(g);
+        const merged = replaceExisting ? imported : targetItems.concat(imported);
+        // Ensure global unique IDs after merge
+        const seen = new Set();
+        merged.forEach((it, idx) => {
+          let id = String(it.id || "").trim() || ("ex_" + idx);
+          if (seen.has(id)) id = id + "_" + idx;
+          it.id = id;
+          seen.add(id);
+        });
+        exercisesAdminItemsByGrade[g] = merged;
+        exercisesAdminDirty[g] = true;
+        renderExercisesAdminRows(true);
+        showToast("⬆ تم استيراد " + imported.length + " صفحة — اضغط «حفظ» لتطبيقها على الطلاب");
+      } catch (err) {
+        console.error("CSV import error:", err);
+        showToast("❌ تعذّر قراءة ملف CSV");
+      } finally {
+        input.value = "";
+      }
+    };
+
+    function setExSaveButtonsDisabled(disabled) {
+      document.querySelectorAll("[data-ex-save-btn]").forEach(b => { b.disabled = disabled; });
+    }
+
+    async function saveExercisesAdminSettings() {
+      const okTabs = await saveTabsEnabledSettings(true);
+      if (!okTabs) return;
+      const g = exAdminCurrentGrade();
+      const req = Math.max(1, Math.min(500, parseInt(document.getElementById("exercisesRequiredCountInput")?.value || "3", 10) || 3));
+      const rawItems = getExercisesAdminItems(g);
+      const cleaned = [];
+      const usedIds = new Set();
+      let skippedNoPage = 0;
+      rawItems.forEach((it, idx) => {
+        const pg = parseInt(it.pageNumber, 10) || 0;
+        if (pg <= 0) { skippedNoPage++; return; }
+        let id = String(it.id || "").trim() || ("ex_" + idx.toString(36) + "_" + pg);
+        if (usedIds.has(id)) id = id + "_" + Math.random().toString(36).slice(2, 6);
+        usedIds.add(id);
+        cleaned.push({
+          id,
+          bookType: String(it.bookType || "كتاب الطالب").trim() || "كتاب الطالب",
+          pageNumber: pg,
+          title: String(it.title || "").trim(),
+          url: String(it.url || "").trim(),
+          enabled: it.enabled !== false
+        });
+      });
+      setExSaveButtonsDisabled(true);
+      try {
+        const ok1 = await persistDocSafely(doc(db, "settings", "exercisesSettings"), { requiredExercisesCount: req, updatedAt: Date.now() }, "");
+        if (!ok1) return;
+        const ok2 = await persistDocSafely(doc(db, "exercises", "grade" + g), { items: cleaned, updatedAt: Date.now() }, "");
+        if (!ok2) return;
+        exercisesAdminSettings.requiredExercisesCount = req;
+        exercisesGoalDirty = false;
+        exercisesAdminDirty[g] = false;
+        exercisesAdminItemsByGrade[g] = cleaned.map(normalizeExAdminRow);
+        const reqInput = document.getElementById("exercisesRequiredCountInput");
+        if (reqInput) reqInput.value = req;
+        renderExercisesAdminRows(true);
+        showToast("✅ تم حفظ إعدادات التمارين وقائمة " + adminGradeLabel(g) + " (" + cleaned.length + " صفحة)" + (skippedNoPage ? " — تم تجاهل " + skippedNoPage + " صف بدون رقم صفحة صحيح" : ""));
+      } finally {
+        setExSaveButtonsDisabled(false);
+      }
+    }
+
+    function startExercisesAdminListeners() {
+      onSnapshot(doc(db, "settings", "exercisesSettings"), (snap) => {
+        if (!snap.exists()) return;
+        const d = snap.data() || {};
+        const req = Math.max(1, Math.min(500, parseInt(d.requiredExercisesCount, 10) || 3));
+        exercisesAdminSettings.requiredExercisesCount = req;
+        const el = document.getElementById("exercisesRequiredCountInput");
+        if (el && document.activeElement !== el && !exercisesGoalDirty) el.value = req;
+        exAdminUpdateSummary();
+      }, (err) => console.error("exercisesSettings listener:", err));
+
+      ALL_ADMIN_GRADES.forEach(g => {
+        onSnapshot(doc(db, "exercises", "grade" + g), (snap) => {
+          if (!snap.exists()) return;
+          const d = snap.data() || {};
+          if (!Array.isArray(d.items)) return;
+          if (exercisesAdminDirty[g]) return;
+          exercisesAdminItemsByGrade[g] = d.items.map(normalizeExAdminRow);
+          if (exAdminCurrentGrade() === g) renderExercisesAdminRows(false);
+        }, (err) => console.error("exercises grade" + g + " listener:", err));
+      });
+    }
 
     function showToast(msg) {
       const el = document.getElementById("toastMsg");
@@ -2568,6 +3185,7 @@
     function startAdminListeners() {
       if (!firebaseAvailable || adminListenersStarted) return;
       adminListenersStarted = true;
+      startExercisesAdminListeners();
 
       onSnapshot(collection(db, "grades"), (snap) => {
         snap.forEach((docSnap) => {

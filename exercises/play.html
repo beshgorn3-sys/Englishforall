@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<meta name="theme-color" content="#1e3a8a">
+<title>تمارين وألعاب الصفحة — المنصة التعليمية</title>
+<link rel="stylesheet" href="engine.css">
+</head>
+<body>
+<div class="app">
+  <div class="top-card">
+    <div class="top-row">
+      <span class="game-badge">🎮 مختبر التمارين التفاعلي</span>
+      <span class="game-badge" id="gradeBadge">الصف</span>
+    </div>
+    <div class="game-title" id="gameTitle">جارٍ تحميل نشاط الصفحة…</div>
+    <div class="game-sub" id="gameSub">أجب عن الأسئلة والألعاب لتحصد النقاط وتسجّل إنجازك في المنصة.</div>
+    <div class="top-meta" id="topMeta"></div>
+  </div>
+
+  <div class="hub-bar" id="hubBar" style="display:none">
+    <label for="modeSelect">نوع اللعبة:</label>
+    <select id="modeSelect"></select>
+  </div>
+
+  <div class="panel" id="mainPanel">
+    <div class="loader-box" id="loaderBox">
+      <div class="spinner"></div>
+      <div class="muted">جارٍ تجهيز أسئلة وألعاب هذه الصفحة…</div>
+    </div>
+    <div id="gameRoot" style="display:none">
+      <div class="stage-pills" id="stagePills" style="display:none"></div>
+      <div class="hud">
+        <div class="hud-group">
+          <span class="hud-pill" id="hudStep">السؤال 1</span>
+          <span class="hud-pill score" id="hudScore">النقاط: 0</span>
+        </div>
+        <div class="hud-group">
+          <button type="button" class="btn btn-light btn-sm" id="btnRestartTop" title="إعادة اللعبة من البداية">🔄 إعادة</button>
+        </div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div id="gameBody"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="btn-row" id="navRow" style="display:none">
+        <button type="button" class="btn btn-primary" id="btnNext">التالي ⬅</button>
+      </div>
+      <div class="status-banner" id="inlineStatus"></div>
+    </div>
+  </div>
+
+  <div class="center muted" style="margin-top:6px">
+    يُنصح بالضغط على زر 🔊 للاستماع إلى النطق الصحيح • جميع الألعاب تعمل مباشرة دون إعلانات
+  </div>
+</div>
+<script src="engine.js"></script>
+</body>
+</html>

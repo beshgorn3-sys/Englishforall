@@ -1,7 +1,10 @@
-const CACHE_NAME = "student-app-v35";
+const CACHE_NAME = "student-app-v36";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./exercises/play.html",
+  "./exercises/engine.css",
+  "./exercises/engine.js",
   "./manifest.webmanifest",
   "./assets/app-background.jpg",
   "./assets/icons/icon-16.png",
@@ -39,7 +42,17 @@ self.addEventListener("fetch", (event) => {
   if (request.mode === "navigate") {
     const isAppShell = url.pathname.endsWith("/") || url.pathname.endsWith("/index.html");
     if (!isAppShell) {
-      event.respondWith(fetch(request));
+      event.respondWith(
+        fetch(request)
+          .then((response) => {
+            if (response && response.ok) {
+              const copy = response.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)).catch(() => {});
+            }
+            return response;
+          })
+          .catch(async () => (await caches.match(request)) || Response.error())
+      );
       return;
     }
     event.respondWith(
