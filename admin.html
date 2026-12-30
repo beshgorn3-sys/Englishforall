@@ -1541,9 +1541,10 @@
             • إن وضعت الكود والرابط معاً، يُستخدم <b>كود HTML</b>.<br>
             • <b>الطالب لا يرى إلا التمارين التي تضيفها هنا وتحفظها بزر «💾 حفظ».</b>
           </div>
+          <div id="exAdminGradeBanner" style="margin:10px 0 12px;padding:10px 14px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;font-weight:700;font-size:.93rem;line-height:1.8;"></div>
           <div class="ex-admin-toolbar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:12px;">
             <div class="form-group" style="margin:0;">
-              <label for="exercisesAdminGradeSelect" style="font-size:.85rem;">الصف الدراسي:</label>
+              <label for="exercisesAdminGradeSelect" style="font-size:.85rem;">الصف الدراسي (متزامن مع أزرار الصفوف بالأعلى):</label>
               <select id="exercisesAdminGradeSelect" onchange="onExercisesAdminGradeChange()">
                 <option value="5">الصف الخامس</option>
                 <option value="6">الصف السادس</option>
@@ -2329,7 +2330,12 @@
         else window.scrollTo({ top: 0, behavior: "smooth" });
       } catch (e) {}
       if (name === "overview") updateOverviewStats();
-      if (name === "tab_exercises" && typeof renderExercisesAdminRows === "function") renderExercisesAdminRows();
+      if (name === "tab_exercises") {
+        const mainG = document.getElementById("adminGradeSelect")?.value || "5";
+        const exS = document.getElementById("exercisesAdminGradeSelect");
+        if (exS && ALL_ADMIN_GRADES.includes(mainG)) exS.value = mainG;
+        if (typeof renderExercisesAdminRows === "function") renderExercisesAdminRows(true);
+      }
     };
 
     window.openAdminPopup = function (targetId, title) {
@@ -2487,6 +2493,8 @@
       const el = document.getElementById("exercisesAdminSummary");
       if (!el) return;
       const count = items.filter(exRowHasContent).length;
+      const banner = document.getElementById("exAdminGradeBanner");
+      if (banner) banner.textContent = "📌 الصف المحدد الآن لحفظ هذه التمارين: " + adminGradeLabel(g) + " — يظهر هذا المحتوى للطالب فقط عندما يدخل مختاراً «" + adminGradeLabel(g) + "» في شاشة الدخول (وللصفوف الأخرى قوائم منفصلة).";
       const dirty = exercisesAdminDirty[g] || exercisesGoalDirty;
       el.innerHTML = 'تمارين ' + escapeHtml(adminGradeLabel(g)) + ': <strong>' + count + '</strong> تمرين ظاهر للطالب' +
         (dirty ? ' &nbsp; <span style="color:#b45309">● توجد تغييرات غير محفوظة</span>' : ' &nbsp; <span style="color:#15803d">✓ محفوظ</span>');
@@ -2536,7 +2544,18 @@
     window.renderExercisesAdminRows = renderExercisesAdminRows;
 
     window.exAdminMarkGoalDirty = function () { exercisesGoalDirty = true; exAdminUpdateSummary(); };
-    window.onExercisesAdminGradeChange = function () { renderExercisesAdminRows(true); };
+    window.onExercisesAdminGradeChange = function () {
+      const g = exAdminCurrentGrade();
+      const mainSel = document.getElementById("adminGradeSelect");
+      if (mainSel) mainSel.value = g;
+      ALL_ADMIN_GRADES.forEach(gg => {
+        const pill = document.getElementById("gradePill" + gg);
+        if (pill) pill.classList.toggle("active", gg === g);
+      });
+      const lbl = document.getElementById("activeGradeBannerLabel");
+      if (lbl) lbl.textContent = adminGradeLabel(g);
+      renderExercisesAdminRows(true);
+    };
     window.exAdminUpdateField = function (idx, field, value) {
       const g = exAdminCurrentGrade();
       const items = getExercisesAdminItems(g);
@@ -2731,6 +2750,11 @@
         if (pill) pill.classList.toggle("active", g === target);
       });
       document.getElementById("activeGradeBannerLabel").textContent = adminGradeLabel(target);
+      const exSelSync = document.getElementById("exercisesAdminGradeSelect");
+      if (exSelSync && ALL_ADMIN_GRADES.includes(target)) {
+        exSelSync.value = target;
+        if (typeof renderExercisesAdminRows === "function") renderExercisesAdminRows(true);
+      }
       const gData = adminGradesData[target];
       const currentEditId = editingLessonIdByGrade[target] || gData.activeLessonId;
       editingLessonIdByGrade[target] = currentEditId;

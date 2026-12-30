@@ -2471,6 +2471,19 @@ if(window.YT&&window.YT.Player)ytApiReady=true;
     window.showToast("✅ تم تثبيت التطبيق بنجاح");
   });
   if("serviceWorker" in navigator){
+    if(navigator.serviceWorker.controller){
+      let __swReloadingForUpdate=false;
+      navigator.serviceWorker.addEventListener("controllerchange",()=>{
+        if(__swReloadingForUpdate)return;
+        __swReloadingForUpdate=true;
+        window.location.reload();
+      });
+    }
+    document.addEventListener("visibilitychange",()=>{
+      if(document.visibilityState==="visible"){
+        navigator.serviceWorker.getRegistration().then(r=>{if(r)r.update();}).catch(()=>{});
+      }
+    });
     window.addEventListener("load",()=>{
       navigator.serviceWorker.register("sw.js",{scope:"./"}).catch((error)=>console.warn("تعذر تسجيل Service Worker:",error));
     });
