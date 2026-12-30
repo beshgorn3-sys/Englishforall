@@ -517,25 +517,25 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
       </div>
       <div id="tabContent10" class="card hidden">
         <div class="activity-topbar">
-          <div><h3>📚 التمارين وأنشطة صفحات الكتب</h3><span id="exSubtitle" style="font-size:.9rem;color:var(--muted);">اختر رقم الصفحة من كتاب الطالب أو كتاب الأنشطة أو المراجعة لفتح نشاطها التفاعلي</span></div>
+          <div><h3>📚 التمارين</h3><span id="exSubtitle" style="font-size:.9rem;color:var(--muted);">تمارين تفاعلية يضيفها المعلّم لصفك</span></div>
           <button class="btn btn-outline btn-sm" type="button" onclick="renderExercisesTab()">🔄 تحديث</button>
         </div>
         <div class="ex-progress-card">
           <div class="ex-progress-top">
             <strong id="exProgressText">أنجزت 0 من 3 تمارين مطلوبة</strong>
-            <span class="ex-group-count" id="exProgressDoneBadge">إجمالي الصفحات المنجزة: 0</span>
+            <span class="ex-group-count" id="exProgressDoneBadge">إجمالي التمارين المنجزة: 0</span>
           </div>
           <div class="ex-track"><div class="ex-fill" id="exProgressFill"></div></div>
-          <div class="muted" style="margin-top:6px;font-size:.82rem;">💡 إنجاز التمارين مطلوب ضمن مهام الدرس (إلا إذا أوقفها المعلم)، ويُحسب التمرين منجزاً عند إكمال اللعبة أو الضغط على «✅ أنهيت التمرين».</div>
+          <div class="muted" style="margin-top:6px;font-size:.82rem;">💡 بعد حل التمرين اضغط «✅ أنهيت التمرين» ليُحتسب ضمن إنجازك.</div>
         </div>
-        <div class="ex-filter-bar" id="exFilterBar"></div>
+        <div class="ex-filter-bar hidden" id="exFilterBar" style="display:none;"></div>
         <div id="exListPanel">
           <div id="exGroupsContainer"></div>
         </div>
         <div id="exViewerPanel" class="hidden">
           <div class="ex-viewer-bar">
-            <button type="button" class="btn btn-outline btn-sm" onclick="closeExerciseViewer()">⬅ رجوع لصفحات الكتاب</button>
-            <strong id="exViewerTitle" style="font-size:.94rem;color:#1e3a8a;flex:1;min-width:160px;">صفحة التمرين</strong>
+            <button type="button" class="btn btn-outline btn-sm" onclick="closeExerciseViewer()">⬅ رجوع للتمارين</button>
+            <strong id="exViewerTitle" style="font-size:.94rem;color:#1e3a8a;flex:1;min-width:160px;">التمرين</strong>
             <span id="exViewerDoneBadge" style="font-size:.82rem;font-weight:800;color:#16a34a;"></span>
           </div>
           <div class="ex-viewer-actions" style="margin-bottom:8px;">
@@ -545,11 +545,10 @@ input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0
           </div>
           <div class="ex-viewer-hint" id="exViewerHint"></div>
           <div id="exIframeWrap" class="ex-iframe-wrap">
-            <iframe id="exerciseIframe" title="تمرين الصفحة التفاعلي" allow="fullscreen; autoplay; clipboard-write" allowfullscreen referrerpolicy="no-referrer"></iframe>
+            <iframe id="exerciseIframe" title="صفحة التمرين التفاعلي" allow="fullscreen; autoplay; clipboard-write" allowfullscreen referrerpolicy="no-referrer"></iframe>
           </div>
         </div>
-      </div>
-    </div>
+      </div>    </div>
   </div>
 </div>
 <div id="interactiveHandwritingOverlay" class="interactive-fs-overlay hidden" role="dialog" aria-modal="true" aria-label="الكتابة باليد">
@@ -1079,7 +1078,7 @@ async function checkAndSaveAllSevenTasksAchievement(){
     showToast("⚠️ تعذر حفظ الإنجاز في Firestore، تحقق من صلاحيات Rules");
   }
 }
-const TASK_LABELS={listening:"الاستماع للنص كاملاً",dnd:"توصيل الكلمات",memory:"لعبة الذاكرة",scramble:"الكلمات المبعثرة",grammar:"استعراض القاعدة للمدة المحددة",wordtrace:"مشاهدة كتابة جميع الكلمات",video:"متابعة الفيديو",quiz:"إتمام الاختبار",exercises:"إنجاز التمارين المطلوبة من صفحات الكتاب"};
+const TASK_LABELS={listening:"الاستماع للنص كاملاً",dnd:"توصيل الكلمات",memory:"لعبة الذاكرة",scramble:"الكلمات المبعثرة",grammar:"استعراض القاعدة للمدة المحددة",wordtrace:"مشاهدة كتابة جميع الكلمات",video:"متابعة الفيديو",quiz:"إتمام الاختبار",exercises:"إنجاز التمارين المطلوبة"};
 function taskKeysLabelText(keys){return (keys||[]).map(k=>TASK_LABELS[k]||k).join(" + ");}
 function markSevenTaskDone(key,msg="",opts={}){
   if(!activeStudent)return;
@@ -1385,31 +1384,28 @@ function handleNotificationsUpdate(items){
  const modal=document.getElementById("notificationsModalOverlay");
  if(modal&&!modal.classList.contains("hidden"))renderNotificationsModal();
 }
-/* ================= Exercises Book Pages Tab (Tab 10) ================= */
-const EXERCISES_CACHE_KEY="edu_firestore_a10d1_exercises_pages_v1";
+/* ================= Exercises Custom Pages Tab (Tab 10) ================= */
+const EXERCISES_CACHE_KEY="edu_firestore_a10d1_exercises_custom_v1";
 const EXERCISES_SETTINGS_KEY="edu_firestore_a10d1_exercises_settings_v1";
 const COMPLETED_EXERCISES_KEY="edu_firestore_a10d1_completed_exercises_v1";
 const DEFAULT_EXERCISES_SETTINGS={requiredExercisesCount:3};
-const EXERCISE_BOOK_ORDER=["كتاب الطالب","كتاب الأنشطة","المراجعة","اختبار التقدّم"];
-const EXERCISE_BOOK_ICONS={"كتاب الطالب":"📘","كتاب الأنشطة":"📗","المراجعة":"🔁","اختبار التقدّم":"🎯"};
 function normalizeExercisesSettings(raw){const s=(raw&&typeof raw==="object")?raw:{};return{requiredExercisesCount:Math.max(1,Math.min(500,parseInt(s.requiredExercisesCount??3,10)||3))};}
-let exercisesSettingsData=normalizeExercisesSettings(loadCached(EXERCISES_SETTINGS_KEY,DEFAULT_EXERCISES_SETTINGS));
-let exercisesByGrade=(()=>{try{const raw=JSON.parse(localStorage.getItem(EXERCISES_CACHE_KEY)||"{}");const out={};ALL_GRADES.forEach(g=>{if(Array.isArray(raw[g]))out[g]=raw[g].map(normalizeExerciseItem);});return out;}catch(e){return{};}})();
-let completedExercisesStore=(()=>{try{const o=JSON.parse(localStorage.getItem(COMPLETED_EXERCISES_KEY)||"{}");return o&&typeof o==="object"?o:{};}catch(e){return{};}})();
-let activeExerciseItem=null,exerciseListFilter="all",exercisesUnsub=null,exercisesSubscribedGrade="",lastExerciseLogId="",lastExerciseLogAt=0;
-function saveExercisesCache(){try{localStorage.setItem(EXERCISES_CACHE_KEY,JSON.stringify(exercisesByGrade));}catch(e){}}
 function normalizeExerciseItem(it){
   if(!it||typeof it!=="object")return null;
-  const pg=Number(it.pageNumber);
-  return{id:String(it.id||("ex_"+Math.random().toString(36).slice(2,9))),bookType:String(it.bookType||"كتاب الطالب").trim()||"كتاب الطالب",pageNumber:Number.isFinite(pg)&&pg>0?Math.round(pg):0,title:String(it.title||"").trim(),url:String(it.url||"").trim(),enabled:it.enabled!==false};
+  return{id:String(it.id||("ex_"+Math.random().toString(36).slice(2,9))),title:String(it.title||"").trim(),url:String(it.url||"").trim(),html:String(it.html||""),enabled:it.enabled!==false};
 }
+let exercisesSettingsData=normalizeExercisesSettings(loadCached(EXERCISES_SETTINGS_KEY,DEFAULT_EXERCISES_SETTINGS));
+let exercisesByGrade=(()=>{try{const raw=JSON.parse(localStorage.getItem(EXERCISES_CACHE_KEY)||"{}");const out={};ALL_GRADES.forEach(g=>{if(Array.isArray(raw[g]))out[g]=raw[g].map(normalizeExerciseItem).filter(Boolean);});return out;}catch(e){return{};}})();
+let completedExercisesStore=(()=>{try{const o=JSON.parse(localStorage.getItem(COMPLETED_EXERCISES_KEY)||"{}");return o&&typeof o==="object"?o:{};}catch(e){return{};}})();
+let activeExerciseItem=null,exercisesUnsub=null,exercisesSubscribedGrade="",lastExerciseLogId="",lastExerciseLogAt=0,activeExBlobUrl="";
+function saveExercisesCache(){try{localStorage.setItem(EXERCISES_CACHE_KEY,JSON.stringify(exercisesByGrade));}catch(e){}}
 function getGradeExercises(g){
   const key=String(g||activeStudent?.grade||currentLoginGrade||"5");
   const arr=exercisesByGrade[key];
   return Array.isArray(arr)?arr:[];
 }
 function isExerciseLoaded(g){return Array.isArray(exercisesByGrade[String(g||activeStudent?.grade||currentLoginGrade||"5")]);}
-function getAvailableExercises(g){return getGradeExercises(g).filter(it=>it&&it.enabled!==false&&it.url&&it.pageNumber>0);}
+function getAvailableExercises(g){return getGradeExercises(g).filter(it=>it&&it.enabled!==false&&((it.html&&it.html.trim())||(it.url&&it.url.trim())));}
 function currentCompletedMap(){
   if(!activeStudent)return{};
   const key=normalizedStudentName(activeStudent.name)+"|"+String(activeStudent.grade||"5");
@@ -1425,7 +1421,7 @@ function exercisesProgressInfo(){
   if(!isExerciseLoaded(activeStudent?.grade||currentLoginGrade))return{availableCount:-1,doneCount:0,completedVisible:0,totalCompleted:Object.keys(map).filter(k=>map[k]).length,target:exercisesSettingsData.requiredExercisesCount};
   const availableCount=avail.length;
   const target=availableCount===0?0:Math.min(exercisesSettingsData.requiredExercisesCount,availableCount);
-  return{availableCount,doneCount:completedVisible,completedInPool:completedVisible,totalCompleted:Object.keys(map).filter(k=>map[k]).length,target};
+  return{availableCount,doneCount:completedVisible,completedVisible,totalCompleted:Object.keys(map).filter(k=>map[k]).length,target};
 }
 function exercisesGoalMet(){
   const info=exercisesProgressInfo();
@@ -1438,7 +1434,7 @@ function updateExercisesTaskState(opts={}){
   if(!isTabEnabled("exercises")){updateSevenTasksUI();return;}
   if(exercisesGoalMet()){
     if(!sevenTasksState.exercises){
-      markSevenTaskDone("exercises",opts.silentLog?"":"🎉 أحسنت! أنجزت التمارين المطلوبة من صفحات الكتاب.",{silentLog:!!opts.silentLog});
+      markSevenTaskDone("exercises",opts.silentLog?"":"🎉 أحسنت! أنجزت التمارين المطلوبة.",{silentLog:!!opts.silentLog});
     }else{
       updateSevenTasksUI();
       saveSixTasksAchievementIfNeeded();
@@ -1449,23 +1445,27 @@ function updateExercisesTaskState(opts={}){
     updateSevenTasksUI();
   }
 }
-function resolveExerciseUrl(url){try{return new URL(String(url||"").trim(),location.href).href;}catch(e){return String(url||"").trim();}}
-function isHostedExerciseUrl(url){
+function resolveExerciseUrl(url){
+  let raw=String(url||"").trim();
+  if(!raw)return"";
   try{
-    const u=new URL(String(url||"").trim(),location.href);
-    return u.origin===location.origin && /\/exercises\/play\.html$/i.test(u.pathname);
-  }catch(e){return false;}
+    if(raw.startsWith("/")&&!raw.startsWith("//")&&location.hostname.endsWith("github.io")){
+      const basePath=location.pathname.slice(0,location.pathname.lastIndexOf("/")+1)||"/";
+      raw=basePath+raw.replace(/^\/+/,"");
+    }
+    return new URL(raw,location.href).href;
+  }catch(e){return raw;}
 }
-function groupedExercisesForGrade(){
-  const map=new Map();
-  getAvailableExercises().forEach(it=>{
-    if(!map.has(it.bookType))map.set(it.bookType,[]);
-    map.get(it.bookType).push(it);
-  });
-  const ordered=[];
-  EXERCISE_BOOK_ORDER.forEach(k=>{if(map.has(k))ordered.push([k,map.get(k)]);});
-  Array.from(map.keys()).sort().forEach(k=>{if(!EXERCISE_BOOK_ORDER.includes(k))ordered.push([k,map.get(k)]);});
-  return ordered;
+function buildExerciseHtmlDoc(raw){
+  const baseHref=location.origin+location.pathname.slice(0,location.pathname.lastIndexOf("/")+1);
+  const headExtra='<meta charset="UTF-8"><base href="'+baseHref+'">';
+  const src=String(raw||"");
+  if(/<html[\s>]/i.test(src)){
+    if(/<head[^>]*>/i.test(src))return src.replace(/<head[^>]*>/i,m=>m+headExtra);
+    if(/<head>/i.test(src))return src.replace(/<head>/i,m=>m+headExtra);
+    return '<!DOCTYPE html><html lang="ar" dir="rtl"><head>'+headExtra+'</head><body>'+src+'</body></html>';
+  }
+  return '<!DOCTYPE html><html lang="ar" dir="rtl"><head>'+headExtra+'<meta name="viewport" content="width=device-width, initial-scale=1"><style>body{font-family:Tahoma,"Segoe UI",Arial,sans-serif;margin:14px;line-height:1.8;color:#0f172a}button,input,select,textarea{font-family:inherit;font-size:1rem}</style></head><body>'+src+'</body></html>';
 }
 function renderExercisesProgress(){
   const info=exercisesProgressInfo();
@@ -1473,49 +1473,39 @@ function renderExercisesProgress(){
   const badge=document.getElementById("exProgressDoneBadge");
   const fill=document.getElementById("exProgressFill");
   const sub=document.getElementById("exSubtitle");
-  const totalCompleted=info.totalCompleted||0;
   if(txt){
-    if(info.availableCount===0)txt.textContent="لا توجد صفحات تمارين مفعّلة لهذا الصف حالياً (المهمة محتسبة مكتملة ✓)";
-    else if(info.availableCount<0)txt.textContent="جارٍ تحميل تمارين الصف من المنصة…";
-    else txt.textContent=`أنجزت ${info.doneCount} من ${info.target} تمريناً مطلوباً لإنجاز المهمة`;
+    if(info.availableCount===0)txt.textContent="لا توجد تمارين مضافة لهذا الصف حالياً (المهمة محتسبة مكتملة ✓)";
+    else if(info.availableCount<0)txt.textContent="جارٍ تحميل تمارين الصف…";
+    else txt.textContent=`أنجزت ${info.doneCount} من ${info.target} تمريناً مطلوباً`;
   }
-  if(badge)badge.textContent=`إجمالي الصفحات المنجزة: ${totalCompleted}`;
+  if(badge)badge.textContent=`إجمالي التمارين المنجزة: ${info.totalCompleted||0}`;
   if(fill)fill.style.width=(info.target>0?Math.min(100,Math.round((info.doneCount/info.target)*100)):100)+"%";
-  if(sub)sub.textContent=`${gradeLabelForStudent(activeStudent?.grade||currentLoginGrade)} — صفحات حقيقية من كتب المدرسة وأنشطة تفاعلية وروابط يحددها المعلم`;
+  if(sub)sub.textContent=`${gradeLabelForStudent(activeStudent?.grade||currentLoginGrade)} — تمارين تفاعلية يضيفها المعلّم`;
 }
 function renderExercisesGroups(){
-  const container=document.getElementById("exGroupsContainer"),bar=document.getElementById("exFilterBar");
+  const container=document.getElementById("exGroupsContainer");
   if(!container)return;
-  const groups=groupedExercisesForGrade();
-  if(!groups.some(([k])=>k===exerciseListFilter))exerciseListFilter="all";
-  if(bar){
-    bar.innerHTML=`<button type="button" class="ex-filter-chip${exerciseListFilter==="all"?" active":""}" data-ex-filter="all">الكل (${getAvailableExercises().length})</button>`+
-      groups.map(([k,items])=>`<button type="button" class="ex-filter-chip${exerciseListFilter===k?" active":""}" data-ex-filter="${escapeHtml(k)}">${EXERCISE_BOOK_ICONS[k]||"📚"} ${escapeHtml(k)} (${items.length})</button>`).join("");
-  }
   if(!isExerciseLoaded()){
-    container.innerHTML='<div class="ex-empty-box">⏳ جارٍ تحميل فهرس صفحات التمارين لهذا الصف… سيظهر تلقائياً خلال لحظات.</div>';
+    container.innerHTML='<div class="ex-empty-box">⏳ جارٍ تحميل تمارين الصف…</div>';
     return;
   }
-  if(!groups.length){
-    container.innerHTML='<div class="ex-empty-box">📭 لم تُضف صفحات تمارين مفعّلة لهذا الصف بعد.<br>هذه المهمة تُحتسب كمكتملة تلقائياً ما دام لا توجد تمارين متاحة.</div>';
+  const items=getAvailableExercises();
+  if(!items.length){
+    container.innerHTML='<div class="ex-empty-box">📭 لم يضف المعلّم تمارين لهذا الصف بعد.<br><span style="font-size:.85rem;color:#64748b">مهمة التمارين محتسبة مكتملة تلقائياً ما دام لا توجد تمارين مضافة.</span></div>';
     return;
   }
   const doneMap=currentCompletedMap();
-  const shown=groups.filter(([k])=>exerciseListFilter==="all"||k===exerciseListFilter);
-  container.innerHTML=shown.map(([k,items])=>{
-    const icon=EXERCISE_BOOK_ICONS[k]||"📚";
-    const cards=items.map(it=>{
-      const rec=doneMap[String(it.id)];
-      const isDone=Boolean(rec);
-      const scoreHtml=isDone&&rec.score!=null&&rec.total!=null?`<span>النتيجة: ${escapeHtml(rec.score)}/${escapeHtml(rec.total)}</span>`:`<span>${isHostedExerciseUrl(it.url)?"🎮 نشاط تفاعلي":"🔗 رابط تمرين"}</span>`;
-      return `<button type="button" class="ex-card${isDone?" done":""}" data-ex-open="${escapeHtml(it.id)}">
-        <div class="ex-card-top"><span class="ex-page-badge">صفحة ${escapeHtml(it.pageNumber)}</span>${isDone?'<span class="ex-status-badge">✅ منجز</span>':""}</div>
-        <div class="ex-card-title">${escapeHtml(it.title||("تمرين صفحة "+it.pageNumber))}</div>
-        <div class="ex-card-foot">${scoreHtml}<span>فتح ⬅</span></div>
-      </button>`;
-    }).join("");
-    return `<div class="ex-group"><div class="ex-group-head"><span class="ex-group-title">${icon} ${escapeHtml(k)}</span><span class="ex-group-count">${items.length} صفحة</span></div><div class="ex-grid">${cards}</div></div>`;
+  const cards=items.map(it=>{
+    const rec=doneMap[String(it.id)];
+    const isDone=Boolean(rec);
+    const footLeft=isDone&&rec.score!=null&&rec.total!=null?`النتيجة: ${escapeHtml(rec.score)}/${escapeHtml(rec.total)}`:(String(it.html||"").trim()?"📄 نشاط تفاعلي":"🔗 صفحة تمرين");
+    return `<button type="button" class="ex-card${isDone?" done":""}" data-ex-open="${escapeHtml(it.id)}">
+      <div class="ex-card-top"><span class="ex-page-badge">📚 تمرين</span>${isDone?'<span class="ex-status-badge">✅ منجز</span>':""}</div>
+      <div class="ex-card-title">${escapeHtml(it.title||"تمرين")}</div>
+      <div class="ex-card-foot"><span>${footLeft}</span><span>فتح ⬅</span></div>
+    </button>`;
   }).join("");
+  container.innerHTML='<div class="ex-grid">'+cards+'</div>';
 }
 function renderExercisesTab(){renderExercisesProgress();renderExercisesGroups();updateSevenTasksUI();}
 window.renderExercisesTab=renderExercisesTab;
@@ -1524,11 +1514,11 @@ function resetExerciseViewerUI(){
   const wrap=document.getElementById("exIframeWrap");
   if(wrap)wrap.classList.remove("ex-pseudo-fs");
   const iframe=document.getElementById("exerciseIframe");
-  if(iframe){try{iframe.src="about:blank";}catch(e){}}
-  const lp=document.getElementById("exListPanel"),vp=document.getElementById("exViewerPanel"),fb=document.getElementById("exFilterBar");
+  if(iframe){try{iframe.removeAttribute("srcdoc");iframe.removeAttribute("sandbox");iframe.src="about:blank";}catch(e){}}
+  if(activeExBlobUrl){try{URL.revokeObjectURL(activeExBlobUrl);}catch(e){}activeExBlobUrl="";}
+  const lp=document.getElementById("exListPanel"),vp=document.getElementById("exViewerPanel");
   if(lp)lp.classList.remove("hidden");
   if(vp)vp.classList.add("hidden");
-  if(fb)fb.classList.remove("hidden");
   const fbBtn=document.getElementById("exFsBtn");if(fbBtn)fbBtn.textContent="⛶ ملء الشاشة";
   activeExerciseItem=null;
 }
@@ -1536,20 +1526,35 @@ window.openExerciseItem=function(id){
   const it=getAvailableExercises().find(x=>String(x.id)===String(id));
   if(!it){showToast("⚠️ هذا التمرين غير متاح حالياً");return;}
   activeExerciseItem=it;
-  const lp=document.getElementById("exListPanel"),vp=document.getElementById("exViewerPanel"),fb=document.getElementById("exFilterBar");
+  const lp=document.getElementById("exListPanel"),vp=document.getElementById("exViewerPanel");
   if(lp)lp.classList.add("hidden");
   if(vp)vp.classList.remove("hidden");
-  if(fb)fb.classList.add("hidden");
-  let full=resolveExerciseUrl(it.url);
-  if(isHostedExerciseUrl(it.url)&&it.title){try{const u=new URL(full);u.searchParams.set("title",it.title);full=u.href;}catch(e){}}
-  const titleEl=document.getElementById("exViewerTitle");if(titleEl)titleEl.textContent=`صفحة ${it.pageNumber} — ${it.title||"تمرين"}`;
-  const ext=document.getElementById("exOpenExternalBtn");if(ext)ext.href=full;
-  const iframe=document.getElementById("exerciseIframe");if(iframe)iframe.src=full;
+  const titleEl=document.getElementById("exViewerTitle");if(titleEl)titleEl.textContent=it.title||"تمرين";
+  const ext=document.getElementById("exOpenExternalBtn");
+  const iframe=document.getElementById("exerciseIframe");
   const hint=document.getElementById("exViewerHint");
-  if(hint){
-    hint.textContent=isHostedExerciseUrl(it.url)
-      ?"🎮 لعبة المنصة التفاعلية: عند إنهاء اللعبة تُسجَّل نتيجتك ويُحتسب التمرين تلقائياً. يمكنك أيضاً الضغط «✅ أنهيت التمرين» بعد الانتهاء أو «↗ فتح في تبويب خارجي»."
-      :"🔗 رابط خارجي من المعلّم: إذا لم يظهر محتوى الرابط داخل الإطار (بعض المواقع تمنع العرض داخل الصفحات)، اضغط «↗ فتح في تبويب خارجي» لحل التمرين ثم ارجع واضغط «✅ أنهيت التمرين».";
+  if(iframe)iframe.removeAttribute("srcdoc");
+  if(activeExBlobUrl){try{URL.revokeObjectURL(activeExBlobUrl);}catch(e){}activeExBlobUrl="";}
+  if(it.html&&it.html.trim()){
+    const docHtml=buildExerciseHtmlDoc(it.html);
+    if(ext){
+      try{activeExBlobUrl=URL.createObjectURL(new Blob([docHtml],{type:"text/html;charset=utf-8"}));ext.href=activeExBlobUrl;ext.style.display="";}
+      catch(e){ext.style.display="none";}
+    }
+    if(iframe){
+      iframe.removeAttribute("src");
+      iframe.setAttribute("sandbox","allow-scripts allow-forms allow-popups allow-modals");
+      iframe.srcdoc=docHtml;
+    }
+    if(hint)hint.textContent="بعد الحل اضغط «✅ أنهيت التمرين» لتسجيل إنجازك.";
+  }else{
+    const full=resolveExerciseUrl(it.url);
+    if(ext){ext.href=full;ext.style.display="";}
+    if(iframe){
+      iframe.removeAttribute("sandbox");
+      iframe.src=full;
+    }
+    if(hint)hint.textContent="إذا لم تفتح الصفحة داخل الإطار اضغط «↗ فتح في تبويب خارجي» لحلها، ثم ارجع واضغط «✅ أنهيت التمرين».";
   }
   renderExerciseViewerDoneBadge();
   const mb=document.querySelector("#tabModalOverlay .tab-modal-body");if(mb)mb.scrollTop=0;
@@ -1558,7 +1563,7 @@ function renderExerciseViewerDoneBadge(){
   const b=document.getElementById("exViewerDoneBadge");if(!b)return;
   if(!activeExerciseItem){b.textContent="";return;}
   const rec=currentCompletedMap()[String(activeExerciseItem.id)];
-  b.textContent=rec?"✅ منجز لهذه الصفحة":"";
+  b.textContent=rec?"✅ منجز":"";
 }
 window.closeExerciseViewer=function(){resetExerciseViewerUI();if(currentStudentTab===10)renderExercisesTab();};
 window.toggleExerciseFullscreen=async function(){
@@ -1586,7 +1591,7 @@ function completeExerciseItem(item,score,total){
   if(lastExerciseLogId!==id||now-lastExerciseLogAt>4000){
     lastExerciseLogId=id;lastExerciseLogAt=now;
     const scTxt=Number.isFinite(entry.score)&&entry.total!=null?` — النتيجة: ${entry.score} / ${entry.total}`:"";
-    logStudentAchievement("أنجز تمريناً من صفحات الكتاب",`صفحة ${item.pageNumber} (${item.bookType}): ${item.title||""}${scTxt}`,{achievementType:"exercise",exerciseId:id,pageNumber:item.pageNumber,score:entry.score,total:entry.total,bookType:item.bookType});
+    logStudentAchievement("أنجز تمريناً",`${item.title||"تمرين"}${scTxt}`,{achievementType:"exercise",exerciseId:id,score:entry.score,total:entry.total});
   }
   renderExerciseViewerDoneBadge();
   renderExercisesProgress();
@@ -1599,18 +1604,21 @@ window.confirmCurrentExerciseDone=function(){
   showToast("✅ تم تسجيل إنجاز هذا التمرين باسمك!");
 };
 window.addEventListener("message",e=>{
-  if(location.origin&&e.origin!==location.origin)return;
+  if(!activeExerciseItem)return;
   const d=e.data;
-  if(!d||d.type!=="exerciseCompleted"||!activeExerciseItem)return;
+  if(!d||d.type!=="exerciseCompleted")return;
   if(String(d.exerciseId||"")!==String(activeExerciseItem.id))return;
+  const curIframe=document.getElementById("exerciseIframe");
+  const iframeWin=curIframe&&curIframe.hasAttribute("srcdoc")?curIframe.contentWindow:null;
+  const sameOrigin=!location.origin||e.origin===location.origin;
+  const fromSandboxHtml=e.origin==="null"&&Boolean(String(activeExerciseItem.html||"").trim())&&iframeWin&&e.source===iframeWin;
+  if(!sameOrigin&&!fromSandboxHtml)return;
   completeExerciseItem(activeExerciseItem,Number(d.score),Number(d.total));
   showToast("🎉 تم استلام نتيجة التمرين وتسجيل إنجازك!");
 });
 document.addEventListener("click",e=>{
   const openBtn=e.target.closest("[data-ex-open]");
-  if(openBtn){openExerciseItem(openBtn.getAttribute("data-ex-open"));return;}
-  const fBtn=e.target.closest("[data-ex-filter]");
-  if(fBtn){exerciseListFilter=fBtn.getAttribute("data-ex-filter")||"all";renderExercisesGroups();}
+  if(openBtn){openExerciseItem(openBtn.getAttribute("data-ex-open"));}
 });
 function subscribeExercisesForGrade(g){
   const grade=String(g||"");
@@ -1619,7 +1627,7 @@ function subscribeExercisesForGrade(g){
   if(exercisesUnsub){try{exercisesUnsub();}catch(e){}exercisesUnsub=null;}
   exercisesSubscribedGrade=grade;
   exercisesUnsub=onSnapshot(doc(db,"exercises","grade"+grade),s=>{
-    const raw=s.exists()&&Array.isArray(s.data()?.items)?s.data().items:[];
+    const raw=s.exists()&&Array.isArray(s.data()?.customItems)?s.data().customItems:[];
     exercisesByGrade[grade]=raw.map(normalizeExerciseItem).filter(Boolean);
     saveExercisesCache();
     if(activeStudent&&String(activeStudent.grade)===grade)updateExercisesTaskState({silentLog:true});
