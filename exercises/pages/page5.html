@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Different Class - Interactive Reading</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --accent: #f97316;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #e0f2fe 0%, #f1f5f9 100%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 20px;
+  }
+  .container {
+    max-width: 950px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    overflow: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), #7c3aed);
+    color: #fff;
+    padding: 28px 24px;
+    text-align: center;
+  }
+  header h1 { font-size: 2rem; text-shadow: 0 3px 10px rgba(0,0,0,0.25); }
+  header p { opacity: 0.9; margin-top: 6px; font-size: 0.95rem; }
+  .score-bar {
+    display: flex; justify-content: center; gap: 18px;
+    margin-top: 14px; font-size: 0.95rem;
+  }
+  .badge {
+    background: rgba(255,255,255,0.2);
+    padding: 6px 16px; border-radius: 999px;
+    font-weight: 600; backdrop-filter: blur(4px);
+  }
+  .tabs { display: flex; border-bottom: 2px solid var(--border); background: #f8fafc; overflow-x: auto; }
+  .tab-btn {
+    flex: 1; padding: 14px 10px; background: none; border: none;
+    font-size: 0.95rem; font-weight: 600; color: var(--muted);
+    cursor: pointer; transition: all 0.25s; white-space: nowrap;
+    border-bottom: 3px solid transparent;
+  }
+  .tab-btn:hover { color: var(--primary); background: #eff6ff; }
+  .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); background: #fff; }
+  .tab-content { display: none; padding: 26px; animation: fadeIn 0.35s ease; }
+  .tab-content.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform: translateY(8px);} to {opacity:1; transform:translateY(0);} }
+
+  .story-text {
+    direction: ltr; text-align: left; line-height: 2;
+    font-size: 1.08rem; color: #334155;
+  }
+  .story-text p { margin-bottom: 16px; }
+  .story-text .clickable-word {
+    cursor: pointer; padding: 1px 3px; border-radius: 4px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .story-text .clickable-word:hover {
+    background: #dbeafe; color: #1e40af;
+  }
+  .story-text .clickable-word.active {
+    background: #fde68a; color: #92400e; font-weight: 600;
+  }
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+  .btn {
+    border: none; padding: 10px 18px; border-radius: 10px;
+    font-weight: 600; cursor: pointer; font-size: 0.92rem;
+    transition: transform 0.15s, box-shadow 0.2s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); box-shadow: 0 6px 16px rgba(37,99,235,0.35); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-outline { background: #fff; color: var(--primary); border: 2px solid var(--primary); }
+
+  /* Flashcards */
+  .flashcards-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .flashcard { perspective: 1000px; height: 150px; cursor: pointer; }
+  .flashcard-inner {
+    position: relative; width: 100%; height: 100%;
+    transition: transform 0.6s; transform-style: preserve-3d;
+  }
+  .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+  .flashcard-front, .flashcard-back {
+    position: absolute; width: 100%; height: 100%;
+    backface-visibility: hidden; border-radius: 14px;
+    display: flex; flex-direction: column; justify-content: center;
+    align-items: center; padding: 14px; text-align: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  }
+  .flashcard-front { background: linear-gradient(135deg,#dbeafe,#eff6ff); border: 2px solid #bfdbfe; }
+  .flashcard-front h3 { color: var(--primary-dark); font-size: 1.25rem; direction: ltr; }
+  .flashcard-front small { color: var(--muted); margin-top: 6px; }
+  .flashcard-back {
+    background: linear-gradient(135deg,#dcfce7,#f0fdf4);
+    border: 2px solid #86efac; transform: rotateY(180deg);
+    font-size: 0.9rem; color: #166534; direction: ltr;
+  }
+
+  /* Matching */
+  .match-board { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .match-col { display: flex; flex-direction: column; gap: 10px; }
+  .match-item {
+    padding: 12px; border-radius: 10px; border: 2px solid var(--border);
+    background: #fff; cursor: pointer; font-size: 0.9rem;
+    transition: all 0.2s; direction: ltr; text-align: left;
+  }
+  .match-item:hover { border-color: var(--primary); background: #eff6ff; }
+  .match-item.selected { border-color: var(--accent); background: #fff7ed; box-shadow: 0 0 0 3px rgba(249,115,22,0.25); }
+  .match-item.matched { background: #dcfce7; border-color: var(--success); color: #166534; cursor: default; }
+  .match-item.wrong { animation: shake 0.4s; border-color: var(--danger); background: #fee2e2; }
+  @keyframes shake { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-6px);} 75%{transform:translateX(6px);} }
+
+  /* Questions */
+  .question-block {
+    background: #f8fafc; border: 2px solid var(--border);
+    border-radius: 14px; padding: 18px; margin-bottom: 18px;
+    direction: ltr; text-align: left;
+  }
+  .question-block h3 { margin-bottom: 12px; font-size: 1.05rem; color: var(--primary-dark); }
+  .q-arabic { direction: rtl; text-align: right; font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option {
+    padding: 10px 14px; border: 2px solid var(--border); border-radius: 10px;
+    background: #fff; cursor: pointer; font-size: 0.93rem; transition: all 0.2s;
+  }
+  .option:hover { border-color: var(--primary); background: #eff6ff; }
+  .option.correct { background: #dcfce7; border-color: var(--success); color: #166534; font-weight: 600; }
+  .option.wrong { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
+  .option.disabled { pointer-events: none; opacity: 0.9; }
+  textarea {
+    width: 100%; min-height: 90px; padding: 12px; border-radius: 10px;
+    border: 2px solid var(--border); font-family: inherit; font-size: 0.95rem;
+    resize: vertical; direction: ltr; text-align: left;
+  }
+  textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+  .model-answer {
+    display: none; margin-top: 12px; padding: 12px;
+    background: #eff6ff; border-left: 4px solid var(--primary);
+    border-radius: 8px; font-size: 0.92rem; color: #1e40af;
+    direction: ltr; text-align: left;
+  }
+  .model-answer.show { display: block; animation: fadeIn 0.35s; }
+
+  /* Word Popup - Enhanced */
+  .word-popup {
+    position: fixed;
+    background: #1e293b;
+    color: #fff;
+    padding: 16px 18px;
+    border-radius: 14px;
+    font-size: 0.92rem;
+    max-width: 340px;
+    min-width: 260px;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.35);
+    z-index: 999;
+    display: none;
+    line-height: 1.7;
+    border: 1px solid #334155;
+  }
+  .word-popup.show { display: block; animation: popIn 0.25s ease; }
+  @keyframes popIn { from { opacity:0; transform: translateY(6px) scale(0.96);} to {opacity:1; transform:translateY(0) scale(1);} }
+  .popup-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px; border-bottom: 1px solid #334155; padding-bottom: 8px;
+  }
+  .popup-word-en {
+    font-size: 1.2rem; font-weight: 700; color: #fbbf24; direction: ltr;
+  }
+  .popup-word-ar {
+    font-size: 1rem; color: #93c5fd; font-weight: 600;
+  }
+  .popup-actions { display: flex; gap: 8px; }
+  .popup-actions button {
+    background: #334155; border: none; color: #fff;
+    width: 32px; height: 32px; border-radius: 8px; cursor: pointer;
+    font-size: 0.95rem; transition: background 0.2s;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .popup-actions button:hover { background: #475569; }
+  .popup-section { margin-top: 8px; }
+  .popup-label {
+    font-size: 0.75rem; color: #94a3b8;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 2px;
+  }
+  .popup-def-en { direction: ltr; text-align: left; color: #e2e8f0; font-weight: 500; }
+  .popup-def-ar { direction: rtl; text-align: right; color: #cbd5e1; font-size: 0.88rem; margin-top: 2px; }
+  .popup-close {
+    position: absolute; top: 8px; left: 8px;
+    background: transparent; border: none; color: #94a3b8;
+    font-size: 1.1rem; cursor: pointer;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--success); color: #fff;
+    padding: 12px 26px; border-radius: 999px;
+    font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    transition: transform 0.35s ease; z-index: 1000;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.error { background: var(--danger); }
+
+  footer {
+    text-align: center; padding: 16px; font-size: 0.82rem;
+    color: var(--muted); background: #f8fafc; border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.4rem; }
+    .tab-btn { font-size: 0.8rem; padding: 12px 6px; }
+    .tab-content { padding: 18px; }
+    .match-board { grid-template-columns: 1fr; }
+    .word-popup { max-width: 92vw; min-width: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>🌟 A Different Class</h1>
+    <p>Interactive Reading Lesson — Mrs. Hanan Al-Hroub</p>
+    <div class="score-bar">
+      <div class="badge" id="scoreBadge">النقاط: 0</div>
+      <div class="badge" id="progressBadge">التقدم: 0%</div>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="reading">📖 النص والقراءة</button>
+    <button class="tab-btn" data-tab="vocab">🃏 بنك الكلمات</button>
+    <button class="tab-btn" data-tab="match">🔗 لعبة المطابقة</button>
+    <button class="tab-btn" data-tab="questions">❓ أسئلة الفهم</button>
+  </div>
+
+  <!-- TAB 1: Reading -->
+  <div class="tab-content active" id="tab-reading">
+    <div class="toolbar">
+      <button class="btn btn-primary" id="readBtn">🔊 استمع للنص كاملاً</button>
+      <button class="btn btn-outline" id="stopBtn">⏹️ إيقاف</button>
+      <button class="btn btn-accent" id="highlightBtn">✨ إظهار/إخفاء الكلمات المفتاحية</button>
+    </div>
+    <p style="margin-bottom:14px; color:var(--muted); font-size:0.9rem; direction:rtl; text-align:right;">
+      💡 اضغط على أي كلمة في النص لرؤية ترجمتها وتعريفها ونطقها.
+    </p>
+    <div class="story-text" id="storyText">
+      <p>Hanan Al-Hroub was a poorly paid teacher in the West Bank. Then she won the $1 million Global Teacher Prize. The committee praised Mrs. Al-Hroub's "play and learn" method, which she still employs.</p>
+      <p>Besides her clown outfit, Mrs. Al-Hroub uses balloons, hula-hoops, toy cars and puppets to explain her lessons. Her aim is to make the classroom a calm and fun place where children can forget about the struggle of daily life, and open their minds.</p>
+      <p>"We play first, and when we play we learn," she said. "The kids don't even realise they are learning."</p>
+      <p>In addition to the toys and balloons, which she pays for with her own money, she uses videos and even PowerPoint in the classroom. For the first month of a new school year, her eight-year-old pupils may not even see an exercise book.</p>
+      <p>Parents often refuse the focus on play. That soon changes, Mrs. Al-Hroub says, when they realise that her methods improve behaviour – especially in troubled kids – and academic results. She also sees it as her duty to build their characters. "No to violence" is a motto in her classes.</p>
+      <p>Mrs. Al-Hroub plans to establish her own foundation and use some of her winnings to train other teachers to follow her approach.</p>
+      <p>It is worth mentioning that Mrs. Al-Hroub's dream was to be a doctor but failing to do so did not prevent her from being a special person who could make a difference.</p>
+    </div>
+  </div>
+
+  <!-- TAB 2: Flashcards -->
+  <div class="tab-content" id="tab-vocab">
+    <p style="margin-bottom:16px; color:var(--muted); font-size:0.92rem;">💡 اضغط على أي بطاقة لقلبها ورؤية المعنى.</p>
+    <div class="flashcards-grid" id="flashcardsGrid"></div>
+  </div>
+
+  <!-- TAB 3: Matching -->
+  <div class="tab-content" id="tab-match">
+    <p style="margin-bottom:16px; color:var(--muted); font-size:0.92rem;">🔗 اختر الكلمة من اليمين ثم التعريف المطابق من اليسار.</p>
+    <div class="match-board">
+      <div class="match-col" id="matchWords"></div>
+      <div class="match-col" id="matchDefs"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: Questions -->
+  <div class="tab-content" id="tab-questions">
+    <div id="questionsContainer"></div>
+  </div>
+
+  <footer>© Interactive Reading — A Different Class</footer>
+</div>
+
+<!-- Word Popup -->
+<div class="word-popup" id="wordPopup"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================== DICTIONARY ==================
+   Each entry: ar (Arabic translation), defEn (3-4 word English definition),
+   defAr (Arabic translation of the definition)
+================================================= */
+const DICTIONARY = {
+  // Key words
+  committee: { ar: "لجنة", defEn: "group making decisions", defAr: "مجموعة تتخذ القرارات" },
+  praised:   { ar: "أثنى على / مدح", defEn: "express admiration for", defAr: "يعبّر عن الإعجاب بـ" },
+  employs:   { ar: "يستخدم / يوظّف", defEn: "make use of", defAr: "يستفيد من / يستعمل" },
+  outfit:    { ar: "زي / طقم ملابس", defEn: "set of clothes worn", defAr: "مجموعة ملابس تُلبس معاً" },
+  struggle:  { ar: "كفاح / صراع", defEn: "difficult thing to achieve", defAr: "شيء صعب تحقيقه" },
+  violence:  { ar: "عنف", defEn: "physical force to harm", defAr: "قوة جسدية لإيذاء الآخرين" },
+
+  // General words from the text
+  hanan:     { ar: "حنان (اسم علم)", defEn: "a female given name", defAr: "اسم علم مؤنث" },
+  al:        { ar: "الـ (أداة تعريف)", defEn: "definite article prefix", defAr: "بادئة أداة التعريف" },
+  hroub:     { ar: "الحروب (اسم عائلة)", defEn: "a family surname", defAr: "اسم عائلة" },
+  was:       { ar: "كان", defEn: "past form of be", defAr: "الماضي من فعل الكينونة" },
+  poorly:    { ar: "بشكل سيئ / ضعيف", defEn: "in a bad way", defAr: "بطريقة سيئة أو ضعيفة" },
+  paid:      { ar: "مدفوع / يتقاضى أجراً", defEn: "given money for work", defAr: "يُعطى مالاً مقابل العمل" },
+  teacher:   { ar: "مُعلّم / مُدرّس", defEn: "person who teaches", defAr: "شخص يقوم بالتدريس" },
+  west:      { ar: "الغرب", defEn: "direction opposite east", defAr: "اتجاه مقابل الشرق" },
+  bank:      { ar: "بنك / ضفة", defEn: "financial institution or river side", defAr: "مؤسسة مالية أو ضفة نهر" },
+  then:      { ar: "ثم / بعد ذلك", defEn: "after that time", defAr: "بعد ذلك الوقت" },
+  she:       { ar: "هي", defEn: "female pronoun", defAr: "ضمير للمؤنث" },
+  won:       { ar: "فاز / ربح", defEn: "achieved a victory", defAr: "حقق انتصاراً أو جائزة" },
+  million:   { ar: "مليون", defEn: "number one thousand thousands", defAr: "عدد يساوي ألف ألف" },
+  global:    { ar: "عالمي", defEn: "relating to whole world", defAr: "متعلق بالعالم كله" },
+  prize:     { ar: "جائزة", defEn: "reward for achievement", defAr: "مكافأة مقابل إنجاز" },
+  method:    { ar: "طريقة / أسلوب", defEn: "way of doing something", defAr: "طريقة لفعل شيء ما" },
+  which:     { ar: "الذي / التي", defEn: "relative pronoun", defAr: "ضمير موصول" },
+  still:     { ar: "لا يزال", defEn: "continuing until now", defAr: "مستمر حتى الآن" },
+  besides:   { ar: "بالإضافة إلى / عدا", defEn: "in addition to", defAr: "علاوة على ذلك" },
+  her:       { ar: "لها / ـها", defEn: "possessive female pronoun", defAr: "ضمير ملكية للمؤنث" },
+  clown:     { ar: "مهرّج", defEn: "funny circus performer", defAr: "مُؤدٍّ مضحك في السيرك" },
+  uses:      { ar: "يستخدم", defEn: "employs or applies", defAr: "يوظّف أو يطبّق" },
+  balloons:  { ar: "بالونات", defEn: "inflatable rubber toys", defAr: "ألعاب مطاطية قابلة للنفخ" },
+  toy:       { ar: "لعبة", defEn: "object for children play", defAr: "شيء يلعب به الأطفال" },
+  cars:      { ar: "سيارات", defEn: "vehicles with wheels", defAr: "مركبات ذات عجلات" },
+  puppets:   { ar: "دمى", defEn: "figures moved by hands", defAr: "مجسمات تُحرّك باليد" },
+  explain:   { ar: "يشرح / يوضح", defEn: "make clear and understandable", defAr: "يجعل الشيء واضحاً ومفهوماً" },
+  lessons:   { ar: "دروس", defEn: "units of teaching", defAr: "وحدات تعليمية" },
+  aim:       { ar: "هدف / غاية", defEn: "purpose or goal", defAr: "غرض أو هدف" },
+  make:      { ar: "يجعل / يصنع", defEn: "create or cause", defAr: "يُنشئ أو يسبّب" },
+  classroom: { ar: "فصل دراسي", defEn: "room for teaching", defAr: "غرفة للتدريس" },
+  calm:      { ar: "هادئ", defEn: "peaceful and quiet", defAr: "مسالم وهادئ" },
+  fun:       { ar: "متعة / مرح", defEn: "enjoyment and amusement", defAr: "استمتاع ومرح" },
+  place:     { ar: "مكان", defEn: "particular location", defAr: "موقع معين" },
+  where:     { ar: "حيث / أين", defEn: "in which place", defAr: "في أي مكان" },
+  children:  { ar: "أطفال", defEn: "young human beings", defAr: "صغار البشر" },
+  can:       { ar: "يستطيع", defEn: "be able to", defAr: "يكون قادراً على" },
+  forget:    { ar: "ينسى", defEn: "fail to remember", defAr: "يفشل في التذكر" },
+  about:     { ar: "عن / حول", defEn: "concerning a subject", defAr: "بخصوص موضوع ما" },
+  daily:     { ar: "يومي", defEn: "happening every day", defAr: "يحدث كل يوم" },
+  life:      { ar: "حياة", defEn: "state of living", defAr: "حالة العيش" },
+  open:      { ar: "يفتح", defEn: "cause to be open", defAr: "يجعل الشيء مفتوحاً" },
+  their:     { ar: "لهم / ـهم", defEn: "possessive plural pronoun", defAr: "ضمير ملكية للجمع" },
+  minds:     { ar: "عقول", defEn: "centers of thought", defAr: "مراكز التفكير" },
+  play:      { ar: "يلعب", defEn: "engage in activity", defAr: "ينخرط في نشاط" },
+  first:     { ar: "أولاً", defEn: "before anything else", defAr: "قبل أي شيء آخر" },
+  when:      { ar: "عندما", defEn: "at the time that", defAr: "في الوقت الذي" },
+  learn:     { ar: "يتعلم", defEn: "gain knowledge", defAr: "يكتسب المعرفة" },
+  said:      { ar: "قال", defEn: "past of say", defAr: "الماضي من فعل القول" },
+  kids:      { ar: "أطفال", defEn: "informal word children", defAr: "كلمة غير رسمية للأطفال" },
+  don:       { ar: "لا (فعل مساعد)", defEn: "auxiliary for negation", defAr: "فعل مساعد للنفي" },
+  even:      { ar: "حتى", defEn: "used for emphasis", defAr: "تُستخدم للتوكيد" },
+  realise:   { ar: "يدرك / يلاحظ", defEn: "become fully aware", defAr: "يصبح واعياً تماماً" },
+  they:      { ar: "هم", defEn: "plural pronoun", defAr: "ضمير للجمع" },
+  learning:  { ar: "التعلّم", defEn: "process of gaining knowledge", defAr: "عملية اكتساب المعرفة" },
+  addition:  { ar: "إضافة", defEn: "act of adding", defAr: "فعل الإضافة" },
+  toys:      { ar: "ألعاب", defEn: "objects for play", defAr: "أشياء للعب" },
+  pays:      { ar: "يدفع", defEn: "gives money for", defAr: "يعطي مالاً مقابل" },
+  own:       { ar: "خاص / ملك", defEn: "belonging to oneself", defAr: "يعود للشخص نفسه" },
+  money:     { ar: "مال", defEn: "medium of exchange", defAr: "وسيلة للتبادل" },
+  videos:    { ar: "مقاطع فيديو", defEn: "recorded moving images", defAr: "صور متحركة مسجلة" },
+  powerpoint:{ ar: "بوربوينت", defEn: "presentation software", defAr: "برنامج عروض تقديمية" },
+  month:     { ar: "شهر", defEn: "period of weeks", defAr: "فترة من الأسابيع" },
+  new:       { ar: "جديد", defEn: "recently made", defAr: "صُنع حديثاً" },
+  school:    { ar: "مدرسة", defEn: "place of education", defAr: "مكان التعليم" },
+  year:      { ar: "سنة / عام", defEn: "period of twelve months", defAr: "فترة اثني عشر شهراً" },
+  eight:     { ar: "ثمانية", defEn: "number after seven", defAr: "العدد بعد سبعة" },
+  old:       { ar: "قديم / عمره", defEn: "having lived long", defAr: "عاش طويلاً" },
+  pupils:    { ar: "تلاميذ", defEn: "students in school", defAr: "طلاب في المدرسة" },
+  may:       { ar: "قد / ربما", defEn: "expresses possibility", defAr: "يعبّر عن الاحتمال" },
+  not:       { ar: "ليس", defEn: "word of negation", defAr: "كلمة نفي" },
+  see:       { ar: "يرى", defEn: "perceive with eyes", defAr: "يدرك بالعينين" },
+  exercise:  { ar: "تمرين", defEn: "practice activity", defAr: "نشاط تدريبي" },
+  book:      { ar: "كتاب", defEn: "written or printed work", defAr: "عمل مكتوب أو مطبوع" },
+  parents:   { ar: "والدان", defEn: "mother and father", defAr: "الأم والأب" },
+  often:     { ar: "غالباً", defEn: "frequently", defAr: "بشكل متكرر" },
+  refuse:    { ar: "يرفض", defEn: "decline to accept", defAr: "يمتنع عن القبول" },
+  focus:     { ar: "تركيز", defEn: "center of attention", defAr: "مركز الاهتمام" },
+  soon:      { ar: "قريباً", defEn: "in short time", defAr: "في وقت قصير" },
+  changes:   { ar: "يتغير", defEn: "becomes different", defAr: "يصبح مختلفاً" },
+  says:      { ar: "يقول", defEn: "present of say", defAr: "المضارع من فعل القول" },
+  improve:   { ar: "يحسّن", defEn: "make better", defAr: "يجعل الشيء أفضل" },
+  behaviour: { ar: "سلوك", defEn: "way of acting", defAr: "طريقة التصرف" },
+  especially:{ ar: "خاصةً", defEn: "particularly", defAr: "على وجه الخصوص" },
+  troubled:  { ar: "مضطرب / متعب", defEn: "having problems", defAr: "يواجه مشكلات" },
+  academic:  { ar: "أكاديمي / دراسي", defEn: "relating to education", defAr: "متعلق بالتعليم" },
+  results:   { ar: "نتائج", defEn: "outcomes of effort", defAr: "حصائل الجهد" },
+  also:      { ar: "أيضاً", defEn: "in addition", defAr: "بالإضافة" },
+  sees:      { ar: "يرى / يعتبر", defEn: "perceives or views", defAr: "يدرك أو يعتبر" },
+  duty:      { ar: "واجب", defEn: "moral obligation", defAr: "التزام أخلاقي" },
+  build:     { ar: "يبني", defEn: "construct gradually", defAr: "يشيّد تدريجياً" },
+  characters:{ ar: "شخصيات / أخلاق", defEn: "personal qualities", defAr: "صفات شخصية" },
+  no:        { ar: "لا", defEn: "word of refusal", defAr: "كلمة رفض" },
+  motto:     { ar: "شعار", defEn: "short guiding phrase", defAr: "عبارة قصيرة موجّهة" },
+  classes:   { ar: "صفوف دراسية", defEn: "groups of students", defAr: "مجموعات من الطلاب" },
+  plans:     { ar: "يخطط", defEn: "intends to do", defAr: "ينوي أن يفعل" },
+  establish: { ar: "يؤسس", defEn: "set up firmly", defAr: "ينشئ بشكل ثابت" },
+  foundation:{ ar: "مؤسسة خيرية", defEn: "charitable organization", defAr: "منظمة خيرية" },
+  some:      { ar: "بعض", defEn: "an unspecified amount", defAr: "كمية غير محددة" },
+  winnings:  { ar: "أرباح / جوائز", defEn: "money won", defAr: "مال تم الفوز به" },
+  train:     { ar: "يدرّب", defEn: "teach a skill", defAr: "يعلّم مهارة" },
+  other:     { ar: "آخر / أخرى", defEn: "different from one", defAr: "مختلف عن الأول" },
+  teachers:  { ar: "معلمون", defEn: "people who teach", defAr: "أشخاص يدرّسون" },
+  follow:    { ar: "يتبع", defEn: "go after or imitate", defAr: "يسير وراء أو يقلّد" },
+  approach:  { ar: "منهج / أسلوب", defEn: "way of doing", defAr: "طريقة للعمل" },
+  worth:     { ar: "يستحق / يستحق الذكر", defEn: "deserving of mention", defAr: "جدير بالذكر" },
+  mentioning:{ ar: "ذكر", defEn: "referring briefly to", defAr: "إشارة موجزة إلى" },
+  dream:     { ar: "حلم / أمنية", defEn: "strong hope or aim", defAr: "أمل أو هدف قوي" },
+  doctor:    { ar: "طبيب", defEn: "medical professional", defAr: "متخصص في الطب" },
+  but:       { ar: "لكن", defEn: "word of contrast", defAr: "كلمة استدراك" },
+  failing:   { ar: "فشل", defEn: "not succeeding", defAr: "عدم النجاح" },
+  prevent:   { ar: "يمنع", defEn: "stop from happening", defAr: "يوقف الحدوث" },
+  being:     { ar: "كونه", defEn: "state of existing", defAr: "حالة الوجود" },
+  special:   { ar: "مميز / خاص", defEn: "different and important", defAr: "مختلف ومهم" },
+  person:    { ar: "شخص", defEn: "human individual", defEn2: "", defAr: "فرد بشري" },
+  could:     { ar: "يستطيع (ماضي)", defEn: "past of can", defAr: "الماضي من يستطيع" },
+  difference:{ ar: "فرق / تغيير", defEn: "change that matters", defAr: "تغيير ذو أثر" }
+};
+
+/* ================== KEY WORDS (for flashcards/matching) ================== */
+const keyWords = {
+  committee: "A group of people chosen to make decisions.",
+  praise: "To express approval, love, or admiration for something.",
+  employ: "To make use of something.",
+  outfit: "A set of clothes that you wear together.",
+  struggle: "Something that is difficult for you to do or achieve.",
+  violence: "The use of physical force to harm someone."
+};
+
+const questions = [
+  { id:1, type:"mcq", en:"What are Mrs. Al-Hroub's teaching tools?", ar:"ما هي الأدوات التعليمية التي تستخدمها السيدة الحروب؟",
+    options:["Only textbooks and blackboards","Balloons, hula-hoops, toy cars, puppets, videos and PowerPoint","Computers and calculators only","Nothing — she just talks"],
+    correct:1, points:10 },
+  { id:2, type:"mcq", en:"How do parents usually react to Mrs. Al-Hroub's method?", ar:"كيف يتفاعل الآباء عادةً مع طريقة السيدة الحروب؟",
+    options:["They love it immediately","They refuse the focus on play at first, then change their minds when results improve","They always ignore her","They complain to the principal daily"],
+    correct:1, points:10 },
+  { id:3, type:"open", en:"What are Mrs. Al-Hroub's future plans?", ar:"ما هي خطط السيدة الحروب المستقبلية؟",
+    model:"She plans to establish her own foundation and use some of her winnings to train other teachers to follow her approach.", points:15 },
+  { id:4, type:"open", en:"What do you think of Mrs. Al-Hroub's way of teaching?", ar:"ما رأيك في طريقة تدريس السيدة الحروب؟",
+    model:"I think her way is creative, inspiring, and effective because it makes learning fun and helps children forget their daily struggles while building good character.", points:15 }
+];
+
+let score = 0;
+let completedSteps = { reading:false, vocab:false, match:false, questions:false };
+const earnedInTab = { reading:0, vocab:0, match:0, questions:0 };
+
+function updateHeader() {
+  document.getElementById('scoreBadge').textContent = `النقاط: ${score}`;
+  const done = Object.values(completedSteps).filter(Boolean).length;
+  const pct = Math.round((done/4)*100);
+  document.getElementById('progressBadge').textContent = `التقدم: ${pct}%`;
+}
+function showToast(msg, isError=false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (isError ? ' error' : '');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+function addPoints(n, tabKey) {
+  if (!earnedInTab[tabKey]) earnedInTab[tabKey] = 0;
+  score += n; earnedInTab[tabKey] += n;
+  updateHeader();
+}
+
+/* ================== TABS ================== */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* ================== MAKE EVERY WORD CLICKABLE ================== */
+function wrapWordsInStory() {
+  const storyEl = document.getElementById('storyText');
+  const walker = document.createTreeWalker(storyEl, NodeFilter.SHOW_TEXT, null, false);
+  const textNodes = [];
+  let node;
+  while (node = walker.nextNode()) textNodes.push(node);
+
+  textNodes.forEach(textNode => {
+    const text = textNode.nodeValue;
+    if (!text.trim()) return;
+    const parent = textNode.parentNode;
+    if (parent.classList && parent.classList.contains('clickable-word')) return;
+
+    const frag = document.createDocumentFragment();
+    // split by spaces and punctuation, keep separators
+    const parts = text.split(/(\s+|[.,!?"'“”–—:;$])/);
+    parts.forEach(part => {
+      const clean = part.trim().toLowerCase().replace(/[^a-z]/g, '');
+      if (clean && clean.length > 1) {
+        const span = document.createElement('span');
+        span.className = 'clickable-word';
+        span.dataset.word = clean;
+        span.textContent = part;
+        frag.appendChild(span);
+      } else {
+        frag.appendChild(document.createTextNode(part));
+      }
+    });
+    parent.replaceChild(frag, textNode);
+  });
+}
+wrapWordsInStory();
+
+/* ================== TEXT TO SPEECH ================== */
+function speak(text, lang = 'en-US', rate = 0.9) {
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang; u.rate = rate;
+  window.speechSynthesis.speak(u);
+}
+
+document.getElementById('readBtn').addEventListener('click', () => {
+  const text = document.getElementById('storyText').innerText;
+  speak(text, 'en-US', 0.92);
+  if (!completedSteps.reading) {
+    completedSteps.reading = true;
+    addPoints(5, 'reading');
+    showToast("🎧 أحسنت! استمعت للنص (+5 نقاط)");
+  }
+});
+document.getElementById('stopBtn').addEventListener('click', () => window.speechSynthesis.cancel());
+
+/* Highlight toggle */
+let highlightOn = false;
+document.getElementById('highlightBtn').addEventListener('click', () => {
+  highlightOn = !highlightOn;
+  document.querySelectorAll('.clickable-word').forEach(el => {
+    const w = el.dataset.word;
+    if (highlightOn && ['committee','praised','employs','outfit','struggle','violence'].includes(w)) {
+      el.style.background = '#fef3c7';
+      el.style.fontWeight = '700';
+      el.style.borderRadius = '4px';
+    } else {
+      el.style.background = '';
+      el.style.fontWeight = '';
+    }
+  });
+});
+
+/* ================== WORD POPUP ================== */
+const popup = document.getElementById('wordPopup');
+let activeWordEl = null;
+
+document.getElementById('storyText').addEventListener('click', (e) => {
+  const target = e.target.closest('.clickable-word');
+  if (!target) return;
+  e.stopPropagation();
+
+  const word = target.dataset.word;
+  const entry = DICTIONARY[word];
+
+  if (activeWordEl) activeWordEl.classList.remove('active');
+  target.classList.add('active');
+  activeWordEl = target;
+
+  if (!entry) {
+    popup.innerHTML = `
+      <div class="popup-header">
+        <div>
+          <div class="popup-word-en">${word}</div>
+          <div class="popup-word-ar" style="color:#f87171;">غير موجود في القاموس</div>
+        </div>
+        <div class="popup-actions">
+          <button data-speak-word="${word}" title="استمع">🔊</button>
+        </div>
+      </div>
+      <div class="popup-section">
+        <div class="popup-label">Tip</div>
+        <div class="popup-def-en">Try another word from the text</div>
+      </div>`;
+  } else {
+    popup.innerHTML = `
+      <div class="popup-header">
+        <div>
+          <div class="popup-word-en">${word}</div>
+          <div class="popup-word-ar">${entry.ar}</div>
+        </div>
+        <div class="popup-actions">
+          <button data-speak-word="${word}" title="نطق الكلمة">🔊</button>
+          <button data-speak-def="${entry.defEn}" title="نطق التعريف">📢</button>
+        </div>
+      </div>
+      <div class="popup-section">
+        <div class="popup-label">Definition (English)</div>
+        <div class="popup-def-en">${entry.defEn}</div>
+        <div class="popup-def-ar">${entry.defAr}</div>
+      </div>`;
+  }
+
+  // Position popup
+  const rect = target.getBoundingClientRect();
+  popup.classList.add('show');
+  const popupWidth = 340;
+  let left = rect.left + rect.width / 2 - popupWidth / 2;
+  if (left < 10) left = 10;
+  if (left + popupWidth > window.innerWidth - 10) left = window.innerWidth - popupWidth - 10;
+  let top = rect.bottom + 10;
+  const popupH = popup.offsetHeight || 200;
+  if (top + popupH > window.innerHeight - 10) top = rect.top - popupH - 10;
+  popup.style.left = left + 'px';
+  popup.style.top = top + 'px';
+
+  // Automatically speak the word
+  speak(word, 'en-US', 0.9);
+
+  // Mark reading as done
+  if (!completedSteps.reading) {
+    completedSteps.reading = true;
+    updateHeader();
+  }
+});
+
+// Handle popup internal buttons
+popup.addEventListener('click', (e) => {
+  const speakWordBtn = e.target.closest('[data-speak-word]');
+  const speakDefBtn  = e.target.closest('[data-speak-def]');
+  if (speakWordBtn) {
+    speak(speakWordBtn.dataset.speakWord, 'en-US', 0.9);
+    e.stopPropagation();
+  } else if (speakDefBtn) {
+    speak(speakDefBtn.dataset.speakDef, 'en-US', 0.85);
+    e.stopPropagation();
+  }
+});
+
+// Close popup when clicking elsewhere
+document.addEventListener('click', (e) => {
+  if (!popup.contains(e.target)) {
+    popup.classList.remove('show');
+    if (activeWordEl) { activeWordEl.classList.remove('active'); activeWordEl = null; }
+  }
+});
+
+/* ================== FLASHCARDS ================== */
+const flashcardsGrid = document.getElementById('flashcardsGrid');
+let flippedCount = 0;
+Object.entries(keyWords).forEach(([word, def]) => {
+  const card = document.createElement('div');
+  card.className = 'flashcard';
+  card.innerHTML = `
+    <div class="flashcard-inner">
+      <div class="flashcard-front">
+        <h3>${word}</h3>
+        <small>اضغط للقلب 👆</small>
+      </div>
+      <div class="flashcard-back">${def}</div>
+    </div>`;
+  card.addEventListener('click', () => {
+    if (!card.classList.contains('flipped')) {
+      card.classList.add('flipped');
+      flippedCount++;
+      if (flippedCount === Object.keys(keyWords).length && !completedSteps.vocab) {
+        completedSteps.vocab = true;
+        addPoints(10, 'vocab');
+        showToast("🃏 رائع! راجعت جميع البطاقات (+10 نقاط)");
+      }
+    } else card.classList.remove('flipped');
+    speak(word, 'en-US', 0.9);
+  });
+  flashcardsGrid.appendChild(card);
+});
+
+/* ================== MATCHING GAME ================== */
+const matchWords = document.getElementById('matchWords');
+const matchDefs = document.getElementById('matchDefs');
+let selectedWord = null; let matchedPairs = 0;
+const wordsArr = Object.keys(keyWords).sort(() => Math.random() - 0.5);
+const defsArr = Object.values(keyWords).sort(() => Math.random() - 0.5);
+
+wordsArr.forEach(w => {
+  const div = document.createElement('div');
+  div.className = 'match-item'; div.dataset.word = w; div.textContent = w;
+  div.addEventListener('click', () => {
+    if (div.classList.contains('matched')) return;
+    if (selectedWord === div) { div.classList.remove('selected'); selectedWord = null; return; }
+    document.querySelectorAll('.match-item.selected').forEach(x => x.classList.remove('selected'));
+    div.classList.add('selected'); selectedWord = div;
+  });
+  matchWords.appendChild(div);
+});
+defsArr.forEach(d => {
+  const div = document.createElement('div');
+  div.className = 'match-item'; div.dataset.def = d; div.textContent = d;
+  div.addEventListener('click', () => {
+    if (div.classList.contains('matched') || !selectedWord) return;
+    const word = selectedWord.dataset.word;
+    if (keyWords[word] === d) {
+      div.classList.add('matched'); selectedWord.classList.add('matched');
+      selectedWord.classList.remove('selected'); selectedWord = null;
+      matchedPairs++; addPoints(2, 'match');
+      if (matchedPairs === Object.keys(keyWords).length) {
+        completedSteps.match = true; addPoints(3, 'match');
+        showToast("🎉 ممتاز! أكملت لعبة المطابقة (+15 نقاط)");
+      }
+    } else {
+      div.classList.add('wrong'); selectedWord.classList.add('wrong');
+      setTimeout(() => { div.classList.remove('wrong'); if (selectedWord) selectedWord.classList.remove('wrong'); }, 450);
+      showToast("❌ محاولة خاطئة، حاول مرة أخرى", true);
+    }
+  });
+  matchDefs.appendChild(div);
+});
+
+/* ================== QUESTIONS ================== */
+const qContainer = document.getElementById('questionsContainer');
+let answeredQuestions = new Set();
+questions.forEach(q => {
+  const block = document.createElement('div');
+  block.className = 'question-block';
+  let html = `<div class="q-arabic">${q.ar}</div><h3>${q.id}. ${q.en}</h3>`;
+  if (q.type === 'mcq') {
+    html += `<div class="options">`;
+    q.options.forEach((opt, idx) => html += `<div class="option" data-idx="${idx}">${opt}</div>`);
+    html += `</div>`;
+  } else {
+    html += `<textarea id="ans-${q.id}" placeholder="اكتب إجابتك هنا بالإنجليزية..."></textarea>
+             <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
+               <button class="btn btn-primary" data-check="${q.id}">✅ تحقق من إجابتي</button>
+               <button class="btn btn-outline" data-show="${q.id}">👁️ أظهر نموذج الإجابة</button>
+             </div>
+             <div class="model-answer" id="model-${q.id}"><strong>Model Answer:</strong><br>${q.model}</div>`;
+  }
+  block.innerHTML = html;
+  qContainer.appendChild(block);
+});
+qContainer.querySelectorAll('.option').forEach(opt => {
+  opt.addEventListener('click', () => {
+    const block = opt.closest('.question-block');
+    const qId = parseInt(block.querySelector('h3').textContent);
+    const q = questions.find(x => x.id === qId);
+    if (answeredQuestions.has(qId)) return;
+    const idx = parseInt(opt.dataset.idx);
+    block.querySelectorAll('.option').forEach(o => o.classList.add('disabled'));
+    if (idx === q.correct) {
+      opt.classList.add('correct'); answeredQuestions.add(qId);
+      addPoints(q.points, 'questions');
+      showToast(`✅ إجابة صحيحة! (+${q.points} نقاط)`);
+    } else {
+      opt.classList.add('wrong');
+      block.querySelectorAll('.option')[q.correct].classList.add('correct');
+      answeredQuestions.add(qId);
+      showToast("❌ إجابة غير صحيحة، انظر الإجابة الصحيحة", true);
+    }
+    checkQuestionsComplete();
+  });
+});
+qContainer.querySelectorAll('[data-check]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const id = parseInt(btn.dataset.check);
+    const q = questions.find(x => x.id === id);
+    const val = document.getElementById(`ans-${id}`).value.trim();
+    if (val.length < 10) { showToast("✍️ اكتب إجابة أطول قليلاً أولاً", true); return; }
+    if (!answeredQuestions.has(id)) {
+      answeredQuestions.add(id); addPoints(q.points, 'questions');
+      showToast(`👏 أحسنت! تم تسجيل إجابتك (+${q.points} نقاط)`);
+    }
+    document.getElementById(`model-${id}`).classList.add('show');
+    checkQuestionsComplete();
+  });
+});
+qContainer.querySelectorAll('[data-show]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.getElementById(`model-${parseInt(btn.dataset.show)}`).classList.toggle('show');
+  });
+});
+function checkQuestionsComplete() {
+  if (answeredQuestions.size === questions.length && !completedSteps.questions) {
+    completedSteps.questions = true; updateHeader();
+    showToast("🏆 رائع! أكملت جميع الأسئلة!");
+  } else updateHeader();
+}
+
+updateHeader();
+</script>
+</body>
+</html>
